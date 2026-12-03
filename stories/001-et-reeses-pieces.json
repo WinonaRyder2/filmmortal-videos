@@ -1,0 +1,131 @@
+{
+  "id": "001-et-reeses-pieces",
+  "series": "THE BRAND THAT SAID NO",
+  "episode": 1,
+  "look": "amber",
+  "voice": "am_michael",
+  "speed": 1.06,
+  "title": "M&M's Said No to E.T. Biggest Mistake in Candy History?",
+  "description": "In 1982, Steven Spielberg wanted M&M's in E.T. Mars wanted to read the script first, Spielberg wouldn't send it, and Mars passed. Hershey said yes with a struggling new candy called Reese's Pieces, paid nothing for the placement, and sales jumped 65% within weeks. E.T. went on to beat Star Wars as the highest-grossing movie ever.\n\nBrands: the next E.T. is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: E.T. the Extra-Terrestrial (1982), Universal Pictures, used briefly for commentary.\nSources: TIME (1982), Snopes, Tasting Table, Box Office Mojo / Wikipedia.",
+  "hashtags": [
+    "#ET",
+    "#ProductPlacement",
+    "#Spielberg",
+    "#MovieFacts",
+    "#ReesesPieces",
+    "#FilmHistory",
+    "#Filmmortal"
+  ],
+  "sources": [
+    "TIME, 'Dividends: How Sweet It Is' (1982): sales up 65% in June; Mars turned it down first; brand name never said; E.T. stickers in 800 theaters",
+    "Snopes, 'Did M&Ms Turn Down E.T.?': Hershey did not pay for the placement; agreed to a promotional tie-in",
+    "Tasting Table: producer Kathleen Kennedy says Mars wanted to see the script and Spielberg would not send it",
+    "Tasting Table / AOL: Reese's Pieces launched 1978, sales dipped after launch",
+    "Wikipedia / Box Office Mojo: E.T. passed Star Wars as highest-grossing film, held the record 11 years"
+  ],
+  "clips": {
+    "promo": {
+      "src": "clips/001/promo480.mp4",
+      "crop": [
+        115,
+        0,
+        630,
+        480
+      ],
+      "credit": "E.T. THE EXTRA-TERRESTRIAL (1982) · UNIVERSAL"
+    }
+  },
+  "beats": [
+    {
+      "visual": "clip",
+      "clip": "promo",
+      "start": 86.5,
+      "dur": 2.3,
+      "say": "M&M's had one shot at the biggest movie of all time. They said no.",
+      "headline": [
+        "M&M'S",
+        "SAID NO."
+      ],
+      "kicker": "E.T. · 1982"
+    },
+    {
+      "visual": "clip",
+      "clip": "promo",
+      "start": 66.0,
+      "dur": 2.2,
+      "say": "Spielberg wanted M&M's for the scene where Elliott lures E.T. with candy.",
+      "headline": [
+        "SPIELBERG'S",
+        "FIRST CHOICE"
+      ]
+    },
+    {
+      "visual": "script_lock",
+      "say": "Mars wanted to read the script first. Spielberg wouldn't send it. So Mars passed.",
+      "label": "E.T.",
+      "note": "SCRIPT: CONFIDENTIAL"
+    },
+    {
+      "visual": "handoff",
+      "say": "The offer went to Hershey, and a new candy that was struggling. Reese's Pieces.",
+      "from": "MARS",
+      "to": "HERSHEY",
+      "sub": "REESE'S PIECES"
+    },
+    {
+      "visual": "money",
+      "say": "Hershey paid zero dollars for the spot. It just agreed to help promote the movie.",
+      "big": "$0",
+      "sub": "PAID FOR THE PLACEMENT"
+    },
+    {
+      "visual": "trail",
+      "say": "Nobody in the movie ever says the candy's name. Kids spotted the orange bag anyway.",
+      "big": [
+        "NAME NEVER",
+        "SAID ON SCREEN"
+      ],
+      "clip_slot": "candy-trail"
+    },
+    {
+      "visual": "chart",
+      "say": "Within weeks, Reese's Pieces sales jumped sixty five percent.",
+      "caption_text": "Within weeks, Reese's Pieces sales jumped 65 percent.",
+      "value": 65,
+      "caption": "JUNE 1982"
+    },
+    {
+      "visual": "clip",
+      "clip": "promo",
+      "start": 70.0,
+      "dur": 3.0,
+      "say": "And E.T. beat Star Wars to become the highest grossing movie ever, for eleven years.",
+      "caption_text": "And E.T. beat Star Wars to become the highest grossing movie ever, for 11 years.",
+      "headline": [
+        "BIGGEST MOVIE EVER.",
+        "FOR 11 YEARS."
+      ]
+    },
+    {
+      "visual": "fomo",
+      "clip": "promo",
+      "start": 231.8,
+      "dur": 1.1,
+      "say": "Mars said no. Hershey got E.T.'s favorite candy, for free.",
+      "lost": "M&M'S",
+      "stamp": "SAID NO",
+      "won": "REESE'S PIECES",
+      "chip": "E.T.'S FAVORITE CANDY"
+    },
+    {
+      "visual": "endcard",
+      "say": "The next E.T. is being written right now. Don't be the brand that said no. Filmmortal dot com.",
+      "speak": "The next E.T. is being written right now. Don't be the brand that said no. Film mortal dot com.",
+      "caption_text": "The next E.T. is being written right now. Don't be the brand that said no. Filmmortal.com",
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "url": "filmmortal.com"
+    }
+  ]
+}
