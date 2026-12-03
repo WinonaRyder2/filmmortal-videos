@@ -6,7 +6,7 @@
   "voice": "am_michael",
   "speed": 1.1,
   "title": "M&M's Said No to E.T. Huge Mistake.",
-  "description": "In 1982, Steven Spielberg wanted M&M's in E.T. Mars wanted to read the script first, Spielberg wouldn't send it, and Mars passed. Hershey said yes with a struggling new candy called Reese's Pieces, paid nothing for the placement, and sales jumped 65% within weeks. E.T. went on to beat Star Wars as the highest-grossing movie ever.\n\nBrands: the next E.T. is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: E.T. the Extra-Terrestrial (1982), Universal Pictures, used briefly for commentary.\nSources: TIME (1982), Snopes, Tasting Table, Box Office Mojo / Wikipedia.",
+  "description": "In 1982, Steven Spielberg wanted M&M's in E.T. Mars wanted to read the script first, Spielberg wouldn't send it, and Mars passed. Hershey said yes with a struggling new candy called Reese's Pieces, paid nothing for the placement, and sales jumped 65% within weeks. E.T. went on to beat Star Wars as the highest-grossing movie ever.\n\nBrands: the next E.T. is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: E.T. the Extra-Terrestrial (1982), Universal Pictures, used briefly for commentary.\nProduct photo: Hershey's. Sources: TIME (1982), Snopes, Tasting Table, Box Office Mojo / Wikipedia.",
   "hashtags": [
     "#ET",
     "#ProductPlacement",
@@ -66,11 +66,13 @@
       "note": "SCRIPT: CONFIDENTIAL"
     },
     {
-      "visual": "handoff",
+      "visual": "product",
       "say": "So Hershey got the call, with a struggling new candy. Reese's Pieces.",
       "from": "MARS",
       "to": "HERSHEY",
-      "sub": "REESE'S PIECES"
+      "sub": "REESE'S PIECES",
+      "product": "bag",
+      "label": "REESE'S PIECES"
     },
     {
       "visual": "money",
@@ -92,8 +94,9 @@
       "say": "Kids spotted the orange bag anyway.",
       "big": [
         "KIDS SPOTTED",
-        "THE BAG."
-      ]
+        "THE ORANGE BAG."
+      ],
+      "product": "bag"
     },
     {
       "visual": "chart",
@@ -126,7 +129,8 @@
       "won": "REESE'S PIECES",
       "chip": "E.T.'S FAVORITE CANDY",
       "prompt": "Would YOU have said no? Comment below",
-      "prompt_at": 1.2
+      "prompt_at": 1.6,
+      "product": "bag"
     },
     {
       "visual": "endcard",
@@ -142,5 +146,11 @@
   ],
   "loop": true,
   "share_line": "Send this to someone who loves Reese's Pieces.",
-  "pinned_comment": "Which movie brand should we cover next? Top comment picks episode #3."
+  "pinned_comment": "Which movie brand should we cover next? Top comment picks episode #3.",
+  "products": {
+    "bag": {
+      "src": "assets/001/product-bag.png",
+      "credit": "PRODUCT PHOTO: HERSHEY'S"
+    }
+  }
 }
