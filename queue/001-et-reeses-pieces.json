@@ -1,1 +1,58 @@
-{"contains_ai_voice":true,"description":"In 1982, Steven Spielberg wanted M&M's in E.T. Mars wanted to read the script first, Spielberg wouldn't send it, and Mars passed. Hershey said yes with a struggling new candy called Reese's Pieces, paid nothing for the placement, and sales jumped 65% within weeks. E.T. went on to beat Star Wars as the highest-grossing movie ever.\n\nBrands: the next E.T. is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: E.T. the Extra-Terrestrial (1982), Universal Pictures, used briefly for commentary.\nSources: TIME (1982), Snopes, Tasting Table, Box Office Mojo / Wikipedia.\n\n#ET #ProductPlacement #Spielberg #MovieFacts #ReesesPieces #FilmHistory #Filmmortal","file":"001-et-reeses-pieces.mp4","hashtags":["#ET","#ProductPlacement","#Spielberg","#MovieFacts","#ReesesPieces","#FilmHistory","#Filmmortal"],"id":"001-et-reeses-pieces","platforms":["youtube_shorts","facebook_reels","instagram_reels","tiktok"],"posted":{"at":"2026-12-02T21:05:00-08:00","facebook":"https://facebook.com/reel/997541536309862/","instagram":"https://www.instagram.com/reel/DgeUKRiRBcE/","tiktok":"https://www.tiktok.com/@filmmortal/video/7714938951043157262","youtube":"https://youtube.com/shorts/wpUyjhhTnFc"},"sources":["TIME, 'Dividends: How Sweet It Is' (1982): sales up 65% in June; Mars turned it down first; brand name never said; E.T. stickers in 800 theaters","Snopes, 'Did M&Ms Turn Down E.T.?': Hershey did not pay for the placement; agreed to a promotional tie-in","Tasting Table: producer Kathleen Kennedy says Mars wanted to see the script and Spielberg would not send it","Tasting Table / AOL: Reese's Pieces launched 1978, sales dipped after launch","Wikipedia / Box Office Mojo: E.T. passed Star Wars as highest-grossing film, held the record 11 years"],"status":"posted","title":"M&M's Said No to E.T. Biggest Mistake in Candy History?"}
+{
+  "contains_ai_voice": true,
+  "description": "Send this to someone who loves Reese's Pieces.\n\nIn 1982, Steven Spielberg wanted M&M's in E.T. Mars wanted to read the script first, Spielberg wouldn't send it, and Mars passed. Hershey said yes with a struggling new candy called Reese's Pieces, paid nothing for the placement, and sales jumped 65% within weeks. E.T. went on to beat Star Wars as the highest-grossing movie ever.\n\nBrands: the next E.T. is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: E.T. the Extra-Terrestrial (1982), Universal Pictures, used briefly for commentary.\nProduct photo: Hershey's. Sources: TIME (1982), Snopes, Tasting Table, Box Office Mojo / Wikipedia.\n\n#ET #ProductPlacement #Spielberg #MovieFacts #ReesesPieces #FilmHistory #Filmmortal",
+  "file": "001-et-reeses-pieces.mp4",
+  "hashtags": [
+    "#ET",
+    "#ProductPlacement",
+    "#Spielberg",
+    "#MovieFacts",
+    "#ReesesPieces",
+    "#FilmHistory",
+    "#Filmmortal"
+  ],
+  "id": "001-et-reeses-pieces",
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "posted": {
+    "at": "2026-12-02T21:05:00-08:00",
+    "facebook": "https://facebook.com/reel/997541536309862/",
+    "instagram": "https://www.instagram.com/reel/DgeUKRiRBcE/",
+    "tiktok": "https://www.tiktok.com/@filmmortal/video/7714938951043157262",
+    "youtube": "https://youtube.com/shorts/wpUyjhhTnFc"
+  },
+  "sources": [
+    "TIME, 'Dividends: How Sweet It Is' (1982): sales up 65% in June; Mars turned it down first; brand name never said; E.T. stickers in 800 theaters",
+    "Snopes, 'Did M&Ms Turn Down E.T.?': Hershey did not pay for the placement; agreed to a promotional tie-in",
+    "Tasting Table: producer Kathleen Kennedy says Mars wanted to see the script and Spielberg would not send it",
+    "Tasting Table / AOL: Reese's Pieces launched 1978, sales dipped after launch",
+    "Wikipedia / Box Office Mojo: E.T. passed Star Wars as highest-grossing film, held the record 11 years"
+  ],
+  "status": "posted",
+  "title": "M&M's Said No to E.T. Huge Mistake.",
+  "aspect": "9:16",
+  "duration_sec": 36.8,
+  "pinned_comment": "Which movie brand should we cover next? Top comment picks episode #3.",
+  "share_line": "Send this to someone who loves Reese's Pieces.",
+  "viral_check": {
+    "pass": true,
+    "warnings": []
+  },
+  "clip_previews": "001-et-reeses-pieces_clips.jpg",
+  "video": {
+    "release_tag": "ep-001-et-reeses-pieces",
+    "asset": "001-et-reeses-pieces.mp4",
+    "clips_asset": "001-et-reeses-pieces_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47064688725",
+    "rendered_at": "2026-12-03T08:21:35+00:00"
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47064688725",
+    "at": "2026-12-03T08:21:35+00:00"
+  }
+}
