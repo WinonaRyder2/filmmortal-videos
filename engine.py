@@ -580,7 +580,7 @@ def v_chart(c, b, t, dur):
     ha = h_before + (h_after - h_before) * gp if t > 0.25 else hb
     d.rounded_rectangle([bx - bw / 2, base_y - ha, bx + bw / 2, base_y], 14, fill=c.acc + (255,))
     l1 = text_layer("BEFORE", "mono", 40, MUTE, track=4)
-    l2 = text_layer("AFTER E.T.", "mono", 40, c.acc, track=4)
+    l2 = text_layer(b.get("after_label", "AFTER"), "mono", 40, c.acc, track=4)
     place(c.canvas, l1, ax, base_y + 50)
     place(c.canvas, l2, bx, base_y + 50)
     pct = int(round(v * gp))
