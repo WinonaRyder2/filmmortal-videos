@@ -592,6 +592,16 @@ def v_chart(c, b, t, dur):
 
 
 def v_statement(c, b, t, dur):
+    if b.get("product"):
+        y = draw_big_lines(c, b["big"], t, dur, start=0.0, step=0.35, y0=300)
+        pp = prog(t, 0.25, 0.5)
+        img = product_img(c.story["products"][b["product"]]["src"], 620)
+        glow = Image.new("RGBA", (900, 900), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse([150, 150, 750, 750], fill=c.acc + (80,))
+        place(c.canvas, glow.filter(ImageFilter.GaussianBlur(90)), 540, 930, alpha=ease_out(pp))
+        place(c.canvas, img, 540, 940 + 120 * (1 - ease_out(pp)), scale=0.95 + 0.07 * clamp(t / max(dur, .1)),
+              alpha=ease_out(pp * 1.4), rot=2 * math.sin(t * 1.4))
+        return
     y = draw_big_lines(c, b["big"], t, dur, start=0.15, step=0.45)
     for i in range(9):
         dp = prog(t, 0.9 + i * 0.07, 0.2)
@@ -738,10 +748,16 @@ def v_fomo(c, b, t, dur):
     cp = ease_out(prog(t, dur * 0.42 + 0.45, 0.35))
     chip = gradient_chip_simple(b["chip"], c.acc)
     place(c.canvas, chip, 540, 1085, alpha=cp)
-    for i in range(9):
-        dp = prog(t, dur * 0.42 + 0.6 + i * 0.06, 0.2)
-        if dp > 0:
-            candy_dot(c.canvas, 540 - 360 + i * 90, 1200, 22, CANDY[i % 4], ease_out(dp))
+    if b.get("product") and b.get("show_product"):
+        pp = prog(t, dur * 0.42 + 0.5, 0.4)
+        if pp > 0:
+            img = product_img(c.story["products"][b["product"]]["src"], 230)
+            place(c.canvas, img, 540, 1215 + 40 * (1 - ease_out(pp)), alpha=ease_out(pp * 1.5))
+    else:
+        for i in range(9):
+            dp = prog(t, dur * 0.42 + 0.6 + i * 0.06, 0.2)
+            if dp > 0:
+                candy_dot(c.canvas, 540 - 360 + i * 90, 1200, 22, CANDY[i % 4], ease_out(dp))
 
 
 @lru_cache(None)
@@ -755,6 +771,63 @@ def gradient_chip_simple(text, col):
     d.text((35 - bb[0], (h - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=(12, 10, 8))
     return img
 
+
+
+@lru_cache(None)
+def product_img(path, height):
+    im = Image.open(os.path.join(HERE, path)).convert("RGBA")
+    s_ = height / im.height
+    im = im.resize((int(im.width * s_), height), Image.LANCZOS)
+    pad = 60
+    out = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    a = im.split()[3]
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 255)); shadow.putalpha(a.point(lambda v: int(v * 0.65)))
+    sh.alpha_composite(shadow, (pad + 10, pad + 22))
+    out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(18)))
+    out.alpha_composite(im, (pad, pad))
+    return out
+
+
+def v_product(c, b, t, dur):
+    """Real product photo: slides up, settles, gets a ring + label."""
+    pdef = c.story["products"][b["product"]]
+    # who passed -> who said yes
+    p0 = ease_out(prog(t, -0.1, 0.3))
+    a = text_layer(b["from"], "display", 80, DIM)
+    place(c.canvas, a, 230, 330, alpha=p0)
+    d = ImageDraw.Draw(c.canvas)
+    sp = ease_out(prog(t, 0.2, 0.25))
+    if sp > 0:
+        d.rectangle([230 - a.width / 2 + 24, 326, 230 - a.width / 2 + 24 + (a.width - 48) * sp, 336], fill=RED + (255,))
+    ap = ease_out(prog(t, 0.3, 0.3))
+    if ap > 0:
+        d.rectangle([395, 326, 395 + 90 * ap, 336], fill=c.acc + (255,))
+        if ap > 0.9:
+            d.polygon([(480, 311), (480, 351), (512, 331)], fill=c.acc + (255,))
+    bp = prog(t, 0.45, 0.35)
+    bb = text_layer(b["to"], "display", 80, c.acc, c.acc)
+    place(c.canvas, bb, 545 + bb.width / 2 - 80, 330, alpha=ease_out(bp * 1.5), scale=1 + 0.15 * (1 - ease_back(bp)))
+    # product
+    pp = prog(t, 0.25, 0.55)
+    img = product_img(pdef["src"], 640)
+    y = 900 + 140 * (1 - ease_out(pp))
+    rot = -4 * (1 - ease_out(pp)) + 1.5 * math.sin(t * 1.3)
+    zoom = 0.96 + 0.06 * clamp(t / max(dur, 0.1))
+    glow = Image.new("RGBA", (900, 900), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([150, 150, 750, 750], fill=c.acc + (90,))
+    place(c.canvas, glow.filter(ImageFilter.GaussianBlur(90)), 540, 880, alpha=ease_out(pp))
+    place(c.canvas, img, 540, y, scale=zoom, alpha=ease_out(pp * 1.4), rot=rot)
+    # ring callout + label
+    rp = ease_out(prog(t, 1.0, 0.4))
+    if rp > 0:
+        d = ImageDraw.Draw(c.canvas)
+        r = 300
+        d.arc([540 - r, 870 - r * 1.08, 540 + r, 870 + r * 1.08], -90, -90 + 360 * rp, fill=c.acc + (230,), width=8)
+    lp = ease_out(prog(t, 1.2, 0.35))
+    place(c.canvas, pill(b["label"], c.acc, size=48), 540, 1235, alpha=lp, scale=0.9 + 0.1 * ease_back(lp))
+    cr = text_layer(pdef["credit"], "mono", 22, (200, 200, 210), track=2)
+    place(c.canvas, cr, 540, 1300, alpha=lp * 0.8)
 
 
 @lru_cache(None)
@@ -788,14 +861,14 @@ VISUALS = {
     "cold_open": v_cold_open, "stamp": v_stamp, "script_lock": v_script_lock,
     "handoff": v_handoff, "counter": v_counter, "money": v_money, "trail": v_trail,
     "chart": v_chart, "statement": v_statement, "endcard": v_endcard,
-    "clip": v_clip, "fomo": v_fomo,
+    "clip": v_clip, "fomo": v_fomo, "product": v_product,
 }
 SFX_AT = {  # (offset into beat, kind)
     "cold_open": [(0.05, "whoosh")], "stamp": [(0.32, "impact")],
     "script_lock": [(0.0, "whoosh"), (0.75, "impact_soft")], "handoff": [(0.9, "whoosh")],
     "money": [(0.08, "impact")], "chart": [(0.25, "riser_short")],
     "statement": [(0.1, "whoosh")], "endcard": [(-1.3, "riser"), (0.0, "impact")],
-    "clip": [(0.0, "whoosh")], "fomo": [(0.37, "impact")],
+    "clip": [(0.0, "whoosh")], "fomo": [(0.37, "impact")], "product": [(0.2, "whoosh"), (1.0, "impact_soft")],
 }
 
 
@@ -948,6 +1021,7 @@ def build(story_path, out_dir, preview=False):
             b["_credit"] = cdef["credit"]
     bd = Backdrop(look)
     ctx = Ctx(look, bd)
+    ctx.story = story
     n_frames = int(total * FPS)
     silent = os.path.join(work, "picture.mp4")
     if preview:
