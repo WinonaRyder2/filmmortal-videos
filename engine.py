@@ -668,6 +668,65 @@ def fetch_source(cdef):
     return src
 
 
+def _norm_words(text):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text.lower())
+    t = "".join(ch for ch in t if not unicodedata.combining(ch))
+    return re.findall(r"[a-z0-9']+", t)
+
+
+def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
+    """Find where a spoken/sung line happens in a source video, so a story can
+    say "find": "<the line>" instead of hand-pinned start/duration.
+    Transcribes once (cached next to the scratch frames) with word timings."""
+    import difflib
+    cache = os.path.join(HERE, ".work", "transcripts",
+                         re.sub(r"[^a-zA-Z0-9]+", "_", os.path.relpath(src, HERE)) + f".{model_name}.json")
+    if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
+        words = json.load(open(cache))
+    else:
+        from faster_whisper import WhisperModel
+        print(f"listening to {os.path.basename(src)} to find the line...", flush=True)
+        m = WhisperModel(model_name, device="cpu", compute_type="int8")
+        has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                                    "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
+        if not has_audio:
+            raise SystemExit(f"{os.path.basename(src)} has no sound, so the line can't be found. "
+                             "Keep the audio when saving a source used with \"find\".")
+        pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "16000",
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        segs, _ = m.transcribe(audio, word_timestamps=True, vad_filter=False)
+        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)}
+                 for sg in segs for w in (sg.words or [])]
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        json.dump(words, open(cache, "w"))
+    target = _norm_words(line)
+    if not target or not words:
+        raise SystemExit(f"could not find the line '{line}' (no speech found in {src})")
+    flat = [(_norm_words(w["w"]), w) for w in words]
+    toks = [(t, w) for ts, w in flat for t in ts]
+    n = len(target)
+    best = (0.0, 0, 0)
+    tj = " ".join(target)
+    for i in range(len(toks)):
+        for L in range(max(1, n - 2), n + 3):
+            j = i + L
+            if j > len(toks):
+                break
+            r = difflib.SequenceMatcher(None, " ".join(t for t, _ in toks[i:j]), tj).ratio()
+            if r > best[0]:
+                best = (r, i, j)
+    r, i, j = best
+    heard = " ".join(t for t, _ in toks[i:j])
+    if r < 0.6:
+        raise SystemExit(f"could not find '{line}' in {os.path.basename(src)} (closest: '{heard}', {r:.0%} match)")
+    start = max(0.0, toks[i][1]["s"] - pad_before)
+    end = toks[j - 1][1]["e"] + pad_after
+    print(f"found '{line}' at {start:.2f}s (heard '{heard}', {r:.0%} match)", flush=True)
+    return round(start, 2), round(end - start, 2), heard, r
+
+
 def full_frame_crop(path):
     wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                          "stream=width,height", "-of", "csv=p=0", path],
@@ -1061,6 +1120,13 @@ def build(story_path, out_dir, preview=False):
             cdef = story["clips"][b["clip"]]
             src = fetch_source(cdef)
             crop = cdef.get("crop") or full_frame_crop(src)   # no crop given -> full frame
+            if b.get("find") and "start" not in b:
+                st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
+                b["start"], b["dur"] = st, b.get("dur", du)
+                b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
+                if du > 5.2:
+                    story.setdefault("_viral_warnings", []).append(
+                        f"found clip for '{b['find'][:30]}' runs {du:.1f}s (keep clips under 5s)")
             d_ = os.path.join(work, f"clip_{k:02d}")
             b["_dir"] = d_
             b["_n"] = extract_clip(src, b.get("start", 0.0), b.get("dur", 4.0), crop, d_)
