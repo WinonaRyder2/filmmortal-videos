@@ -1,1 +1,1 @@
-promo480.mp4 = https://archive.org/download/e.t.-the-extra-terrestrial-promotional-vhs-preview-1982/mobizen_20210513_001717.ia.mp4 (crop 630x480 at x=115). candy-trail.mp4 = see MUSE-SHOTLIST-001.md
+promo480.mp4 = https://archive.org/download/e.t.-the-extra-terrestrial-promotional-vhs-preview-1982/mobizen_20210513_001717.ia.mp4 . candy-trail.mp4 = E.T. 15:38-15:42 (Elliott pours Reese's Pieces from the orange bag).
