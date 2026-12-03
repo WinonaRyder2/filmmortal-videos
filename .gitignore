@@ -2,3 +2,4 @@ models/kokoro-v1.0.onnx
 models/voices-v1.0.bin
 out/
 __pycache__/
+.work/
