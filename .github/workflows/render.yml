@@ -40,6 +40,14 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
           pip install -r requirements.txt
 
+      - name: Fetch oversized clip sources
+        # Clip sources too big for the repo (>25 MB web-upload limit) are
+        # fetched from the URL documented in their SOURCES.txt instead.
+        run: |
+          if [ ! -f clips/001/promo480.mp4 ]; then
+            curl -L -o clips/001/promo480.mp4 "https://archive.org/download/e.t.-the-extra-terrestrial-promotional-vhs-preview-1982/mobizen_20210513_001717.ia.mp4"
+          fi
+
       - name: Render
         run: |
           if [ -n "${{ inputs.preview }}" ]; then
