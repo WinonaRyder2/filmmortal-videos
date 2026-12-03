@@ -1,0 +1,35 @@
+EP003 — Shakira × Casio — clip sources
+
+pique-source.mp4
+  Trimmed (0–16s) from the official Kings League Twitch clip "CASIO Nuevo
+  Patrocinador!!!!!" (created Jan 13, 2023), downloaded via yt-dlp.
+  Episode window: 0.0–4.0s — Piqué raises his wrist with the Casio on it and
+  points at the watch face. First and last frames verified on the shot.
+  (The full moment, incl. him holding the Casio box at ~13–15s, is inside the
+  trimmed source.)
+
+hips-source.mp4
+  Trimmed (116–128s of the full video) from a VIVA HD broadcast rip of the
+  official "Hips Don't Lie" video, Internet Archive item
+  hips-dont-lie-viva-hd-tweetclips.
+  Episode window: file 4.0–8.0s (= video 120–124s), carnival finale, Shakira
+  center-frame. The story crop [0,0,640,480] excludes the VIVA SOUNDS bug in
+  the top-right corner — verified on a cropped frame.
+
+superbowl-source.mp4
+  Trimmed (296–310s) from the NFL broadcast of the Super Bowl LIV halftime
+  show, Internet Archive item youtube-pILCn6VO_RU.
+  Episode window: file 7.0–10.0s (= broadcast 303–306s), Shakira's
+  "Hips Don't Lie" closing stretch on the runway. First and last frames
+  verified; the window ends before the stadium-wide cut at 307s.
+
+All clips: H.264, 854×480, audio stripped, used briefly for commentary.
+Total episode footage: 4 + 4 + 3 = 11 seconds.
+
+session-source.mp4
+  Downloaded from the official Bizarrap YouTube upload
+  (youtube.com/watch?v=CocEMWdc7Ck) via yt-dlp; trimmed to 138–156s.
+  Episode window: file 5.2–9.2s (= video 143.2–147.2s), pinned from the
+  video's own caption track: "Cambiaste un Rolex por un Casio" runs
+  145.5–147.3s. First frame (143.2s) and last frame (147.2s) verified:
+  Shakira performing at the mic at both ends.
