@@ -8,7 +8,7 @@
         "A YEAR."
       ],
       "kicker": "RAY-BAN · 1982",
-      "say": "Ray-Ban paid fifty thousand dollars a year to get into movies.",
+      "say": "Ray-Ban paid fifty grand a year to get into movies.",
       "start": 21.0,
       "visual": "clip"
     },
@@ -32,12 +32,20 @@
       "visual": "clip"
     },
     {
+      "visual": "statement",
+      "say": "The Wayfarer was nearly discontinued. Sixteen thousand pairs a year.",
       "big": [
-        "16,000 →",
-        "360,000 PAIRS"
-      ],
-      "say": "His Wayfarers went from sixteen thousand pairs a year to three hundred sixty thousand.",
-      "visual": "statement"
+        "16,000 PAIRS",
+        "A YEAR"
+      ]
+    },
+    {
+      "visual": "statement",
+      "say": "One movie later? Three hundred sixty thousand.",
+      "big": [
+        "360,000",
+        "IN 1983"
+      ]
     },
     {
       "big": [
@@ -83,7 +91,7 @@
         "100 YEARS"
       ],
       "product": "aviator",
-      "say": "Their own VP said it best. Two movies paid for the program for the next hundred years.",
+      "say": "Two movies, their VP said, paid for the program for a hundred years.",
       "visual": "statement"
     },
     {
@@ -101,11 +109,23 @@
   "clips": {
     "risky": {
       "credit": "RISKY BUSINESS (1983) · WARNER BROS.",
-      "src": "clips/002/risky-source.mp4"
+      "src": "clips/002/risky-source.mp4",
+      "crop": [
+        0,
+        0,
+        854,
+        480
+      ]
     },
     "topgun": {
       "credit": "TOP GUN (1986) · PARAMOUNT",
-      "src": "clips/002/topgun-source.mp4"
+      "src": "clips/002/topgun-source.mp4",
+      "crop": [
+        0,
+        0,
+        854,
+        480
+      ]
     }
   },
   "description": "In 1982, Bausch & Lomb signed a $50,000-a-year deal to put Ray-Bans in movies. Then Tom Cruise wore Wayfarers in Risky Business (16,000 pairs a year became 360,000) and Aviators in Top Gun, and Aviator sales jumped 40% in seven months. By 1988, orders hit 4.5 million pairs. Ray-Ban's own VP said two movies paid for the whole program for the next hundred years.\n\nBrands: the next Top Gun is being written right now. Filmmakers: your film could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: Top Gun (1986), Paramount Pictures, and Risky Business (1983), Warner Bros., used briefly for commentary.\nProduct photo: Ray-Ban Aviator via Wikimedia Commons. Sources: Encyclopedia.com (Bausch & Lomb history), Mental Floss, St. Louis Post-Dispatch (1991), Segrave, Product Placement in Hollywood (2004).",
