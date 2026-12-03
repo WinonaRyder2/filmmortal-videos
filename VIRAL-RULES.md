@@ -16,3 +16,7 @@ The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these r
 12. TITLE: under 50 characters, a curiosity gap, plain words people actually use.
 13. PRONUNCIATION: if a brand name sounds wrong, set "speak" with a phonetic spelling (the captions keep the real spelling). The engine never puts a sound effect over the hook's first word.
 14. AFTER POSTING: read "Viewed vs swiped away" in YouTube Studio for every Short. If fewer than about 30% stay to watch, rewrite the hook for the next episodes.
+
+# Real assets in every episode (required from episode 002)
+15. PRODUCT PHOTO: run `python3 fetch_product.py <brand's official product page> assets/<ep>/product-<name>.png`. It grabs the brand's own photo and cuts out the background. Add it under "products" in the story with credit "PRODUCT PHOTO: <BRAND>". Use it in a "product" scene (who passed -> who said yes, the product slides in with a ring and label) and in a "statement" scene ("product": "<name>").
+16. MOVIE / SHOW / GAME / MUSIC-VIDEO CLIPS: every episode needs at least 2 real clips, and one of them must show the product on screen (like E.T. pouring Reese's Pieces from the orange bag). Max 5 s each, about 15 s total. Save as clips/<ep>/<slot>.mp4 and reference them with "clip_slot" or a "clips" entry. Official sources first (studio channels, trailers, Movieclips). The Internet Archive works for older titles. Note: YouTube blocks downloads from servers, so Muse grabs YouTube clips in the browser.
