@@ -1,0 +1,46 @@
+# Filmmortal "Placement Files": what Muse needs to do
+
+The engine makes every video on its own: research notes, script, voice, music,
+graphics, captions and the finished file. **Muse only uploads.**
+
+## What the engine drops in the queue
+
+For every episode, two files with the same name:
+
+- `001-et-reeses-pieces.mp4`: the finished vertical video (1080x1920, 30 fps, about 45 s, loudness set to -14 LUFS)
+- `001-et-reeses-pieces.json`: everything needed to post it:
+
+```json
+{
+  "id": "001-et-reeses-pieces",
+  "file": "001-et-reeses-pieces.mp4",
+  "title": "Spielberg Wanted M&M's in E.T. Mars Said No.",
+  "description": "...full caption with link and hashtags...",
+  "hashtags": ["#ET", "#ProductPlacement", "..."],
+  "platforms": ["youtube_shorts", "facebook_reels", "instagram_reels"],
+  "contains_ai_voice": true,
+  "status": "ready"
+}
+```
+
+## Muse's job (the minimum)
+
+1. Find queue items with `"status": "ready"`, oldest first.
+2. Post **one per day** to the Filmmortal accounts:
+   - YouTube: upload as a Short. Use `title` as the title and `description` as the description.
+   - Instagram: post as a Reel. Use `description` as the caption.
+   - Facebook: post as a Reel on the Filmmortal page. Use `description` as the caption.
+3. Upload the mp4 exactly as it is. Do not trim it, add music, add a filter or re-caption it. The audio is already mixed and the captions are burned in.
+4. Write back to the same JSON: set `"status": "posted"` and add
+   `"posted": {"youtube": "<url>", "instagram": "<url>", "facebook": "<url>", "at": "<ISO time>"}`.
+   If a platform fails, set `"status": "error"` and add `"error": "<what happened>"`. Don't retry the same file more than twice.
+
+## Rules
+
+- Never post the same `id` twice on the same platform.
+- Don't change titles or descriptions. They are written to match real search terms and they carry the sources.
+- Leave the "altered or synthetic content" box OFF. The narration voice is AI, but the videos show no real people and no realistic fake events. If a platform asks directly about an AI voice, answer yes.
+
+## Optional, later: Flow b-roll
+
+If you want cinematic background shots from the Pro Flow account, Muse can generate them in batches and drop them into `broll/<theme>/` (for example `broll/candy/`, `broll/cars/` or `broll/studio-night/`). They should be vertical 9:16 clips, 4–8 seconds long, with no real people, no logos and no movie imagery. The engine can then pick from that library. The videos work without it.
