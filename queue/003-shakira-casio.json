@@ -39,7 +39,7 @@
     "instagram_reels",
     "tiktok"
   ],
-  "status": "rendered",
+  "status": "error",
   "video": {
     "release_tag": "ep-003-shakira-casio",
     "asset": "003-shakira-casio.mp4",
@@ -48,8 +48,8 @@
     "rendered_at": "2026-12-03T10:26:37+00:00"
   },
   "last_render": {
-    "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47084469780",
-    "at": "2026-12-03T10:26:37+00:00"
+    "ok": false,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47088740096",
+    "at": "2026-12-03T10:45:06+00:00"
   }
 }
