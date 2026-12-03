@@ -22,14 +22,13 @@
     },
     {
       "clip": "session",
-      "dur": 4.0,
       "headline": [
         "A ROLEX",
         "FOR A CASIO"
       ],
       "say": "One line did the damage. You traded a Rolex for a Casio.",
-      "start": 5.2,
-      "visual": "clip"
+      "visual": "clip",
+      "find": "cambiaste un Rolex por un Casio"
     },
     {
       "big": [
