@@ -39,6 +39,25 @@ one real product-placement story per episode: who was asked first and said no
   one shot from a full film. YouTube blocks server downloads, so use direct
   links (archive.org, studio press sites) or commit the file.
 - `crop` is optional; without it the full frame is used.
+- No hand-pinned timestamps needed: give a scene `"find": "<the line as spoken or sung>"`
+  instead of `start`/`dur`. The engine listens to the source (with word timings),
+  cuts that moment with a little padding, and records what it heard and how well
+  it matched under `found_clips` in the posting JSON. The source must keep its
+  audio. Clips over 5 s get a viral-check warning.
+
+## Product photos
+
+```bash
+python3 fetch_product.py assets/003/product-casio.png \
+  --page https://www.casio.com/... --query "Casio F-91W" --brand Casio
+# optional: --image <official press-kit image URL>
+```
+
+Tries the press image, then the brand's own page, then Wikimedia Commons (free
+licence only; skips counterfeit / teardown / custom photos). Brand sites that
+block automated requests (403) just fall through. Writes the PNG plus a `.json`
+with source, licence, author and credit line. The engine lists every asset in
+the posting JSON (`asset_credits`) and adds Commons credits to the description.
 - Every render writes `out/<id>_clips.jpg` (first / middle / last frame of each
   clip) and `out/<id>_clips/`, so a wrong shot is caught before posting.
 

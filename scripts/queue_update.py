@@ -55,7 +55,7 @@ def main():
     meta = load(os.path.join(out_dir, f"{sid}.json"))
     keep_status = q.get("status") in ("approved", "posted")
     for k in ("title", "description", "hashtags", "sources", "file", "aspect", "duration_sec",
-              "contains_ai_voice", "pinned_comment", "share_line", "viral_check", "clip_previews"):
+              "contains_ai_voice", "pinned_comment", "share_line", "viral_check", "clip_previews", "asset_credits"):
         if k in meta:
             q[k] = meta[k]
     q["id"] = sid
