@@ -1,0 +1,18 @@
+EPISODE 002 — Top Gun x Ray-Ban — clip sources
+
+topgun-source.mp4
+  Top Gun (1986) official trailer, Paramount Movies (official studio channel).
+  YouTube: https://www.youtube.com/watch?v=ArOMXELHiLw (1:27)
+  Used: 0:21.0-0:24.0 flight-line walk, Cruise and Kilmer in Aviators;
+        0:44.2-0:45.8 Cruise puts on the Aviators (close-up).
+  Transcoded to H.264 854x480, audio removed (engine supplies narration/music).
+
+risky-source.mp4
+  Risky Business (1983) official trailer #1, Movieclips.
+  YouTube: https://www.youtube.com/watch?v=3JXcqzJjHf0 (1:53)
+  Used: 0:16.8-0:19.8 the dance scene by the staircase.
+  Note: the trailers contain no shot of Cruise wearing Wayfarers (the famous
+  image is the poster / other scenes), so the episode does not claim one.
+  Transcoded to H.264 854x480, audio removed.
+
+Total film footage used in the episode: about 8 seconds.
