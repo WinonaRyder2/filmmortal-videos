@@ -13,12 +13,10 @@
       "visual": "clip"
     },
     {
-      "big": [
-        "63 MILLION",
-        "IN 24 HOURS"
-      ],
-      "say": "January, twenty twenty-three. Shakira aimed one song at her ex. Sixty-three million views in a day. A world record.",
-      "visual": "statement"
+      "visual": "counter",
+      "to": 63000000,
+      "label": "VIEWS IN 24 HOURS",
+      "say": "January, twenty twenty-three. Shakira aimed one song at her ex. Sixty-three million views in a day. A world record."
     },
     {
       "clip": "session",
@@ -31,14 +29,17 @@
       "find": "cambiaste un Rolex por un Casio"
     },
     {
-      "big": [
+      "visual": "clip",
+      "clip": "session",
+      "start": 8.2,
+      "dur": 2.6,
+      "headline": [
         "THE",
         "DOWNGRADE."
       ],
+      "say": "She said he traded down. A Ferrari for a Twingo.",
       "prompt": "Still own a Casio? Comment below",
-      "prompt_at": 1.2,
-      "say": "Casio was the insult. The cheap watch. The trade-down.",
-      "visual": "statement"
+      "prompt_at": 1.2
     },
     {
       "clip": "hips",
@@ -52,12 +53,15 @@
       "visual": "clip"
     },
     {
-      "big": [
+      "visual": "clip",
+      "clip": "pique",
+      "start": 4.0,
+      "dur": 7.6,
+      "headline": [
         "\"I'M BEING",
         "SERIOUS.\""
       ],
-      "say": "Crazy part? Two days later, her ex wore one on stream. Swore the deal was real. Handed one to everyone on set.",
-      "visual": "statement"
+      "say": "Crazy part? Two days later, her ex wore one on stream. Swore the deal was real. Handed one to everyone on set."
     },
     {
       "big": [
@@ -65,7 +69,8 @@
         "JANUARY 23."
       ],
       "say": "Ten days later, Casio answered. No partnership. No sponsorship. Nothing.",
-      "visual": "statement"
+      "visual": "statement",
+      "product": "casio"
     },
     {
       "clip": "superbowl",
