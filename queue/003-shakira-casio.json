@@ -18,7 +18,7 @@
   ],
   "file": "003-shakira-casio.mp4",
   "aspect": "9:16",
-  "duration_sec": 56.5,
+  "duration_sec": 56.2,
   "contains_ai_voice": true,
   "pinned_comment": "Which brand should we cover next? Top comment picks episode #5.",
   "share_line": "Send this to someone who still wears a Casio.",
@@ -39,17 +39,17 @@
     "instagram_reels",
     "tiktok"
   ],
-  "status": "error",
+  "status": "rendered",
   "video": {
     "release_tag": "ep-003-shakira-casio",
     "asset": "003-shakira-casio.mp4",
     "clips_asset": "003-shakira-casio_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47084469780",
-    "rendered_at": "2026-12-03T10:26:37+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47096551151",
+    "rendered_at": "2026-12-03T11:43:52+00:00"
   },
   "last_render": {
-    "ok": false,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47088740096",
-    "at": "2026-12-03T10:45:06+00:00"
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47096551151",
+    "at": "2026-12-03T11:43:52+00:00"
   }
 }
