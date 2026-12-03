@@ -1,0 +1,192 @@
+{
+  "beats": [
+    {
+      "clip": "pique",
+      "dur": 4.0,
+      "headline": [
+        "CASIO",
+        "SAID NO."
+      ],
+      "kicker": "KINGS LEAGUE · JAN 2023",
+      "say": "He announced Casio sponsored him. Casio said no.",
+      "start": 0.0,
+      "visual": "clip"
+    },
+    {
+      "big": [
+        "63 MILLION",
+        "IN 24 HOURS"
+      ],
+      "say": "January, twenty twenty-three. Shakira aimed one song at her ex. Sixty-three million views in a day. A world record.",
+      "visual": "statement"
+    },
+    {
+      "clip": "session",
+      "dur": 4.0,
+      "headline": [
+        "A ROLEX",
+        "FOR A CASIO"
+      ],
+      "say": "One line did the damage. You traded a Rolex for a Casio.",
+      "start": 5.2,
+      "visual": "clip"
+    },
+    {
+      "big": [
+        "THE",
+        "DOWNGRADE."
+      ],
+      "prompt": "Still own a Casio? Comment below",
+      "prompt_at": 1.2,
+      "say": "Casio was the insult. The cheap watch. The trade-down.",
+      "visual": "statement"
+    },
+    {
+      "clip": "hips",
+      "dur": 3.5,
+      "headline": [
+        "14 WORLD",
+        "RECORDS"
+      ],
+      "say": "The song went everywhere. Fourteen world records.",
+      "start": 4.0,
+      "visual": "clip"
+    },
+    {
+      "big": [
+        "\"I'M BEING",
+        "SERIOUS.\""
+      ],
+      "say": "Crazy part? Two days later, her ex wore one on stream. Swore the deal was real. Handed one to everyone on set.",
+      "visual": "statement"
+    },
+    {
+      "big": [
+        "DENIED.",
+        "JANUARY 23."
+      ],
+      "say": "Ten days later, Casio answered. No partnership. No sponsorship. Nothing.",
+      "visual": "statement"
+    },
+    {
+      "clip": "superbowl",
+      "dur": 3.0,
+      "headline": [
+        "THE DISS",
+        "BECAME THE AD"
+      ],
+      "say": "And the insult became the biggest free ad of the year.",
+      "start": 7.0,
+      "visual": "clip"
+    },
+    {
+      "big": "$70 MILLION",
+      "say": "Seventy million dollars in free media. Rolex got forty. Casio paid nothing.",
+      "sub": "IN FREE MEDIA. ROLEX GOT $40.5M.",
+      "visual": "money"
+    },
+    {
+      "from": "CASIO",
+      "label": "F-91W",
+      "product": "casio",
+      "say": "Their marketing chief confirmed it. Sales went, quote, brutal.",
+      "sub": "F-91W",
+      "to": "EVERYWHERE",
+      "visual": "product"
+    },
+    {
+      "big": [
+        "SAID NO.",
+        "GOT RICH."
+      ],
+      "product": "casio",
+      "say": "They never signed a thing. The brand that said no took the money anyway.",
+      "visual": "statement"
+    },
+    {
+      "caption_text": "Filmmortal.com Don't be the brand that said no. Like...",
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "next": "NEXT: MAVERICK x RAY-BAN  ·  FOLLOW",
+      "say": "Filmmortal dot com. Don't be the brand that said no. Like",
+      "speak": "Film mortal dot com. Don't be the brand that said no. Like,",
+      "url": "filmmortal.com",
+      "visual": "endcard"
+    }
+  ],
+  "clips": {
+    "hips": {
+      "credit": "HIPS DON'T LIE (2006) · EPIC",
+      "crop": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "src": "clips/003/hips-source.mp4"
+    },
+    "pique": {
+      "credit": "KINGS LEAGUE · CHUP CHUP (2023)",
+      "crop": [
+        0,
+        0,
+        854,
+        480
+      ],
+      "src": "clips/003/pique-source.mp4"
+    },
+    "superbowl": {
+      "credit": "SUPER BOWL LIV HALFTIME (2020) · NFL",
+      "crop": [
+        0,
+        0,
+        854,
+        480
+      ],
+      "src": "clips/003/superbowl-source.mp4"
+    },
+    "session": {
+      "credit": "BZRP MUSIC SESSIONS #53 (2023) · BIZARRAP",
+      "crop": [
+        0,
+        0,
+        854,
+        480
+      ],
+      "src": "clips/003/session-source.mp4"
+    }
+  },
+  "description": "In January 2023, Shakira's Bizarrap session aimed one line at her ex: you traded a Rolex for a Casio. The song broke the Latin 24-hour record with 63 million views. Two days later Gerard Piqué wore a Casio on stream and announced a sponsorship. On January 23, Casio denied any partnership. The diss still earned Casio $70 million in free media (Rolex got $40.5 million), and Casio's own marketing director confirmed sales went, in his word, brutal.\n\nBrands: the next song is being written right now. Artists: your work could carry a brand. Filmmortal connects both: https://filmmortal.com\n\nFootage: 'Shakira: Bzrp Music Sessions, Vol. 53' (2023), Kings League 'Chup Chup' stream (2023), 'Hips Don't Lie' (2006), Super Bowl LIV halftime show (2020), used briefly for commentary.\nProduct photo: Casio F-91W by Multicherry via Wikimedia Commons (CC BY-SA 4.0). Sources: Guinness World Records, Launchmetrics, Remezcla / Reason Why, NME.",
+  "episode": 3,
+  "hashtags": [
+    "#Shakira",
+    "#Casio",
+    "#Bizarrap",
+    "#ProductPlacement",
+    "#MusicFacts",
+    "#Pique",
+    "#Filmmortal"
+  ],
+  "id": "003-shakira-casio",
+  "look": "mint",
+  "loop": true,
+  "pinned_comment": "Which brand should we cover next? Top comment picks episode #5.",
+  "products": {
+    "casio": {
+      "credit": "PRODUCT PHOTO: CASIO F-91W VIA WIKIMEDIA COMMONS",
+      "src": "assets/003/product-casio.png"
+    }
+  },
+  "series": "THE BRAND THAT SAID NO",
+  "share_line": "Send this to someone who still wears a Casio.",
+  "sources": [
+    "Guinness World Records: 'Shakira: Bzrp Music Sessions, Vol. 53' (Jan 11, 2023) — most viewed Latin track on YouTube in 24 hours (63,000,000); fastest Latin track to 100M views (2 days, ~22 hours); most streamed Latin track on Spotify in 24 hours (14,393,342) and in one week (80,646,962); ~206M YouTube views at two weeks",
+    "NME / Uproxx / GiveMeSport (Jan 13, 2023): on the Kings League 'Chup Chup' stream, Gerard Piqué wore a Casio, announced a sponsorship deal and handed watches to everyone on set ('No, I'm being serious'); Sergio Agüero: 'It was because of Shakira's song'",
+    "Remezcla (Jan 27, 2023), reporting Reason Why's interview with David Zuazua, Casio marketing director for Spain & Portugal: Casio denied any partnership with Piqué or the Kings League (Jan 23); 'thanks to the Shakira effect, sales have been spectacular... Casio's sales were brutal' 72 hours after release",
+    "Launchmetrics: the song generated $70M in Media Impact Value for Casio and $40.5M for Rolex in the weeks after release; Casio's @CASIOedu post (Jan 12, 2023): 'CASIO watches and keyboards and calculators are for life'"
+  ],
+  "speed": 1.1,
+  "title": "Casio Said No. Then Got $70M Free.",
+  "voice": "am_michael"
+}
