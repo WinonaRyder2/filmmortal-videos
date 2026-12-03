@@ -8,13 +8,23 @@ on:
         required: true
         default: "stories/001-et-reeses-pieces.json"
       preview:
-        description: "Optional preview seconds, e.g. 0,5,10"
+        description: "Optional preview seconds, e.g. 0,5,10 (stills only, no release, queue untouched)"
         required: false
         default: ""
+
+permissions:
+  contents: write   # upload the mp4 to the episode's release + write queue/<id>.json
+
+concurrency:
+  group: render-${{ inputs.story }}
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,13 +50,9 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
           pip install -r requirements.txt
 
-      - name: Fetch oversized clip sources
-        # Clip sources too big for the repo (>25 MB web-upload limit) are
-        # fetched from the URL documented in their SOURCES.txt instead.
-        run: |
-          if [ ! -f clips/001/promo480.mp4 ]; then
-            curl -L -o clips/001/promo480.mp4 "https://archive.org/download/e.t.-the-extra-terrestrial-promotional-vhs-preview-1982/mobizen_20210513_001717.ia.mp4"
-          fi
+      # Clip sources are fetched by the engine itself: any clips entry in the
+      # story with "url" (and optional "section": [start, seconds]) is
+      # downloaded at render time when the file isn't in the repo.
 
       - name: Render
         run: |
@@ -56,8 +62,41 @@ jobs:
             python3 engine.py "${{ inputs.story }}" --out out/
           fi
 
+      - name: Story id
+        id: sid
+        run: echo "id=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "${{ inputs.story }}")" >> "$GITHUB_OUTPUT"
+
+      # Slim artifact: just the mp4, posting JSON and preview images (scratch
+      # frames live in .work/ and never ship).
       - name: Upload rendered episode
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-episode
+          name: rendered-${{ steps.sid.outputs.id }}
           path: out/
+
+      # The admin plays the video inline from this (private) release asset.
+      - name: Publish mp4 to the episode release
+        if: inputs.preview == ''
+        id: rel
+        run: |
+          TAG="ep-${{ steps.sid.outputs.id }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "${{ steps.sid.outputs.id }}" \
+              --notes "Rendered episode. Latest render replaces the files." --latest=false
+          fi
+          FILES="out/${{ steps.sid.outputs.id }}.mp4"
+          [ -f "out/${{ steps.sid.outputs.id }}_clips.jpg" ] && FILES="$FILES out/${{ steps.sid.outputs.id }}_clips.jpg"
+          gh release upload "$TAG" $FILES --clobber
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Mark the queue file rendered (with viral check)
+        if: inputs.preview == ''
+        run: |
+          python3 scripts/queue_update.py rendered "${{ inputs.story }}" out "${{ steps.rel.outputs.tag }}" "$RUN_URL"
+          bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: rendered (run ${{ github.run_id }})"
+
+      - name: Mark the queue file as error
+        if: failure() && inputs.preview == ''
+        run: |
+          python3 scripts/queue_update.py error "${{ inputs.story }}" "$RUN_URL"
+          bash scripts/commit_queue.sh "Queue: render failed for ${{ inputs.story }} (run ${{ github.run_id }})"
