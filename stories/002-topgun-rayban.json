@@ -28,7 +28,7 @@
         "1983"
       ],
       "say": "First came Risky Business. A kid named Tom Cruise.",
-      "start": 16.8,
+      "start": 18.4,
       "visual": "clip"
     },
     {
@@ -45,7 +45,9 @@
       "big": [
         "360,000",
         "IN 1983"
-      ]
+      ],
+      "prompt": "Still own a pair? Comment below",
+      "prompt_at": 1.2
     },
     {
       "big": [
@@ -57,21 +59,19 @@
     },
     {
       "clip": "topgun",
-      "dur": 1.6,
+      "dur": 0.8,
       "headline": [
         "TOP GUN",
         "1986"
       ],
       "say": "Then Maverick put on the Aviators.",
-      "start": 44.2,
+      "start": 45.0,
       "visual": "clip"
     },
     {
       "after_label": "AFTER TOP GUN",
       "caption": "1986",
       "caption_text": "Seven months later? Aviator sales up 40%.",
-      "prompt": "Still own a pair? Comment below",
-      "prompt_at": 1.6,
       "say": "Seven months later? Aviator sales, up forty percent.",
       "value": 40,
       "visual": "chart"
