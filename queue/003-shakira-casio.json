@@ -44,12 +44,12 @@
     "release_tag": "ep-003-shakira-casio",
     "asset": "003-shakira-casio.mp4",
     "clips_asset": "003-shakira-casio_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47076369280",
-    "rendered_at": "2026-12-03T09:41:48+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47084469780",
+    "rendered_at": "2026-12-03T10:26:37+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47076369280",
-    "at": "2026-12-03T09:41:48+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47084469780",
+    "at": "2026-12-03T10:26:37+00:00"
   }
 }
