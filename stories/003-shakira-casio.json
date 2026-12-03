@@ -13,9 +13,14 @@
       "visual": "clip"
     },
     {
-      "visual": "counter",
-      "to": 63000000,
-      "label": "VIEWS IN 24 HOURS",
+      "visual": "clip",
+      "clip": "session",
+      "start": 0.0,
+      "dur": 7.8,
+      "headline": [
+        "63 MILLION",
+        "IN 24 HOURS"
+      ],
       "say": "January, twenty twenty-three. Shakira aimed one song at her ex. Sixty-three million views in a day. A world record."
     },
     {
@@ -31,8 +36,8 @@
     {
       "visual": "clip",
       "clip": "session",
-      "start": 8.2,
-      "dur": 2.6,
+      "start": 7.8,
+      "dur": 2.4,
       "headline": [
         "THE",
         "DOWNGRADE."
