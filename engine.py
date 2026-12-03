@@ -166,7 +166,7 @@ def tts_beats(beats, voice, speed):
         # trim silence at the edges
         thr = 0.01 * np.max(np.abs(s))
         idx = np.where(np.abs(s) > thr)[0]
-        s = s[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.08 * sr)]
+        s = s[max(0, idx[0] - int(0.06 * sr)): idx[-1] + int(0.08 * sr)]
         # 24k -> 48k
         x_old = np.arange(len(s))
         x_new = np.linspace(0, len(s) - 1, int(len(s) * SR / sr))
@@ -246,13 +246,30 @@ def sfx_impact():
     return (boom + noise) * 0.9
 
 
-def sfx_whoosh(d=0.7):
+def sfx_whoosh(d=0.85):
+    """Soft-air transition (Sal, 2026-12-02: the old bright swipe was jarring).
+    Dark noise under a slow-moving lowpass (450->1500->500 Hz), a sin^3
+    envelope, and a faint breath-tone gliding underneath. Pleasant, still
+    clearly a transition."""
     L = int(d * SR)
     t = np.arange(L) / SR
     nz = np.random.default_rng(2).standard_normal(L)
-    sweep = highpass(lowpass(nz, 4000), 300)
-    env = np.sin(np.pi * t / d) ** 2
-    return sweep * env * 0.35
+    out = np.zeros(L)
+    chunks = 24
+    win = int(np.ceil(L / chunks)) * 2
+    prof = 450 + 1050 * np.sin(np.pi * np.arange(chunks) / (chunks - 1)) ** 1.5
+    for i, cut in enumerate(prof):
+        s = int(i * L / chunks)
+        e = min(L, s + win)
+        seg = lowpass(nz[s:e], float(cut))
+        out[s:e] += seg * np.hanning(len(seg))
+    out = highpass(out, 180)
+    out /= (np.max(np.abs(out)) + 1e-9)
+    env = np.sin(np.pi * t / d) ** 3
+    f = 280 + 190 * np.sin(np.pi * t / d) - 40 * (t / d)
+    ph = np.cumsum(2 * np.pi * f / SR)
+    tone = np.sin(ph) * 0.16
+    return (out * 0.85 + tone) * env * 0.24
 
 
 def sfx_tick():
@@ -740,6 +757,33 @@ def gradient_chip_simple(text, col):
 
 
 
+@lru_cache(None)
+def pill(text, col, fg=(12, 10, 8), size=46):
+    f = font("bold", size)
+    bb = f.getbbox(text)
+    w, h = bb[2] - bb[0] + 64, int(size * 1.75)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=col + (255,))
+    d.text((32 - bb[0], (h - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=fg)
+    return img
+
+
+def overlays(c, b, t, dur):
+    """Engagement prompts drawn on top of any scene."""
+    if b.get("prompt"):
+        pp = prog(t, b.get("prompt_at", 0.6), 0.3)
+        if pp > 0:
+            wob = 1 + 0.04 * math.sin(t * 9) * (1 - clamp((t - 1.5) / 1.0))
+            place(c.canvas, pill(b["prompt"], INK), 540, 1300, scale=(0.85 + 0.15 * ease_back(pp)) * wob,
+                  alpha=ease_out(pp * 1.5))
+    if b.get("next"):
+        np_ = prog(t, 0.9, 0.35)
+        if np_ > 0:
+            place(c.canvas, pill(b["next"], c.acc, size=40), 540, MID + 470, alpha=ease_out(np_ * 1.5),
+                  scale=0.9 + 0.1 * ease_back(np_))
+
+
 VISUALS = {
     "cold_open": v_cold_open, "stamp": v_stamp, "script_lock": v_script_lock,
     "handoff": v_handoff, "counter": v_counter, "money": v_money, "trail": v_trail,
@@ -801,17 +845,26 @@ def build(story_path, out_dir, preview=False):
     clips = tts_beats(beats, story.get("voice", "am_michael"), story.get("speed", 1.0))
 
     # timeline
-    lead, gap = 0.35, 0.42
+    loop = bool(story.get("loop"))
+    lead, gap = (0.05 if loop else 0.35), 0.32
     starts, t = [], lead
     timeline = []
     for b, cl in zip(beats, clips):
         vd = len(cl) / SR
-        bdur = vd + gap + (2.6 if b["visual"] == "endcard" else 0)
+        bdur = vd + gap + ((0.08 - gap) if (loop and b["visual"] == "endcard") else (2.6 if b["visual"] == "endcard" else 0))
         bstart = 0.0 if not timeline else t - 0.18  # first scene owns frame 0; later pictures lead voice a touch
         timeline.append({"b": b, "start": bstart, "vstart": t, "vdur": vd, "dur": bdur + (t - bstart)})
         t += bdur
-    total = t + 0.2
-    timeline[-1]["dur"] += 1.0   # end card holds through the very last frame
+    total = t + (0.0 if loop else 0.2)
+    timeline[-1]["dur"] += 1.0
+    warn = []
+    if total > 45: warn.append(f"length {total:.0f}s > 45s target (aim 30-40s)")
+    if timeline[0]["vdur"] > 3.6: warn.append("hook line > 3.5s: shorten the first sentence")
+    for seg in timeline:
+        if seg["vdur"] > 4.8: warn.append(f"scene '{seg['b']['say'][:30]}...' runs {seg['vdur']:.1f}s: split it (change visuals every 2-4s)")
+    if not any(b.get("prompt") for b in beats): warn.append("no comment prompt on screen")
+    if not loop: warn.append("no loop ending")
+    for w_ in warn: print("VIRAL CHECK:", w_, flush=True)   # end card holds through the very last frame
     print(f"length {total:.1f}s", flush=True)
 
     # audio
@@ -833,18 +886,19 @@ def build(story_path, out_dir, preview=False):
         e0 = int((seg["vstart"] + seg["vdur"] + 0.1) * SR)
         env[max(0, s0):e0] = 0.11
     end_seg = timeline[-1]
-    env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.5
+    if not loop:
+        env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.5
     env = np.convolve(env, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     fade = np.ones(len(voice))
-    fl = int(1.2 * SR)
+    fl = int((0.03 if loop else 1.2) * SR)
     fade[int(total * SR) - fl:int(total * SR)] = np.linspace(1, 0, fl)
     fade[int(total * SR):] = 0
     sfx = np.zeros(len(voice))
     kinds = {"impact": (sfx_impact(), 0.7), "impact_soft": (sfx_impact(), 0.35),
-             "whoosh": (sfx_whoosh(), 0.8), "riser": (sfx_riser(), 0.6),
+             "whoosh": (sfx_whoosh(), 0.6), "riser": (sfx_riser(), 0.6),
              "riser_short": (sfx_riser(0.9), 0.45)}
     for seg in timeline:
-        for off, kind in SFX_AT.get(seg["b"]["visual"], []):
+        for off, kind in ([] if seg is timeline[0] else SFX_AT.get(seg["b"]["visual"], [])):  # never mask the hook word
             clip, g = kinds[kind]
             add(sfx, clip, max(0, seg["start"] + off), g)
         if seg["b"]["visual"] in ("trail", "handoff", "statement"):
@@ -930,6 +984,7 @@ def build(story_path, out_dir, preview=False):
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ctx.canvas = layer
             VISUALS[cur["b"]["visual"]](ctx, cur["b"], lt, cur["dur"])
+            overlays(ctx, cur["b"], lt, cur["dur"])
             if out_a < 1:
                 a = layer.split()[3].point(lambda v: int(v * out_a))
                 layer.putalpha(a)
@@ -989,13 +1044,15 @@ def build(story_path, out_dir, preview=False):
         "id": story["id"],
         "file": os.path.basename(final),
         "title": story["title"],
-        "description": story["description"] + "\n\n" + " ".join(story["hashtags"]),
+        "description": (story.get("share_line", "") + "\n\n" if story.get("share_line") else "") + story["description"] + "\n\n" + " ".join(story["hashtags"]),
         "hashtags": story["hashtags"],
         "sources": story["sources"],
         "platforms": ["youtube_shorts", "facebook_reels", "instagram_reels"],
         "aspect": "9:16",
         "duration_sec": round(total, 1),
         "contains_ai_voice": True,
+        "pinned_comment": story.get("pinned_comment", ""),
+        "share_line": story.get("share_line", ""),
         "status": "ready",
     }
     json.dump(meta, open(os.path.join(out_dir, story["id"] + ".json"), "w"), indent=2)
