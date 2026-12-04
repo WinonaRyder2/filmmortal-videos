@@ -1,1 +1,165 @@
-{"beats":[{"clip":"song","find":"my adidas walk through concert doors","headline":["ADIDAS PAID $0","FOR THIS SONG."],"say":"Adidas paid nothing for this song. Not one cent.","visual":"clip"},{"clip":"video","dur":3.5,"headline":["NOT AN AD.","A LOVE LETTER."],"say":"In nineteen eighty-six, Run-DMC dropped a tribute to the shoes they already wore. Nobody paid them.","start":26.5,"visual":"clip"},{"clip":"museum","dur":4.0,"headline":["WORN LACELESS.","TONGUES OUT."],"say":"The Superstar was a dead basketball shoe from nineteen sixty-nine. They wore it laceless, tongues out. His actual pair sits in a museum now.","start":0.0,"visual":"clip"},{"big":["ADIDAS WASN'T","PAYING RAPPERS."],"say":"And Adidas wasn't paying rappers. No brand was. The song was climbing anyway, and Adidas wasn't in the room.","visual":"statement"},{"clip":"video","dur":5.5,"headline":["40,000 SNEAKERS","IN THE AIR."],"kicker":"MADISON SQUARE GARDEN · JUL 19, 1986","say":"Crazy part? Their manager sat an Adidas boss in Madison Square Garden. And Run told forty thousand fans: hold up your shoes.","start":90.0,"visual":"clip"},{"clip":"video","dur":3.5,"headline":["\"GIVE US","A MILLION DOLLARS.\""],"say":"Then they sent Adidas a video. It ended with four words: give us a million dollars.","start":8.0,"visual":"clip"},{"big":"$1M","say":"Adidas signed. One million dollars. The first artist sneaker deal in history.","sub":"FIRST ARTIST SNEAKER DEAL. EVER.","visual":"money"},{"clip":"video","dur":4.0,"headline":["500,000 PAIRS.","ONE YEAR."],"say":"Superstars moved half a million pairs that year. A dead shoe was suddenly the shoe.","start":146.0,"visual":"clip"},{"big":["EVERY ARTIST DEAL","STARTED HERE."],"prompt":"Who did it best after them? Comment below","prompt_at":1.2,"say":"Every rapper's sneaker deal since started in that room. And the Run-DMC line still sells today.","visual":"statement"},{"caption_text":"Filmmortal.com Don't be the brand that said no. Like, subscribe, and follow for the next one.","line1":"DON'T BE THE BRAND","line1b":"THAT SAID NO.","line2":"Brands + filmmakers meet here","next":"NEXT: MAVERICK x RAY-BAN  ·  FOLLOW","say":"Filmmortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.","speak":"Film mortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.","url":"filmmortal.com","visual":"endcard"}],"clips":{"museum":{"credit":"D.M.C.'S SUPERSTARS · MUSEUM DISPLAY","crop":[0,0,480,360],"src":"clips/004/museum-source.mp4"},"song":{"credit":"MY ADIDAS (1986) · PROFILE RECORDS","crop":[0,0,480,360],"src":"clips/004/song-source.mp4"},"video":{"credit":"MY ADIDAS (1986) · PROFILE RECORDS","crop":[0,0,480,360],"src":"clips/004/video-source.mp4"}},"description":"In 1986, Run-DMC released 'My Adidas' for free, a tribute to the shell toes they already wore. Adidas was not paying rappers. On July 19, 1986, their manager sat an Adidas executive in Madison Square Garden, Run told 40,000 fans to hold up their shoes, and the group sent Adidas a video that ended with 'give us a million dollars.' Adidas signed them to the first endorsement deal ever between a music act and a sneaker company, reported at $1 million (Guinness World Records lists the contract at $1.6 million). Superstars sold close to half a million pairs that year, and the Run-DMC line still runs today.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: 'My Adidas' music video (1986). Photo: D.M.C.'s Superstars, museum display, Sam Howzit / Wikimedia Commons, CC BY 2.0.","episode":4,"hashtags":["#RunDMC","#Adidas","#MyAdidas","#SneakerHistory","#HipHop","#ProductPlacement","#Filmmortal"],"id":"004-rundmc-adidas","look":"red","loop":true,"pinned_comment":"Which artist deal should we cover next? Top comment picks episode #6.","products":{},"series":"THE BRAND THAT SAID NO","share_line":"Send this to someone who still rocks shell toes.","sources":["Guinness World Records, 'First non-sporting sneaker endorsement': in mid-1986 Run-DMC signed a $1.6-million endorsement deal with Adidas, the first individuals outside sport given a sneaker deal; the song 'My Adidas' was released May 29, 1986; co-manager Lyor Cohen invited Adidas executive Angelo Anastasio to Madison Square Garden on July 19, 1986, where the group asked 40,000 fans to hold up their Adidas; the group followed up with a video ending in a direct plea to Adidas","MR PORTER, The Journal, 'How Run-DMC Earned Their Adidas Stripes': the song was a strictly self-funded love letter, not a paid promo; the Madison Square Garden moment plus the group's a cappella video plea ('GIVE US A MILLION DOLLARS!') resulted in a $1 million endorsement deal, unprecedented for a musician; Superstar sales hit close to half a million pairs that same year and Adidas rolled out an entire Run-DMC line","adidas company history (company.adidas.com): the Superstar started as a technical basketball shoe (1969); adidas only found out about the group's love of the shoe when an employee attended a Run-DMC concert and saw the stars hoist their adidas shoes in the air in front of 40,000 fans; this kickstarted the first-ever endorsement deal between a music act and a sports company","Business of Fashion, 'Run-D.M.C.'s My Adidas and the Birth of Hip Hop Sneaker Culture': Anastasio ran back to Adidas's New York headquarters after the Garden show and within days Run-DMC became the first hip hop group to receive a million-dollar endorsement deal"],"speed":1.1,"title":"Adidas Paid $0. Then $1 Million.","voice":"am_michael"}
+{
+ "beats": [
+  {
+   "clip": "song",
+   "dur": 5.0,
+   "headline": [
+    "ADIDAS PAID $0",
+    "FOR THIS SONG."
+   ],
+   "say": "My Adidas.",
+   "start": 2.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "video",
+   "dur": 3.5,
+   "headline": [
+    "NOT AN AD.",
+    "A LOVE LETTER."
+   ],
+   "say": "Nineteen eighty-six. A tribute to the shoes they already wore. Nobody paid them.",
+   "start": 26.5,
+   "visual": "clip"
+  },
+  {
+   "clip": "museum",
+   "dur": 4.0,
+   "headline": [
+    "WORN LACELESS.",
+    "TONGUES OUT."
+   ],
+   "say": "A dead basketball shoe from sixty-nine. Worn laceless, tongues out. His pair is in a museum now.",
+   "start": 0.0,
+   "visual": "clip"
+  },
+  {
+   "big": [
+    "ADIDAS WASN'T",
+    "PAYING RAPPERS."
+   ],
+   "say": "Adidas wasn't paying rappers. No brand was.",
+   "visual": "statement"
+  },
+  {
+   "clip": "video",
+   "dur": 5.0,
+   "headline": [
+    "40,000 SNEAKERS",
+    "IN THE AIR."
+   ],
+   "kicker": "MADISON SQUARE GARDEN \u00b7 JUL 19, 1986",
+   "say": "Crazy part? Their manager sat an Adidas boss in the Garden. Run told forty thousand fans: hold up your shoes.",
+   "start": 90.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "video",
+   "dur": 3.5,
+   "headline": [
+    "\"GIVE US",
+    "A MILLION DOLLARS.\""
+   ],
+   "say": "Then came a video for Adidas. It ended: give us a million dollars.",
+   "start": 8.0,
+   "visual": "clip"
+  },
+  {
+   "big": "$1M",
+   "say": "They signed. One million. First artist sneaker deal ever.",
+   "sub": "FIRST ARTIST SNEAKER DEAL. EVER.",
+   "visual": "money"
+  },
+  {
+   "clip": "video",
+   "dur": 4.0,
+   "headline": [
+    "500,000 PAIRS.",
+    "ONE YEAR."
+   ],
+   "say": "Half a million pairs sold that year. The dead shoe was the shoe.",
+   "start": 146.0,
+   "visual": "clip"
+  },
+  {
+   "big": [
+    "EVERY ARTIST DEAL",
+    "STARTED HERE."
+   ],
+   "prompt": "Who did it best after them? Comment below",
+   "prompt_at": 1.2,
+   "say": "Every rapper's sneaker deal since started in that room.",
+   "visual": "statement"
+  },
+  {
+   "caption_text": "Filmmortal.com Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "line1": "DON'T BE THE BRAND",
+   "line1b": "THAT SAID NO.",
+   "line2": "Brands + filmmakers meet here",
+   "next": "NEXT: MAVERICK x RAY-BAN  \u00b7  FOLLOW",
+   "say": "Filmmortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "speak": "Film mortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "url": "filmmortal.com",
+   "visual": "endcard"
+  }
+ ],
+ "clips": {
+  "museum": {
+   "credit": "D.M.C.'S SUPERSTARS \u00b7 MUSEUM DISPLAY",
+   "crop": [
+    0,
+    0,
+    480,
+    360
+   ],
+   "src": "clips/004/museum-source.mp4"
+  },
+  "song": {
+   "credit": "MY ADIDAS (1986) \u00b7 PROFILE RECORDS",
+   "crop": [
+    0,
+    0,
+    480,
+    360
+   ],
+   "src": "clips/004/song-source.mp4"
+  },
+  "video": {
+   "credit": "MY ADIDAS (1986) \u00b7 PROFILE RECORDS",
+   "crop": [
+    0,
+    0,
+    480,
+    360
+   ],
+   "src": "clips/004/video-source.mp4"
+  }
+ },
+ "description": "In 1986, Run-DMC released 'My Adidas' for free, a tribute to the shell toes they already wore. Adidas was not paying rappers. On July 19, 1986, their manager sat an Adidas executive in Madison Square Garden, Run told 40,000 fans to hold up their shoes, and the group sent Adidas a video that ended with 'give us a million dollars.' Adidas signed them to the first endorsement deal ever between a music act and a sneaker company, reported at $1 million (Guinness World Records lists the contract at $1.6 million). Superstars sold close to half a million pairs that year, and the Run-DMC line still runs today.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: 'My Adidas' music video (1986). Photo: D.M.C.'s Superstars, museum display, Sam Howzit / Wikimedia Commons, CC BY 2.0.",
+ "episode": 4,
+ "hashtags": [
+  "#RunDMC",
+  "#Adidas",
+  "#MyAdidas",
+  "#SneakerHistory",
+  "#HipHop",
+  "#ProductPlacement",
+  "#Filmmortal"
+ ],
+ "id": "004-rundmc-adidas",
+ "look": "red",
+ "loop": true,
+ "pinned_comment": "Which artist deal should we cover next? Top comment picks episode #6.",
+ "products": {},
+ "series": "THE BRAND THAT SAID NO",
+ "share_line": "Send this to someone who still rocks shell toes.",
+ "sources": [
+  "Guinness World Records, 'First non-sporting sneaker endorsement': in mid-1986 Run-DMC signed a $1.6-million endorsement deal with Adidas, the first individuals outside sport given a sneaker deal; the song 'My Adidas' was released May 29, 1986; co-manager Lyor Cohen invited Adidas executive Angelo Anastasio to Madison Square Garden on July 19, 1986, where the group asked 40,000 fans to hold up their Adidas; the group followed up with a video ending in a direct plea to Adidas",
+  "MR PORTER, The Journal, 'How Run-DMC Earned Their Adidas Stripes': the song was a strictly self-funded love letter, not a paid promo; the Madison Square Garden moment plus the group's a cappella video plea ('GIVE US A MILLION DOLLARS!') resulted in a $1 million endorsement deal, unprecedented for a musician; Superstar sales hit close to half a million pairs that same year and Adidas rolled out an entire Run-DMC line",
+  "adidas company history (company.adidas.com): the Superstar started as a technical basketball shoe (1969); adidas only found out about the group's love of the shoe when an employee attended a Run-DMC concert and saw the stars hoist their adidas shoes in the air in front of 40,000 fans; this kickstarted the first-ever endorsement deal between a music act and a sports company",
+  "Business of Fashion, 'Run-D.M.C.'s My Adidas and the Birth of Hip Hop Sneaker Culture': Anastasio ran back to Adidas's New York headquarters after the Garden show and within days Run-DMC became the first hip hop group to receive a million-dollar endorsement deal"
+ ],
+ "speed": 1.1,
+ "title": "Adidas Paid $0. Then $1 Million.",
+ "voice": "am_michael"
+}
