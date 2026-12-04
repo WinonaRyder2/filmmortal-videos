@@ -1,0 +1,62 @@
+{
+  "title": "Adidas Paid $0. Then $1 Million.",
+  "description": "Send this to someone who still rocks shell toes.\n\nIn 1986, Run-DMC released 'My Adidas' for free, a tribute to the shell toes they already wore. Adidas was not paying rappers. On July 19, 1986, their manager sat an Adidas executive in Madison Square Garden, Run told 40,000 fans to hold up their shoes, and the group sent Adidas a video that ended with 'give us a million dollars.' Adidas signed them to the first endorsement deal ever between a music act and a sneaker company, reported at $1 million (Guinness World Records lists the contract at $1.6 million). Superstars sold close to half a million pairs that year, and the Run-DMC line still runs today.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: 'My Adidas' music video (1986). Photo: D.M.C.'s Superstars, museum display, Sam Howzit / Wikimedia Commons, CC BY 2.0.\n\n#RunDMC #Adidas #MyAdidas #SneakerHistory #HipHop #ProductPlacement #Filmmortal",
+  "hashtags": [
+    "#RunDMC",
+    "#Adidas",
+    "#MyAdidas",
+    "#SneakerHistory",
+    "#HipHop",
+    "#ProductPlacement",
+    "#Filmmortal"
+  ],
+  "sources": [
+    "Guinness World Records, 'First non-sporting sneaker endorsement': in mid-1986 Run-DMC signed a $1.6-million endorsement deal with Adidas, the first individuals outside sport given a sneaker deal; the song 'My Adidas' was released May 29, 1986; co-manager Lyor Cohen invited Adidas executive Angelo Anastasio to Madison Square Garden on July 19, 1986, where the group asked 40,000 fans to hold up their Adidas; the group followed up with a video ending in a direct plea to Adidas",
+    "MR PORTER, The Journal, 'How Run-DMC Earned Their Adidas Stripes': the song was a strictly self-funded love letter, not a paid promo; the Madison Square Garden moment plus the group's a cappella video plea ('GIVE US A MILLION DOLLARS!') resulted in a $1 million endorsement deal, unprecedented for a musician; Superstar sales hit close to half a million pairs that same year and Adidas rolled out an entire Run-DMC line",
+    "adidas company history (company.adidas.com): the Superstar started as a technical basketball shoe (1969); adidas only found out about the group's love of the shoe when an employee attended a Run-DMC concert and saw the stars hoist their adidas shoes in the air in front of 40,000 fans; this kickstarted the first-ever endorsement deal between a music act and a sports company",
+    "Business of Fashion, 'Run-D.M.C.'s My Adidas and the Birth of Hip Hop Sneaker Culture': Anastasio ran back to Adidas's New York headquarters after the Garden show and within days Run-DMC became the first hip hop group to receive a million-dollar endorsement deal"
+  ],
+  "file": "004-rundmc-adidas.mp4",
+  "aspect": "9:16",
+  "duration_sec": 64.5,
+  "contains_ai_voice": true,
+  "pinned_comment": "Which artist deal should we cover next? Top comment picks episode #6.",
+  "share_line": "Send this to someone who still rocks shell toes.",
+  "viral_check": {
+    "pass": false,
+    "warnings": [
+      "length 65s > 45s target (aim 30-40s)",
+      "scene 'In nineteen eighty-six, Run-DM...' runs 6.5s: split it (change visuals every 2-4s)",
+      "scene 'The Superstar was a dead baske...' runs 9.2s: split it (change visuals every 2-4s)",
+      "scene 'And Adidas wasn't paying rappe...' runs 7.0s: split it (change visuals every 2-4s)",
+      "scene 'Crazy part? Their manager sat ...' runs 8.7s: split it (change visuals every 2-4s)",
+      "scene 'Then they sent Adidas a video....' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'Adidas signed. One million dol...' runs 5.0s: split it (change visuals every 2-4s)",
+      "scene 'Superstars moved half a millio...' runs 4.9s: split it (change visuals every 2-4s)",
+      "scene 'Every rapper's sneaker deal si...' runs 5.9s: split it (change visuals every 2-4s)",
+      "scene 'Filmmortal dot com. Don't be t...' runs 6.2s: split it (change visuals every 2-4s)",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ]
+  },
+  "clip_previews": "004-rundmc-adidas_clips.jpg",
+  "id": "004-rundmc-adidas",
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "status": "rendered",
+  "video": {
+    "release_tag": "ep-004-rundmc-adidas",
+    "asset": "004-rundmc-adidas.mp4",
+    "clips_asset": "004-rundmc-adidas_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47251224971",
+    "rendered_at": "2026-12-04T02:35:52+00:00"
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47251224971",
+    "at": "2026-12-04T02:35:52+00:00"
+  }
+}
