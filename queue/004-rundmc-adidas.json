@@ -18,17 +18,17 @@
   ],
   "file": "004-rundmc-adidas.mp4",
   "aspect": "9:16",
-  "duration_sec": 46.6,
+  "duration_sec": 48.1,
   "contains_ai_voice": true,
   "pinned_comment": "Which artist deal should we cover next? Top comment picks episode #6.",
   "share_line": "Send this to someone who still rocks shell toes.",
   "viral_check": {
     "pass": false,
     "warnings": [
-      "length 47s > 45s target (aim 30-40s)",
-      "scene 'Nineteen eighty-six. A tribute...' runs 5.0s: split it (change visuals every 2-4s)",
-      "scene 'A dead basketball shoe from si...' runs 6.4s: split it (change visuals every 2-4s)",
-      "scene 'Crazy part? Their manager sat ...' runs 7.6s: split it (change visuals every 2-4s)",
+      "length 48s > 45s target (aim 30-40s)",
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'A dead basketball shoe from si...' runs 5.5s: split it (change visuals every 2-4s)",
+      "scene 'Crazy part? An Adidas boss was...' runs 7.0s: split it (change visuals every 2-4s)",
       "scene 'Filmmortal dot com. Don't be t...' runs 6.2s: split it (change visuals every 2-4s)",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -46,12 +46,12 @@
     "release_tag": "ep-004-rundmc-adidas",
     "asset": "004-rundmc-adidas.mp4",
     "clips_asset": "004-rundmc-adidas_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47262223027",
-    "rendered_at": "2026-12-04T04:00:22+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47263811486",
+    "rendered_at": "2026-12-04T04:13:57+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47262223027",
-    "at": "2026-12-04T04:00:22+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47263811486",
+    "at": "2026-12-04T04:13:57+00:00"
   }
 }
