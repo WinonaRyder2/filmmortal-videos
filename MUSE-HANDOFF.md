@@ -53,3 +53,8 @@ Every episode, every platform. The posting JSON's hashtag line is built ONLY lik
 2. The fixed reach block, verbatim: #fyp #viral #foryou (add #shorts on YouTube).
 3. 3-5 subject tags people actually search for THIS episode's topic (e.g. #sneakerhead #sneakers #hiphop #80s #didyouknow).
 NEVER use vanity or zero-search tags: no #Filmmortal, no #ProductPlacement, no #MovieFacts / #FilmHistory / #SneakerHistory, and never the artist or brand name as a hashtag. This recipe replaced the old tags on EP001-EP004 (2026-12-03) after EP004's performance proved it; it is the standing default for every future story file's "hashtags" field.
+
+
+## MONEY CARD WIDTH (measured, 2026-12-03)
+
+The engine's money scene draws "big" at a fixed 470px Archivo 900 with NO auto-fit, on a 1080px-wide canvas. Measured widths: "1.5B" = 1149px (overflows, crops), "$1.5B" = 1436px, "$70M" = 1371px, "$1B" = 966px (fits), "1.5" = 783px (fits). Rule: the money "big" string must measure 1000px or less at 470px in that font — in practice 3 glyphs max when one is a dot, or "$1B"-style. Put the full figure in the "sub" line and the narration. EP005 uses big "1.5" + sub "BILLION DOLLARS. WORLDWIDE."
