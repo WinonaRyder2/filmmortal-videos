@@ -20,17 +20,15 @@
   ],
   "file": "005-maverick-rayban.mp4",
   "aspect": "9:16",
-  "duration_sec": 50.8,
+  "duration_sec": 48.0,
   "contains_ai_voice": true,
   "pinned_comment": "Which sequel brand should we cover next? Top comment picks episode #7.",
   "share_line": "Send this to someone who still wears Aviators.",
   "viral_check": {
     "pass": false,
     "warnings": [
-      "length 51s > 45s target (aim 30-40s)",
-      "hook line > 3.5s: shorten the first sentence",
-      "scene 'The RB3025. Gold frame, green ...' runs 7.1s: split it (change visuals every 2-4s)",
-      "scene 'In twenty twenty-two there was...' runs 5.8s: split it (change visuals every 2-4s)",
+      "length 48s > 45s target (aim 30-40s)",
+      "scene 'The RB3025. Gold frame, green ...' runs 6.5s: split it (change visuals every 2-4s)",
       "scene 'Filmmortal dot com. Don't be t...' runs 6.2s: split it (change visuals every 2-4s)"
     ]
   },
@@ -47,12 +45,12 @@
     "release_tag": "ep-005-maverick-rayban",
     "asset": "005-maverick-rayban.mp4",
     "clips_asset": "005-maverick-rayban_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47289461636",
-    "rendered_at": "2026-12-04T07:40:04+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47291513521",
+    "rendered_at": "2026-12-04T07:54:42+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47289461636",
-    "at": "2026-12-04T07:40:04+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47291513521",
+    "at": "2026-12-04T07:54:42+00:00"
   }
 }
