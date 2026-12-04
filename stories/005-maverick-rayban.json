@@ -7,7 +7,7 @@
     "RAY-BAN PAID $0.",
     "AGAIN."
    ],
-   "say": "Thirty-six years later, Ray-Ban paid zero dollars. Again.",
+   "say": "Thirty-six years later, Ray-Ban paid zero. Again.",
    "start": 41.0,
    "visual": "clip"
   },
@@ -33,7 +33,7 @@
    "from": "RAY-BAN",
    "label": "AVIATOR CLASSIC",
    "product": "aviator",
-   "say": "The RB3025. Gold frame, green lenses. The exact pair from nineteen eighty-six.",
+   "say": "The RB3025. Gold frame, green lenses. Straight from nineteen eighty-six.",
    "sub": "RB3025 \u00b7 GOLD + G-15",
    "to": "SOLD OUT",
    "visual": "product"
@@ -44,7 +44,7 @@
    "headline": [
     "NO DEAL. NO CAMPAIGN."
    ],
-   "say": "In twenty twenty-two there was no sponsorship deal. No campaign. The glasses were just his.",
+   "say": "No sponsorship deal. No campaign. The glasses were just his.",
    "start": 96.0,
    "visual": "clip"
   },
@@ -71,9 +71,9 @@
    "visual": "clip"
   },
   {
-   "big": "$1.5B",
+   "big": "1.5B",
    "say": "The movie made one point five billion dollars. Cruise's biggest ever.",
-   "sub": "BIGGEST FILM OF HIS CAREER.",
+   "sub": "BILLION DOLLARS. WORLDWIDE.",
    "visual": "money"
   },
   {
