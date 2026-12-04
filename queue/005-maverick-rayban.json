@@ -45,12 +45,12 @@
     "release_tag": "ep-005-maverick-rayban",
     "asset": "005-maverick-rayban.mp4",
     "clips_asset": "005-maverick-rayban_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47291513521",
-    "rendered_at": "2026-12-04T07:54:42+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47293435536",
+    "rendered_at": "2026-12-04T08:09:09+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47291513521",
-    "at": "2026-12-04T07:54:42+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47293435536",
+    "at": "2026-12-04T08:09:09+00:00"
   }
 }
