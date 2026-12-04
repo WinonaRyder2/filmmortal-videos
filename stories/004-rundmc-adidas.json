@@ -34,12 +34,15 @@
    "visual": "clip"
   },
   {
-   "big": [
+   "clip": "video",
+   "dur": 3.5,
+   "headline": [
     "ADIDAS WASN'T",
     "PAYING RAPPERS."
    ],
    "say": "Adidas wasn't paying rappers. No brand was.",
-   "visual": "statement"
+   "start": 117.0,
+   "visual": "clip"
   },
   {
    "clip": "video",
@@ -82,14 +85,17 @@
    "visual": "clip"
   },
   {
-   "big": [
+   "clip": "video",
+   "dur": 4.0,
+   "headline": [
     "EVERY ARTIST DEAL",
     "STARTED HERE."
    ],
    "prompt": "Who did it best after them? Comment below",
    "prompt_at": 1.2,
    "say": "Every rapper's sneaker deal since started in that room.",
-   "visual": "statement"
+   "start": 57.0,
+   "visual": "clip"
   },
   {
    "caption_text": "Filmmortal.com Don't be the brand that said no. Like, subscribe, and follow for the next one.",
