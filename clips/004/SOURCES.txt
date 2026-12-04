@@ -1,0 +1,23 @@
+EP004 Run-DMC x Adidas — clip sources
+
+song-source.mp4 / video-source.mp4
+  Source: "MY ADIDAS — The Music Video by RUN DMC", YouTube upload by Mozart Carneiro
+  https://www.youtube.com/watch?v=vIhNs4Wzfkk (175s, 480x360)
+  The official 1986 "My Adidas" music video (Profile Records). Downloaded locally with
+  yt-dlp (--no-check-certificate) on 2026-12-03. song-source.mp4 = first 30s WITH audio
+  (for the engine's find-cut of the opening line, "My Adidas walk through concert doors").
+  video-source.mp4 = full video, audio stripped. Windows used in the story:
+    26.5–30.0  the group in tracksuits and fedoras (B&W portrait shot, frame-verified at 30s)
+    90.0–95.5  fans holding Superstars in the air at a concert (frame-verified at 90/92/96s)
+    8.0–11.5   opening verse section
+    146.0–150.0 newspaper headline "FIRST RAP GROUP TO HAVE A VIDEO ON MTV!" (frame-verified at 150s)
+
+museum-source.mp4
+  Built locally from the Wikimedia Commons photo of D.M.C.'s actual laceless Superstars
+  on museum display (File:AdidasSuperstarII.jpg, Sam Howzit, CC BY 2.0), as a 5s slow-zoom
+  video. https://commons.wikimedia.org/wiki/File:AdidasSuperstarII.jpg
+
+Product photo note: no clean Superstar cutout exists on Wikimedia Commons (checked
+2026-12-03: the pair photos are outdoor/museum shots; adidas.com og:image fell back to
+Commons). The episode carries no product-ring scene; the museum clip covers the product
+visual instead. A flood-fill cutout attempt was rejected on inspection (ragged edges).
