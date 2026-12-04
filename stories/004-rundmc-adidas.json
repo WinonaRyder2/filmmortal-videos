@@ -2,12 +2,12 @@
  "beats": [
   {
    "clip": "song",
-   "dur": 5.0,
+   "dur": 5.2,
    "headline": [
     "ADIDAS PAID $0",
     "FOR THIS SONG."
    ],
-   "say": "My Adidas.",
+   "say": "My Adidas walk through concert doors and roam all over coliseum floors.",
    "start": 2.0,
    "visual": "clip"
   },
@@ -18,7 +18,7 @@
     "NOT AN AD.",
     "A LOVE LETTER."
    ],
-   "say": "Nineteen eighty-six. A tribute to the shoes they already wore. Nobody paid them.",
+   "say": "Nineteen eighty-six. A tribute to shoes they already wore. Unpaid.",
    "start": 26.5,
    "visual": "clip"
   },
@@ -29,7 +29,7 @@
     "WORN LACELESS.",
     "TONGUES OUT."
    ],
-   "say": "A dead basketball shoe from sixty-nine. Worn laceless, tongues out. His pair is in a museum now.",
+   "say": "A dead basketball shoe from sixty-nine, worn laceless. His pair sits in a museum.",
    "start": 0.0,
    "visual": "clip"
   },
@@ -52,7 +52,7 @@
     "IN THE AIR."
    ],
    "kicker": "MADISON SQUARE GARDEN \u00b7 JUL 19, 1986",
-   "say": "Crazy part? Their manager sat an Adidas boss in the Garden. Run told forty thousand fans: hold up your shoes.",
+   "say": "Crazy part? An Adidas boss was in the Garden when Run told forty thousand fans: hold up your shoes.",
    "start": 90.0,
    "visual": "clip"
   },
