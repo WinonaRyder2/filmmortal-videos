@@ -1,0 +1,157 @@
+{
+ "beats": [
+  {
+   "clip": "maverick",
+   "dur": 4.5,
+   "headline": [
+    "RAY-BAN PAID $0.",
+    "AGAIN."
+   ],
+   "say": "Thirty-six years later, Ray-Ban paid zero dollars. Again.",
+   "start": 41.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "maverick",
+   "dur": 4.0,
+   "headline": [
+    "THE SAME GLASSES."
+   ],
+   "say": "Same actor. Same Aviators. The sequel nobody thought would work.",
+   "start": 15.0,
+   "visual": "clip"
+  },
+  {
+   "after_label": "AFTER TOP GUN",
+   "caption": "1986",
+   "caption_text": "In 1986, Aviator sales jumped 40% in seven months.",
+   "say": "In eighty-six, Aviator sales jumped forty percent in seven months.",
+   "value": 40,
+   "visual": "chart"
+  },
+  {
+   "from": "RAY-BAN",
+   "label": "AVIATOR CLASSIC",
+   "product": "aviator",
+   "say": "The RB3025. Gold frame, green lenses. The exact pair from nineteen eighty-six.",
+   "sub": "RB3025 \u00b7 GOLD + G-15",
+   "to": "SOLD OUT",
+   "visual": "product"
+  },
+  {
+   "clip": "maverick",
+   "dur": 4.0,
+   "headline": [
+    "NO DEAL. NO CAMPAIGN."
+   ],
+   "say": "In twenty twenty-two there was no sponsorship deal. No campaign. The glasses were just his.",
+   "start": 96.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "maverick",
+   "dur": 4.0,
+   "headline": [
+    "SOLD OUT."
+   ],
+   "prompt": "Which sequel brand next?",
+   "prompt_at": 1.2,
+   "say": "Crazy part? The movie lands, and that exact frame sells out.",
+   "start": 117.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "maverick",
+   "dur": 4.0,
+   "headline": [
+    "TOP SELLER OF THE SUMMER."
+   ],
+   "say": "Britain's biggest sunglass chain made it their number one seller of the summer.",
+   "start": 134.0,
+   "visual": "clip"
+  },
+  {
+   "big": "$1.5B",
+   "say": "The movie made one point five billion dollars. Cruise's biggest ever.",
+   "sub": "BIGGEST FILM OF HIS CAREER.",
+   "visual": "money"
+  },
+  {
+   "clip": "topgun",
+   "dur": 3.5,
+   "headline": [
+    "TWICE. FOR NOTHING."
+   ],
+   "say": "Twice now, the same sunglasses rode the biggest movie on Earth. For free.",
+   "start": 21.0,
+   "visual": "clip"
+  },
+  {
+   "caption_text": "Filmmortal.com Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "line1": "DON'T BE THE BRAND",
+   "line1b": "THAT SAID NO.",
+   "line2": "Brands + filmmakers meet here",
+   "next": "NEXT: SEINFELD x THE JUNIOR MINT \u00b7 FOLLOW",
+   "say": "Filmmortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "speak": "Film mortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "url": "filmmortal.com",
+   "visual": "endcard"
+  }
+ ],
+ "clips": {
+  "maverick": {
+   "credit": "TOP GUN: MAVERICK (2022) \u00b7 PARAMOUNT",
+   "crop": [
+    0,
+    0,
+    854,
+    480
+   ],
+   "src": "clips/005/maverick-source.mp4"
+  },
+  "topgun": {
+   "credit": "TOP GUN (1986) \u00b7 PARAMOUNT",
+   "crop": [
+    0,
+    0,
+    854,
+    480
+   ],
+   "src": "clips/002/topgun-source.mp4"
+  }
+ },
+ "description": "Send this to someone who still wears Aviators.\n\nIn 1986, Top Gun made the Ray-Ban Aviator iconic and sales jumped 40 percent in seven months. In 2022, Top Gun: Maverick did it again. Same actor, same RB3025 Aviators, and this time Ray-Ban had no sponsorship deal and ran no campaign. The movie made $1.496 billion, the exact frame sold out, and Britain's biggest sunglass retailer named it their top seller of the summer.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: Top Gun: Maverick (2022) and Top Gun (1986) trailers, Paramount. Product photo: Ray-Ban Aviator via Wikimedia Commons.",
+ "episode": 5,
+ "hashtags": [
+  "@rayban",
+  "#fyp",
+  "#viral",
+  "#foryou",
+  "#topgun",
+  "#sunglasses",
+  "#movies",
+  "#tomcruise",
+  "#didyouknow"
+ ],
+ "id": "005-maverick-rayban",
+ "look": "amber",
+ "loop": true,
+ "pinned_comment": "Which sequel brand should we cover next? Top comment picks episode #7.",
+ "products": {
+  "aviator": {
+   "credit": "PRODUCT PHOTO: RAY-BAN (WIKIMEDIA COMMONS)",
+   "src": "assets/002/product-aviator.png"
+  }
+ },
+ "series": "THE BRAND THAT SAID NO",
+ "share_line": "Send this to someone who still wears Aviators.",
+ "sources": [
+  "Esquire Middle East (reporting Bloomberg Newsweek, July 2022): a David Clulow representative confirmed demand for the RB3025 Aviator rose after Top Gun: Maverick's release and the model became one of the most popular sunglasses of summer 2022; the 40 percent / seven months figure in that reporting is the 1986 stat",
+  "LuxuryLaunches (July 21, 2022): David Clulow rep confirmed RB3025 demand up since the movie hit theaters; the near-40-percent rise in the seven months after release was the 1986 original's figure",
+  "Arthnova / OG Menswear (2026 retrospectives): Ray-Ban did not pay for inclusion in Top Gun: Maverick and there is no evidence of a formal sponsorship deal; Top Gun: Maverick grossed $1.496 billion worldwide, Tom Cruise's biggest film and Paramount's highest-grossing film",
+  "Segrave (2004) and Mental Floss: Aviator sales rose 40 percent in the seven months after the 1986 Top Gun (used in EP002)"
+ ],
+ "speed": 1.1,
+ "title": "Ray-Ban Paid $0. Again.",
+ "voice": "am_michael"
+}
