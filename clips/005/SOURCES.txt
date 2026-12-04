@@ -1,0 +1,5 @@
+EP005 clip sources
+maverick-source.mp4 — "Top Gun: Maverick | NEW Official Trailer (2022)", YouTube giXco2jaZ_4 (Paramount trailer footage), full trailer transcoded to 854x480, audio stripped.
+Verified windows (file seconds): 41.0-44.0 Cruise on motorcycle in Aviators, runway; 15.0-17.5 Rooster (Miles Teller) wearing Aviators in the bar; 96.0-98.0 flight line walk toward jets; 117.0-120.0 beach football silhouettes at sunset; 134.0-136.5 motorcycle at sunset / jets pair.
+1986 comparison footage: clips/002/topgun-source.mp4 (already in repo).
+Product photo: assets/002/product-aviator.png (Wikimedia Commons, already in repo).
