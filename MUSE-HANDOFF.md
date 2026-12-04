@@ -44,3 +44,12 @@ For every episode, two files with the same name:
 ## Optional, later: Flow b-roll
 
 If you want cinematic background shots from the Pro Flow account, Muse can generate them in batches and drop them into `broll/<theme>/` (for example `broll/candy/`, `broll/cars/` or `broll/studio-night/`). They should be vertical 9:16 clips, 4–8 seconds long, with no real people, no logos and no movie imagery. The engine can then pick from that library. The videos work without it.
+
+
+## HASHTAG POLICY (hardcoded, Sal 2026-12-03 — do not deviate)
+
+Every episode, every platform. The posting JSON's hashtag line is built ONLY like this:
+1. The brand's @ handle FIRST (e.g. @adidas, @rayban).
+2. The fixed reach block, verbatim: #fyp #viral #foryou (add #shorts on YouTube).
+3. 3-5 subject tags people actually search for THIS episode's topic (e.g. #sneakerhead #sneakers #hiphop #80s #didyouknow).
+NEVER use vanity or zero-search tags: no #Filmmortal, no #ProductPlacement, no #MovieFacts / #FilmHistory / #SneakerHistory, and never the artist or brand name as a hashtag. This recipe replaced the old tags on EP001-EP004 (2026-12-03) after EP004's performance proved it; it is the standing default for every future story file's "hashtags" field.
