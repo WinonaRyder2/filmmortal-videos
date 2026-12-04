@@ -46,12 +46,12 @@
     "release_tag": "ep-004-rundmc-adidas",
     "asset": "004-rundmc-adidas.mp4",
     "clips_asset": "004-rundmc-adidas_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47254758555",
-    "rendered_at": "2026-12-04T03:02:17+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47262223027",
+    "rendered_at": "2026-12-04T04:00:22+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47254758555",
-    "at": "2026-12-04T03:02:17+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47262223027",
+    "at": "2026-12-04T04:00:22+00:00"
   }
 }
