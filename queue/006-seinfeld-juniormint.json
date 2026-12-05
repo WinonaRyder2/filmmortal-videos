@@ -1,9 +1,60 @@
 {
-  "status": "error",
+  "status": "rendered",
   "id": "006-seinfeld-juniormint",
   "last_render": {
-    "ok": false,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47468113525",
-    "at": "2026-12-05T02:39:03+00:00"
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47468940069",
+    "at": "2026-12-05T02:50:49+00:00"
+  },
+  "title": "M&M's Signed. Junior Mints Won.",
+  "description": "Send this to someone who still buys Junior Mints at the movies.\n\nIn 1993, Seinfeld dropped a Junior Mint into a surgery patient. The candy's owner, Warner-Lambert, paid nothing and was never pitched — writer Andy Robin had popcorn in the script until his brother said Junior Mints were funnier. The placement agency rushed two backups: Life Savers passed ('improper use'), and M&M's signed the clearance, shipped candy to the set, and still lost the scene; their thank-you was the M&M's bit in Jerry's closing stand-up. An industry rater later scored it Level 10, value 'off the charts,' and in 2019 Tootsie Roll's annual report called Junior Mints a leading theater-box candy, strengthened by a Seinfeld 30th anniversary box with the episode on the packaging. Bonus: the mint that falls on camera is actually a York Peppermint Pattie — the real one was too small to see.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: Seinfeld, 'The Junior Mint' (1993), NBC, via the TBS clip. Product photo: Evan-Amos via Wikimedia Commons.\n\n@tootsieroll #fyp #viral #foryou",
+  "hashtags": [
+    "@tootsieroll",
+    "#fyp",
+    "#viral",
+    "#foryou"
+  ],
+  "sources": [
+    "New York Times (Oct 2, 2005), quoting AIM Productions president Patti Ganguzza: the writers came up with the idea, AIM rushed to get clearance, no money changed hands; corroborated by Adweek (the brand paid nothing)",
+    "Hollywood Reporter, via Wikipedia's 'The Junior Mint': Andy Robin wrote popcorn; his brother said Junior Mints are just funnier",
+    "Detailed Ganguzza account (HuffPost 2016 / CheatSheet): Junior Mints was always first choice; Life Savers passed citing improper use of product; M&M's signed the clearance, sent product, and was thanked with the M&M's routine in Jerry's closing stand-up (the routine is in the episode transcript)",
+    "BusinessWeek product placement hall of fame: Junior Mints was Warner-Lambert's brand at airdate (March 18, 1993); Tootsie acquired it months later (SEC 10-K)",
+    "Tootsie Roll Industries 2019 annual report / 10-K: Junior Mints 'one of the leading items in the theater box category,' sales 'further strengthened in 2019 by the Seinfeld 30th Anniversary promotion' with limited-edition episode packaging",
+    "TV Week (Dec 2002) on iTVX placement ratings: the Junior Mint placement rated Level 10, value 'off the charts'",
+    "Director Tom Cherones (DVD Inside Look): the falling prop was a York Peppermint Pattie because a real Junior Mint was too small for the camera"
+  ],
+  "file": "006-seinfeld-juniormint.mp4",
+  "aspect": "9:16",
+  "duration_sec": 55.3,
+  "contains_ai_voice": true,
+  "pinned_comment": "Which TV placement should we cover next? Top comment picks episode #8.",
+  "share_line": "Send this to someone who still buys Junior Mints at the movies.",
+  "viral_check": {
+    "pass": false,
+    "warnings": [
+      "length 55s > 45s target (aim 30-40s)",
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'A Junior Mint fell into a pati...' runs 4.8s: split it (change visuals every 2-4s)",
+      "scene 'The script said popcorn. The w...' runs 5.9s: split it (change visuals every 2-4s)",
+      "scene 'The clearance was rushed, so t...' runs 6.4s: split it (change visuals every 2-4s)",
+      "scene 'Crazy part? Their thank-you is...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Twenty-six years later, they p...' runs 4.9s: split it (change visuals every 2-4s)",
+      "scene 'Industry raters scored the pla...' runs 4.8s: split it (change visuals every 2-4s)",
+      "scene 'Filmmortal dot com. Don't be t...' runs 6.2s: split it (change visuals every 2-4s)"
+    ]
+  },
+  "clip_previews": "006-seinfeld-juniormint_clips.jpg",
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "video": {
+    "release_tag": "ep-006-seinfeld-juniormint",
+    "asset": "006-seinfeld-juniormint.mp4",
+    "clips_asset": "006-seinfeld-juniormint_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47468940069",
+    "rendered_at": "2026-12-05T02:50:49+00:00"
   }
 }
