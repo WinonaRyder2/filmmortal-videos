@@ -7,7 +7,7 @@
     "A CANDY FELL INTO",
     "THE PATIENT."
    ],
-   "say": "A Junior Mint fell into a patient's open body. On TV. Paid zero.",
+   "say": "A Junior Mint fell into a patient. On TV. Paid zero.",
    "start": 50.0,
    "visual": "clip"
   },
@@ -72,7 +72,7 @@
    "visual": "clip"
   },
   {
-   "caption": "YEARS LATER, STILL SELLING",
+   "caption": "STILL SELLING",
    "say": "Twenty-six years later, they put the episode on the box. Still a theater-box leader.",
    "visual": "counter",
    "year_from": 1993,
