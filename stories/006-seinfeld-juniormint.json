@@ -7,7 +7,7 @@
     "A CANDY FELL INTO",
     "THE PATIENT."
    ],
-   "say": "A Junior Mint fell into a patient's open body. On TV. The brand paid zero.",
+   "say": "A Junior Mint fell into a patient's open body. On TV. Paid zero.",
    "start": 50.0,
    "visual": "clip"
   },
@@ -33,7 +33,7 @@
   },
   {
    "big": "$0",
-   "say": "Warner-Lambert owned the candy. They paid nothing. Nobody pitched them. The writers just wrote it.",
+   "say": "Warner-Lambert owned the candy. They paid nothing. Nobody even pitched them.",
    "sub": "PAID FOR THE PLACEMENT.",
    "visual": "money"
   },
@@ -72,7 +72,8 @@
    "visual": "clip"
   },
   {
-   "say": "Twenty-six years later, the candy company put the episode on the box. Still a theater-box leader.",
+   "caption": "YEARS LATER, STILL SELLING",
+   "say": "Twenty-six years later, they put the episode on the box. Still a theater-box leader.",
    "visual": "counter",
    "year_from": 1993,
    "year_to": 2019
