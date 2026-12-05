@@ -1,0 +1,147 @@
+{
+ "beats": [
+  {
+   "clip": "seinfeld",
+   "dur": 4.5,
+   "headline": [
+    "A CANDY FELL INTO",
+    "THE PATIENT."
+   ],
+   "say": "A Junior Mint fell into a patient's open body. On TV. The brand paid zero.",
+   "start": 50.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "seinfeld",
+   "dur": 4.0,
+   "headline": [
+    "WHO'S GONNA TURN DOWN",
+    "A JUNIOR MINT?"
+   ],
+   "say": "Kramer brought theater candy to watch a surgery. Because of course he did.",
+   "start": 18.0,
+   "visual": "clip"
+  },
+  {
+   "from": "POPCORN",
+   "label": "THE BROTHER'S CALL",
+   "product": "juniormints",
+   "say": "The script said popcorn. The writer's brother said Junior Mints were funnier. That was the whole pitch.",
+   "sub": "WRITER ANDY ROBIN, 1993",
+   "to": "JUNIOR MINTS",
+   "visual": "product"
+  },
+  {
+   "big": "$0",
+   "say": "Warner-Lambert owned the candy. They paid nothing. Nobody pitched them. The writers just wrote it.",
+   "sub": "PAID FOR THE PLACEMENT.",
+   "visual": "money"
+  },
+  {
+   "clip": "seinfeld",
+   "dur": 3.5,
+   "headline": [
+    "LIFE SAVERS SAID NO."
+   ],
+   "say": "The clearance was rushed, so the agency lined up backups. Life Savers passed. Improper use, they said.",
+   "start": 0.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "seinfeld",
+   "dur": 4.0,
+   "headline": [
+    "M&M'S SIGNED.",
+    "THEN GOT BENCHED."
+   ],
+   "say": "M&M's signed the clearance and shipped candy to the set. They still lost the scene.",
+   "start": 42.0,
+   "visual": "clip"
+  },
+  {
+   "clip": "seinfeld",
+   "dur": 4.0,
+   "headline": [
+    "THEIR PRIZE?",
+    "A STAND-UP BIT."
+   ],
+   "prompt": "Which candy would you pick?",
+   "prompt_at": 1.0,
+   "say": "Crazy part? Their thank-you is in the episode. Jerry's closing stand-up is an M&M's bit.",
+   "start": 62.0,
+   "visual": "clip"
+  },
+  {
+   "say": "Twenty-six years later, the candy company put the episode on the box. Still a theater-box leader.",
+   "visual": "counter",
+   "year_from": 1993,
+   "year_to": 2019
+  },
+  {
+   "clip": "seinfeld",
+   "dur": 3.5,
+   "headline": [
+    "LEVEL 10.",
+    "OFF THE CHARTS."
+   ],
+   "say": "Industry raters scored the placement a level ten. The value? Off the charts.",
+   "start": 28.0,
+   "visual": "clip"
+  },
+  {
+   "caption_text": "Filmmortal.com Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "line1": "DON'T BE THE BRAND",
+   "line1b": "THAT SAID NO.",
+   "line2": "Brands + filmmakers meet here",
+   "next": "NEXT: MEN IN BLACK x RAY-BAN \u00b7 FOLLOW",
+   "say": "Filmmortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "speak": "Film mortal dot com. Don't be the brand that said no. Like, subscribe, and follow for the next one.",
+   "url": "filmmortal.com",
+   "visual": "endcard"
+  }
+ ],
+ "clips": {
+  "seinfeld": {
+   "credit": "SEINFELD (1993) \u00b7 NBC",
+   "crop": [
+    0,
+    0,
+    854,
+    480
+   ],
+   "src": "clips/006/seinfeld-source.mp4"
+  }
+ },
+ "description": "In 1993, Seinfeld dropped a Junior Mint into a surgery patient. The candy's owner, Warner-Lambert, paid nothing and was never pitched \u2014 writer Andy Robin had popcorn in the script until his brother said Junior Mints were funnier. The placement agency rushed two backups: Life Savers passed ('improper use'), and M&M's signed the clearance, shipped candy to the set, and still lost the scene; their thank-you was the M&M's bit in Jerry's closing stand-up. An industry rater later scored it Level 10, value 'off the charts,' and in 2019 Tootsie Roll's annual report called Junior Mints a leading theater-box candy, strengthened by a Seinfeld 30th anniversary box with the episode on the packaging. Bonus: the mint that falls on camera is actually a York Peppermint Pattie \u2014 the real one was too small to see.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: Seinfeld, 'The Junior Mint' (1993), NBC, via the TBS clip. Product photo: Evan-Amos via Wikimedia Commons.",
+ "episode": 6,
+ "hashtags": [
+  "@tootsieroll",
+  "#fyp",
+  "#viral",
+  "#foryou"
+ ],
+ "id": "006-seinfeld-juniormint",
+ "look": "mint",
+ "loop": true,
+ "pinned_comment": "Which TV placement should we cover next? Top comment picks episode #8.",
+ "products": {
+  "juniormints": {
+   "credit": "PRODUCT PHOTO: EVAN-AMOS (WIKIMEDIA COMMONS)",
+   "src": "assets/006/product-juniormints.png"
+  }
+ },
+ "series": "THE BRAND THAT SAID NO",
+ "share_line": "Send this to someone who still buys Junior Mints at the movies.",
+ "sources": [
+  "New York Times (Oct 2, 2005), quoting AIM Productions president Patti Ganguzza: the writers came up with the idea, AIM rushed to get clearance, no money changed hands; corroborated by Adweek (the brand paid nothing)",
+  "Hollywood Reporter, via Wikipedia's 'The Junior Mint': Andy Robin wrote popcorn; his brother said Junior Mints are just funnier",
+  "Detailed Ganguzza account (HuffPost 2016 / CheatSheet): Junior Mints was always first choice; Life Savers passed citing improper use of product; M&M's signed the clearance, sent product, and was thanked with the M&M's routine in Jerry's closing stand-up (the routine is in the episode transcript)",
+  "BusinessWeek product placement hall of fame: Junior Mints was Warner-Lambert's brand at airdate (March 18, 1993); Tootsie acquired it months later (SEC 10-K)",
+  "Tootsie Roll Industries 2019 annual report / 10-K: Junior Mints 'one of the leading items in the theater box category,' sales 'further strengthened in 2019 by the Seinfeld 30th Anniversary promotion' with limited-edition episode packaging",
+  "TV Week (Dec 2002) on iTVX placement ratings: the Junior Mint placement rated Level 10, value 'off the charts'",
+  "Director Tom Cherones (DVD Inside Look): the falling prop was a York Peppermint Pattie because a real Junior Mint was too small for the camera"
+ ],
+ "speed": 1.1,
+ "title": "M&M's Signed. Junior Mints Won.",
+ "voice": "am_michael"
+}
