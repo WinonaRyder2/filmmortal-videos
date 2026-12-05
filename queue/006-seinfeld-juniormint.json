@@ -3,8 +3,8 @@
   "id": "006-seinfeld-juniormint",
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47468940069",
-    "at": "2026-12-05T02:50:49+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47470463833",
+    "at": "2026-12-05T03:07:23+00:00"
   },
   "title": "M&M's Signed. Junior Mints Won.",
   "description": "Send this to someone who still buys Junior Mints at the movies.\n\nIn 1993, Seinfeld dropped a Junior Mint into a surgery patient. The candy's owner, Warner-Lambert, paid nothing and was never pitched — writer Andy Robin had popcorn in the script until his brother said Junior Mints were funnier. The placement agency rushed two backups: Life Savers passed ('improper use'), and M&M's signed the clearance, shipped candy to the set, and still lost the scene; their thank-you was the M&M's bit in Jerry's closing stand-up. An industry rater later scored it Level 10, value 'off the charts,' and in 2019 Tootsie Roll's annual report called Junior Mints a leading theater-box candy, strengthened by a Seinfeld 30th anniversary box with the episode on the packaging. Bonus: the mint that falls on camera is actually a York Peppermint Pattie — the real one was too small to see.\n\nNew episodes of The Brand That Said No every week. Brands and filmmakers meet at filmmortal.com\n\nFootage: Seinfeld, 'The Junior Mint' (1993), NBC, via the TBS clip. Product photo: Evan-Amos via Wikimedia Commons.\n\n@tootsieroll #fyp #viral #foryou",
@@ -25,16 +25,15 @@
   ],
   "file": "006-seinfeld-juniormint.mp4",
   "aspect": "9:16",
-  "duration_sec": 55.3,
+  "duration_sec": 54.3,
   "contains_ai_voice": true,
   "pinned_comment": "Which TV placement should we cover next? Top comment picks episode #8.",
   "share_line": "Send this to someone who still buys Junior Mints at the movies.",
   "viral_check": {
     "pass": false,
     "warnings": [
-      "length 55s > 45s target (aim 30-40s)",
+      "length 54s > 45s target (aim 30-40s)",
       "hook line > 3.5s: shorten the first sentence",
-      "scene 'A Junior Mint fell into a pati...' runs 4.8s: split it (change visuals every 2-4s)",
       "scene 'The script said popcorn. The w...' runs 5.9s: split it (change visuals every 2-4s)",
       "scene 'The clearance was rushed, so t...' runs 6.4s: split it (change visuals every 2-4s)",
       "scene 'Crazy part? Their thank-you is...' runs 6.0s: split it (change visuals every 2-4s)",
@@ -54,7 +53,7 @@
     "release_tag": "ep-006-seinfeld-juniormint",
     "asset": "006-seinfeld-juniormint.mp4",
     "clips_asset": "006-seinfeld-juniormint_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47468940069",
-    "rendered_at": "2026-12-05T02:50:49+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47470463833",
+    "rendered_at": "2026-12-05T03:07:23+00:00"
   }
 }
