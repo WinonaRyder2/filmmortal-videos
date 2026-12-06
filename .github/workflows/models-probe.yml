@@ -1,0 +1,35 @@
+name: models-probe
+on:
+  push:
+    branches: [models-probe]
+permissions:
+  contents: read
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List models and try a few
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for m in d: print(m.get('id'), '|', m.get('rate_limit_tier'), '|', m.get('limits'))
+          "
+          for M in openai/gpt-4.1 openai/gpt-4o-mini openai/gpt-5-mini deepseek/deepseek-v3-0324 meta/llama-4-maverick-17b-128e-instruct-fp8 xai/grok-3-mini; do
+            echo "== $M"
+            curl -s -D /tmp/h https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
+              -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"In one sentence: what car did BMW place in GoldenEye (1995)?\"}],\"max_tokens\":60}" | head -c 400; echo
+            grep -i "ratelimit" /tmp/h || true
+          done
+          echo "== big input test"
+          python3 -c "print('word '*7000)" > /tmp/big.txt
+          python3 - <<'PY'
+          import json,os,urllib.request
+          body={"model":"openai/gpt-4.1","messages":[{"role":"user","content":open('/tmp/big.txt').read()+" How many words?"}],"max_tokens":20}
+          req=urllib.request.Request("https://models.github.ai/inference/chat/completions",data=json.dumps(body).encode(),headers={"Authorization":"Bearer "+os.environ["GITHUB_TOKEN"],"Content-Type":"application/json"})
+          try: print(urllib.request.urlopen(req).read()[:300])
+          except Exception as e: print("ERR", e, getattr(e,'read',lambda:b'')()[:300])
+          PY
