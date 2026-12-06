@@ -1,0 +1,19 @@
+name: autopilot-probe
+on:
+  push:
+    branches: [autopilot-free-research]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils >/dev/null && pip install -q -r requirements.txt
+      - name: Research only (Die Another Day)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 autopilot.py "Die Another Day (2002) - the Bond film with the most product placements: every brand, who paid, who didn't" --research-only

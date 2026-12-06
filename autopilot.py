@@ -1,7 +1,8 @@
 """
-Autopilot: a topic in, a checked episode out. Free: Google's Gemini free tier
-(with Google Search) does the reading and writing; everything it claims is then
-checked by plain code before the engine will use it.
+Autopilot: a topic in, a checked episode out. Free: Wikipedia finds the sources (the
+articles it cites, opened live or from the Internet Archive), Google's Gemini free tier
+only reads and writes (no paid search), and everything it extracts is checked by plain
+code against the source page before the engine will use it.
 
     python3 autopilot.py "GoldenEye (1995) - BMW Z3, Omega, Aston Martin, Bollinger"
     python3 autopilot.py "<topic>" --episode 7
@@ -9,7 +10,7 @@ checked by plain code before the engine will use it.
 Needs GEMINI_API_KEY (free key from aistudio.google.com, stored as a GitHub secret).
 
 Steps
-  1. Research (Gemini + Google Search, trade press first): per-brand figures tagged
+  1. Research (Wikipedia's cited sources, trade press first, read by Gemini): per-brand figures tagged
      CASH / PROMO / VALUE / SALES with the source page and the exact sentence; who
      said no; the scenes where each brand is on screen; the brand's handle.
   2. Source check (no AI): every figure and fact is looked up on its source page
@@ -45,8 +46,6 @@ import research as rs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (X11; Linux x86_64) FilmmortalVideos/1.0 (+https://filmmortal.com)"
-MODELS = [m for m in [os.environ.get("FM_GEMINI_MODEL"), "gemini-2.5-flash", "gemini-flash-latest",
-                      "gemini-3.5-flash-lite"] if m]
 FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
 LOG = []
 
@@ -56,45 +55,129 @@ def say(msg):
     print(msg, flush=True)
 
 
-# ------------------------------------------------------------------ Gemini (free tier)
-def gemini(prompt, search=False, temperature=0.3, tries=4):
+# Free tier only. Google Search grounding is NOT free on Gemini 3 models, so the autopilot
+# never asks Gemini to search: it finds the sources itself (Wikipedia's cited articles,
+# fetched directly or from the Internet Archive) and only asks Gemini to read and write.
+PREFER = {
+    # "bulk": reading pages (many calls) -> the high-quota Flash-Lite models first
+    "bulk": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite",
+             "gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"],
+    # "write": the script (few calls) -> the best Flash model, falling back to Flash-Lite
+    "write": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+              "gemini-3.1-flash-lite", "gemini-2.5-flash"],
+}
+MIN_GAP = 4.5          # seconds between calls to one model (free tier: ~15 a minute on Flash-Lite)
+_last_call = {}
+_dead = {}             # model -> why it can't be used today (daily quota spent / not free)
+_available = None
+
+
+def _key():
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise SystemExit("AUTOPILOT STOPPED: no GEMINI_API_KEY. Add the free key from aistudio.google.com as a "
                          "GitHub secret named GEMINI_API_KEY (repo Settings > Secrets > Actions).")
+    return key
+
+
+def available_models():
+    """The models this key can actually call (asked once, so renamed models never break the run)."""
+    global _available
+    if _available is None:
+        names = set()
+        url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
+        try:
+            req = urllib.request.Request(url, headers={"x-goog-api-key": _key()})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                for m in json.loads(r.read()).get("models", []):
+                    if "generateContent" in (m.get("supportedGenerationMethods") or []):
+                        names.add(m["name"].split("/", 1)[-1])
+        except Exception as e:  # noqa: BLE001
+            say(f"couldn't list models ({e}); trying the usual names")
+        _available = names
+    return _available
+
+
+def models_for(kind):
+    pinned = os.environ.get("FM_GEMINI_MODEL")
+    avail = available_models()
+    order = ([pinned] if pinned else []) + PREFER[kind]
+    if avail:
+        order = [m for m in order if m in avail]
+        if not order:   # none of the known names: newest flash-lite / flash this key offers
+            order = sorted((m for m in avail if "flash" in m and "image" not in m and "tts" not in m
+                            and "live" not in m), reverse=True)
+    return [m for m in dict.fromkeys(order) if m not in _dead]
+
+
+def _retry_delay(err):
+    """Seconds Google asks us to wait, and whether the quota is a daily one (or zero)."""
+    try:
+        details = (json.loads(err).get("error") or {}).get("details") or []
+    except ValueError:
+        return 30.0, False
+    wait, daily = 30.0, False
+    for d in details:
+        t = d.get("@type", "")
+        if t.endswith("RetryInfo") and d.get("retryDelay"):
+            try:
+                wait = float(str(d["retryDelay"]).rstrip("s"))
+            except ValueError:
+                pass
+        if t.endswith("QuotaFailure"):
+            for v in d.get("violations") or []:
+                qid = (v.get("quotaId") or "") + (v.get("quotaMetric") or "")
+                if "PerDay" in qid or str(v.get("quotaValue", "")) == "0":
+                    daily = True
+    return wait, daily
+
+
+def gemini(prompt, kind="bulk", temperature=0.3):
+    """One call, paced to the free tier. On 429 it waits as long as Google says (never
+    retrying straight into the limit); a spent daily quota moves on to the next model."""
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature}}
-    if search:
-        body["tools"] = [{"google_search": {}}]
-    last = ""
-    for model in MODELS:
-        for attempt in range(tries):
+    tried = []
+    for model in models_for(kind):
+        for attempt in range(4):
+            gap = MIN_GAP - (time.time() - _last_call.get(model, 0))
+            if gap > 0:
+                time.sleep(gap)
+            _last_call[model] = time.time()
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": _key()})
             try:
                 with urllib.request.urlopen(req, timeout=240) as r:
                     d = json.loads(r.read())
             except urllib.error.HTTPError as e:
-                last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
-                if e.code in (429, 500, 503):
-                    time.sleep(20 * (attempt + 1))
+                err = e.read().decode("utf-8", "replace")
+                if e.code == 429:
+                    wait, daily = _retry_delay(err)
+                    if daily or wait > 600:
+                        _dead[model] = "free daily quota used up (or not free for this key)"
+                        tried.append(f"{model}: {_dead[model]}")
+                        break
+                    say(f"{model}: free-tier limit reached, waiting {wait + 2:.0f}s as Google asks")
+                    time.sleep(wait + 2)
                     continue
-                break   # 400/403/404: try the next model
+                if e.code in (500, 503):
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                tried.append(f"{model}: HTTP {e.code} {err[:160]}")
+                break   # 400/403/404: this model isn't usable, try the next
             except Exception as e:  # noqa: BLE001
-                last = f"{model}: {e}"
+                tried.append(f"{model}: {e}")
                 time.sleep(10)
                 continue
             cand = (d.get("candidates") or [{}])[0]
             text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
-            if not text:
-                last = f"{model}: empty answer ({cand.get('finishReason')})"
-                continue
-            chunks = ((cand.get("groundingMetadata") or {}).get("groundingChunks")) or []
-            links = [(c.get("web") or {}).get("uri") for c in chunks if (c.get("web") or {}).get("uri")]
-            titles = [(c.get("web") or {}).get("title", "") for c in chunks if (c.get("web") or {}).get("uri")]
-            return text, list(zip(links, titles)), model
-    raise SystemExit(f"AUTOPILOT STOPPED: Gemini didn't answer ({last})")
+            if text:
+                return text, [], model
+            tried.append(f"{model}: empty answer ({cand.get('finishReason')})")
+            break
+    raise SystemExit("AUTOPILOT STOPPED: Gemini's free tier couldn't answer: " + "; ".join(tried[-4:]) +
+                     ". If it says the daily quota is used up, it resets at midnight Pacific time.")
 
 
 def parse_json(text):
@@ -110,8 +193,8 @@ def parse_json(text):
         return json.loads(t2)
 
 
-def ask_json(prompt, search=False):
-    text, links, model = gemini(prompt, search=search)
+def ask_json(prompt, kind="bulk"):
+    text, links, model = gemini(prompt, kind=kind)
     try:
         return parse_json(text), links, model
     except ValueError:
@@ -217,41 +300,175 @@ def number_on_page(value, text):
 
 
 # ------------------------------------------------------------------ research
-RESEARCH_PROMPT = """You research facts for a 35-second documentary short in the series "The Brand That Said No"
-(about product placement in movies, TV, music videos and games).
-TOPIC: {topic}
+TRADE = ("variety.com", "adage.com", "campaignlive", "hollywoodreporter.com", "adweek.com", "bbc.", "nytimes.com",
+         "latimes.com", "wsj.com", "theguardian.com", "guardian.co.uk", "telegraph.co.uk", "independent.co.uk", "ft.com",
+         "reuters.com", "apnews.com", "guinnessworldrecords.com", "brandchannel", "marketingweek", "thedrum.com",
+         "deadline.com", "screendaily.com", "boxofficemojo.com", "the-numbers.com", "cnn.com", "forbes.com",
+         "bloomberg.com", "usatoday.com", "time.com", "economist.com", "businessinsider.com", "prnewswire.com")
+KEYWORDS = re.compile(r"placement|product|brand|deal|partner|promot|tie-in|tie in|marketing|sponsor|paid|fee|"
+                      r"million|billion|\$|£|€|sales|advert|commercial|record|guinness|campaign", re.I)
 
-Search the web. Use trade and primary sources first: Variety, Ad Age, Campaign, The Hollywood Reporter,
-Adweek, BBC, The New York Times, Los Angeles Times, Wall Street Journal, Guinness World Records, the brands'
-own press releases and annual reports, IRI / Nielsen sales data. Wikipedia only to find those sources.
+WIKI_TITLES_PROMPT = """TOPIC: {topic}
+Name the exact English Wikipedia article titles most likely to describe the product placement, brand deals
+and tie-in marketing for this topic: the work itself first, then up to 4 more (e.g. a marketing or
+"product placement" article, the hero brands' articles). Return ONLY JSON:
+{{"work": "title of the film/show/song/game", "year": 2002, "kind": "film|tv|music video|game",
+ "wikipedia": ["Exact Title", "..."]}}"""
 
-Find, for every brand placed in it:
-- CASH: was a fee actually paid for the placement? How much? (If sources disagree, or it is only "reported" or
-  denied, status "disputed". If nothing documents a fee, status "none" and value null.)
-- PROMO: the brand's own marketing spend tied to the film.
-- VALUE: analysts' estimates of the exposure's worth.
-- SALES: reported sales / orders / demand change after the release (as a % or number).
-Also: which brand turned the placement down or lost it (the "brand that said no"), and other short facts
-that tell the story.
+EXTRACT_PROMPT = """You extract facts for a short documentary in the series "The Brand That Said No" (product
+placement in movies, TV, music videos, games). TOPIC: {topic}
+SOURCE PAGE: {url}
+Read ONLY the page text below. Copy facts from it; never add anything from memory.
+Find, for each brand placed in the work:
+- CASH: a fee actually paid for the placement (or reports that none was paid / it's disputed)
+- PROMO: the brand's own marketing spend tied to the work
+- VALUE: estimates of the exposure's worth
+- SALES: sales / orders / demand change after the release
+Also: records (e.g. "most product placements"), which brand turned the placement down or lost it, and
+other short facts that tell the money story.
+Return ONLY JSON:
+{{"brands": [{{"name": "...", "product": "...", "on_screen": "..."}}],
+ "figures": [{{"brand": "...", "tag": "CASH|PROMO|VALUE|SALES", "status": "confirmed|disputed|none",
+              "value": 3000000, "display": "$3M", "what": "short label", "quote": "the sentence from the page,
+              word for word, containing the number", "note": "why disputed, if it is"}}],
+ "facts": [{{"text": "short fact in plain words", "quote": "sentence from the page, word for word"}}],
+ "said_no": [{{"brand": "...", "what": "what they turned down / lost", "quote": "..."}}]}}
+Use empty lists when the page has nothing. Never round or convert numbers (value is the number as written:
+"$3 million" -> 3000000, "45%" -> 45).
 
-Return ONLY JSON, no prose:
-{{
- "title_of_work": "...", "year": 1995, "kind": "film|tv|music video|game",
- "subject": "2-4 words naming the hero product, e.g. 'martini olive', 'aviator sunglasses'",
- "verdict": "one sentence: who paid, who didn't, who said no",
- "brands": [{{"name": "BMW", "product": "BMW Z3", "wikipedia": "BMW Z3", "handle": "@bmw",
-             "on_screen": "how it appears"}}],
- "figures": [{{"brand": "BMW", "tag": "CASH|PROMO|VALUE|SALES", "status": "confirmed|disputed|none",
-              "value": 3000000, "display": "$3M", "what": "short label", "kind": "growth (only for SALES)",
-              "source_url": "exact article URL", "quote": "the sentence from that page, word for word, containing the number",
-              "note": "why disputed, if it is"}}],
- "facts": [{{"text": "short fact in plain words", "source_url": "...", "quote": "sentence from that page, word for word"}}],
- "said_no": [{{"brand": "...", "what": "what they turned down / lost", "source_url": "...", "quote": "..."}}],
- "do_not_say": ["claims that are widely repeated but false or unsupported"],
- "could_not_verify": [{{"claim": "...", "tried": "where you looked"}}]
-}}
-Rules: never invent or round a number; every figure, fact and said_no item must carry the exact URL of the page
-it came from and a word-for-word sentence from that page. Leave a figure out rather than guess."""
+PAGE TEXT:
+{text}"""
+
+SYNTH_PROMPT = """TOPIC: {topic}
+Below are facts and figures extracted from sources. Return ONLY JSON:
+{{"verdict": "one sentence: who paid, who didn't, who said no (only from the items below)",
+ "subject": "2-4 words naming the hero product, e.g. 'martini olive'",
+ "brands": [{{"name": "...", "product": "the product as Wikipedia names it, e.g. 'Aston Martin Vanquish'",
+             "wikipedia": "exact Wikipedia title for the product or brand", "handle": "@official_handle"}}],
+ "do_not_say": ["popular claims about this topic that are false or unsupported"]}}
+List the brands most important to the story first (max 12).
+
+ITEMS:
+{items}"""
+
+
+def wiki_api(params):
+    _, raw, _ = _get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(params, format="json")))
+    return json.loads(raw)
+
+
+def wiki_paragraphs(title):
+    """Paragraphs of a Wikipedia article with the outside sources each one cites."""
+    try:
+        d = wiki_api({"action": "parse", "page": title, "prop": "text", "redirects": 1})
+    except Exception as e:  # noqa: BLE001
+        say(f"wikipedia '{title}': {e}")
+        return None, []
+    if "error" in d:
+        return None, []
+    page_title = d["parse"]["title"]
+    h = d["parse"]["text"]["*"]
+    notes = {}
+    for m in re.finditer(r'<li id="(cite_note-[^"]+)"(.*?)</li>', h, re.S):
+        urls = re.findall(r'class="external[^"]*"[^>]*href="([^"]+)"', m.group(2)) or \
+            re.findall(r'href="(https?://[^"]+)"', m.group(2))
+        notes[m.group(1)] = [html.unescape(u) for u in urls if "wikipedia.org" not in u and "wikidata" not in u]
+    paras = []
+    for m in re.finditer(r"<(p|li)>(.*?)</\1>", h, re.S):
+        inner = m.group(2)
+        cites = re.findall(r'href="#(cite_note-[^"]+)"', inner)
+        text = html_to_text(re.sub(r'<sup class="reference".*?</sup>', "", inner, flags=re.S).encode()).strip()
+        if len(text) > 60 and KEYWORDS.search(text):
+            urls = [u for c in cites for u in notes.get(c, [])]
+            paras.append({"text": text, "urls": urls})
+    return page_title, paras
+
+
+def gather_sources(topic):
+    """Wikipedia finds the sources; the sources themselves are what get read and checked."""
+    meta, _, _ = ask_json(WIKI_TITLES_PROMPT.format(topic=topic))
+    titles = [t for t in meta.get("wikipedia") or [] if isinstance(t, str)][:5]
+    try:   # plus Wikipedia's own search, in case a title was off
+        hits = wiki_api({"action": "query", "list": "search", "srlimit": 3,
+                         "srsearch": f"{meta.get('work') or topic} product placement"})["query"]["search"]
+        titles += [x["title"] for x in hits]
+    except Exception:  # noqa: BLE001
+        pass
+    wiki_pages, urls = [], []
+    for t in list(dict.fromkeys(titles))[:7]:
+        real, paras = wiki_paragraphs(t)
+        if not real or not paras:
+            continue
+        wurl = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))
+        wiki_pages.append((wurl, "\n".join(p["text"] for p in paras)))
+        for p_ in paras:
+            urls += p_["urls"]
+        say(f"wikipedia: {real}: {len(paras)} relevant paragraphs")
+    # trade / primary sources first, archive copies after their originals
+    urls = [u for u in dict.fromkeys(urls) if not re.search(r"\.(jpg|png|gif)$", u, re.I)]
+    urls.sort(key=lambda u: (0 if any(t in u for t in TRADE) else 1, "archive.org" in u))
+    return meta, wiki_pages, urls[:18]
+
+
+def excerpt(text, limit=24000):
+    """The parts of a long page that talk about money and brands (keeps each call small)."""
+    if len(text) <= limit:
+        return text
+    spans = []
+    for m in KEYWORDS.finditer(text):
+        a, b = max(0, m.start() - 700), min(len(text), m.end() + 700)
+        if spans and a <= spans[-1][1]:
+            spans[-1][1] = b
+        else:
+            spans.append([a, b])
+    out, n = [], 0
+    for a, b in spans:
+        out.append(text[a:b])
+        n += b - a
+        if n > limit:
+            break
+    return "\n...\n".join(out)[:limit] or text[:limit]
+
+
+def research_topic(topic):
+    """Read the sources (no searching by Gemini) and return the raw research to be checked."""
+    meta, wiki_pages, urls = gather_sources(topic)
+    raw = {"title_of_work": meta.get("work") or topic, "year": meta.get("year"), "kind": meta.get("kind"),
+           "brands": [], "figures": [], "facts": [], "said_no": [], "could_not_verify": []}
+    pages = []
+    for u in urls:
+        text, used = page_text(u)
+        if len(text) >= 800:
+            pages.append((u, text))
+        else:
+            raw["could_not_verify"].append({"claim": f"source wouldn't open: {u}", "tried": u})
+    say(f"sources: {len(pages)} of {len(urls)} cited pages opened (live or Internet Archive copy)")
+    for url, text in pages + wiki_pages:
+        try:
+            got, _, model = ask_json(EXTRACT_PROMPT.format(topic=topic, url=url, text=excerpt(text)))
+        except SystemExit:
+            raise
+        except Exception as e:  # noqa: BLE001
+            say(f"couldn't read {url}: {e}")
+            continue
+        for k in ("figures", "facts", "said_no"):
+            for x in got.get(k) or []:
+                if isinstance(x, dict):
+                    x["source_url"] = url
+                    raw[k].append(x)
+        raw["brands"] += [b for b in got.get("brands") or [] if isinstance(b, dict) and b.get("name")]
+        say(f"read {url[:90]}: {len(got.get('figures') or [])} figures, {len(got.get('facts') or [])} facts")
+    items = [f"- {f.get('brand')} {f.get('tag')} {f.get('display')} [{f.get('status')}] {f.get('what', '')}"
+             for f in raw["figures"]] + [f"- {x.get('text')}" for x in raw["facts"]] + \
+        [f"- said no: {x.get('brand')}: {x.get('what')}" for x in raw["said_no"]] + \
+        [f"- brand seen: {b.get('name')} ({b.get('product', '')})" for b in raw["brands"]]
+    syn, _, _ = ask_json(SYNTH_PROMPT.format(topic=topic, items="\n".join(dict.fromkeys(items))[:30000]))
+    raw["verdict"] = syn.get("verdict", "")
+    raw["subject"] = syn.get("subject", "")
+    raw["do_not_say"] = syn.get("do_not_say") or []
+    raw["brands"] = syn.get("brands") or raw["brands"]
+    return raw
+
 
 SCENES_PROMPT = """For the short video about: {topic}
 List the moments where each brand is on screen or named: {brands}. Give at least {n} moments,
@@ -307,7 +524,7 @@ def verify_research(raw, topic, links):
         except (TypeError, ValueError):
             cnv.append({"claim": f"{brand} {tag}: {f.get('display')}", "tried": "no usable number"})
             continue
-        src = check(f, value)
+        src = None if "wikipedia.org" in (f.get("source_url") or "") else check(f, value)
         if not src:
             cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})",
                         "number": str(f.get("display") or value),
@@ -516,7 +733,7 @@ def claim_check(story, figs_txt, facts_txt):
     lines.append(f"title: {story.get('title', '')}")
     lines.append(f"description: {story.get('description', '')}")
     try:
-        out, _, _ = ask_json(CLAIM_PROMPT.format(figures=figs_txt, facts=facts_txt, script="\n".join(lines)))
+        out, _, _ = ask_json(CLAIM_PROMPT.format(figures=figs_txt, facts=facts_txt, script="\n".join(lines)), kind="write")
     except Exception as e:  # noqa: BLE001
         say(f"claim check couldn't run ({e}); the engine's number check still applies")
         return []
@@ -572,9 +789,9 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     say(f"autopilot: episode {epd}: {topic}")
 
     # 1. research
-    raw, links, model = ask_json(RESEARCH_PROMPT.format(topic=topic), search=True)
-    say(f"research: {len(raw.get('figures') or [])} figures, {len(raw.get('facts') or [])} facts, "
-        f"{len(links)} sources found (model {model})")
+    raw = research_topic(topic)
+    links = []
+    say(f"research: {len(raw.get('figures') or [])} figures, {len(raw.get('facts') or [])} facts found in the sources")
     # 2. source check
     research, report = verify_research(raw, topic, links)
     for line in report:
@@ -653,7 +870,7 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     clips_txt = ", ".join(f"{k} ({v.get('scene', '')})" for k, v in clips.items()) or "(none found: use photos)"
     fix = ""
     for attempt in range(3):
-        plan, _, _ = ask_json(PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
+        plan, _, _ = ask_json(kind="write", prompt=PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
                                                  facts=facts_txt, dns=json.dumps(research["do_not_say"]),
                                                  photos=photos_txt, clips=clips_txt, fix=fix, **shp))
         story = build_story(plan, research, photos, clips, ep, sid)
@@ -686,7 +903,15 @@ if __name__ == "__main__":
     ap.add_argument("--episode", type=int)
     ap.add_argument("--length", default="30-40", help="target seconds, e.g. 45-60")
     ap.add_argument("--min-clip-height", type=int, default=320, help="sharpness floor for clips (picture lines)")
+    ap.add_argument("--research-only", action="store_true", help="research + source check only; print it")
     a = ap.parse_args()
+    if a.research_only:
+        raw_ = research_topic(a.topic)
+        res_, rep_ = verify_research(raw_, a.topic, [])
+        for line in rep_:
+            say("  " + line)
+        print(json.dumps(res_, indent=2, ensure_ascii=False))
+        sys.exit(0)
     lo, hi = (int(x) for x in re.findall(r"\d+", a.length)[:2])
     path = run(a.topic, a.episode, length=(lo, hi), min_clip_height=a.min_clip_height)
     gh_out = os.environ.get("GITHUB_OUTPUT")
