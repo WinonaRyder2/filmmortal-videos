@@ -372,9 +372,14 @@ def wiki_paragraphs(title):
     for m in re.finditer(r'<li\b[^>]*\bid="(cite_note-[^"]+)"[^>]*>(.*?)</li>', h, re.S):
         urls = re.findall(r'href="(https?://[^"]+)"', m.group(2))
         notes[m.group(1)] = [html.unescape(u) for u in urls if "wikipedia.org" not in u and "wikidata" not in u]
-    all_links = [html.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', h)
+    i_ = h.find("cite_note-")
+    if not notes and i_ >= 0:
+        say("  (reference markup sample: " + re.sub(r"\s+", " ", h[max(0, i_ - 120):i_ + 220]) + ")")
+    all_links = [(html.unescape(u), html_to_text(t.encode()).strip())
+                 for u, t in re.findall(r'href="(https?://[^"]+)"[^>]*>(.*?)</a>', h, re.S)
                  if not re.search(r"wikipedia\.org|wikimedia|wikidata|mediawiki|doi\.org|worldcat|jstor|"
                                   r"books\.google|archive\.org/details/[^/]+$|#", u)]
+    note_links = [u for v in notes.values() for u in v]
     say(f"  {title}: {len(notes)} references, {sum(1 for v in notes.values() if v)} with links, "
         f"{len(all_links)} outside links")
     paras = []
@@ -386,7 +391,8 @@ def wiki_paragraphs(title):
             urls = [u for c in cites for u in notes.get(c, [])]
             paras.append({"text": text, "urls": urls})
     if paras and not any(p_["urls"] for p_ in paras):   # couldn't map citations: use the page's outside links
-        paras[0]["urls"] = all_links[:60]
+        paras[0]["urls"] = [u for u, _ in all_links] if not note_links else note_links
+        paras[0]["_anchors"] = dict(all_links)
     return page_title, paras
 
 
@@ -401,14 +407,19 @@ def gather_sources(topic):
     except Exception:  # noqa: BLE001
         pass
     wiki_pages, urls = [], []
-    for t in list(dict.fromkeys(titles))[:7]:
+    work_words = {w for w in _words(meta.get("work") or topic) if len(w) > 2 and w not in ("the", "and")}
+    for n, t in enumerate(list(dict.fromkeys(titles))[:7]):
         real, paras = wiki_paragraphs(t)
         if not real or not paras:
             continue
         wurl = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))
         wiki_pages.append((wurl, "\n".join(p["text"] for p in paras)))
         for p_ in paras:
-            urls += p_["urls"]
+            anchors = p_.get("_anchors")
+            for u in p_["urls"]:
+                # pages about something broader (e.g. "Product placement") only lend the links about this work
+                if n == 0 or not anchors or work_words & set(_words(u + " " + anchors.get(u, ""))):
+                    urls.append(u)
         say(f"wikipedia: {real}: {len(paras)} relevant paragraphs")
     # trade / primary sources first, archive copies after their originals
     urls = [u for u in dict.fromkeys(urls) if not re.search(r"\.(jpg|png|gif)$", u, re.I)]
@@ -537,6 +548,15 @@ def verify_research(raw, topic, links):
                         "tried": f.get("source_url") or "no source given"})
             report.append(f"not checkable, left out: {brand} {tag} {f.get('display')} ({f.get('source_url')})")
             continue
+        # the same figure written in two currencies on one page: keep the dollar one
+        same = [g for g in figures if g["brand"] == brand and g["tag"] == tag and g.get("source") == src]
+        is_usd = not str(f.get("display") or "").strip().startswith(("£", "€"))
+        if same:
+            if is_usd and str(same[0].get("display", "")).startswith(("£", "€")):
+                figures.remove(same[0])
+            else:
+                report.append(f"same figure in another currency, kept once: {brand} {tag} {f.get('display')}")
+                continue
         rec = {"id": fid, "brand": brand, "tag": tag, "status": status if status in ("confirmed", "disputed") else "confirmed",
                "value": value, "display": f.get("display") or "", "what": f.get("what") or "", "source": src}
         if tag == "SALES":
