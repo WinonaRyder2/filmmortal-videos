@@ -6,6 +6,8 @@ MSG="$1"
 git config user.name "filmmortal-render"
 git config user.email "render@filmmortal.com"
 git add queue/
+# the per-episode clip logs (source, in/out, sound confirmed); never the clip files themselves
+for f in clips/*/clip-log.json; do [ -f "$f" ] && git add "$f"; done
 if git diff --cached --quiet; then
   echo "queue unchanged"
   exit 0

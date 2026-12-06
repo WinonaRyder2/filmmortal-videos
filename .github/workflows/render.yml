@@ -28,6 +28,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Status goes out from the run itself (started / checked / landed / blocked / error):
+      # queue/<id>.json records the stage with times, and filmmortal.com is pinged so the
+      # admins get a notification and email. Nobody has to watch a job page.
+      - name: Status - started
+        id: sid
+        run: |
+          SID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "${{ inputs.story }}")
+          echo "id=$SID" >> "$GITHUB_OUTPUT"
+          if [ -z "${{ inputs.preview }}" ]; then
+            python3 scripts/queue_update.py started "${{ inputs.story }}" "$RUN_URL"
+            bash scripts/commit_queue.sh "Queue $SID: render started (run ${{ github.run_id }})" || true
+            bash scripts/ping_status.sh "$SID"
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -63,9 +77,16 @@ jobs:
       # Every gate (research facts, do-not-say, real visual on every beat, clip lane,
       # nothing cropped) runs first. A blocked episode never renders; the reasons go
       # to queue/<id>.json so admin shows exactly what to fix.
-      - name: Checks (facts, visuals, clips, layout)
+      - name: Checks (facts, clips, visuals, length, layout)
         id: checks
         run: python3 engine.py "${{ inputs.story }}" --out out/ --check
+
+      - name: Status - checked
+        if: inputs.preview == ''
+        run: |
+          python3 scripts/queue_update.py checked "${{ inputs.story }}" out "$RUN_URL"
+          bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: checks passed (run ${{ github.run_id }})" || true
+          bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Render
         run: |
@@ -74,10 +95,6 @@ jobs:
           else
             python3 engine.py "${{ inputs.story }}" --out out/
           fi
-
-      - name: Story id
-        id: sid
-        run: echo "id=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "${{ inputs.story }}")" >> "$GITHUB_OUTPUT"
 
       # Slim artifact: just the mp4, posting JSON and preview images (scratch
       # frames live in .work/ and never ship).
@@ -107,15 +124,18 @@ jobs:
         run: |
           python3 scripts/queue_update.py rendered "${{ inputs.story }}" out "${{ steps.rel.outputs.tag }}" "$RUN_URL"
           bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: rendered (run ${{ github.run_id }})"
+          bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Mark the queue file as blocked (a check failed)
         if: failure() && inputs.preview == '' && steps.checks.outcome == 'failure'
         run: |
           python3 scripts/queue_update.py blocked "${{ inputs.story }}" out "$RUN_URL"
           bash scripts/commit_queue.sh "Queue: ${{ inputs.story }} blocked by checks (run ${{ github.run_id }})"
+          bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Mark the queue file as error
         if: failure() && inputs.preview == '' && steps.checks.outcome != 'failure'
         run: |
           python3 scripts/queue_update.py error "${{ inputs.story }}" "$RUN_URL"
           bash scripts/commit_queue.sh "Queue: render failed for ${{ inputs.story }} (run ${{ github.run_id }})"
+          bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"

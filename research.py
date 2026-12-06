@@ -22,8 +22,16 @@ Every episode from 007 on ships with a research file next to its story:
       ],
       "facts": [ {"text": "GoldenEye opened in November 1995", "source": "..."} ],
       "scenes": [ {"id": "z3", "clip": "goldeneye", "find": "...", "what": "Bond's Z3 reveal"} ],
-      "do_not_say": ["BMW paid $3 million", {"re": "omega paid"}]
+      "do_not_say": ["BMW paid $3 million", {"re": "omega paid"}],
+      "could_not_verify": [                       # required (may be empty): what the research pass
+        {"claim": "Z3 sold out its first year's run", "number": "15,000",   # looked for and couldn't
+         "tried": "BMW annual report 1996, Ad Age archive"}                 # check. Never said or shown.
+      ]
     }
+
+Sourcing order for the research pass: trade press first (Variety, Ad Age, Campaign,
+BBC, Guinness), brand annual reports, IRI / Nielsen for sales. A famous number that
+traces to nothing checkable goes on could_not_verify or do_not_say, never in the script.
 
 Tags (printed on screen on every money / chart graphic):
   CASH   a fee actually paid for the placement
@@ -254,8 +262,33 @@ def fact_gate(story, research):
                 continue
             errors.append(f"{where}: '{raw}' is not in the research file (every number must come from it)")
 
+    # could-not-verify: the research pass looked and couldn't check these, so they never appear
+    if "could_not_verify" not in research:
+        (errors if requires_research(story) else warnings).append(
+            "research file has no \"could_not_verify\" list (add it, even if empty: what you looked for and couldn't check)")
+    cnv = research.get("could_not_verify") or []
+    unver = {}
+    for item in cnv:
+        claim = item if isinstance(item, str) else (item.get("claim") or "")
+        nums = extract_numbers(claim) + ([] if isinstance(item, str) else extract_numbers(str(item.get("number") or "")))
+        for _, v in nums:
+            if not any(_close(v, a) for a in allowed):
+                unver[v] = claim
+    for where, text in story_texts(story):
+        for raw, v in extract_numbers(text):
+            hit = next((c for u, c in unver.items() if _close(v, u)), None)
+            if hit:
+                errors.append(f"{where}: '{raw}' is on the could-not-verify list ('{hit[:60]}'). It can't be said or shown.")
+
     # do-not-say
     combined = [(w, _norm_phrase(t)) for w, t in story_texts(story)]
+    for item in cnv:
+        claim = item if isinstance(item, str) else (item.get("claim") or "")
+        phrase = _norm_phrase(claim)
+        if len(phrase) >= 8:
+            for where, t in combined:
+                if phrase in t:
+                    errors.append(f"{where}: says '{claim[:60]}' (could-not-verify list)")
     for item in research.get("do_not_say", []):
         if isinstance(item, dict) and item.get("re"):
             rx = re.compile(item["re"], re.I)

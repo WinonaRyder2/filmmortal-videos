@@ -27,7 +27,7 @@ For every episode, two files with the same name:
 
 1. Find queue items with `"status": "ready"`, oldest first.
 2. Post **one per day** to the Filmmortal accounts:
-   - YouTube: upload as a Short. Use `title` as the title and `description` as the description.
+   - YouTube: upload as a Short. Use `title` as the title and `description_youtube` as the description (it's the same text plus #shorts).
    - Instagram: post as a Reel. Use `description` as the caption.
    - Facebook: post as a Reel on the Filmmortal page. Use `description` as the caption.
 3. Upload the mp4 exactly as it is. Do not trim it, add music, add a filter or re-caption it. The audio is already mixed and the captions are burned in.
@@ -59,4 +59,4 @@ The money scene now fits "big" to the safe width on its own, and every scene is 
 
 ## FROM EPISODE 007: research file + checks (Sal, 2026-12-06)
 
-Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. YouTube clips: drop the file (with sound) into `clips/<ep>/` before rendering. Full details in README "One click".
+Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. Nobody downloads clips: the render finds them itself (repo, pinned copy, direct link, the Internet Archive's copy of the YouTube video, archive searches) and logs each one in `clips/<ep>/clip-log.json`. Give each clip a "youtube" link, "search" words and a "find" line. Hashtags are fixed by the engine (@brand #fyp #viral #foryou, +#shorts on YouTube). Status (started / checked / landed / blocked) is pushed to the admins by the run itself. Full details in README "One click".

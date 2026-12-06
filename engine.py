@@ -35,6 +35,8 @@ from scipy.signal import butter, lfilter
 
 import motif as motifs
 import research as rs
+import clipfind
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
@@ -753,8 +755,8 @@ def fetch_source(cdef):
     if not url:
         raise SystemExit(f"source missing: {cdef['src']} (add the file or a \"url\" to the story)")
     if YOUTUBE.search(url):
-        raise SystemExit(f"{cdef['src']}: YouTube can't be fetched by the server. Drop the file into "
-                         f"{os.path.dirname(cdef['src'])}/ (admin: Add clip) before rendering.")
+        raise SystemExit(f"{cdef['src']}: the server doesn't download from YouTube. Give the clip a \"youtube\" "
+                         f"link and \"search\" words instead; the clip finder gets a copy it may download.")
     os.makedirs(os.path.dirname(src), exist_ok=True)
     print(f"fetching clip source {cdef['src']} from {url}", flush=True)
     sec = cdef.get("section")
@@ -1268,6 +1270,28 @@ def lane_on(story):
     return rs.requires_research(story) or bool(story.get("clip_lane"))
 
 
+VIRAL_TAGS = ["#fyp", "#viral", "#foryou"]   # Sal, hardcoded: @brand + these, +#shorts on YouTube only
+
+
+def brand_handle(story):
+    h = story.get("brand_handle") or next((t for t in story.get("hashtags") or [] if str(t).startswith("@")), "")
+    h = str(h).strip()
+    return ("@" + h.lstrip("@")) if h else ""
+
+
+def posting_set(story):
+    """The hashtag line is fixed: @brand #fyp #viral #foryou (+ #shorts on YouTube).
+    No vanity tags, no subject tags; anything else in the story is ignored."""
+    handle = brand_handle(story)
+    tags = ([handle] if handle else []) + VIRAL_TAGS
+    body = re.sub(r"(?<![\w&])#[A-Za-z0-9_]+", "", story.get("description", ""))
+    body = re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", body)).strip()
+    head = (story.get("share_line", "") + "\n\n") if story.get("share_line") else ""
+    return {"hashtags": tags, "hashtags_youtube": tags + ["#shorts"],
+            "description": head + body + "\n\n" + " ".join(tags),
+            "description_youtube": head + body + "\n\n" + " ".join(tags + ["#shorts"])}
+
+
 def ep_dir(story):
     return story["id"].split("-")[0]
 
@@ -1279,17 +1303,34 @@ def static_checks(story, research):
     (errors if rs.requires_research(story) else warnings).extend(vg)
     lane = lane_on(story)
     used = {}
+    if not brand_handle(story):
+        (errors if rs.requires_research(story) else warnings).append(
+            "no brand handle: set \"brand_handle\": \"@brand\" (the hashtag line is @brand #fyp #viral #foryou)")
+    extra = [t for t in story.get("hashtags") or [] if not str(t).startswith("@") and t not in VIRAL_TAGS + ["#shorts"]]
+    if extra or re.search(r"(?<![\w&])#[A-Za-z0-9_]+", story.get("description", "")):
+        warnings.append("hashtags are fixed (@brand #fyp #viral #foryou, +#shorts on YouTube); the story's own "
+                        f"tags {extra or '(in the description)'} are left out")
     for i, b in enumerate(story.get("beats", [])):
         if b.get("visual") == "clip" or b.get("clip"):
             cdef = (story.get("clips") or {}).get(b.get("clip"))
             if not cdef:
                 errors.append(f"beat {i + 1}: clip '{b.get('clip')}' is not defined under \"clips\"")
                 continue
-            if cdef.get("url") and YOUTUBE.search(cdef["url"]) and not os.path.exists(os.path.join(HERE, cdef["src"])):
-                errors.append(f"beat {i + 1}: '{b['clip']}' points at YouTube, which the server can't fetch. "
-                              f"Drop the file in clips/{ep_dir(story)}/ first (admin: Add clip).")
-            elif not cdef.get("url") and not os.path.exists(os.path.join(HERE, cdef["src"])):
-                errors.append(f"beat {i + 1}: clip file {cdef['src']} is missing and has no \"url\"")
+            findable = cdef.get("url") or cdef.get("youtube") or cdef.get("search") or \
+                (b.get("clip") in clipfind.load_pins(HERE, ep_dir(story)))
+            if not findable and not os.path.exists(os.path.join(HERE, cdef["src"])):
+                errors.append(f"beat {i + 1}: clip '{b['clip']}' has nothing to find it with: give it a \"youtube\" "
+                              f"link, \"search\" words or a direct \"url\"")
+            if lane and not cdef.get("official"):
+                # third-party uploads: short, and always wrapped in commentary (a narrated beat each side)
+                beats_ = story.get("beats", [])
+                def narrated(j):
+                    return 0 <= j < len(beats_) and beats_[j].get("visual") != "clip" and bool(beats_[j].get("say"))
+                if not (narrated(i - 1) and narrated(i + 1)):
+                    (errors if rs.requires_research(story) else warnings).append(
+                        f"beat {i + 1}: '{b['clip']}' isn't an official upload, so it needs narration right before "
+                        f"and right after it (commentary around every third-party clip). Mark \"official\": true "
+                        f"if it's the studio's, brand's or a trailer.")
             if lane:
                 if b.get("say") or b.get("speak"):
                     warnings.append(f"beat {i + 1}: narration on a clip is dropped (clips play with their own sound): "
@@ -1421,6 +1462,37 @@ def build(story_path, out_dir, preview=False, check_only=False):
     clip_prev_dir = os.path.join(out_dir, story["id"] + "_clips")
     os.makedirs(clip_prev_dir, exist_ok=True)
     clip_rows, shots = [], {}
+    # find every clip on the server by itself (repo -> pinned -> direct link -> archive.org copy of the
+    # YouTube video -> archive searches), checked by hearing the scene's line in it
+    pins = clipfind.load_pins(HERE, ep_dir(story))
+    clip_recs = {}
+
+    def _verify(path, line):
+        try:
+            locate_line(path, line)
+            return True
+        except SystemExit:
+            return False
+    for name in dict.fromkeys(b["clip"] for b in beats if b.get("clip")):
+        cdef = story["clips"][name]
+        lines = [b["find"] for b in beats if b.get("clip") == name and b.get("find") and "start" not in b]
+        try:
+            rec_ = clipfind.resolve(HERE, name, cdef, lines, pins, _verify, log=lambda m: print(m, flush=True))
+            cand_ = rec_.pop("_cand", None)
+            if cand_:   # reuse the transcript made while checking the candidate (no second listen)
+                tdir = os.path.join(HERE, ".work", "transcripts")
+                key = lambda p_: re.sub(r"[^a-zA-Z0-9]+", "_", os.path.relpath(p_, HERE)) + ".small.json"  # noqa: E731
+                if os.path.exists(os.path.join(tdir, key(cand_))):
+                    shutil.copyfile(os.path.join(tdir, key(cand_)), os.path.join(tdir, key(os.path.join(HERE, cdef["src"]))))
+            clip_recs[name] = rec_
+        except clipfind.NotFound as e:
+            report["errors"].append(f"clip '{name}' couldn't be found anywhere the server may download from. "
+                                    f"Tried: {'; '.join(e.tried) or 'nothing'}. Swap the scene, or add a direct "
+                                    f"link or better \"search\" words.")
+        except Exception as e:  # noqa: BLE001
+            report["errors"].append(f"clip '{name}': fetching failed ({e})")
+    if report["errors"]:
+        fail(out_dir, story, report, "clips")
     for k, b in enumerate(beats):
         if not b.get("clip"):
             continue
@@ -1467,6 +1539,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
             if b["_cdur"] < LANE_MIN - 0.1:
                 report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
             b["_audio"] = clip_audio(src, start, b["_cdur"])
+            if float(np.sqrt(np.mean(b["_audio"] ** 2))) < 1e-3:
+                report["errors"].append(f"scene {k + 1}: the shot from {cdef['src']} is silent at "
+                                        f"{start:.1f}-{start + b['_cdur']:.1f}s. Clips must play with their own sound.")
         picks = []
         for tag, idx in (("first", 1), ("mid", max(1, b["_n"] // 2)), ("last", b["_n"])):
             im = Image.open(os.path.join(d_, f"f_{idx:04d}.jpg")).convert("RGB")
@@ -1475,6 +1550,22 @@ def build(story_path, out_dir, preview=False, check_only=False):
         clip_rows.append((k, b, picks))
     if report["errors"]:
         fail(out_dir, story, report, "clip lane")
+    # the clip log: brand, scene, source, in/out seconds used, sound confirmed (kept in the episode folder)
+    clip_shots = []
+    for k, b in enumerate(beats):
+        if b.get("clip") and b.get("_dir"):
+            cdef = story["clips"][b["clip"]]
+            a_ = b.get("_audio")
+            used = b.get("_cdur", b["dur"])
+            clip_shots.append({"scene": k + 1, "clip": b["clip"], "brand": cdef.get("brand", ""),
+                               "what": cdef.get("scene") or b.get("find") or "",
+                               "source": (clip_recs.get(b["clip"]) or {}).get("page")
+                               or (clip_recs.get(b["clip"]) or {}).get("download_url") or cdef.get("url") or cdef["src"],
+                               "in": b["start"], "out": round(b["start"] + used, 2), "seconds_used": round(used, 2),
+                               "audio_confirmed": bool(a_ is not None and float(np.sqrt(np.mean(a_ ** 2))) >= 1e-3)})
+    report["clip_log"] = {"clips": list(clip_recs.values()), "shots": clip_shots}
+    if clip_recs:
+        clipfind.write_log(HERE, ep_dir(story), story["id"], list(clip_recs.values()), clip_shots)
     if clip_rows:
         tw, th = 360, 203
         sheet = Image.new("RGB", (tw * 3 + 40, len(clip_rows) * (th + 54) + 20), (18, 18, 22))
@@ -1524,7 +1615,15 @@ def build(story_path, out_dir, preview=False, check_only=False):
         a_["dur"] = max(a_["dur"], b_["start"] - a_["start"])
 
     warn = report["warnings"]
-    if total > 45: warn.append(f"length {total:.0f}s > 45s target (aim 30-40s)")
+    tmin, tmax = story.get("target_sec") or [30, 40]   # the format: 30-40 s unless the story sets its own
+    report["length"] = {"sec": round(total, 1), "target": [tmin, tmax]}
+    if not (tmin <= total <= tmax + 0.5):
+        msg = (f"length {total:.1f}s is outside the episode's {tmin}-{tmax}s target: "
+               + ("cut beats or shorten lines" if total > tmax else "it's too short, add a beat"))
+        if lane:
+            report["errors"].append(msg)
+        else:
+            warn.append(msg)
     if timeline[0]["vdur"] > 3.6: warn.append("hook line > 3.5s: shorten the first sentence")
     for seg in timeline:
         if not seg["b"].get("_lane") and seg["vdur"] > 4.8:
@@ -1552,6 +1651,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
         (report["errors"] if hard else warn).extend(issues)
         if hard:
             fail(out_dir, story, report, "layout")
+    if report["errors"]:
+        fail(out_dir, story, report, "length")
     if check_only:
         report["pass"] = True
         report["duration_sec"] = round(total, 1)
@@ -1594,11 +1695,24 @@ def build(story_path, out_dir, preview=False, check_only=False):
             e0 = int((seg["vstart"] + seg["vdur"] + 0.1) * SR)
             env[max(0, s0):e0] = 0.06                  # under the voice: barely there
     env[lane_mask] = 0.0                               # under a clip: nothing
+    # stretches of silence: the scene right after a clip lets the clip land, and the music
+    # sits out every other narrated scene, so it never runs wall-to-wall
+    k_n = 0
+    for k_, seg in enumerate(timeline):
+        if seg["b"].get("_lane"):
+            continue
+        after_clip = k_ > 0 and timeline[k_ - 1]["b"].get("_lane")
+        if (after_clip or k_n % 2 == 1) and seg is not timeline[-1]:
+            env[int(seg["start"] * SR):int((seg["start"] + seg["dur"]) * SR)] = 0.0
+        k_n += 1
     end_seg = timeline[-1]
     if not loop:
         env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.26
     env = np.convolve(env, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     env[lane_mask] = 0.0
+    report["music_share"] = round(float(np.mean(env[: int(total * SR)] > 0.01)), 2)
+    if report["music_share"] > 0.6:
+        report["warnings"].append(f"music plays under {report['music_share']:.0%} of the episode (keep it under 60%)")
     fade = np.ones(len(voice))
     fl = int((0.03 if loop else 1.2) * SR)
     fade[int(total * SR) - fl:int(total * SR)] = np.linspace(1, 0, fl)
@@ -1757,8 +1871,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
         "id": story["id"],
         "file": os.path.basename(final),
         "title": story["title"],
-        "description": (story.get("share_line", "") + "\n\n" if story.get("share_line") else "") + story["description"] + "\n\n" + " ".join(story["hashtags"]),
-        "hashtags": story["hashtags"],
+        **posting_set(story),
         "sources": story["sources"],
         "platforms": ["youtube_shorts", "facebook_reels", "instagram_reels"],
         "aspect": "9:16",
@@ -1767,7 +1880,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
         "pinned_comment": story.get("pinned_comment", ""),
         "share_line": story.get("share_line", ""),
         "viral_check": {"pass": not report["warnings"], "warnings": report["warnings"]},
-        "checks": {"pass": True, "research": report["research"], "motif": report.get("motif"), "scenes": report.get("scenes")},
+        "checks": {"pass": True, "research": report["research"], "motif": report.get("motif"), "scenes": report.get("scenes"),
+                   "length": report.get("length"), "music_share": report.get("music_share")},
+        "clip_log": report.get("clip_log"),
         "found_clips": [b["_found"] for b in beats if b.get("_found")],
         "asset_credits": credits,
         "clip_previews": os.path.basename(story["id"] + "_clips.jpg") if os.path.exists(

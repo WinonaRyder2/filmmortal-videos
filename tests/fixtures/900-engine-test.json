@@ -10,32 +10,147 @@
   "description": "Test render. Acme Cola spent $40M on its own ads in 2001.",
   "share_line": "Test only.",
   "pinned_comment": "Test #8",
-  "hashtags": ["#test"],
-  "sources": ["test fixture"],
-  "products": { "casio": {"src": "assets/003/product-casio.png", "credit": "PRODUCT PHOTO: TEST"} },
+  "hashtags": [
+    "@acmecola",
+    "#fyp",
+    "#viral",
+    "#foryou"
+  ],
+  "sources": [
+    "test fixture"
+  ],
+  "products": {
+    "casio": {
+      "src": "assets/003/product-casio.png",
+      "credit": "PRODUCT PHOTO: TEST"
+    }
+  },
   "photos": {
-    "still": {"src": "tests/fixtures/assets/test-photo.jpg", "credit": "TEST PHOTO · ENGINE FIXTURE"},
-    "doc": {"src": "tests/fixtures/assets/test-document.jpg", "credit": "TEST DOCUMENT · ENGINE FIXTURE"}
+    "still": {
+      "src": "tests/fixtures/assets/test-photo.jpg",
+      "credit": "TEST PHOTO · ENGINE FIXTURE"
+    },
+    "doc": {
+      "src": "tests/fixtures/assets/test-document.jpg",
+      "credit": "TEST DOCUMENT · ENGINE FIXTURE"
+    }
   },
   "clips": {
-    "session": {"src": "clips/003/session-source.mp4", "credit": "TEST CLIP A"},
-    "song": {"src": "clips/004/song-source.mp4", "credit": "TEST CLIP B"},
-    "promo": {"src": "clips/900/promo.mp4", "credit": "TEST CLIP C · ARCHIVE.ORG",
-              "url": "https://archive.org/download/e.t.-the-extra-terrestrial-promotional-vhs-preview-1982/mobizen_20210513_001717.ia.mp4",
-              "section": [60, 12]}
+    "session": {
+      "src": "clips/003/session-source.mp4",
+      "credit": "TEST CLIP A"
+    },
+    "song": {
+      "src": "clips/004/song-source.mp4",
+      "credit": "TEST CLIP B"
+    },
+    "bmw": {
+      "src": "clips/900/tnd-bmw.mp4",
+      "search": "tomorrow never dies trailer",
+      "official": true,
+      "brand": "BMW",
+      "scene": "Bond's new BMW (trailer)",
+      "credit": "TOMORROW NEVER DIES TRAILER (1997) · ARCHIVE.ORG"
+    }
   },
   "beats": [
-    {"visual": "photo", "photo": "still", "headline": ["ACME SAID YES.", "FOR FREE."], "say": "Acme Cola got the role. It paid nothing."},
-    {"visual": "clip", "clip": "session", "start": 3.0, "dur": 5.0, "headline": ["THE SCENE"], "say": "This line must be dropped."},
-    {"visual": "money", "figure": "acme-promo", "backdrop": {"photo": "still"}, "say": "But Acme spent forty million dollars on its own ads."},
-    {"visual": "bars", "mode": "paid", "tags": ["CASH", "PROMO", "VALUE"], "say": "Here is who actually paid. And who didn't."},
-    {"visual": "clip", "clip": "song", "start": 10.0, "dur": 6.0},
-    {"visual": "document", "photo": "doc", "highlight": [0.06, 0.17, 0.6, 0.06], "headline": ["NO FEE."], "say": "The paperwork says it plainly. No fee."},
-    {"visual": "chart", "figure": "acme-sales", "after_label": "AFTER", "prompt": "Would you have said no?", "say": "Then sales jumped sixty five percent."},
-    {"visual": "clip", "clip": "promo", "start": 2.0, "dur": 5.0},
-    {"visual": "statement", "product": "casio", "big": ["THE TEST", "PRODUCT."], "say": "And the product became the star."},
-    {"visual": "bars", "mode": "growth", "say": "Here's what happened next."},
-    {"visual": "endcard", "line1": "DON'T BE THE BRAND", "line1b": "THAT SAID NO.", "line2": "Brands + filmmakers meet here", "url": "filmmortal.com", "next": "NEXT: TEST · FOLLOW",
-     "say": "Filmmortal dot com. Don't be the brand that said no. Like", "speak": "Film mortal dot com. Don't be the brand that said no. Like"}
-  ]
+    {
+      "visual": "photo",
+      "photo": "still",
+      "headline": [
+        "ACME SAID YES.",
+        "FOR FREE."
+      ],
+      "say": "Acme Cola got the role. It paid nothing."
+    },
+    {
+      "visual": "clip",
+      "clip": "session",
+      "start": 3.0,
+      "dur": 5.0,
+      "headline": [
+        "THE SCENE"
+      ],
+      "say": "This line must be dropped."
+    },
+    {
+      "visual": "money",
+      "figure": "acme-promo",
+      "backdrop": {
+        "photo": "still"
+      },
+      "say": "But Acme spent forty million dollars on its own ads."
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "CASH",
+        "PROMO",
+        "VALUE"
+      ],
+      "say": "Here is who actually paid. And who didn't."
+    },
+    {
+      "visual": "clip",
+      "clip": "song",
+      "start": 10.0,
+      "dur": 6.0
+    },
+    {
+      "visual": "document",
+      "photo": "doc",
+      "highlight": [
+        0.06,
+        0.17,
+        0.6,
+        0.06
+      ],
+      "headline": [
+        "NO FEE."
+      ],
+      "say": "The paperwork says it plainly. No fee."
+    },
+    {
+      "visual": "chart",
+      "figure": "acme-sales",
+      "after_label": "AFTER",
+      "prompt": "Would you have said no?",
+      "say": "Then sales jumped sixty five percent."
+    },
+    {
+      "visual": "clip",
+      "clip": "bmw",
+      "find": "Your new BMW. Will you need collision coverage?"
+    },
+    {
+      "visual": "statement",
+      "product": "casio",
+      "big": [
+        "THE TEST",
+        "PRODUCT."
+      ],
+      "say": "And the product became the star."
+    },
+    {
+      "visual": "bars",
+      "mode": "growth",
+      "say": "Here's what happened next."
+    },
+    {
+      "visual": "endcard",
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "url": "filmmortal.com",
+      "next": "NEXT: TEST · FOLLOW",
+      "say": "Filmmortal dot com. Don't be the brand that said no. Like",
+      "speak": "Film mortal dot com. Don't be the brand that said no. Like"
+    }
+  ],
+  "target_sec": [
+    35,
+    50
+  ],
+  "brand_handle": "@acmecola"
 }
