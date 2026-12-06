@@ -95,10 +95,33 @@ def _(s):
     s["beats"].append({"visual": "clip", "clip": "song", "start": 18.0, "dur": 10.0})
 
 
-@case("YouTube source", "YouTube")
+@case("third-party clip without commentary around it", "commentary around every third-party clip")
 def _(s):
-    s["clips"]["yt"] = {"src": "clips/900/yt.mp4", "url": "https://www.youtube.com/watch?v=abc", "credit": "x"}
+    s["clips"]["yt"] = {"src": "clips/900/yt.mp4", "youtube": "https://www.youtube.com/watch?v=abcdefghijk",
+                        "search": "test", "credit": "x"}
     s["beats"].append({"visual": "clip", "clip": "yt", "start": 0, "dur": 5})
+
+
+@case("number from the could-not-verify list", "could-not-verify list")
+def _(s):
+    s["beats"][2]["say"] = "Zeta moved 10,000 watches."
+
+
+@case("research file without a could-not-verify list", "could_not_verify")
+def _(s):
+    s["_research_drop"] = "could_not_verify"
+
+
+@case("no brand handle for the hashtag line", "no brand handle")
+def _(s):
+    s.pop("brand_handle")
+    s["hashtags"] = ["#fyp"]
+
+
+@case("clip with nothing to find it with", "nothing to find it with")
+def _(s):
+    s["clips"]["lost"] = {"src": "clips/900/lost.mp4", "credit": "x", "official": True}
+    s["beats"].insert(2, {"visual": "clip", "clip": "lost", "start": 0, "dur": 5})
 
 
 @case("photo without credit", "no credit line")
@@ -124,6 +147,9 @@ def run():
         r = copy.deepcopy(RES)
         if s.pop("_no_research", False):
             r = None
+        drop = s.pop("_research_drop", None)
+        if drop:
+            r.pop(drop, None)
         if s.pop("_bad_tag", False):
             r["figures"][0]["tag"] = "FEE"
         errors, _ = static(s, r)

@@ -98,15 +98,35 @@ plain list of what to fix (shown on the episode card in admin).
    wheel, candy or film reel, colored from the episode's own product photo.
    Pin it with `"motif": {"shape": "olive"}` if needed.
 7. **Logo from the first frame**, every episode.
-8. **Photo and document scenes**, fetched on the server when the story gives a
-   `url` (archive.org, Wikimedia, studio press sites, direct links). Clips with a
-   `url` are fetched the same way, with their sound. YouTube is the exception: the
-   server can't fetch it, so a YouTube clip is dropped into `clips/<ep>/` (sound
-   kept) before the render, and the check says so if it's missing.
+8. **Clips find themselves (nobody downloads anything).** `clipfind.py` gets each
+   clip onto the server in this order: already in the repo → the exact copy a
+   previous render used (pinned in `clips/<ep>/clip-log.json`) → a direct `url`
+   (press room, studio page) → the Internet Archive's copy of the `youtube` video →
+   an Internet Archive search (movie trailers, TV commercials, clips) → a Wikimedia
+   Commons search. A search hit is used only if the speech model hears the beat's
+   `find` line in it. The server never downloads from YouTube itself. If nothing
+   is found, the render is blocked with what was tried, so the scene can be swapped.
+   Photos and documents with a `url` are fetched the same way.
 9. **Narration timing.** Each sentence is spoken separately with a real pause
    between sentences and after each beat; captions follow the actual voice word
-   by word (timed by the speech model, not estimated). The music is a sparse, low
-   pad that dips under the voice and goes silent under every clip.
+   by word (timed by the speech model, not estimated). Music is a sparse, low pad:
+   silent under every clip, silent for the scene after a clip, and sitting out
+   every other narrated scene, so there are real stretches of silence.
+10. **Length.** Every cut must land inside the episode's target (30–40 s unless
+    the story sets `"target_sec": [min, max]`), or the render is blocked.
+11. **Third-party clips** (not `"official": true`) need a narrated beat right
+    before and right after them: always wrapped in commentary.
+12. **Clip log.** Every render writes `clips/<ep>/clip-log.json` (committed with the
+    queue): brand, scene, source page, in/out seconds used, sound confirmed. To swap
+    a clip, change its entry and re-render.
+13. **Status goes out by itself.** The run writes its stage to `queue/<id>.json`
+    (started → checked → landed, or blocked / error, with times) and pings
+    filmmortal.com, which notifies the admins once per stage. The admin page checks
+    GitHub live every 15 s while something renders and when the tab comes back, and
+    flags a run that ended without its status landing.
+14. **Hashtags are fixed**: `@brand #fyp #viral #foryou` (`"brand_handle"` in the
+    story), plus `#shorts` on YouTube (`description_youtube` in the queue file).
+    Any other tag in the story is dropped.
 
 Run every check without rendering:
 
@@ -118,12 +138,19 @@ python3 tests/test_gates.py        # proves each gate blocks what it should
 ### Story fields added
 
 ```json
+"brand_handle": "@bmw",
+"target_sec": [30, 40],
+"clips": {
+  "tnd-bmw": {"src": "clips/007/tnd-bmw.mp4", "search": "tomorrow never dies trailer",
+              "youtube": "https://www.youtube.com/watch?v=...", "official": true,
+              "brand": "BMW", "scene": "Q hands Bond the BMW 750", "credit": "TOMORROW NEVER DIES (1997), MGM"}
+},
 "photos": {
   "z3-press": {"src": "assets/007/z3.jpg", "url": "https://...", "credit": "PHOTO: BMW GROUP ARCHIVE"},
   "nyt-1995": {"src": "assets/007/nyt.jpg", "url": "https://...", "credit": "THE NEW YORK TIMES, 1995"}
 },
 "beats": [
-  {"visual": "clip", "clip": "goldeneye", "find": "shaken, not stirred"},
+  {"visual": "clip", "clip": "tnd-bmw", "find": "Your new BMW. Will you need collision coverage?"},
   {"visual": "photo", "photo": "z3-press", "headline": ["THE Z3 DEBUT"], "say": "..."},
   {"visual": "document", "photo": "nyt-1995", "highlight": [0.08, 0.30, 0.7, 0.05], "say": "..."},
   {"visual": "money", "figure": "bmw-promo", "backdrop": {"photo": "z3-press"}, "say": "..."},
