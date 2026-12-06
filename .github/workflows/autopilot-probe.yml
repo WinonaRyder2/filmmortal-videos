@@ -16,4 +16,5 @@ jobs:
       - name: Research only (Die Another Day)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 autopilot.py "Die Another Day (2002) - the Bond film with the most product placements: every brand, who paid, who didn't" --research-only
+          TOPIC: "Die Another Day (2002) - the Bond film with the most product placements - every brand, who paid, who didn't"
+        run: python3 autopilot.py "$TOPIC" --research-only
