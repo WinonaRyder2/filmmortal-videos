@@ -313,6 +313,7 @@ Name the exact English Wikipedia article titles most likely to describe the prod
 and tie-in marketing for this topic: the work itself first, then up to 4 more (e.g. a marketing or
 "product placement" article, the hero brands' articles). Return ONLY JSON:
 {{"work": "title of the film/show/song/game", "year": 2002, "kind": "film|tv|music video|game",
+ "aliases": ["other names a headline would use for it"],
  "wikipedia": ["Exact Title", "..."]}}"""
 
 EXTRACT_PROMPT = """You extract facts for a short documentary in the series "The Brand That Said No" (product
@@ -367,7 +368,7 @@ def wiki_paragraphs(title):
     if "error" in d:
         return None, []
     page_title = d["parse"]["title"]
-    h = d["parse"]["text"]["*"]
+    h = d["parse"]["text"]["*"].replace("&#95;", "_")   # ids come with underscores escaped
     notes = {}
     for m in re.finditer(r'<li\b[^>]*\bid="(cite_note-[^"]+)"[^>]*>(.*?)</li>', h, re.S):
         urls = re.findall(r'href="(https?://[^"]+)"', m.group(2))
@@ -407,7 +408,11 @@ def gather_sources(topic):
     except Exception:  # noqa: BLE001
         pass
     wiki_pages, urls = [], []
-    work_words = {w for w in _words(meta.get("work") or topic) if len(w) > 2 and w not in ("the", "and")}
+    work = " ".join(_words(meta.get("work") or topic))
+
+    def about_work(text):   # the whole title as a phrase (or "bond"/"007" style aliases given by Gemini)
+        t = " ".join(_words(text))
+        return bool(work) and (work in t or any(" ".join(_words(a)) in t for a in meta.get("aliases") or []))
     for n, t in enumerate(list(dict.fromkeys(titles))[:7]):
         real, paras = wiki_paragraphs(t)
         if not real or not paras:
@@ -418,7 +423,7 @@ def gather_sources(topic):
             anchors = p_.get("_anchors")
             for u in p_["urls"]:
                 # pages about something broader (e.g. "Product placement") only lend the links about this work
-                if n == 0 or not anchors or work_words & set(_words(u + " " + anchors.get(u, ""))):
+                if n == 0 or not anchors or about_work(u + " " + anchors.get(u, "")):
                     urls.append(u)
         say(f"wikipedia: {real}: {len(paras)} relevant paragraphs")
     # trade / primary sources first, archive copies after their originals
@@ -548,14 +553,18 @@ def verify_research(raw, topic, links):
                         "tried": f.get("source_url") or "no source given"})
             report.append(f"not checkable, left out: {brand} {tag} {f.get('display')} ({f.get('source_url')})")
             continue
-        # the same figure written in two currencies on one page: keep the dollar one
-        same = [g for g in figures if g["brand"] == brand and g["tag"] == tag and g.get("source") == src]
-        is_usd = not str(f.get("display") or "").strip().startswith(("£", "€"))
-        if same:
-            if is_usd and str(same[0].get("display", "")).startswith(("£", "€")):
-                figures.remove(same[0])
+        # the same amount written in two currencies on one page ("$70m (£44m)"): keep the dollar one
+        def cur(x):
+            d_ = str(x.get("display") or "").strip()
+            return "£" if d_.startswith("£") else "€" if d_.startswith("€") else "$" if d_.startswith("$") else ""
+        twin = next((g for g in figures if g["brand"] == brand and g["tag"] == tag and g.get("source") == src
+                     and g.get("value") and {cur(g), cur(f)} in ({"$", "£"}, {"$", "€"})
+                     and 1.05 <= max(g["value"], value) / max(1e-9, min(g["value"], value)) <= 1.9), None)
+        if twin:
+            if cur(f) == "$":
+                figures.remove(twin)
             else:
-                report.append(f"same figure in another currency, kept once: {brand} {tag} {f.get('display')}")
+                report.append(f"same amount in another currency, kept once: {brand} {tag} {f.get('display')}")
                 continue
         rec = {"id": fid, "brand": brand, "tag": tag, "status": status if status in ("confirmed", "disputed") else "confirmed",
                "value": value, "display": f.get("display") or "", "what": f.get("what") or "", "source": src}
