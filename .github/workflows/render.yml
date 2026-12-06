@@ -1,12 +1,21 @@
 name: Render episode
+run-name: "${{ inputs.topic && format('Autopilot - {0}', inputs.topic) || format('Render {0}', inputs.story) }}"
 
 on:
   workflow_dispatch:
     inputs:
       story:
-        description: "Story file to render"
-        required: true
-        default: "stories/001-et-reeses-pieces.json"
+        description: "Story file to render (leave empty when giving a topic)"
+        required: false
+        default: ""
+      topic:
+        description: "Or: a topic for the autopilot, e.g. 'GoldenEye (1995) BMW Z3, Omega'. Researches, writes, checks and renders."
+        required: false
+        default: ""
+      episode:
+        description: "Autopilot only: episode number (default: next)"
+        required: false
+        default: ""
       preview:
         description: "Optional preview seconds, e.g. 0,5,10 (stills only, no release, queue untouched)"
         required: false
@@ -16,7 +25,7 @@ permissions:
   contents: write   # upload the mp4 to the episode's release + write queue/<id>.json
 
 concurrency:
-  group: render-${{ inputs.story }}
+  group: render-${{ inputs.story || inputs.topic }}
   cancel-in-progress: false
 
 jobs:
@@ -27,20 +36,6 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
-
-      # Status goes out from the run itself (started / checked / landed / blocked / error):
-      # queue/<id>.json records the stage with times, and filmmortal.com is pinged so the
-      # admins get a notification and email. Nobody has to watch a job page.
-      - name: Status - started
-        id: sid
-        run: |
-          SID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "${{ inputs.story }}")
-          echo "id=$SID" >> "$GITHUB_OUTPUT"
-          if [ -z "${{ inputs.preview }}" ]; then
-            python3 scripts/queue_update.py started "${{ inputs.story }}" "$RUN_URL"
-            bash scripts/commit_queue.sh "Queue $SID: render started (run ${{ github.run_id }})" || true
-            bash scripts/ping_status.sh "$SID"
-          fi
 
       - uses: actions/setup-python@v5
         with:
@@ -67,8 +62,68 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng poppler-utils
           pip install -r requirements.txt
+
+      # Autopilot: topic in -> research (Gemini free tier + Google Search) -> every number
+      # checked on its source page -> photos (free licences) -> clips found and heard ->
+      # script -> the same checks as below. Nothing is saved unless it passes.
+      - name: Autopilot (research + script)
+        id: auto
+        if: inputs.topic != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          EP=""; if [ -n "$EPISODE" ]; then EP="--episode $(echo "$EPISODE" | tr -cd 0-9)"; fi
+          set -o pipefail
+          python3 autopilot.py "$TOPIC" $EP 2>&1 | tee autopilot.log
+          STORY=$(grep '^STORY=' autopilot.log | tail -1 | cut -d= -f2)
+          echo "STORY=$STORY" >> "$GITHUB_ENV"
+          SID=$(basename "$STORY" .json); EPD=${SID:0:3}
+          bash scripts/commit_queue.sh "Autopilot: $SID (run ${{ github.run_id }})" \
+            "$STORY" "stories/$SID.research.json" "stories/$SID.autopilot-log.txt" "assets/$EPD"
+
+      - name: Autopilot stopped (report it)
+        if: failure() && steps.auto.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime, re
+          run = os.environ["GITHUB_RUN_ID"]; url = os.environ["RUN_URL"]
+          log = open("autopilot.log").read() if os.path.exists("autopilot.log") else ""
+          tail = log.split("AUTOPILOT STOPPED", 1)[-1] if "AUTOPILOT STOPPED" in log else log[-1500:]
+          errs = [l.strip(" -") for l in tail.splitlines() if l.strip(" -:")][:12] or ["the autopilot stopped; see the run"]
+          now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+          sid = "autopilot-" + run
+          q = {"id": sid, "title": "Autopilot: " + os.environ["TOPIC"], "status": "blocked",
+               "checks": {"pass": False, "errors": errs, "warnings": [], "run_url": url, "at": now},
+               "progress": {"stage": "blocked", "at": now, "run_id": run, "run_url": url,
+                            "history": [{"stage": "blocked", "at": now}]}}
+          json.dump(q, open(f"queue/{sid}.json", "w"), indent=2); open(f"queue/{sid}.json", "a").write("\n")
+          PY
+          bash scripts/commit_queue.sh "Autopilot stopped (run ${{ github.run_id }})" || true
+          bash scripts/ping_status.sh "autopilot-${{ github.run_id }}"
+        env:
+          TOPIC: ${{ inputs.topic }}
+
+      - name: Story to render
+        if: inputs.topic == ''
+        run: echo "STORY=${{ inputs.story }}" >> "$GITHUB_ENV"
+
+      # Status goes out from the run itself (started / checked / landed / blocked / error):
+      # queue/<id>.json records the stage with times, and filmmortal.com is pinged so the
+      # admins get a notification and email. Nobody has to watch a job page.
+      - name: Status - started
+        id: sid
+        run: |
+          SID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$STORY")
+          echo "id=$SID" >> "$GITHUB_OUTPUT"
+          if [ -z "${{ inputs.preview }}" ]; then
+            python3 scripts/queue_update.py started "$STORY" "$RUN_URL"
+            bash scripts/commit_queue.sh "Queue $SID: render started (run ${{ github.run_id }})" || true
+            bash scripts/ping_status.sh "$SID"
+          fi
 
       # Clip sources are fetched by the engine itself: any clips entry in the
       # story with "url" (and optional "section": [start, seconds]) is
@@ -79,21 +134,21 @@ jobs:
       # to queue/<id>.json so admin shows exactly what to fix.
       - name: Checks (facts, clips, visuals, length, layout)
         id: checks
-        run: python3 engine.py "${{ inputs.story }}" --out out/ --check
+        run: python3 engine.py "$STORY" --out out/ --check
 
       - name: Status - checked
         if: inputs.preview == ''
         run: |
-          python3 scripts/queue_update.py checked "${{ inputs.story }}" out "$RUN_URL"
+          python3 scripts/queue_update.py checked "$STORY" out "$RUN_URL"
           bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: checks passed (run ${{ github.run_id }})" || true
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Render
         run: |
           if [ -n "${{ inputs.preview }}" ]; then
-            python3 engine.py "${{ inputs.story }}" --out out/ --preview "${{ inputs.preview }}"
+            python3 engine.py "$STORY" --out out/ --preview "${{ inputs.preview }}"
           else
-            python3 engine.py "${{ inputs.story }}" --out out/
+            python3 engine.py "$STORY" --out out/
           fi
 
       # Slim artifact: just the mp4, posting JSON and preview images (scratch
@@ -122,20 +177,20 @@ jobs:
       - name: Mark the queue file rendered (with viral check)
         if: inputs.preview == ''
         run: |
-          python3 scripts/queue_update.py rendered "${{ inputs.story }}" out "${{ steps.rel.outputs.tag }}" "$RUN_URL"
+          python3 scripts/queue_update.py rendered "$STORY" out "${{ steps.rel.outputs.tag }}" "$RUN_URL"
           bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: rendered (run ${{ github.run_id }})"
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Mark the queue file as blocked (a check failed)
         if: failure() && inputs.preview == '' && steps.checks.outcome == 'failure'
         run: |
-          python3 scripts/queue_update.py blocked "${{ inputs.story }}" out "$RUN_URL"
-          bash scripts/commit_queue.sh "Queue: ${{ inputs.story }} blocked by checks (run ${{ github.run_id }})"
+          python3 scripts/queue_update.py blocked "$STORY" out "$RUN_URL"
+          bash scripts/commit_queue.sh "Queue: $STORY blocked by checks (run ${{ github.run_id }})"
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Mark the queue file as error
-        if: failure() && inputs.preview == '' && steps.checks.outcome != 'failure'
+        if: failure() && inputs.preview == '' && steps.checks.outcome != 'failure' && steps.auto.outcome != 'failure'
         run: |
-          python3 scripts/queue_update.py error "${{ inputs.story }}" "$RUN_URL"
-          bash scripts/commit_queue.sh "Queue: render failed for ${{ inputs.story }} (run ${{ github.run_id }})"
+          python3 scripts/queue_update.py error "$STORY" "$RUN_URL"
+          bash scripts/commit_queue.sh "Queue: render failed for $STORY (run ${{ github.run_id }})"
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
