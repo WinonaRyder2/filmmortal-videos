@@ -369,18 +369,24 @@ def wiki_paragraphs(title):
     page_title = d["parse"]["title"]
     h = d["parse"]["text"]["*"]
     notes = {}
-    for m in re.finditer(r'<li id="(cite_note-[^"]+)"(.*?)</li>', h, re.S):
-        urls = re.findall(r'class="external[^"]*"[^>]*href="([^"]+)"', m.group(2)) or \
-            re.findall(r'href="(https?://[^"]+)"', m.group(2))
+    for m in re.finditer(r'<li\b[^>]*\bid="(cite_note-[^"]+)"[^>]*>(.*?)</li>', h, re.S):
+        urls = re.findall(r'href="(https?://[^"]+)"', m.group(2))
         notes[m.group(1)] = [html.unescape(u) for u in urls if "wikipedia.org" not in u and "wikidata" not in u]
+    all_links = [html.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', h)
+                 if not re.search(r"wikipedia\.org|wikimedia|wikidata|mediawiki|doi\.org|worldcat|jstor|"
+                                  r"books\.google|archive\.org/details/[^/]+$|#", u)]
+    say(f"  {title}: {len(notes)} references, {sum(1 for v in notes.values() if v)} with links, "
+        f"{len(all_links)} outside links")
     paras = []
-    for m in re.finditer(r"<(p|li)>(.*?)</\1>", h, re.S):
+    for m in re.finditer(r"<(p|li)\b[^>]*>(.*?)</\1>", h, re.S):
         inner = m.group(2)
-        cites = re.findall(r'href="#(cite_note-[^"]+)"', inner)
-        text = html_to_text(re.sub(r'<sup class="reference".*?</sup>', "", inner, flags=re.S).encode()).strip()
+        cites = [html.unescape(c) for c in re.findall(r'href="[^"#]*#(cite_note-[^"]+)"', inner)]
+        text = html_to_text(re.sub(r'<sup\b[^>]*class="[^"]*reference[^"]*"[^>]*>.*?</sup>', "", inner, flags=re.S).encode()).strip()
         if len(text) > 60 and KEYWORDS.search(text):
             urls = [u for c in cites for u in notes.get(c, [])]
             paras.append({"text": text, "urls": urls})
+    if paras and not any(p_["urls"] for p_ in paras):   # couldn't map citations: use the page's outside links
+        paras[0]["urls"] = all_links[:60]
     return page_title, paras
 
 
