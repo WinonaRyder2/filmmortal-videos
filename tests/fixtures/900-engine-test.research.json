@@ -1,0 +1,18 @@
+{
+  "id": "900-engine-test",
+  "note": "ENGINE TEST FIXTURE. Fictional brands and numbers. Never posted.",
+  "verdict": "Acme Cola paid no fee. Its own campaign around the film was the spend.",
+  "subject": "aviator sunglasses",
+  "figures": [
+    {"id": "acme-fee", "brand": "Acme Cola", "what": "Fee paid for the placement", "tag": "CASH", "status": "none", "source": "test: no fee documented"},
+    {"id": "acme-promo", "brand": "Acme Cola", "what": "Acme's own ads around the film", "tag": "PROMO", "status": "confirmed", "display": "$40M", "value": 40000000, "source": "test fixture"},
+    {"id": "zeta-fee", "brand": "Zeta Watches", "what": "Fee paid for the placement", "tag": "CASH", "status": "confirmed", "display": "$2M", "value": 2000000, "source": "test fixture"},
+    {"id": "brava-fee", "brand": "Brava Motors", "what": "Fee paid for the placement", "tag": "CASH", "status": "disputed", "display": "$3M", "value": 3000000, "source": "test fixture", "note": "repeated everywhere, never documented"},
+    {"id": "brava-value", "brand": "Brava Motors", "what": "Analyst estimate of exposure", "tag": "VALUE", "status": "confirmed", "display": "$25M", "value": 25000000, "source": "test fixture"},
+    {"id": "acme-sales", "brand": "Acme Cola", "kind": "growth", "what": "Sales the month after the film", "tag": "SALES", "status": "confirmed", "display": "+65%", "value": 65, "source": "test fixture"},
+    {"id": "zeta-sales", "brand": "Zeta Watches", "kind": "growth", "what": "Orders the quarter after", "tag": "SALES", "status": "confirmed", "display": "+30%", "value": 30, "source": "test fixture"}
+  ],
+  "facts": [ {"text": "The test film opened in 2001", "source": "test fixture"} ],
+  "scenes": [ {"id": "session", "clip": "session", "what": "performance shot"} ],
+  "do_not_say": ["Brava paid", "Acme paid a fee", {"re": "zeta (secretly|quietly) paid"}]
+}

@@ -4,6 +4,7 @@ Write a render result back into queue/<id>.json (used by the render workflow).
 
     python3 scripts/queue_update.py rendered <story.json> <out_dir> <release_tag> <run_url>
     python3 scripts/queue_update.py error    <story.json> <run_url>
+    python3 scripts/queue_update.py blocked  <story.json> <out_dir> <run_url>
 
 Keeps everything the admin already wrote (status "approved"/"posted", posted
 links, platforms). Only refreshes what a render produces.
@@ -42,6 +43,19 @@ def main():
     qpath = os.path.join(ROOT, "queue", f"{sid}.json")
     q = load(qpath)
 
+    if mode == "blocked":
+        # a gate stopped the render: facts, visuals, clip lane or layout. Reasons go to admin.
+        out_dir, run_url = sys.argv[3], sys.argv[4]
+        checks = load(os.path.join(out_dir, f"{sid}_checks.json"))
+        if q.get("status") not in ("posted",):
+            q["status"] = "blocked"
+        q["id"] = sid
+        q["checks"] = {"pass": False, "errors": checks.get("errors", []), "warnings": checks.get("warnings", []),
+                       "research": checks.get("research"), "at": now(), "run_url": run_url}
+        q["last_render"] = {"ok": False, "blocked": True, "run_url": run_url, "at": now()}
+        save(qpath, q)
+        return
+
     if mode == "error":
         run_url = sys.argv[3]
         if q.get("status") not in ("posted",):
@@ -55,7 +69,8 @@ def main():
     meta = load(os.path.join(out_dir, f"{sid}.json"))
     keep_status = q.get("status") in ("approved", "posted")
     for k in ("title", "description", "hashtags", "sources", "file", "aspect", "duration_sec",
-              "contains_ai_voice", "pinned_comment", "share_line", "viral_check", "clip_previews", "asset_credits"):
+              "contains_ai_voice", "pinned_comment", "share_line", "viral_check", "clip_previews", "asset_credits",
+              "checks", "found_clips"):
         if k in meta:
             q[k] = meta[k]
     q["id"] = sid

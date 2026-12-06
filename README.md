@@ -14,11 +14,10 @@ one real product-placement story per episode: who was asked first and said no
   code — nothing to license.
 - The logo is the ORIGINAL Filmmortal logo (`brand/filmmortal-original@2x.png`),
   shown as-is. Never redraw or restyle it.
-- Real clips: when `clips/<ep>/<slot>.mp4` exists, the engine swaps it in for
-  the drawn graphic automatically. Max 5 seconds per clip, ~15 seconds total
-  per episode, official sources only (studio channels, official trailers,
-  Movieclips). Product photos live in `assets/<ep>/product-*.png`, credited in
-  the description.
+- Real clips play in their own lane with their original sound (see "One click"
+  below): 4–8 seconds per shot, each shot used once, official sources only
+  (studio channels, official trailers, Movieclips, archive.org). Product photos
+  live in `assets/<ep>/product-*.png`, credited in the description.
 
 ## Story clip fields
 
@@ -43,7 +42,7 @@ one real product-placement story per episode: who was asked first and said no
   instead of `start`/`dur`. The engine listens to the source (with word timings),
   cuts that moment with a little padding, and records what it heard and how well
   it matched under `found_clips` in the posting JSON. The source must keep its
-  audio. Clips over 5 s get a viral-check warning.
+  audio. In the clip lane a found line is widened to at least 4 s and cut at 8 s.
 
 ## Product photos
 
@@ -60,6 +59,78 @@ with source, licence, author and credit line. The engine lists every asset in
 the posting JSON (`asset_credits`) and adds Commons credits to the description.
 - Every render writes `out/<id>_clips.jpg` (first / middle / last frame of each
   clip) and `out/<id>_clips/`, so a wrong shot is caught before posting.
+
+## One click: what the engine now does on its own (from episode 007)
+
+Everything Sarah did by hand on EP001–EP007 is built in. A render either comes
+out finished and checked, or it is **blocked before anything renders** with a
+plain list of what to fix (shown on the episode card in admin).
+
+1. **Research file, fact gate.** Each episode has `stories/<id>.research.json`
+   (format at the top of `research.py`): the verdict, every figure per brand, the
+   scene list and a do-not-say list. Every figure is tagged `CASH` (fee paid),
+   `PROMO` (the brand's own campaign spend), `VALUE` (analyst exposure estimate)
+   or `SALES` (reported sales/orders change), with status `confirmed`, `disputed`
+   or `none`. The render is blocked if the script, title or description uses a
+   number that isn't in the research file, says anything on the do-not-say list,
+   or shows a fee graphic for a fee that's disputed or undocumented (EP007: BMW's
+   "$3M"; Omega / Aston Martin / Bollinger have no documented fee).
+2. **Clip lane.** A `"visual": "clip"` beat plays the real scene with its own
+   original sound: no narration, no music, no effects on top (any `say` on a clip
+   beat is dropped and listed). One shot is 4–8 s and used once; the beat lasts
+   exactly as long as the shot, so clips are never looped, stretched or frozen.
+   The clip's own dialogue is subtitled automatically. Sources must keep their audio.
+3. **Charts from research.** `"visual": "bars"` with `"mode": "paid"` (what each
+   brand paid; fees only unless `"tags": ["CASH", "PROMO", "VALUE"]`) or
+   `"mode": "growth"` (what happened to the brand after the film). Rows come only
+   from confirmed figures; every row prints its tag on screen; disputed or
+   undocumented fees appear only as a "FEE DISPUTED / NO DOCUMENTED FEE" note.
+   Money cards (`"figure": "<id>"`) and growth charts (`"chart"`, `"figure"`) also
+   read the number from research and print the tag.
+4. **Visual gate.** Every beat needs a real visual: a clip, a `photo`, a
+   `document`, a product photo, or a chart. A text card (money, stamp, fomo...)
+   needs a `"backdrop": {"photo": "<name>"}`. No beat ships on a placeholder.
+5. **Nothing cropped.** Every scene is drawn at two settle points before the
+   render; anything touching the left or right edge blocks it (EP005's $1.5B
+   card). Big numbers are fitted to the safe width automatically.
+6. **Motif per episode.** The card motif is generated from the episode's subject
+   (`"subject"` in research): martini/olive, sunglasses lens, sneaker, watch,
+   wheel, candy or film reel, colored from the episode's own product photo.
+   Pin it with `"motif": {"shape": "olive"}` if needed.
+7. **Logo from the first frame**, every episode.
+8. **Photo and document scenes**, fetched on the server when the story gives a
+   `url` (archive.org, Wikimedia, studio press sites, direct links). Clips with a
+   `url` are fetched the same way, with their sound. YouTube is the exception: the
+   server can't fetch it, so a YouTube clip is dropped into `clips/<ep>/` (sound
+   kept) before the render, and the check says so if it's missing.
+9. **Narration timing.** Each sentence is spoken separately with a real pause
+   between sentences and after each beat; captions follow the actual voice word
+   by word (timed by the speech model, not estimated). The music is a sparse, low
+   pad that dips under the voice and goes silent under every clip.
+
+Run every check without rendering:
+
+```bash
+python3 engine.py stories/<id>.json --out out/ --check
+python3 tests/test_gates.py        # proves each gate blocks what it should
+```
+
+### Story fields added
+
+```json
+"photos": {
+  "z3-press": {"src": "assets/007/z3.jpg", "url": "https://...", "credit": "PHOTO: BMW GROUP ARCHIVE"},
+  "nyt-1995": {"src": "assets/007/nyt.jpg", "url": "https://...", "credit": "THE NEW YORK TIMES, 1995"}
+},
+"beats": [
+  {"visual": "clip", "clip": "goldeneye", "find": "shaken, not stirred"},
+  {"visual": "photo", "photo": "z3-press", "headline": ["THE Z3 DEBUT"], "say": "..."},
+  {"visual": "document", "photo": "nyt-1995", "highlight": [0.08, 0.30, 0.7, 0.05], "say": "..."},
+  {"visual": "money", "figure": "bmw-promo", "backdrop": {"photo": "z3-press"}, "say": "..."},
+  {"visual": "bars", "mode": "paid", "say": "..."},
+  {"visual": "bars", "mode": "growth", "say": "..."}
+]
+```
 
 ## Render
 
@@ -82,7 +153,8 @@ A full render then:
 3. writes `queue/<id>.json`: status `rendered` (never downgrades `approved` /
    `posted`), `viral_check` pass/warnings, and the release info.
 
-A failed render marks the queue file `error` with the run link.
+A failed render marks the queue file `error` with the run link. A render stopped
+by a check marks it `blocked` and lists every problem on the admin card.
 
 ## Posting
 
