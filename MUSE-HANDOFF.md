@@ -53,6 +53,10 @@ Every episode, every platform: the caption's hashtag line is ONLY the brand's @ 
 - YouTube adds #shorts: @<brand> #fyp #viral #foryou #shorts
 NEVER add subject tags (no #topgun, no #sneakers, no #movies), never vanity tags (#Filmmortal, #ProductPlacement), never the artist/brand name as a hashtag. Sal narrowed this on 2026-12-04 ("Viral hashtags only") after EP004's viral-only-style performance; EP005 shipped with the viral-only line.
 
-## MONEY CARD WIDTH (measured, 2026-12-03)
+## MONEY CARD WIDTH (fixed in the engine, 2026-12-06)
 
-The engine's money scene draws "big" at a fixed 470px Archivo 900 with NO auto-fit, on a 1080px-wide canvas. Measured widths: "1.5B" = 1149px (overflows, crops), "$1.5B" = 1436px, "$70M" = 1371px, "$1B" = 966px (fits), "1.5" = 783px (fits). Rule: the money "big" string must measure 1000px or less at 470px in that font — in practice 3 glyphs max when one is a dot, or "$1B"-style. Put the full figure in the "sub" line and the narration. EP005 uses big "1.5" + sub "BILLION DOLLARS. WORLDWIDE."
+The money scene now fits "big" to the safe width on its own, and every scene is test-drawn before the render: anything touching the left or right edge blocks the render (that is how EP005's "$1.5B" crop would be caught). Write the figure the normal way ("$1.5B"); it comes from the research file via `"figure"`.
+
+## FROM EPISODE 007: research file + checks (Sal, 2026-12-06)
+
+Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. YouTube clips: drop the file (with sound) into `clips/<ep>/` before rendering. Full details in README "One click".

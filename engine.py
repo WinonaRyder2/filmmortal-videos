@@ -12,7 +12,8 @@ Turns one story file (stories/*.json) into a finished vertical video
                word-by-word captions, the ORIGINAL Filmmortal logo (never redrawn)
   5. Mix     - loudness normalized to -14 LUFS, H.264 + AAC
 
-No movie clips, no movie stills, no third-party logos: nothing to claim.
+Real clips play in their own lane with their original sound (no voice, no music on top).
+Every number on screen comes from the episode's research file (see research.py).
 
 Usage:
     python3 engine.py stories/001-et-reeses-pieces.json --out out/
@@ -25,13 +26,15 @@ import os
 import random
 import re
 import subprocess
-import sys
 from functools import lru_cache
 
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.signal import butter, lfilter
+
+import motif as motifs
+import research as rs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
@@ -154,24 +157,108 @@ def place(canvas, layer, cx, cy, scale=1.0, alpha=1.0, rot=0.0):
 
 
 # ---------------------------------------------------------------- voice
-def tts_beats(beats, voice, speed):
+SENT_PAUSE = 0.38      # silence between sentences inside one beat
+BEAT_PAUSE = 0.55      # silence after each narrated beat
+
+
+def _kokoro():
     from kokoro_onnx import Kokoro
-    k = Kokoro(os.path.join(HERE, "models", "kokoro-v1.0.onnx"),
-               os.path.join(HERE, "models", "voices-v1.0.bin"))
+    return Kokoro(os.path.join(HERE, "models", "kokoro-v1.0.onnx"),
+                  os.path.join(HERE, "models", "voices-v1.0.bin"))
+
+
+def _trim(s, sr):
+    thr = 0.01 * np.max(np.abs(s))
+    idx = np.where(np.abs(s) > thr)[0]
+    return s[max(0, idx[0] - int(0.05 * sr)): idx[-1] + int(0.07 * sr)]
+
+
+def tts_beats(beats, voice, speed):
+    """One voice clip per narrated beat; sentences are spoken separately with a real
+    pause between them. Clip-lane beats get no voice at all (None)."""
+    k = None
     clips = []
     for b in beats:
+        if b.get("_lane") or not (b.get("speak") or b.get("say")):
+            clips.append(None)
+            continue
+        k = k or _kokoro()
         spoken = b.get("speak", b["say"])
-        s, sr = k.create(spoken, voice=voice, speed=speed, lang="en-us")
-        s = np.asarray(s, dtype=np.float32)
-        # trim silence at the edges
-        thr = 0.01 * np.max(np.abs(s))
-        idx = np.where(np.abs(s) > thr)[0]
-        s = s[max(0, idx[0] - int(0.06 * sr)): idx[-1] + int(0.08 * sr)]
-        # 24k -> 48k
-        x_old = np.arange(len(s))
-        x_new = np.linspace(0, len(s) - 1, int(len(s) * SR / sr))
-        clips.append(np.interp(x_new, x_old, s).astype(np.float32))
+        parts = [x for x in re.split(r"(?<=[.!?])\s+", spoken.strip()) if x]
+        out = []
+        for j, sent in enumerate(parts):
+            a, sr = k.create(sent, voice=voice, speed=speed, lang="en-us")
+            a = _trim(np.asarray(a, dtype=np.float32), sr)
+            x_old = np.arange(len(a))
+            x_new = np.linspace(0, len(a) - 1, int(len(a) * SR / sr))
+            out.append(np.interp(x_new, x_old, a).astype(np.float32))
+            if j < len(parts) - 1:
+                out.append(np.zeros(int(b.get("pause", SENT_PAUSE) * SR), np.float32))
+        clips.append(np.concatenate(out))
     return clips
+
+
+_WHISPER = {}
+
+
+def whisper(model_name="small"):
+    if model_name not in _WHISPER:
+        from faster_whisper import WhisperModel
+        _WHISPER[model_name] = WhisperModel(model_name, device="cpu", compute_type="int8")
+    return _WHISPER[model_name]
+
+
+def _to16k(a, sr=SR):
+    a = np.asarray(a, dtype=np.float32)
+    n = int(len(a) * 16000 / sr)
+    return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+
+
+def hear_words(audio, sr=SR, prompt=None, confident=False):
+    """Word timings from the speech model: [(word, start, end)].
+    confident=True (clip subtitles) keeps only clearly heard speech, so song lyrics,
+    other languages and mumbles are never subtitled with a wrong guess."""
+    segs, _ = whisper().transcribe(_to16k(audio, sr), word_timestamps=True, language="en",
+                                   vad_filter=False, initial_prompt=prompt, beam_size=1)
+    keep = [sg for sg in segs if not confident or (sg.avg_logprob > -0.6 and sg.no_speech_prob < 0.6)]
+    return [(w.word.strip(), w.start, w.end) for sg in keep for w in (sg.words or []) if w.word.strip()]
+
+
+def align_words(audio, text, start):
+    """Caption timing that follows the real voice second by second: match the
+    caption's words to what the speech model hears in the generated narration.
+    Falls back to an even spread if the model is unavailable."""
+    words = text.split()
+    try:
+        heard = hear_words(audio, prompt=text)
+    except Exception as e:  # noqa: BLE001
+        print("  (caption timing: speech model unavailable, spreading evenly:", e, ")", flush=True)
+        return word_times(text, start, len(audio) / SR)
+    import difflib
+    a = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in words]
+    h = [re.sub(r"[^a-z0-9]", "", w.lower()) for w, _, _ in heard]
+    times = [None] * len(words)
+    for blk in difflib.SequenceMatcher(None, a, h, autojunk=False).get_matching_blocks():
+        for i in range(blk.size):
+            _, t0, t1 = heard[blk.b + i]
+            times[blk.a + i] = (t0, t1)
+    dur = len(audio) / SR
+    # fill gaps by interpolating between known neighbours
+    known = [i for i, x in enumerate(times) if x]
+    if not known:
+        return word_times(text, start, dur)
+    for i in range(len(words)):
+        if times[i]:
+            continue
+        prev = max([j for j in known if j < i], default=None)
+        nxt = min([j for j in known if j > i], default=None)
+        t0 = times[prev][1] if prev is not None else 0.0
+        t1 = times[nxt][0] if nxt is not None else dur
+        gaps = [j for j in range(prev + 1 if prev is not None else 0, nxt if nxt is not None else len(words))]
+        k = gaps.index(i)
+        step = (t1 - t0) / max(1, len(gaps))
+        times[i] = (t0 + k * step, t0 + (k + 1) * step)
+    return [(w, start + t0, start + max(t1, t0 + 0.08)) for w, (t0, t1) in zip(words, times)]
 
 
 def word_times(text, start, dur):
@@ -199,43 +286,32 @@ def highpass(x, cutoff):
 
 
 def synth_score(total, seed=3):
-    """Dark, slow cinematic bed: Am - F - C - G pads + soft heartbeat pulse."""
+    """Sparse, low bed: a soft sine pad swells in every other bar (Am - F - C - G),
+    nothing else. No heartbeat, no constant drone: the voice and the clips lead."""
     rng = np.random.default_rng(seed)
     n = int(total * SR)
     t = np.arange(n) / SR
     out = np.zeros(n)
-    bar = 4 * 60 / 76  # 76 bpm, 4/4
-    chords = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]]  # midi
-    for i in range(int(total / bar) + 1):
-        c = chords[i % 4]
+    bar = 4 * 60 / 72
+    chords = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]]
+    for i in range(0, int(total / bar) + 1, 2):
+        c = chords[(i // 2) % 4]
         s0 = int(i * bar * SR)
-        s1 = min(n, int((i + 1) * bar * SR + 0.6 * SR))
+        L = int(bar * 1.7 * SR)
+        s1 = min(n, s0 + L)
         if s0 >= n:
             break
         tt = t[s0:s1] - i * bar
         seg = np.zeros(s1 - s0)
-        for m in c + [c[0] - 12]:
+        for m in c:
             f = 440 * 2 ** ((m - 69) / 12)
-            for det in (-0.12, 0.0, 0.11):
-                ff = f * 2 ** (det / 12)
-                ph = rng.random() * 6.28
-                seg += np.sign(np.sin(2 * np.pi * ff * tt + ph)) * 0.25 + np.sin(2 * np.pi * ff * tt + ph)
-        env = np.minimum(1, tt / 1.2) * np.minimum(1, np.maximum(0, (bar + 0.6 - tt) / 0.9))
-        out[s0:s1] += seg * env
-    out = lowpass(out, 900)
-    # heartbeat pulse
-    beat = 60 / 76
-    k = 0
-    while k * beat < total:
-        s0 = int(k * beat * SR)
-        L = int(0.35 * SR)
-        tt = np.arange(L) / SR
-        thump = np.sin(2 * np.pi * (48 + 30 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9)
-        e = min(n, s0 + L)
-        out[s0:e] += thump[: e - s0] * 3.0
-        k += 1
+            for det in (-0.07, 0.07):
+                seg += np.sin(2 * np.pi * f * 2 ** (det / 12) * tt + rng.random() * 6.28)
+        swell = np.sin(np.pi * np.clip(tt / (bar * 1.7), 0, 1)) ** 2
+        out[s0:s1] += seg * swell
+    out = lowpass(out, 650)
     out /= np.max(np.abs(out)) + 1e-9
-    return out * 0.5
+    return out * 0.38
 
 
 def sfx_impact():
@@ -504,7 +580,7 @@ def v_handoff(c, b, t, dur):
     for i in range(7):
         dp = prog(t, 1.8 + i * 0.09, 0.2)
         if dp > 0:
-            candy_dot(c.canvas, CX - 270 + i * 90, TOP + 790, 26, CANDY[i % 4], ease_out(dp))
+            motifs.draw(c.canvas, c.motif, i, CX - 270 + i * 90, TOP + 790, 26, ease_out(dp), place)
 
 
 def v_counter(c, b, t, dur):
@@ -540,13 +616,23 @@ def v_counter(c, b, t, dur):
     c.tick_year = yr
 
 
+def tag_pill(fig, col):
+    tag = fig.get("tag", "")
+    return pill(f"{tag} \u00b7 {rs.TAG_LABEL.get(tag, '')}", col, fg=(12, 10, 8), size=34)
+
+
 def v_money(c, b, t, dur):
+    fig = c.figures.get(b.get("figure")) if b.get("figure") else None
+    text = rs.figure_display(fig) if fig else b["big"]
     p = prog(t, 0.05, 0.45)
-    big = text_layer(b["big"], "display", 470, c.acc, c.acc)
+    big = text_layer(text, "display", fit_size(text, "display", 470, 880), c.acc, c.acc)
     place(c.canvas, big, CX, MID - 120, scale=1 + 0.3 * (1 - ease_back(p)), alpha=ease_out(p * 1.4))
     sp = ease_out(prog(t, 0.6, 0.4))
-    sub = text_layer(b["sub"], "bold", 60, INK)
+    subt = b.get("sub") or (fig or {}).get("what", "").upper()
+    sub = text_layer(subt, "bold", fit_size(subt, "bold", 60, 880), INK)
     place(c.canvas, sub, CX, MID + 230, alpha=sp)
+    if fig:
+        place(c.canvas, tag_pill(fig, c.acc), CX, MID + 330, alpha=ease_out(prog(t, 0.8, 0.35)))
 
 
 def v_trail(c, b, t, dur):
@@ -561,18 +647,19 @@ def v_trail(c, b, t, dur):
         y = 1240 - u * 560 + 50 * math.sin(u * 9)
         dp = prog(t, 0.15 + i * (dur * 0.6 / n), 0.18)
         if dp > 0:
-            candy_dot(c.canvas, x, y, 22 + 8 * (1 - u), CANDY[i % 4], ease_out(dp))
+            motifs.draw(c.canvas, c.motif, i, x, y, 22 + 8 * (1 - u), ease_out(dp), place)
     draw_big_lines(c, b["big"], t, dur, color_last=False, y0=300, start=0.2, max_w=860)
 
 
 def v_chart(c, b, t, dur):
-    v = b["value"]
+    fig = c.figures.get(b.get("figure")) if b.get("figure") else None
+    v = float(fig["value"]) if fig else b["value"]
     gp = ease_out(prog(t, 0.25, dur * 0.6))
     has_pill = bool(b.get("prompt"))
     base_y = MID + (300 if has_pill else 390)          # labels end above the pill at y~1250
     bw = 230
     d = ImageDraw.Draw(c.canvas)
-    max_after = 420 if has_pill else 500                 # keeps the big % clear of the logo/tag
+    max_after = (360 if fig else 420) if has_pill else 500   # keeps the big % clear of the logo/tag
     h_before = min(270, max_after / (1 + v / 100.0))
     h_after = h_before * (1 + v / 100.0)
     ax = CX - 170
@@ -588,8 +675,14 @@ def v_chart(c, b, t, dur):
     pct = int(round(v * gp))
     big = text_layer(f"+{pct}%", "display", 220, c.acc, c.acc)
     place(c.canvas, big, CX, base_y - h_after - 170, alpha=ease_out(prog(t, 0.2, 0.3)))
-    cap = text_layer(b["caption"], "mono", 40, MUTE, track=6)
+    capt = b.get("caption") or (fig or {}).get("what", "").upper()
+    cap = text_layer(capt, "mono", 40, MUTE, track=6)
+    if cap.width > 960:
+        cap = text_layer(capt, "mono", max(24, int(40 * 960 / cap.width)), MUTE, track=4)
     place(c.canvas, cap, CX, base_y - h_after - 330, alpha=ease_out(prog(t, 0, 0.4)))
+    if fig:   # tag under the bars, or above the caption when the comment pill owns the bottom
+        ty = base_y + 118 if not has_pill else base_y - h_after - 400
+        place(c.canvas, tag_pill(fig, c.acc), CX, ty, alpha=ease_out(prog(t, 0.6, 0.35)))
     c.tick_pct = pct
 
 
@@ -608,7 +701,7 @@ def v_statement(c, b, t, dur):
     for i in range(9):
         dp = prog(t, 0.9 + i * 0.07, 0.2)
         if dp > 0:
-            candy_dot(c.canvas, CX - 360 + i * 90, y + 70, 22, CANDY[i % 4], ease_out(dp))
+            motifs.draw(c.canvas, c.motif, i, CX - 360 + i * 90, y + 70, 22, ease_out(dp), place)
 
 
 @lru_cache(None)
@@ -634,7 +727,7 @@ def v_endcard(c, b, t, dur):
         l1b = text_layer(b["line1b"], "display", fit_size(b["line1b"], "display", 120, 900), c.acc, c.acc)
         place(c.canvas, l1b, CX, TOP + 105, alpha=p2, scale=1 + 0.15 * (1 - p2))
     lp = prog(t, 0.45, 0.5)
-    place(c.canvas, logo_plate(880), CX, MID + 20, scale=0.92 + 0.08 * ease_back(lp), alpha=ease_out(lp * 1.6))
+    place(c.canvas, logo_plate(800), CX, MID + 20, scale=0.92 + 0.08 * ease_back(lp), alpha=ease_out(lp * 1.6))
     sp = ease_out(prog(t, 1.0, 0.4))
     l2 = text_layer(b["line2"], "bold", 64, MUTE)
     place(c.canvas, l2, CX, MID + 250, alpha=sp)
@@ -644,6 +737,9 @@ def v_endcard(c, b, t, dur):
 
 
 # ---------------------------------------------------------------- real footage
+YOUTUBE = re.compile(r"(youtube\.com|youtu\.be)", re.I)
+
+
 def fetch_source(cdef):
     """Make sure a clip's source file exists. A story can declare
     "url" (direct video link) and optionally "section": [start_sec, seconds]
@@ -655,13 +751,16 @@ def fetch_source(cdef):
         return src
     url = cdef.get("url")
     if not url:
-        raise SystemExit(f"clip source missing: {cdef['src']} (add the file or a \"url\" to the story)")
+        raise SystemExit(f"source missing: {cdef['src']} (add the file or a \"url\" to the story)")
+    if YOUTUBE.search(url):
+        raise SystemExit(f"{cdef['src']}: YouTube can't be fetched by the server. Drop the file into "
+                         f"{os.path.dirname(cdef['src'])}/ (admin: Add clip) before rendering.")
     os.makedirs(os.path.dirname(src), exist_ok=True)
     print(f"fetching clip source {cdef['src']} from {url}", flush=True)
     sec = cdef.get("section")
     if sec:
         cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", str(sec[0]), "-i", url, "-t", str(sec[1]),
-               "-c:v", "libx264", "-crf", "14", "-an", src]
+               "-c:v", "libx264", "-crf", "14", "-c:a", "aac", "-b:a", "192k", src]
     else:
         cmd = ["curl", "-sSfL", "--retry", "3", "-o", src, url]
     subprocess.run(cmd, check=True)
@@ -849,7 +948,7 @@ def v_fomo(c, b, t, dur):
         for i in range(9):
             dp = prog(t, dur * 0.42 + 0.6 + i * 0.06, 0.2)
             if dp > 0:
-                candy_dot(c.canvas, 540 - 360 + i * 90, 1200, 22, CANDY[i % 4], ease_out(dp))
+                motifs.draw(c.canvas, c.motif, i, 540 - 360 + i * 90, 1200, 22, ease_out(dp), place)
 
 
 @lru_cache(None)
@@ -950,18 +1049,180 @@ def overlays(c, b, t, dur):
                   scale=0.9 + 0.1 * ease_back(np_))
 
 
+# ---------------------------------------------------------------- photos, documents, research charts
+@lru_cache(maxsize=16)
+def photo_image(path):
+    return Image.open(path).convert("RGB")
+
+
+@lru_cache(maxsize=8)
+def photo_backdrop(path, dim=0.42, blur=26):
+    """Full-screen, blurred, darkened version of a photo (behind a photo panel or a graphic)."""
+    im = photo_image(path)
+    s_ = max((W + 160) / im.width, (H + 240) / im.height)
+    im = im.resize((int(im.width * s_), int(im.height * s_)), Image.LANCZOS)
+    if blur:
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+    a = (np.asarray(im).astype(np.float32) * dim).astype(np.uint8)
+    return Image.fromarray(a).convert("RGBA")
+
+
+def backdrop_frame(path, t, dur, k, dim=0.42, blur=26):
+    """Slow Ken Burns over the backdrop so a still never sits dead."""
+    bdp = photo_backdrop(path, dim, blur)
+    u = clamp(t / max(dur, 0.1))
+    ox = int((bdp.width - W) * (0.5 + (0.35 if k % 2 else -0.35) * (u - 0.5)))
+    oy = int((bdp.height - H) * (0.5 + 0.25 * (u - 0.5)))
+    return bdp.crop((ox, oy, ox + W, oy + H)).copy()
+
+
+def photo_path(c, b):
+    name = b.get("photo") or (b.get("backdrop") or {}).get("photo")
+    pdef = c.story["photos"][name]
+    return pdef, pdef["_path"]
+
+
+def credit_chip(text):
+    cr = text_layer(text, "mono", 22, (220, 220, 228), track=2)
+    chip = Image.new("RGBA", (cr.width - 10, cr.height - 14), (0, 0, 0, 150))
+    chip.alpha_composite(cr.crop((0, 7, cr.width - 10, cr.height - 7)))
+    return chip
+
+
+def headline(c, b, t, y=300, max_w=940, size=112):
+    lines = b.get("headline", [])
+    if b.get("kicker"):
+        kicker(c, b["kicker"], t + 0.6, y=215)
+    for i, l in enumerate(lines):
+        s_ = fit_size(l, "display", size, max_w)
+        pp = prog(t, -0.3 + i * 0.35, 0.35)
+        last = i == len(lines) - 1
+        lay = text_layer(l, "display", s_, c.acc if last else INK, c.acc if last else None)
+        place(c.canvas, lay, 540, y + s_ * 0.5, scale=1 + 0.18 * (1 - ease_back(pp)), alpha=ease_out(pp * 1.6))
+        y += int(s_ * 1.0)
+    return y
+
+
+def v_photo(c, b, t, dur):
+    """A real still (film still, press photo, archive picture): framed panel with a slow push-in."""
+    pdef, path = photo_path(c, b)
+    im = photo_image(path)
+    pw = 1000
+    ph = min(1060, int(pw * im.height / im.width))
+    u = clamp(t / max(dur, 0.1))
+    z = 1.04 + 0.08 * u
+    s_ = max(pw * z / im.width, ph * z / im.height)
+    big = im.resize((int(im.width * s_), int(im.height * s_)), Image.BILINEAR)
+    fx = b.get("focus", [0.5, 0.5])
+    ox = int(clamp((big.width - pw) * (fx[0] + (0.06 if c.k % 2 else -0.06) * (u - 0.5)), 0, big.width - pw))
+    oy = int(clamp((big.height - ph) * fx[1], 0, big.height - ph))
+    panel = big.crop((ox, oy, ox + pw, oy + ph)).convert("RGBA")
+    p = ease_out(prog(t, 0, 0.3))
+    frame = Image.new("RGBA", (pw + 8, ph + 8), c.acc + (255,))
+    frame.paste(panel, (4, 4))
+    frame.putalpha(rounded_mask(pw + 8, ph + 8, 26))
+    cy = 1000 if b.get("headline") else 900
+    sh = Image.new("RGBA", (pw + 90, ph + 90), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([45, 55, pw + 45, ph + 55], 30, fill=(0, 0, 0, 190))
+    place(c.canvas, sh.filter(ImageFilter.GaussianBlur(24)), 540, cy + 6, alpha=p)
+    place(c.canvas, frame, 540, cy, scale=0.94 + 0.06 * ease_back(prog(t, 0, 0.35)), alpha=p)
+    chip = credit_chip(pdef.get("credit", ""))
+    place(c.canvas, chip, 540 - pw / 2 + chip.width / 2 + 18, cy + ph / 2 - 34, alpha=p * 0.95)
+    headline(c, b, t)
+
+
+def v_document(c, b, t, dur):
+    """A document insert (contract, news clipping, report page) on paper, with a marker highlight."""
+    pdef, path = photo_path(c, b)
+    im = photo_image(path)
+    pw = 820
+    ph = min(720, int(pw * im.height / im.width))   # leaves room for the credit and the captions
+    s_ = max(pw / im.width, ph / im.height)
+    doc = im.resize((int(im.width * s_), int(im.height * s_)), Image.LANCZOS)
+    fy = b.get("focus", [0.5, 0.0])[1]
+    oy = int(clamp((doc.height - ph) * fy, 0, max(0, doc.height - ph)))
+    doc = doc.crop((0, oy, pw, oy + ph)).convert("RGBA")
+    paper = Image.new("RGBA", (pw + 40, ph + 40), (244, 242, 236, 255))
+    paper.alpha_composite(doc, (20, 20))
+    hl = b.get("highlight")   # [x, y, w, h] as fractions of the visible page
+    hp = ease_out(prog(t, 0.7, 0.5))
+    if hl and hp > 0:
+        mark = Image.new("RGBA", paper.size, (0, 0, 0, 0))
+        x0, y0 = 20 + hl[0] * pw, 20 + hl[1] * ph
+        ImageDraw.Draw(mark).rectangle([x0, y0, x0 + hl[2] * pw * hp, y0 + hl[3] * ph], fill=(255, 214, 0, 105))
+        paper = Image.alpha_composite(paper, mark)
+    shadow = Image.new("RGBA", (paper.width + 80, paper.height + 80), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rectangle([50, 60, paper.width + 30, paper.height + 40], fill=(0, 0, 0, 170))
+    p = ease_out(prog(t, 0, 0.35))
+    cy = 900 if b.get("headline") else 860
+    place(c.canvas, shadow.filter(ImageFilter.GaussianBlur(20)), 540, cy + 10, alpha=p, rot=-1.5)
+    place(c.canvas, paper, 540, cy + 60 * (1 - p), alpha=p, rot=-1.5 + 0.6 * math.sin(t * 0.8),
+          scale=0.97 + 0.04 * clamp(t / max(dur, 0.1)))
+    chip = credit_chip(pdef.get("credit", ""))
+    place(c.canvas, chip, 540, cy + ph / 2 + 52, alpha=p * 0.95)
+    headline(c, b, t)
+
+
+def v_bars(c, b, t, dur):
+    """Research chart: (a) what each brand paid, (b) what happened to the brand after the film.
+    Every row prints its tag (CASH / PROMO / VALUE / SALES). Rows come only from confirmed figures."""
+    data = rs.bars_rows(c.research, b)
+    rows = data["rows"]
+    mode = b.get("mode", "paid")
+    only_fees = set(b.get("tags", ["CASH"])) == {"CASH"}
+    title = b.get("title") or ("WHO PAID WHAT" if (mode == "paid" and only_fees) else
+                               "THE MONEY AROUND IT" if mode == "paid" else "WHAT HAPPENED NEXT")
+    tp = ease_out(prog(t, 0, 0.35))
+    tl = text_layer(title, "display", fit_size(title, "display", 104, 900), INK)
+    place(c.canvas, tl, 540, 400, alpha=tp)
+    d = ImageDraw.Draw(c.canvas)
+    d.rectangle([540 - 300 * tp, 470, 540 + 300 * tp, 474], fill=c.acc + (220,))
+    vmax = max(abs(float(f["value"])) for f in rows) if rows else 1
+    n = len(rows)
+    row_h = min(210, 760 // max(1, n))
+    y = 560 + max(0, (3 - n)) * 70        # few rows sit lower, closer to the middle
+    x0, bar_max = 90, 880
+    for i, f in enumerate(rows):
+        rp = ease_out(prog(t, 0.35 + i * 0.28, 0.6))
+        name = f.get("brand", "").upper()
+        nl = text_layer(name, "display", fit_size(name, "display", 64, 860), INK)
+        place(c.canvas, nl, x0 - 24 + nl.width / 2, y - 30 + nl.height / 2, alpha=ease_out(prog(t, 0.3 + i * 0.28, 0.3)))
+        bw_ = max(16, bar_max * abs(float(f["value"])) / vmax) * rp
+        by = y + 62
+        d.rounded_rectangle([x0, by, x0 + bw_, by + 46], 12, fill=c.acc + (255,))
+        val = rs.figure_display(f)
+        vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
+        place(c.canvas, vl, 990 - vl.width / 2 + 24, y - 30 + vl.height / 2,      # right-aligned on the name row
+              alpha=ease_out(prog(t, 0.55 + i * 0.28, 0.3)))
+        tg = pill(f"{f['tag']} · {rs.TAG_LABEL.get(f['tag'], '')}", (40, 40, 48), fg=INK, size=26)
+        place(c.canvas, tg, x0 + tg.width / 2, by + 86, alpha=rp)
+        y += row_h
+    notes = []
+    for f in data["excluded"]:
+        notes.append(f"{f.get('brand', '').upper()}: {'FEE DISPUTED' if f.get('status') == 'disputed' else 'NO DOCUMENTED FEE'}")
+    if mode == "paid" and notes:
+        np_ = ease_out(prog(t, 0.6 + n * 0.28, 0.4))
+        yy = max(y + 20, 1140)
+        for line in notes[:4]:
+            nl = text_layer(line, "mono", fit_size(line, "mono", 34, 900), MUTE, track=2)
+            place(c.canvas, nl, 540, yy, alpha=np_)
+            yy += 52
+
+
 VISUALS = {
     "cold_open": v_cold_open, "stamp": v_stamp, "script_lock": v_script_lock,
     "handoff": v_handoff, "counter": v_counter, "money": v_money, "trail": v_trail,
     "chart": v_chart, "statement": v_statement, "endcard": v_endcard,
     "clip": v_clip, "fomo": v_fomo, "product": v_product,
+    "photo": v_photo, "document": v_document, "bars": v_bars,
 }
 SFX_AT = {  # (offset into beat, kind)
     "cold_open": [(0.05, "whoosh")], "stamp": [(0.32, "impact")],
     "script_lock": [(0.0, "whoosh"), (0.75, "impact_soft")], "handoff": [(0.9, "whoosh")],
     "money": [(0.08, "impact")], "chart": [(0.25, "riser_short")],
     "statement": [(0.1, "whoosh")], "endcard": [(-1.3, "riser"), (0.0, "impact")],
-    "clip": [(0.0, "whoosh")], "fomo": [(0.37, "impact")], "product": [(0.2, "whoosh"), (1.0, "impact_soft")],
+    "clip": [], "fomo": [(0.37, "impact")], "product": [(0.2, "whoosh"), (1.0, "impact_soft")],
+    "photo": [(0.0, "whoosh")], "document": [(0.0, "whoosh"), (0.75, "tick")], "bars": [(0.3, "riser_short")],
 }
 
 
@@ -998,50 +1259,310 @@ def draw_caption(canvas, chunk, t, acc):
         x += (wd + space) * scale
 
 
+# ---------------------------------------------------------------- gates + assets
+LANE_MIN, LANE_MAX = 4.0, 8.0
+
+
+def lane_on(story):
+    """Clip lane (original audio, no voice, no music) is the rule from episode 007 on."""
+    return rs.requires_research(story) or bool(story.get("clip_lane"))
+
+
+def ep_dir(story):
+    return story["id"].split("-")[0]
+
+
+def static_checks(story, research):
+    """Everything that can be checked before a single frame or sound is made."""
+    errors, warnings = rs.fact_gate(story, research)
+    vg = rs.visual_gate(story)
+    (errors if rs.requires_research(story) else warnings).extend(vg)
+    lane = lane_on(story)
+    used = {}
+    for i, b in enumerate(story.get("beats", [])):
+        if b.get("visual") == "clip" or b.get("clip"):
+            cdef = (story.get("clips") or {}).get(b.get("clip"))
+            if not cdef:
+                errors.append(f"beat {i + 1}: clip '{b.get('clip')}' is not defined under \"clips\"")
+                continue
+            if cdef.get("url") and YOUTUBE.search(cdef["url"]) and not os.path.exists(os.path.join(HERE, cdef["src"])):
+                errors.append(f"beat {i + 1}: '{b['clip']}' points at YouTube, which the server can't fetch. "
+                              f"Drop the file in clips/{ep_dir(story)}/ first (admin: Add clip).")
+            elif not cdef.get("url") and not os.path.exists(os.path.join(HERE, cdef["src"])):
+                errors.append(f"beat {i + 1}: clip file {cdef['src']} is missing and has no \"url\"")
+            if lane:
+                if b.get("say") or b.get("speak"):
+                    warnings.append(f"beat {i + 1}: narration on a clip is dropped (clips play with their own sound): "
+                                    f"'{(b.get('say') or '')[:50]}'")
+                if "dur" in b and not (LANE_MIN <= float(b["dur"]) <= LANE_MAX):
+                    errors.append(f"beat {i + 1}: a shot must be {LANE_MIN:.0f}-{LANE_MAX:.0f}s, this one is {b['dur']}s")
+                if "start" in b and "dur" in b:
+                    key = cdef["src"]
+                    s0, s1 = float(b["start"]), float(b["start"]) + float(b["dur"])
+                    for (j, a0, a1) in used.get(key, []):
+                        if s0 < a1 and a0 < s1:
+                            errors.append(f"beat {i + 1}: reuses footage from beat {j} ({os.path.basename(key)} "
+                                          f"{a0:.1f}-{a1:.1f}s). Each shot is used once.")
+                    used.setdefault(key, []).append((i + 1, s0, s1))
+    for name, pdef in (story.get("photos") or {}).items():
+        if not os.path.exists(os.path.join(HERE, pdef["src"])) and not pdef.get("url"):
+            errors.append(f"photo '{name}': {pdef['src']} is missing and has no \"url\"")
+        if not pdef.get("credit"):
+            errors.append(f"photo '{name}' has no credit line")
+    for name, pdef in (story.get("products") or {}).items():
+        if not os.path.exists(os.path.join(HERE, pdef["src"])):
+            errors.append(f"product photo '{name}': {pdef['src']} is missing")
+    return errors, warnings
+
+
+def write_checks(out_dir, story, report):
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, story["id"] + "_checks.json"), "w") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+
+
+def fail(out_dir, story, report, title):
+    report["pass"] = False
+    write_checks(out_dir, story, report)
+    lines = [f"RENDER BLOCKED ({title}):"] + [f"  - {e}" for e in report["errors"]]
+    raise SystemExit("\n".join(lines))
+
+
+def clip_audio(src, start, dur):
+    """The shot's own sound, 48 kHz mono, with 25 ms fades so cuts don't click."""
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-t", str(dur), "-i", src, "-vn",
+                          "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+    a = np.frombuffer(pcm, dtype=np.float32).astype(np.float64)
+    if len(a) == 0:
+        return None
+    f = min(len(a) // 4, int(0.025 * SR))
+    a[:f] *= np.linspace(0, 1, f)
+    a[-f:] *= np.linspace(1, 0, f)
+    return a
+
+
+def has_audio(src):
+    return bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip())
+
+
+def source_len(src):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                       capture_output=True, text=True).stdout.strip()
+    return float(r or 0)
+
+
+def layout_issues(ctx, timeline):
+    """Render each scene at two settle points; anything touching the left/right
+    edge of the frame is cropped on phones and fails the render."""
+    issues = []
+    band = 14
+    for k, seg in enumerate(timeline):
+        b = seg["b"]
+        for frac in (0.55, 0.95):
+            lt = min(seg["dur"] - 0.05, max(1.2, seg["dur"] * frac))
+            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ctx.canvas, ctx.k = layer, k
+            VISUALS[b["visual"]](ctx, b, lt, seg["dur"])
+            overlays(ctx, b, lt, seg["dur"])
+            a = np.asarray(layer.split()[3])[60:H - 60]
+            if (a[:, :band] > 150).any() or (a[:, -band:] > 150).any():
+                side = "left" if (a[:, :band] > 150).any() else "right"
+                issues.append(f"scene {k + 1} ({b['visual']}): content runs off the {side} edge")
+                break
+    return issues
+
+
 # ---------------------------------------------------------------- main
-def build(story_path, out_dir, preview=False):
+def build(story_path, out_dir, preview=False, check_only=False):
     story = json.load(open(story_path))
+    research = rs.load_research(story_path, story)
+    hard = rs.requires_research(story)
     look = LOOKS[story.get("look", "amber")]
     beats = story["beats"]
     os.makedirs(out_dir, exist_ok=True)
     work = os.path.join(HERE, ".work", story["id"])   # scratch frames never ship in the artifact
     os.makedirs(work, exist_ok=True)
+    lane = lane_on(story)
 
+    # ---- 1. gates that need nothing rendered
+    errors, warnings = static_checks(story, research)
+    report = {"id": story["id"], "research": os.path.relpath(research["_path"], HERE) if research else None,
+              "errors": errors, "warnings": warnings, "pass": not errors}
+    if errors:
+        fail(out_dir, story, report, "fact / visual / asset checks")
+    print("checks: research + facts + visuals OK" + (f" ({len(warnings)} warnings)" if warnings else ""), flush=True)
+
+    # ---- 2. assets: photos and documents (fetched on the server when the story gives a URL)
+    for name, pdef in (story.get("photos") or {}).items():
+        pdef["_path"] = fetch_source(pdef)
+
+    # Muse drops scene clips as clips/<episode>/<slot>.mp4; when present they replace the graphic
+    for b in beats:
+        slot = b.get("clip_slot")
+        if slot:
+            p_ = os.path.join(HERE, "clips", ep_dir(story), slot + ".mp4")
+            if not os.path.exists(p_) and b.get("slot_url"):
+                fetch_source({"src": os.path.relpath(p_, HERE), "url": b["slot_url"], "section": b.get("slot_section")})
+            if os.path.exists(p_):
+                story.setdefault("clips", {})[slot] = {"src": os.path.relpath(p_, HERE), "crop": full_frame_crop(p_),
+                                                       "credit": (story.get("clips", {}).get("promo") or {}).get("credit", "")}
+                b.update({"visual": "clip", "clip": slot, "start": b.get("slot_start", 0.0),
+                          "dur": b.get("slot_dur", 4.0), "headline": b.get("big", [])})
+    if hard:
+        vg = rs.visual_gate(story)
+        missing = [f"beat {i + 1}: clip slot '{b['clip_slot']}' has no file" for i, b in enumerate(beats)
+                   if b.get("clip_slot") and not b.get("clip")]
+        if vg or missing:
+            report["errors"] += vg + missing
+            fail(out_dir, story, report, "visual gate")
+
+    # ---- 3. clips: fetch, find the line, cut the shot, keep its own sound
+    clip_prev_dir = os.path.join(out_dir, story["id"] + "_clips")
+    os.makedirs(clip_prev_dir, exist_ok=True)
+    clip_rows, shots = [], {}
+    for k, b in enumerate(beats):
+        if not b.get("clip"):
+            continue
+        cdef = story["clips"][b["clip"]]
+        src = fetch_source(cdef)
+        crop = cdef.get("crop") or full_frame_crop(src)   # no crop given -> full frame
+        if b.get("find") and "start" not in b:
+            st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
+            b["start"], b["dur"] = st, b.get("dur", du)
+            b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
+        start, dur = float(b.get("start", 0.0)), float(b.get("dur", 4.0))
+        if lane:
+            b["_lane"] = True
+            if not has_audio(src):
+                report["errors"].append(f"scene {k + 1}: {cdef['src']} has no sound. Clips play with their own "
+                                        f"audio, so keep the audio when saving the source.")
+                continue
+            total_len = source_len(src)
+            if dur < LANE_MIN:   # widen around the line, inside the source, to the 4 s minimum
+                extra = LANE_MIN - dur
+                start = max(0.0, start - extra / 2)
+                dur = LANE_MIN
+            if dur > LANE_MAX:
+                report["warnings"].append(f"scene {k + 1}: shot cut to {LANE_MAX:.0f}s (was {dur:.1f}s)")
+                dur = LANE_MAX
+            if start + dur > total_len:   # never freeze or loop: the source decides the end
+                start = max(0.0, total_len - dur)
+            for (j, a0, a1) in shots.get(cdef["src"], []):
+                if start < a1 - 0.05 and a0 < start + dur - 0.05:
+                    report["errors"].append(f"scene {k + 1} reuses footage from scene {j} "
+                                            f"({os.path.basename(cdef['src'])} {a0:.1f}-{a1:.1f}s). Each shot is used once.")
+            shots.setdefault(cdef["src"], []).append((k + 1, start, start + dur))
+        b["start"], b["dur"] = round(start, 2), round(dur, 2)
+        d_ = os.path.join(work, f"clip_{k:02d}")
+        if os.path.isdir(d_):
+            for f_ in os.listdir(d_):
+                os.remove(os.path.join(d_, f_))
+        b["_dir"] = d_
+        b["_n"] = extract_clip(src, start, dur, crop, d_)
+        b["_credit"] = cdef.get("credit", "")
+        b["_src"] = src
+        if lane:
+            b["_cdur"] = b["_n"] / FPS     # the beat lasts exactly as long as the shot: no loop, stretch or freeze
+            if b["_cdur"] < LANE_MIN - 0.1:
+                report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
+            b["_audio"] = clip_audio(src, start, b["_cdur"])
+        picks = []
+        for tag, idx in (("first", 1), ("mid", max(1, b["_n"] // 2)), ("last", b["_n"])):
+            im = Image.open(os.path.join(d_, f"f_{idx:04d}.jpg")).convert("RGB")
+            im.save(os.path.join(clip_prev_dir, f"{k:02d}_{b['clip']}_{tag}.jpg"), quality=88)
+            picks.append(im)
+        clip_rows.append((k, b, picks))
+    if report["errors"]:
+        fail(out_dir, story, report, "clip lane")
+    if clip_rows:
+        tw, th = 360, 203
+        sheet = Image.new("RGB", (tw * 3 + 40, len(clip_rows) * (th + 54) + 20), (18, 18, 22))
+        dsh = ImageDraw.Draw(sheet)
+        for r_, (k, b, picks) in enumerate(clip_rows):
+            y0 = 20 + r_ * (th + 54)
+            what = b.get("find") or b.get("what") or b.get("say") or ""
+            label = f"scene {k + 1} · {b['clip']} · {b['start']}s +{b['dur']}s · \"{what[:48]}\""
+            dsh.text((12, y0), label, font=font("mono", 18), fill=(255, 200, 90))
+            for i_, (tag, im) in enumerate(zip(("first", "mid", "last"), picks)):
+                th_im = im.copy()
+                th_im.thumbnail((tw, th))
+                sheet.paste(th_im, (10 + i_ * (tw + 10), y0 + 26))
+                dsh.text((14 + i_ * (tw + 10), y0 + 28), tag, font=font("mono", 16), fill=(255, 255, 255))
+        sheet.save(os.path.join(out_dir, story["id"] + "_clips.jpg"), quality=85)
+
+    # ---- 4. voice (narrated beats only), with real pauses
     print("voice...", flush=True)
-    clips = tts_beats(beats, story.get("voice", "am_michael"), story.get("speed", 1.0))
+    vclips = tts_beats(beats, story.get("voice", "am_michael"), story.get("speed", 1.0))
 
-    # timeline
+    # ---- 5. timeline: narration and clips take turns, nothing overlaps
     loop = bool(story.get("loop"))
-    lead, gap = (0.05 if loop else 0.35), 0.32
-    starts, t = [], lead
+    t = 0.05 if loop else 0.35
     timeline = []
-    for b, cl in zip(beats, clips):
+    for b, cl in zip(beats, vclips):
+        prev_lane = bool(timeline and timeline[-1]["b"].get("_lane"))
+        if b.get("_lane"):
+            st = t if timeline else 0.0
+            timeline.append({"b": b, "start": st, "vstart": st, "vdur": 0.0, "dur": b["_cdur"]})
+            t = st + b["_cdur"]
+            continue
         vd = len(cl) / SR
-        bdur = vd + gap + ((0.08 - gap) if (loop and b["visual"] == "endcard") else (2.6 if b["visual"] == "endcard" else 0))
-        bstart = 0.0 if not timeline else t - 0.18  # first scene owns frame 0; later pictures lead voice a touch
+        is_end = b["visual"] == "endcard"
+        pause = b.get("pause_after", BEAT_PAUSE)
+        bdur = vd + pause + ((0.08 - pause) if (loop and is_end) else (2.6 if is_end else 0))
+        if not timeline:
+            bstart = 0.0                      # first scene owns frame 0
+        elif prev_lane:
+            bstart, t = t, t + 0.25           # after a clip: picture cuts in, voice follows a breath later
+        else:
+            bstart = t - 0.18                 # picture leads the voice a touch
         timeline.append({"b": b, "start": bstart, "vstart": t, "vdur": vd, "dur": bdur + (t - bstart)})
         t += bdur
     total = t + (0.0 if loop else 0.2)
     timeline[-1]["dur"] += 1.0
-    warn = []
+    for a_, b_ in zip(timeline, timeline[1:]):   # no gaps or overlaps between scenes
+        a_["dur"] = max(a_["dur"], b_["start"] - a_["start"])
+
+    warn = report["warnings"]
     if total > 45: warn.append(f"length {total:.0f}s > 45s target (aim 30-40s)")
     if timeline[0]["vdur"] > 3.6: warn.append("hook line > 3.5s: shorten the first sentence")
     for seg in timeline:
-        if seg["vdur"] > 4.8: warn.append(f"scene '{seg['b']['say'][:30]}...' runs {seg['vdur']:.1f}s: split it (change visuals every 2-4s)")
+        if not seg["b"].get("_lane") and seg["vdur"] > 4.8:
+            warn.append(f"scene '{seg['b'].get('say', '')[:30]}...' runs {seg['vdur']:.1f}s: split it (change visuals every 2-4s)")
     if not any(b.get("prompt") for b in beats): warn.append("no comment prompt on screen")
     if not loop: warn.append("no loop ending")
-    n_clips = sum(1 for b in beats if b.get("clip") or (b.get("clip_slot") and os.path.exists(
-        os.path.join(HERE, "clips", story["id"].split("-")[0], b["clip_slot"] + ".mp4"))))
+    n_clips = sum(1 for b in beats if b.get("clip"))
     if n_clips < 2: warn.append(f"only {n_clips} real clip(s): use at least 2, one showing the product")
     if not story.get("products"): warn.append("no real product photo (assets/<ep>/product-*.png)")
-    story["_viral_warnings"] = warn
-    for w_ in warn: print("VIRAL CHECK:", w_, flush=True)   # end card holds through the very last frame
+    for w_ in warn: print("CHECK:", w_, flush=True)
     print(f"length {total:.1f}s", flush=True)
 
-    # audio
+    # ---- 6. picture context + layout gate (nothing may run off the frame)
+    bd = Backdrop(look)
+    ctx = Ctx(look, bd)
+    ctx.story, ctx.research, ctx.k = story, research, 0
+    ctx.figures = rs.figures(research)
+    ctx.motif = motifs.resolve(story, research, HERE)
+    report["motif"] = {"shape": ctx.motif["shape"], "colors": [list(c) for c in ctx.motif["colors"]]}
+    report["scenes"] = [{"beat": beats.index(seg["b"]) if seg["b"] in beats else k, "visual": seg["b"].get("visual"),
+                         "start": round(seg["start"], 2), "dur": round(seg["dur"], 2),
+                         "clip_lane": bool(seg["b"].get("_lane"))} for k, seg in enumerate(timeline)]
+    issues = layout_issues(ctx, timeline)
+    if issues:
+        (report["errors"] if hard else warn).extend(issues)
+        if hard:
+            fail(out_dir, story, report, "layout")
+    if check_only:
+        report["pass"] = True
+        report["duration_sec"] = round(total, 1)
+        write_checks(out_dir, story, report)
+        return report
+
+    # ---- 7. audio: voice, the clips' own sound, sparse music, effects
     voice = np.zeros(int(total * SR) + SR)
-    for seg, cl in zip(timeline, clips):
-        add(voice, cl, seg["vstart"])
+    for seg, cl in zip(timeline, vclips):
+        if cl is not None:
+            add(voice, cl, seg["vstart"])
     vraw, vpro = os.path.join(work, "voice_raw.wav"), os.path.join(work, "voice_fx.wav")
     sf.write(vraw, (voice / (np.max(np.abs(voice)) + 1e-9) * 0.8).astype(np.float32), SR)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vraw, "-af",
@@ -1049,17 +1570,35 @@ def build(story_path, out_dir, preview=False):
                     "equalizer=f=4200:t=q:w=1.4:g=2.5,acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=3,"
                     "aecho=0.85:0.4:38:0.06", "-ar", str(SR), "-ac", "1", vpro], check=True)
     voice = sf.read(vpro, dtype="float32")[0].astype(np.float64)
+    voice = np.pad(voice, (0, max(0, int(total * SR) + SR - len(voice))))[: int(total * SR) + SR]
+    act = np.abs(voice) > 0.02
+    v_rms = float(np.sqrt(np.mean(voice[act] ** 2))) if act.any() else 0.2
+    lane_track = np.zeros(len(voice))
+    lane_mask = np.zeros(len(voice), bool)
+    for seg in timeline:
+        a = seg["b"].get("_audio")
+        if a is None:
+            continue
+        c_act = np.abs(a) > 0.01
+        c_rms = float(np.sqrt(np.mean(a[c_act] ** 2))) if c_act.any() else 0.0
+        g = clamp(v_rms / c_rms * 0.95, 0.3, 6.0) if c_rms > 1e-4 else 1.0   # match the narrator's loudness
+        add(lane_track, a, seg["start"], g)
+        s0, e0 = int(seg["start"] * SR), int((seg["start"] + seg["dur"]) * SR)
+        lane_mask[max(0, s0):e0] = True
     music = synth_score(total + 1)
     music = np.pad(music, (0, max(0, len(voice) - len(music))))[: len(voice)]
-    env = np.full(len(voice), 0.34)
+    env = np.full(len(voice), 0.17)                    # between lines: low
     for seg in timeline:
-        s0 = int((seg["vstart"] - 0.15) * SR)
-        e0 = int((seg["vstart"] + seg["vdur"] + 0.1) * SR)
-        env[max(0, s0):e0] = 0.11
+        if seg["vdur"] > 0:
+            s0 = int((seg["vstart"] - 0.15) * SR)
+            e0 = int((seg["vstart"] + seg["vdur"] + 0.1) * SR)
+            env[max(0, s0):e0] = 0.06                  # under the voice: barely there
+    env[lane_mask] = 0.0                               # under a clip: nothing
     end_seg = timeline[-1]
     if not loop:
-        env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.5
+        env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.26
     env = np.convolve(env, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
+    env[lane_mask] = 0.0
     fade = np.ones(len(voice))
     fl = int((0.03 if loop else 1.2) * SR)
     fade[int(total * SR) - fl:int(total * SR)] = np.linspace(1, 0, fl)
@@ -1067,11 +1606,13 @@ def build(story_path, out_dir, preview=False):
     sfx = np.zeros(len(voice))
     kinds = {"impact": (sfx_impact(), 0.7), "impact_soft": (sfx_impact(), 0.35),
              "whoosh": (sfx_whoosh(), 0.6), "riser": (sfx_riser(), 0.6),
-             "riser_short": (sfx_riser(0.9), 0.45)}
+             "riser_short": (sfx_riser(0.9), 0.45), "tick": (sfx_tick(), 0.8)}
     for seg in timeline:
+        if seg["b"].get("_lane"):
+            continue                                    # clips keep their own sound only
         for off, kind in ([] if seg is timeline[0] else SFX_AT.get(seg["b"]["visual"], [])):  # never mask the hook word
-            clip, g = kinds[kind]
-            add(sfx, clip, max(0, seg["start"] + off), g)
+            clip_, g = kinds[kind]
+            add(sfx, clip_, max(0, seg["start"] + off), g)
         if seg["b"]["visual"] in ("trail", "handoff", "statement"):
             n = 18 if seg["b"]["visual"] == "trail" else (7 if seg["b"]["visual"] == "handoff" else 9)
             for i in range(n):
@@ -1082,86 +1623,35 @@ def build(story_path, out_dir, preview=False):
                 else:
                     off = 0.9 + i * 0.07
                 add(sfx, sfx_pop(), seg["start"] + off, 0.6)
-    mix = voice * 1.0 + music * env * fade + sfx * fade
+    sfx[lane_mask] = 0.0
+    mix = voice * 1.0 + lane_track + music * env * fade + sfx * fade
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
     stereo = np.stack([mix, mix], 1).astype(np.float32)
     raw_wav = os.path.join(work, "mix.wav")
     sf.write(raw_wav, stereo, SR)
 
-    # captions: word timing per beat
+    # ---- 8. captions: narration timed to the real voice; clips subtitled with their own dialogue
+    print("timing captions to the voice...", flush=True)
     cap_chunks = []
-    for seg in timeline:
-        text = seg["b"].get("caption_text", seg["b"]["say"])
-        wt = word_times(text, seg["vstart"], seg["vdur"])
-        for ch in caption_chunks(wt):
-            cap_chunks.append(ch)
+    for seg, cl in zip(timeline, vclips):
+        b = seg["b"]
+        if cl is not None:
+            text = b.get("caption_text", b["say"])
+            wt = align_words(cl, text, seg["vstart"]) if not preview else word_times(text, seg["vstart"], seg["vdur"])
+            cap_chunks += caption_chunks(wt)
+        elif b.get("_lane") and b.get("_audio") is not None and b.get("subtitles", True) and not preview:
+            try:
+                heard = hear_words(b["_audio"], confident=True)
+            except Exception as e:  # noqa: BLE001
+                heard = []
+                print("  (clip subtitles skipped:", e, ")", flush=True)
+            cap_chunks += caption_chunks([(w, seg["start"] + s0, seg["start"] + s1) for w, s0, s1 in heard])
+    cap_chunks.sort(key=lambda ch: ch[0][1])
 
-    # picture
-    # Muse drops scene clips as clips/<episode>/<slot>.mp4; when present they replace the graphic
-    for b in beats:
-        slot = b.get("clip_slot")
-        if slot:
-            p_ = os.path.join(HERE, "clips", story["id"].split("-")[0], slot + ".mp4")
-            if not os.path.exists(p_) and b.get("slot_url"):
-                fetch_source({"src": os.path.relpath(p_, HERE), "url": b["slot_url"], "section": b.get("slot_section")})
-            if os.path.exists(p_):
-                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                                     "stream=width,height", "-of", "csv=p=0", p_],
-                                    capture_output=True, text=True).stdout.strip().split(",")
-                story["clips"][slot] = {"src": os.path.relpath(p_, HERE), "crop": [0, 0, int(wh[0]), int(wh[1])],
-                                        "credit": story["clips"]["promo"]["credit"]}
-                b.update({"visual": "clip", "clip": slot, "start": b.get("slot_start", 0.0),
-                          "dur": b.get("slot_dur", 4.0), "headline": b.get("big", [])})
-    clip_prev_dir = os.path.join(out_dir, story["id"] + "_clips")
-    os.makedirs(clip_prev_dir, exist_ok=True)
-    clip_rows = []
-    for k, b in enumerate(beats):
-        if b.get("clip"):
-            cdef = story["clips"][b["clip"]]
-            src = fetch_source(cdef)
-            crop = cdef.get("crop") or full_frame_crop(src)   # no crop given -> full frame
-            if b.get("find") and "start" not in b:
-                st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
-                b["start"], b["dur"] = st, b.get("dur", du)
-                b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
-                if du > 5.2:
-                    story.setdefault("_viral_warnings", []).append(
-                        f"found clip for '{b['find'][:30]}' runs {du:.1f}s (keep clips under 5s)")
-            d_ = os.path.join(work, f"clip_{k:02d}")
-            b["_dir"] = d_
-            b["_n"] = extract_clip(src, b.get("start", 0.0), b.get("dur", 4.0), crop, d_)
-            b["_credit"] = cdef.get("credit", "")
-            # first / middle / last frame so a wrong shot is caught before posting
-            picks = []
-            for tag, idx in (("first", 1), ("mid", max(1, b["_n"] // 2)), ("last", b["_n"])):
-                im = Image.open(os.path.join(d_, f"f_{idx:04d}.jpg")).convert("RGB")
-                p_ = os.path.join(clip_prev_dir, f"{k:02d}_{b['clip']}_{tag}.jpg")
-                im.save(p_, quality=88)
-                picks.append(im)
-            clip_rows.append((k, b, picks))
-    if clip_rows:
-        tw, th = 360, 203
-        sheet = Image.new("RGB", (tw * 3 + 40, len(clip_rows) * (th + 54) + 20), (18, 18, 22))
-        dsh = ImageDraw.Draw(sheet)
-        for r, (k, b, picks) in enumerate(clip_rows):
-            y0 = 20 + r * (th + 54)
-            label = f"scene {k + 1} · {b['clip']} · {b.get('start', 0.0)}s +{b.get('dur', 4.0)}s · \"{b['say'][:48]}\""
-            dsh.text((12, y0), label, font=font("mono", 18), fill=(255, 200, 90))
-            for i_, (tag, im) in enumerate(zip(("first", "mid", "last"), picks)):
-                th_im = im.copy()
-                th_im.thumbnail((tw, th))
-                sheet.paste(th_im, (10 + i_ * (tw + 10), y0 + 26))
-                dsh.text((14 + i_ * (tw + 10), y0 + 28), tag, font=font("mono", 16), fill=(255, 255, 255))
-        sheet.save(os.path.join(out_dir, story["id"] + "_clips.jpg"), quality=85)
-    bd = Backdrop(look)
-    ctx = Ctx(look, bd)
-    ctx.story = story
+    # ---- 9. picture
     n_frames = int(total * FPS)
     silent = os.path.join(work, "picture.mp4")
-    if preview:
-        frames_to_draw = [int(f * FPS) for f in preview]
-    else:
-        frames_to_draw = range(n_frames)
+    frames_to_draw = [int(f * FPS) for f in preview] if preview else range(n_frames)
     proc = None
     if not preview:
         proc = subprocess.Popen(
@@ -1171,55 +1661,54 @@ def build(story_path, out_dir, preview=False):
     random.seed(1)
     for i in frames_to_draw:
         tt = i / FPS
-        cur = None
-        for seg in timeline:
+        cur, ck = None, 0
+        for k_, seg in enumerate(timeline):
             if seg["start"] <= tt < seg["start"] + seg["dur"]:
-                cur = seg
-        if cur and cur["b"].get("clip"):
-            canvas = clip_pick(cur["b"], tt - cur["start"] + (0.55 if cur is timeline[0] else 0), "b").copy()
+                cur, ck = seg, k_
+        hook_shift = 0.55 if (cur is timeline[0] and not (cur and cur["b"].get("_lane"))) else 0.0
+        lt = (tt - cur["start"] + hook_shift) if cur else 0.0
+        b = cur["b"] if cur else {}
+        if b.get("clip"):
+            canvas = clip_pick(b, lt, "b").copy()
+            canvas.alpha_composite(top_scrim())
+        elif b.get("visual") in ("photo", "document") or b.get("backdrop"):
+            pth = story["photos"][b.get("photo") or b["backdrop"]["photo"]]["_path"]
+            dim = 0.42 if b.get("visual") in ("photo", "document") else b.get("backdrop", {}).get("dim", 0.5)
+            blur = 26 if b.get("visual") in ("photo", "document") else b.get("backdrop", {}).get("blur", 6)
+            canvas = backdrop_frame(pth, lt, cur["dur"], ck, dim, blur)
             canvas.alpha_composite(top_scrim())
         else:
             canvas = bd.base(tt)
-        ctx.canvas = canvas
+        ctx.canvas, ctx.k = canvas, ck
         if cur:
-            lt = tt - cur["start"]
-            if cur is timeline[0]:
-                lt += 0.55
-            # quick crossfade-out at the end of each beat
             out_a = 1.0
-            if cur["b"]["visual"] != "endcard":
-                out_a = clamp((cur["dur"] - lt) / 0.2)
+            if b["visual"] != "endcard":
+                out_a = clamp((cur["dur"] - lt + hook_shift) / 0.2)
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ctx.canvas = layer
-            VISUALS[cur["b"]["visual"]](ctx, cur["b"], lt, cur["dur"])
-            overlays(ctx, cur["b"], lt, cur["dur"])
+            VISUALS[b["visual"]](ctx, b, lt, cur["dur"])
+            overlays(ctx, b, lt, cur["dur"])
             if out_a < 1:
-                a = layer.split()[3].point(lambda v: int(v * out_a))
-                layer.putalpha(a)
-            # cut punch: content lands slightly big and settles
-            if lt < 0.22 and cur is not timeline[0]:
+                layer.putalpha(layer.split()[3].point(lambda v: int(v * out_a)))
+            if lt < 0.22 and cur is not timeline[0]:          # cut punch
                 zp = 1 + 0.05 * (1 - ease_out(lt / 0.22))
                 zl = layer.resize((int(W * zp), int(H * zp)), Image.BILINEAR)
                 ox, oy = (zl.width - W) // 2, (zl.height - H) // 2
                 layer = zl.crop((ox, oy, ox + W, oy + H))
             canvas.alpha_composite(layer)
-            if lt < 0.16 and cur is not timeline[0]:   # light flash on each cut
+            if lt < 0.16 and cur is not timeline[0]:          # light flash on each cut
                 fa = int(40 * (1 - lt / 0.16))
                 canvas.alpha_composite(Image.new("RGBA", (W, H), look["accent"] + (fa,)))
             ctx.canvas = canvas
-            # small original logo bug, top-left, from the very first frame until the end card
-            if cur["b"]["visual"] != "endcard":
-                plate = logo_plate(290)
-                canvas.alpha_composite(plate, (56, 128))
-            # series tag
-            if cur["b"]["visual"] != "endcard":
+            # the ORIGINAL logo, top-left, from the very first frame until the end card
+            if b["visual"] != "endcard":
+                canvas.alpha_composite(logo_plate(290), (56, 128))
                 tag = text_layer(f"{story['series']}  #{story['episode']:03d}", "mono", 30, MUTE, track=3)
                 ty = 128 + logo_plate(290).height + 34
                 canvas.alpha_composite(tag, (56 - 24, int(ty - tag.height / 2)))
-        # captions (not on end card hold)
         for ch in cap_chunks:
             if ch[0][1] - 0.05 <= tt < ch[-1][2] + 0.12:
-                if not (cur and cur["b"]["visual"] == "endcard"):
+                if not (cur and b.get("visual") == "endcard"):
                     draw_caption(canvas, ch, tt, look["accent"])
                 break
         frame = bd.finish(np.array(canvas.convert("RGB")), i)
@@ -1232,6 +1721,7 @@ def build(story_path, out_dir, preview=False):
         if i % 150 == 0:
             print(f"  frame {i}/{n_frames}", flush=True)
     if preview:
+        write_checks(out_dir, story, report)
         return work
     proc.stdin.close()
     proc.wait()
@@ -1249,7 +1739,20 @@ def build(story_path, out_dir, preview=False):
                     "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M",
                     "-bufsize", "16M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", "-movflags", "+faststart", final], check=True)
-    # thumbnail = cold-open frame
+
+    credits = []
+    for name, pdef in (story.get("products") or {}).items():
+        side = os.path.splitext(os.path.join(HERE, pdef["src"]))[0] + ".json"
+        info = json.load(open(side)) if os.path.exists(side) else {}
+        credits.append({"type": "product", "name": name, "credit_line": info.get("credit_line") or pdef.get("credit", ""),
+                        "source": info.get("source", ""), "url": info.get("url", ""), "license": info.get("license", "")})
+    for name, pdef in (story.get("photos") or {}).items():
+        credits.append({"type": "photo", "name": name, "credit_line": pdef.get("credit", ""), "url": pdef.get("url", "")})
+    for name, cdef in (story.get("clips") or {}).items():
+        credits.append({"type": "clip", "name": name, "credit_line": cdef.get("credit", ""), "url": cdef.get("url", "")})
+    report["pass"] = True
+    report["duration_sec"] = round(total, 1)
+    write_checks(out_dir, story, report)
     meta = {
         "id": story["id"],
         "file": os.path.basename(final),
@@ -1263,7 +1766,10 @@ def build(story_path, out_dir, preview=False):
         "contains_ai_voice": True,
         "pinned_comment": story.get("pinned_comment", ""),
         "share_line": story.get("share_line", ""),
-        "viral_check": {"pass": not story.get("_viral_warnings"), "warnings": story.get("_viral_warnings", [])},
+        "viral_check": {"pass": not report["warnings"], "warnings": report["warnings"]},
+        "checks": {"pass": True, "research": report["research"], "motif": report.get("motif"), "scenes": report.get("scenes")},
+        "found_clips": [b["_found"] for b in beats if b.get("_found")],
+        "asset_credits": credits,
         "clip_previews": os.path.basename(story["id"] + "_clips.jpg") if os.path.exists(
             os.path.join(out_dir, story["id"] + "_clips.jpg")) else "",
         "status": "ready",
@@ -1277,7 +1783,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
-    ap.add_argument("--preview", default="", help="comma list of seconds to dump as PNGs")
+    ap.add_argument("--preview", default="", help="comma list of seconds to dump as stills")
+    ap.add_argument("--check", action="store_true", help="run every gate (facts, visuals, clips, layout) and stop")
     a = ap.parse_args()
     pv = [float(x) for x in a.preview.split(",")] if a.preview else None
-    build(a.story, a.out, pv)
+    build(a.story, a.out, pv, check_only=a.check)
