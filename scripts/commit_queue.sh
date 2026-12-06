@@ -3,9 +3,14 @@
 # admin wrote meanwhile (e.g. "approve" or "mark posted").
 set -euo pipefail
 MSG="$1"
+shift || true
 git config user.name "filmmortal-render"
 git config user.email "render@filmmortal.com"
 git add queue/
+# optional extra paths to commit (the autopilot's story, research, photos, log)
+for extra in "$@"; do if [ -e "$extra" ]; then git add "$extra"; fi; done
+# the per-episode clip logs (source, in/out, sound confirmed); never the clip files themselves
+for f in clips/*/clip-log.json; do if [ -f "$f" ]; then git add "$f"; fi; done
 if git diff --cached --quiet; then
   echo "queue unchanged"
   exit 0
