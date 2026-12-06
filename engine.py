@@ -568,10 +568,12 @@ def v_trail(c, b, t, dur):
 def v_chart(c, b, t, dur):
     v = b["value"]
     gp = ease_out(prog(t, 0.25, dur * 0.6))
-    base_y = MID + 390
+    has_pill = bool(b.get("prompt"))
+    base_y = MID + (300 if has_pill else 390)          # labels end above the pill at y~1250
     bw = 230
     d = ImageDraw.Draw(c.canvas)
-    h_before = 270
+    max_after = 420 if has_pill else 500                 # keeps the big % clear of the logo/tag
+    h_before = min(270, max_after / (1 + v / 100.0))
     h_after = h_before * (1 + v / 100.0)
     ax = CX - 170
     bx = CX + 170
@@ -642,6 +644,96 @@ def v_endcard(c, b, t, dur):
 
 
 # ---------------------------------------------------------------- real footage
+def fetch_source(cdef):
+    """Make sure a clip's source file exists. A story can declare
+    "url" (direct video link) and optionally "section": [start_sec, seconds]
+    to pull just that slice of a long file (e.g. one shot from a full film).
+    Note: YouTube blocks downloads from servers; use direct links (archive.org,
+    studio press sites) or commit the file."""
+    src = os.path.join(HERE, cdef["src"])
+    if os.path.exists(src) and os.path.getsize(src) > 0:
+        return src
+    url = cdef.get("url")
+    if not url:
+        raise SystemExit(f"clip source missing: {cdef['src']} (add the file or a \"url\" to the story)")
+    os.makedirs(os.path.dirname(src), exist_ok=True)
+    print(f"fetching clip source {cdef['src']} from {url}", flush=True)
+    sec = cdef.get("section")
+    if sec:
+        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", str(sec[0]), "-i", url, "-t", str(sec[1]),
+               "-c:v", "libx264", "-crf", "14", "-an", src]
+    else:
+        cmd = ["curl", "-sSfL", "--retry", "3", "-o", src, url]
+    subprocess.run(cmd, check=True)
+    return src
+
+
+def _norm_words(text):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text.lower())
+    t = "".join(ch for ch in t if not unicodedata.combining(ch))
+    return re.findall(r"[a-z0-9']+", t)
+
+
+def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
+    """Find where a spoken/sung line happens in a source video, so a story can
+    say "find": "<the line>" instead of hand-pinned start/duration.
+    Transcribes once (cached next to the scratch frames) with word timings."""
+    import difflib
+    cache = os.path.join(HERE, ".work", "transcripts",
+                         re.sub(r"[^a-zA-Z0-9]+", "_", os.path.relpath(src, HERE)) + f".{model_name}.json")
+    if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
+        words = json.load(open(cache))
+    else:
+        from faster_whisper import WhisperModel
+        print(f"listening to {os.path.basename(src)} to find the line...", flush=True)
+        m = WhisperModel(model_name, device="cpu", compute_type="int8")
+        has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                                    "stream=index", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
+        if not has_audio:
+            raise SystemExit(f"{os.path.basename(src)} has no sound, so the line can't be found. "
+                             "Keep the audio when saving a source used with \"find\".")
+        pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "16000",
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        segs, _ = m.transcribe(audio, word_timestamps=True, vad_filter=False)
+        words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)}
+                 for sg in segs for w in (sg.words or [])]
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        json.dump(words, open(cache, "w"))
+    target = _norm_words(line)
+    if not target or not words:
+        raise SystemExit(f"could not find the line '{line}' (no speech found in {src})")
+    flat = [(_norm_words(w["w"]), w) for w in words]
+    toks = [(t, w) for ts, w in flat for t in ts]
+    n = len(target)
+    best = (0.0, 0, 0)
+    tj = " ".join(target)
+    for i in range(len(toks)):
+        for L in range(max(1, n - 2), n + 3):
+            j = i + L
+            if j > len(toks):
+                break
+            r = difflib.SequenceMatcher(None, " ".join(t for t, _ in toks[i:j]), tj).ratio()
+            if r > best[0]:
+                best = (r, i, j)
+    r, i, j = best
+    heard = " ".join(t for t, _ in toks[i:j])
+    if r < 0.6:
+        raise SystemExit(f"could not find '{line}' in {os.path.basename(src)} (closest: '{heard}', {r:.0%} match)")
+    start = max(0.0, toks[i][1]["s"] - pad_before)
+    end = toks[j - 1][1]["e"] + pad_after
+    print(f"found '{line}' at {start:.2f}s (heard '{heard}', {r:.0%} match)", flush=True)
+    return round(start, 2), round(end - start, 2), heard, r
+
+
+def full_frame_crop(path):
+    wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                         "stream=width,height", "-of", "csv=p=0", path],
+                        capture_output=True, text=True).stdout.strip().split(",")
+    return [0, 0, int(wh[0]), int(wh[1])]
+
+
 def extract_clip(src, start, dur, crop, outdir):
     """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop."""
     os.makedirs(outdir, exist_ok=True)
@@ -794,7 +886,7 @@ def v_product(c, b, t, dur):
     pdef = c.story["products"][b["product"]]
     # who passed -> who said yes
     p0 = ease_out(prog(t, -0.1, 0.3))
-    a = text_layer(b["from"], "display", 80, DIM)
+    a = text_layer(b["from"], "display", fit_size(b["from"], "display", 80, 300), DIM)
     place(c.canvas, a, 230, 330, alpha=p0)
     d = ImageDraw.Draw(c.canvas)
     sp = ease_out(prog(t, 0.2, 0.25))
@@ -806,7 +898,7 @@ def v_product(c, b, t, dur):
         if ap > 0.9:
             d.polygon([(480, 311), (480, 351), (512, 331)], fill=c.acc + (255,))
     bp = prog(t, 0.45, 0.35)
-    bb = text_layer(b["to"], "display", 80, c.acc, c.acc)
+    bb = text_layer(b["to"], "display", fit_size(b["to"], "display", 80, 470), c.acc, c.acc)
     place(c.canvas, bb, 545 + bb.width / 2 - 80, 330, alpha=ease_out(bp * 1.5), scale=1 + 0.15 * (1 - ease_back(bp)))
     # product
     pp = prog(t, 0.25, 0.55)
@@ -848,7 +940,8 @@ def overlays(c, b, t, dur):
         pp = prog(t, b.get("prompt_at", 0.6), 0.3)
         if pp > 0:
             wob = 1 + 0.04 * math.sin(t * 9) * (1 - clamp((t - 1.5) / 1.0))
-            place(c.canvas, pill(b["prompt"], INK), 540, 1300, scale=(0.85 + 0.15 * ease_back(pp)) * wob,
+            py = 1320 if b.get("visual") == "chart" else 1300
+            place(c.canvas, pill(b["prompt"], INK), 540, py, scale=(0.85 + 0.15 * ease_back(pp)) * wob,
                   alpha=ease_out(pp * 1.5))
     if b.get("next"):
         np_ = prog(t, 0.9, 0.35)
@@ -911,7 +1004,7 @@ def build(story_path, out_dir, preview=False):
     look = LOOKS[story.get("look", "amber")]
     beats = story["beats"]
     os.makedirs(out_dir, exist_ok=True)
-    work = os.path.join(out_dir, story["id"] + "_work")
+    work = os.path.join(HERE, ".work", story["id"])   # scratch frames never ship in the artifact
     os.makedirs(work, exist_ok=True)
 
     print("voice...", flush=True)
@@ -937,6 +1030,11 @@ def build(story_path, out_dir, preview=False):
         if seg["vdur"] > 4.8: warn.append(f"scene '{seg['b']['say'][:30]}...' runs {seg['vdur']:.1f}s: split it (change visuals every 2-4s)")
     if not any(b.get("prompt") for b in beats): warn.append("no comment prompt on screen")
     if not loop: warn.append("no loop ending")
+    n_clips = sum(1 for b in beats if b.get("clip") or (b.get("clip_slot") and os.path.exists(
+        os.path.join(HERE, "clips", story["id"].split("-")[0], b["clip_slot"] + ".mp4"))))
+    if n_clips < 2: warn.append(f"only {n_clips} real clip(s): use at least 2, one showing the product")
+    if not story.get("products"): warn.append("no real product photo (assets/<ep>/product-*.png)")
+    story["_viral_warnings"] = warn
     for w_ in warn: print("VIRAL CHECK:", w_, flush=True)   # end card holds through the very last frame
     print(f"length {total:.1f}s", flush=True)
 
@@ -1004,6 +1102,8 @@ def build(story_path, out_dir, preview=False):
         slot = b.get("clip_slot")
         if slot:
             p_ = os.path.join(HERE, "clips", story["id"].split("-")[0], slot + ".mp4")
+            if not os.path.exists(p_) and b.get("slot_url"):
+                fetch_source({"src": os.path.relpath(p_, HERE), "url": b["slot_url"], "section": b.get("slot_section")})
             if os.path.exists(p_):
                 wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                                      "stream=width,height", "-of", "csv=p=0", p_],
@@ -1012,13 +1112,47 @@ def build(story_path, out_dir, preview=False):
                                         "credit": story["clips"]["promo"]["credit"]}
                 b.update({"visual": "clip", "clip": slot, "start": b.get("slot_start", 0.0),
                           "dur": b.get("slot_dur", 4.0), "headline": b.get("big", [])})
+    clip_prev_dir = os.path.join(out_dir, story["id"] + "_clips")
+    os.makedirs(clip_prev_dir, exist_ok=True)
+    clip_rows = []
     for k, b in enumerate(beats):
         if b.get("clip"):
             cdef = story["clips"][b["clip"]]
+            src = fetch_source(cdef)
+            crop = cdef.get("crop") or full_frame_crop(src)   # no crop given -> full frame
+            if b.get("find") and "start" not in b:
+                st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
+                b["start"], b["dur"] = st, b.get("dur", du)
+                b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
+                if du > 5.2:
+                    story.setdefault("_viral_warnings", []).append(
+                        f"found clip for '{b['find'][:30]}' runs {du:.1f}s (keep clips under 5s)")
             d_ = os.path.join(work, f"clip_{k:02d}")
             b["_dir"] = d_
-            b["_n"] = extract_clip(os.path.join(HERE, cdef["src"]), b["start"], b["dur"], cdef["crop"], d_)
-            b["_credit"] = cdef["credit"]
+            b["_n"] = extract_clip(src, b.get("start", 0.0), b.get("dur", 4.0), crop, d_)
+            b["_credit"] = cdef.get("credit", "")
+            # first / middle / last frame so a wrong shot is caught before posting
+            picks = []
+            for tag, idx in (("first", 1), ("mid", max(1, b["_n"] // 2)), ("last", b["_n"])):
+                im = Image.open(os.path.join(d_, f"f_{idx:04d}.jpg")).convert("RGB")
+                p_ = os.path.join(clip_prev_dir, f"{k:02d}_{b['clip']}_{tag}.jpg")
+                im.save(p_, quality=88)
+                picks.append(im)
+            clip_rows.append((k, b, picks))
+    if clip_rows:
+        tw, th = 360, 203
+        sheet = Image.new("RGB", (tw * 3 + 40, len(clip_rows) * (th + 54) + 20), (18, 18, 22))
+        dsh = ImageDraw.Draw(sheet)
+        for r, (k, b, picks) in enumerate(clip_rows):
+            y0 = 20 + r * (th + 54)
+            label = f"scene {k + 1} · {b['clip']} · {b.get('start', 0.0)}s +{b.get('dur', 4.0)}s · \"{b['say'][:48]}\""
+            dsh.text((12, y0), label, font=font("mono", 18), fill=(255, 200, 90))
+            for i_, (tag, im) in enumerate(zip(("first", "mid", "last"), picks)):
+                th_im = im.copy()
+                th_im.thumbnail((tw, th))
+                sheet.paste(th_im, (10 + i_ * (tw + 10), y0 + 26))
+                dsh.text((14 + i_ * (tw + 10), y0 + 28), tag, font=font("mono", 16), fill=(255, 255, 255))
+        sheet.save(os.path.join(out_dir, story["id"] + "_clips.jpg"), quality=85)
     bd = Backdrop(look)
     ctx = Ctx(look, bd)
     ctx.story = story
@@ -1073,7 +1207,7 @@ def build(story_path, out_dir, preview=False):
                 fa = int(40 * (1 - lt / 0.16))
                 canvas.alpha_composite(Image.new("RGBA", (W, H), look["accent"] + (fa,)))
             ctx.canvas = canvas
-            # small original logo bug, top-left, from beat 1 until the end card
+            # small original logo bug, top-left, from the very first frame until the end card
             if cur["b"]["visual"] != "endcard":
                 plate = logo_plate(290)
                 canvas.alpha_composite(plate, (56, 128))
@@ -1090,7 +1224,9 @@ def build(story_path, out_dir, preview=False):
                 break
         frame = bd.finish(np.array(canvas.convert("RGB")), i)
         if preview:
-            Image.fromarray(frame).save(os.path.join(work, f"preview_{tt:05.1f}.png"))
+            pdir = os.path.join(out_dir, story["id"] + "_preview")
+            os.makedirs(pdir, exist_ok=True)
+            Image.fromarray(frame).save(os.path.join(pdir, f"preview_{tt:05.1f}.jpg"), quality=88)
         else:
             proc.stdin.write(frame.tobytes())
         if i % 150 == 0:
@@ -1127,6 +1263,9 @@ def build(story_path, out_dir, preview=False):
         "contains_ai_voice": True,
         "pinned_comment": story.get("pinned_comment", ""),
         "share_line": story.get("share_line", ""),
+        "viral_check": {"pass": not story.get("_viral_warnings"), "warnings": story.get("_viral_warnings", [])},
+        "clip_previews": os.path.basename(story["id"] + "_clips.jpg") if os.path.exists(
+            os.path.join(out_dir, story["id"] + "_clips.jpg")) else "",
         "status": "ready",
     }
     json.dump(meta, open(os.path.join(out_dir, story["id"] + ".json"), "w"), indent=2)
