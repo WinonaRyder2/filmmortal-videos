@@ -13,10 +13,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -s https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)
-          for m in d: print(m.get('id'), '|', m.get('rate_limit_tier'), '|', m.get('limits'))
+          set +e
+          curl -s -L -w "\nHTTP %{http_code}\n" https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" > /tmp/cat.txt
+          tail -1 /tmp/cat.txt
+          python3 -c "
+          import json
+          t=open('/tmp/cat.txt').read().rsplit('HTTP',1)[0]
+          try:
+              d=json.loads(t)
+              for m in d: print(m.get('id'), '|', m.get('rate_limit_tier'), '|', m.get('limits'))
+          except Exception as e: print('raw:', t[:300])
           "
           for M in openai/gpt-4.1 openai/gpt-4o-mini openai/gpt-5-mini deepseek/deepseek-v3-0324 meta/llama-4-maverick-17b-128e-instruct-fp8 xai/grok-3-mini; do
             echo "== $M"
