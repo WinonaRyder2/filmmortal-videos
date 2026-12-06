@@ -46,7 +46,7 @@ import research as rs
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (X11; Linux x86_64) FilmmortalVideos/1.0 (+https://filmmortal.com)"
 MODELS = [m for m in [os.environ.get("FM_GEMINI_MODEL"), "gemini-2.5-flash", "gemini-flash-latest",
-                      "gemini-2.5-flash-lite"] if m]
+                      "gemini-3.5-flash-lite"] if m]
 FREE_LICENCES = ("public domain", "pd", "cc0", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
 LOG = []
 
