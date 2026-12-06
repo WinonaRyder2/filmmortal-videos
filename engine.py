@@ -835,6 +835,25 @@ def full_frame_crop(path):
     return [0, 0, int(wh[0]), int(wh[1])]
 
 
+def content_crop(path, start, dur):
+    """The picture without black bars (letterbox / pillarbox), measured on the shot itself."""
+    full = full_frame_crop(path)
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(max(1.0, dur)), "-i", path,
+                          "-vf", "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    found = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", out)
+    if not found:
+        return full
+    w, h, x, y = (int(v) for v in found[-1])
+    if w * h < 0.45 * full[2] * full[3] or w < 64 or h < 64:   # a dark shot, not bars
+        return full
+    return [x, y, w, h]
+
+
+def video_height(path):
+    return full_frame_crop(path)[3]
+
+
 def extract_clip(src, start, dur, crop, outdir):
     """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop."""
     os.makedirs(outdir, exist_ok=True)
@@ -1263,6 +1282,7 @@ def draw_caption(canvas, chunk, t, acc):
 
 # ---------------------------------------------------------------- gates + assets
 LANE_MIN, LANE_MAX = 4.0, 8.0
+VERIFY_MATCH = 0.8   # how clearly a clip's line must be heard before a found copy is trusted
 
 
 def lane_on(story):
@@ -1467,10 +1487,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
     pins = clipfind.load_pins(HERE, ep_dir(story))
     clip_recs = {}
 
-    def _verify(path, line):
+    def _verify(path, line):   # a search hit counts only when the line is clearly heard (80%+)
         try:
-            locate_line(path, line)
-            return True
+            return locate_line(path, line)[3] >= VERIFY_MATCH
         except SystemExit:
             return False
     for name in dict.fromkeys(b["clip"] for b in beats if b.get("clip")):
@@ -1498,7 +1517,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             continue
         cdef = story["clips"][b["clip"]]
         src = fetch_source(cdef)
-        crop = cdef.get("crop") or full_frame_crop(src)   # no crop given -> full frame
+        crop = cdef.get("crop")   # no crop given -> the picture minus any black bars (worked out below)
         if b.get("find") and "start" not in b:
             st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
             b["start"], b["dur"] = st, b.get("dur", du)
@@ -1526,6 +1545,13 @@ def build(story_path, out_dir, preview=False, check_only=False):
                                             f"({os.path.basename(cdef['src'])} {a0:.1f}-{a1:.1f}s). Each shot is used once.")
             shots.setdefault(cdef["src"], []).append((k + 1, start, start + dur))
         b["start"], b["dur"] = round(start, 2), round(dur, 2)
+        if not crop:
+            crop = content_crop(src, start, dur)
+        if lane:   # quality floor: picture height after removing black bars
+            floor = int(story.get("min_clip_height") or cdef.get("min_height") or 360)
+            if crop[3] < floor:
+                report["errors"].append(f"scene {k + 1}: {os.path.basename(cdef['src'])} is too low quality "
+                                        f"({crop[2]}x{crop[3]} picture, needs at least {floor} lines). Find a better copy.")
         d_ = os.path.join(work, f"clip_{k:02d}")
         if os.path.isdir(d_):
             for f_ in os.listdir(d_):

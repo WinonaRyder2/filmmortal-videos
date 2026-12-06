@@ -254,7 +254,8 @@ Rules: never invent or round a number; every figure, fact and said_no item must 
 it came from and a word-for-word sentence from that page. Leave a figure out rather than guess."""
 
 SCENES_PROMPT = """For the short video about: {topic}
-List the moments where each brand is on screen or named: {brands}.
+List the moments where each brand is on screen or named: {brands}. Give at least {n} moments,
+the most famous first.
 For each, give words that would find a short official clip of it on the Internet Archive (archive.org):
 the trailer, a TV spot, the brand's own tie-in commercial, or a featurette, e.g. "goldeneye trailer 1995",
 "bmw z3 commercial 1995". If the moment has a spoken line, give it exactly as spoken (short).
@@ -419,8 +420,9 @@ Beat types:
 - {{"type":"bars","mode":"paid","say":"..."}}   (who paid what: fees, and 'no documented fee' notes)
 - {{"type":"bars","mode":"growth","say":"..."}} (only if there are SALES figures)
 - {{"type":"statement","photo":"<key>","big":["3-4 WORDS","3-4 WORDS"],"say":"..."}}
-The finished video must run 30-40 seconds: use 2 clips at most (each plays about 6 seconds) and about
-55-70 spoken words in total, in 5-7 beats (not counting the end card). Short sentences, numbers
+The finished video must run {tmin}-{tmax} seconds: use {clips_max} clips at most (each plays about 6 seconds;
+use every clip listed if it fits) and about {w_lo}-{w_hi} spoken words in total, in {b_lo}-{b_hi} beats (not
+counting the end card). Short sentences, numbers
 written as words in "say" (e.g. "three million dollars"). Never say a brand "paid" anything unless a
 confirmed CASH figure says so. Disputed numbers can only be called disputed.
 
@@ -552,8 +554,20 @@ def slug(s, n=40):
     return re.sub(r"[^a-z0-9]+", "-", rs._plain(s).lower()).strip("-")[:n].strip("-")
 
 
-def run(topic, episode=None, dry=False):
+def shape(length):
+    """Words, beats and clips that fit the target length."""
+    tmin, tmax = length
+    clips_max = 2 if tmax <= 40 else 3 if tmax <= 60 else 4 if tmax <= 75 else 5
+    talk = (tmin + tmax) / 2 - clips_max * 5.5 - 6         # minus clips and the end card
+    w = max(40, int(talk * 2.7))                            # measured: ~2.7 words/s with the pauses
+    beats = max(5, int(talk / 4.2))
+    return {"tmin": tmin, "tmax": tmax, "clips_max": clips_max, "w_lo": int(w * 0.9), "w_hi": int(w * 1.1),
+            "b_lo": beats, "b_hi": beats + 2}
+
+
+def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     ep = int(episode or next_episode())
+    shp = shape(length)
     epd = f"{ep:03d}"
     say(f"autopilot: episode {epd}: {topic}")
 
@@ -588,20 +602,20 @@ def run(topic, episode=None, dry=False):
 
     # 4. scenes -> clips actually found
     scenes_raw, _, _ = ask_json(SCENES_PROMPT.format(
-        topic=topic, brands=", ".join(b.get("name", "") for b in research["brands"])))
+        topic=topic, n=shp["clips_max"] + 3, brands=", ".join(b.get("name", "") for b in research["brands"][:12])))
     clips = {}
     import engine
 
     def heard(path, line):
         try:
-            engine.locate_line(path, line)
-            return True
+            return engine.locate_line(path, line)[3] >= engine.VERIFY_MATCH
         except SystemExit:
             return False
-    for sc in (scenes_raw.get("scenes") or [])[:6]:
+    for sc in (scenes_raw.get("scenes") or [])[: shp["clips_max"] + 4]:
         key = slug(sc.get("id") or sc.get("what") or "scene", 20) or f"scene{len(clips) + 1}"
         cdef = {"src": f"clips/{epd}/{key}.mp4", "search": sc.get("search") or [],
                 "official": bool(sc.get("official")), "brand": sc.get("brand", ""), "scene": sc.get("what", ""),
+                "min_height": min_clip_height,
                 "credit": f"{work.upper()}{' (' + str(raw.get('year')) + ')' if raw.get('year') else ''}"}
         tries = [x for x in [sc.get("line"), sc.get("brand")] if x]
         for line in tries:
@@ -619,7 +633,7 @@ def run(topic, episode=None, dry=False):
                 if "archive.org" in (rec.get("page") or "") else cdef["credit"]
             clips[key] = cdef
             break
-        if len(clips) >= 3:
+        if len(clips) >= shp["clips_max"]:
             break
     say(f"clips found: {', '.join(clips) or 'none'}")
     pins = [dict(v.get("_rec") or {}, name=k) for k, v in clips.items()]
@@ -641,8 +655,10 @@ def run(topic, episode=None, dry=False):
     for attempt in range(3):
         plan, _, _ = ask_json(PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
                                                  facts=facts_txt, dns=json.dumps(research["do_not_say"]),
-                                                 photos=photos_txt, clips=clips_txt, fix=fix))
+                                                 photos=photos_txt, clips=clips_txt, fix=fix, **shp))
         story = build_story(plan, research, photos, clips, ep, sid)
+        story["target_sec"] = [length[0], length[1]]
+        story["min_clip_height"] = min_clip_height
         json.dump(story, open(story_path, "w"), indent=2, ensure_ascii=False)
         errors, warnings, secs = gate(story_path)
         if not errors:
@@ -668,8 +684,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("topic")
     ap.add_argument("--episode", type=int)
+    ap.add_argument("--length", default="30-40", help="target seconds, e.g. 45-60")
+    ap.add_argument("--min-clip-height", type=int, default=320, help="sharpness floor for clips (picture lines)")
     a = ap.parse_args()
-    path = run(a.topic, a.episode)
+    lo, hi = (int(x) for x in re.findall(r"\d+", a.length)[:2])
+    path = run(a.topic, a.episode, length=(lo, hi), min_clip_height=a.min_clip_height)
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a") as f:

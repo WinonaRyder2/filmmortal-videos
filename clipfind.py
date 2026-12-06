@@ -62,6 +62,15 @@ def _get_json(url, timeout=30):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
+def height(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+    try:
+        return int(out.split(",")[0])
+    except ValueError:
+        return 0
+
+
 def _probe(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
                           "-of", "json", path], capture_output=True, text=True).stdout
@@ -149,7 +158,7 @@ def _tokens(s):
     return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - {"the", "a", "of", "and", "in", "to", "with"}
 
 
-def ia_search(terms, rows=20):
+def ia_search(terms, rows=50):
     q = f"({terms}) AND mediatype:movies"
     url = ("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
         {"q": q, "rows": rows, "output": "json"}) + "&fl[]=identifier&fl[]=title&fl[]=collection")
@@ -162,6 +171,8 @@ def ia_search(terms, rows=20):
         cols = [cols] if isinstance(cols, str) else cols
         overlap = len(want & _tokens(title)) / max(1, len(want))
         bonus = max([GOOD_COLLECTIONS.get(c, 0) for c in cols] or [0])
+        if overlap < 0.5:   # the title must actually match at least half the search words
+            continue
         scored.append((overlap * 4 + bonus, d["identifier"], title, cols))
     scored.sort(reverse=True)
     return scored
@@ -188,8 +199,10 @@ def commons_search(terms, limit=8):
 # ---------------------------------------------------------------- the ladder
 def resolve(here, name, cdef, lines, pins, verify, log=print):
     """Make cdef["src"] exist. Returns a record for the clip log.
-    verify(path, line) -> True/False (the speech model hears the line in the file)."""
+    verify(path, line) -> True/False (the speech model clearly hears the line in the file:
+    callers must require a close match, at least 80%)."""
     dest = os.path.join(here, cdef["src"])
+    min_h = int(cdef.get("min_height") or 360)   # the source's own height; bars are removed later
     rec = {"name": name, "src": cdef["src"], "official": bool(cdef.get("official")),
            "credit": cdef.get("credit", ""), "brand": cdef.get("brand", ""), "scene": cdef.get("scene", "")}
     tried = []
@@ -205,7 +218,8 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
         return rec
 
     def take(cand, via, check_lines=True):
-        tmp = os.path.join(here, ".work", "candidates", re.sub(r"[^A-Za-z0-9]+", "_", cand["download_url"])[-90:])
+        tmp = os.path.join(here, ".work", "candidates",
+                           re.sub(r"[^A-Za-z0-9]+", "_", cand["download_url"])[-90:] + ".mp4")
         if not os.path.exists(tmp):
             download(cand["download_url"], tmp)
         good, has_a, dur = ok(tmp)
@@ -215,13 +229,17 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
         if not has_a:
             tried.append(f"{via}: {cand.get('title') or cand['download_url']} has no sound")
             return None
+        hgt = height(tmp)
+        if hgt < min_h:
+            tried.append(f"{via}: '{(cand.get('title') or '')[:50]}' is only {hgt}p (needs {min_h}p or better)")
+            return None
         if check_lines and lines and not all(verify(tmp, ln) for ln in lines):
             tried.append(f"{via}: '{(cand.get('title') or '')[:60]}' doesn't contain \"{lines[0][:40]}\"")
             return None
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.copyfile(tmp, dest)
         r = dict(rec)
-        r.update({"via": via, "seconds_in_source": round(dur, 1), "audio_confirmed": True,
+        r.update({"via": via, "seconds_in_source": round(dur, 1), "audio_confirmed": True, "height": hgt,
                   "verified_lines": lines if (check_lines and lines) else [], "_cand": tmp})
         r.update({k: cand[k] for k in ("page", "download_url", "title", "uploader", "original", "license") if cand.get(k)})
         log(f"clip '{name}': {via} -> {r.get('page') or r.get('download_url')}")
@@ -279,9 +297,10 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
         except Exception as e:  # noqa: BLE001
             hits = []
             tried.append(f"archive.org search '{terms}' failed ({e})")
-        checked = 0
-        for score, ident, title, cols in hits:
-            if checked >= 4 or score < 2:
+        # look at the best-matching hits, then try the sharpest copies first (bytes per second)
+        pool = []
+        for score, ident, title, cols in hits[:8]:
+            if score < 2:
                 break
             try:
                 md, vids, info = _ia_files(ident)
@@ -290,8 +309,16 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
             vids = [v for v in vids if (v["length"] or 0) <= MAX_SOURCE_SEC and v["size"] <= MAX_BYTES]
             if not vids:
                 continue
+            best = max(vids, key=lambda v: v["size"] / max(1.0, v["length"] or 60.0))
+            rate = best["size"] / max(1.0, best["length"] or 60.0)
+            pool.append((round(score), rate, best, ident, title, info))
+        pool.sort(key=lambda x: (-x[0], -x[1]))
+        checked = 0
+        for score, rate, best, ident, title, info in pool:
+            if checked >= 5:
+                break
             checked += 1
-            cand = {"download_url": vids[0]["url"], "page": f"https://archive.org/details/{ident}", "title": title,
+            cand = {"download_url": best["url"], "page": f"https://archive.org/details/{ident}", "title": title,
                     "uploader": info.get("channel") or info.get("uploader") or ""}
             if not lines:
                 tried.append(f"archive.org '{title[:50]}' looks right but the beat has no \"find\" line to check it")

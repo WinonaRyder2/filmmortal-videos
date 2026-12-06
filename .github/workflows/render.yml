@@ -16,6 +16,10 @@ on:
         description: "Autopilot only: episode number (default: next)"
         required: false
         default: ""
+      length:
+        description: "Autopilot only: target seconds, e.g. 30-40 (standard) or 45-60 (long)"
+        required: false
+        default: "30-40"
       preview:
         description: "Optional preview seconds, e.g. 0,5,10 (stills only, no release, queue untouched)"
         required: false
@@ -75,10 +79,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ inputs.topic }}
           EPISODE: ${{ inputs.episode }}
+          LENGTH: ${{ inputs.length }}
         run: |
           EP=""; if [ -n "$EPISODE" ]; then EP="--episode $(echo "$EPISODE" | tr -cd 0-9)"; fi
+          LEN=$(echo "${LENGTH:-30-40}" | tr -cd '0-9-')
           set -o pipefail
-          python3 autopilot.py "$TOPIC" $EP 2>&1 | tee autopilot.log
+          python3 autopilot.py "$TOPIC" $EP --length "${LEN:-30-40}" 2>&1 | tee autopilot.log
           STORY=$(grep '^STORY=' autopilot.log | tail -1 | cut -d= -f2)
           echo "STORY=$STORY" >> "$GITHUB_ENV"
           SID=$(basename "$STORY" .json); EPD=${SID:0:3}
