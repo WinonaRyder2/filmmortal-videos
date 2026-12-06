@@ -62,7 +62,8 @@ the posting JSON (`asset_credits`) and adds Commons credits to the description.
 
 ## Autopilot: a topic in, a finished episode out
 
-Admin → **Make episode** (or Actions → Render episode → fill **topic**). One run does it all:
+Admin → **Make episode** (or Actions → Render episode → fill **topic**), with a length:
+Standard 30–40 s (2 clips), Long 45–60 s (3 clips) or Extra long 60–75 s (4 clips). One run does it all:
 
 1. **Research** with Google's Gemini (free tier) and Google Search, trade press first.
 2. **Source check, no AI**: every figure and fact is looked up on its source page (or the
@@ -70,7 +71,9 @@ Admin → **Make episode** (or Actions → Render episode → fill **topic**). O
    goes to `could_not_verify` and never into the video. A brand with no checkable fee gets
    "no documented fee".
 3. **Photos** from Wikipedia / Wikimedia Commons, free licences only, credited.
-4. **Clips** found with the clip finder; only scenes actually found and heard are used.
+4. **Clips** found with the clip finder; only scenes actually found and clearly heard (80%+ match)
+   are used. The sharpest copy is tried first, black bars are cut off, and anything under 320
+   picture lines is refused.
 5. **Script** written from the checked research only, then run through every engine check
    (facts, visuals, clips, length, layout) plus a claim check (nothing about money, deals or
    who said no unless the research says it). Problems go back for a rewrite, up to twice.
