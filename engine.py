@@ -1513,7 +1513,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             total_len = source_len(src)
             if dur < LANE_MIN:   # widen around the line, inside the source, to the 4 s minimum
                 extra = LANE_MIN - dur
-                start = max(0.0, start - extra / 2)
+                start = max(0.0, start - min(0.3, extra * 0.15))   # mostly after the line: start on it
                 dur = LANE_MIN
             if dur > LANE_MAX:
                 report["warnings"].append(f"scene {k + 1}: shot cut to {LANE_MAX:.0f}s (was {dur:.1f}s)")

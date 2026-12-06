@@ -60,6 +60,26 @@ the posting JSON (`asset_credits`) and adds Commons credits to the description.
 - Every render writes `out/<id>_clips.jpg` (first / middle / last frame of each
   clip) and `out/<id>_clips/`, so a wrong shot is caught before posting.
 
+## Autopilot: a topic in, a finished episode out
+
+Admin → **Make episode** (or Actions → Render episode → fill **topic**). One run does it all:
+
+1. **Research** with Google's Gemini (free tier) and Google Search, trade press first.
+2. **Source check, no AI**: every figure and fact is looked up on its source page (or the
+   Internet Archive's copy). The number and the exact sentence must be on the page, or it
+   goes to `could_not_verify` and never into the video. A brand with no checkable fee gets
+   "no documented fee".
+3. **Photos** from Wikipedia / Wikimedia Commons, free licences only, credited.
+4. **Clips** found with the clip finder; only scenes actually found and heard are used.
+5. **Script** written from the checked research only, then run through every engine check
+   (facts, visuals, clips, length, layout) plus a claim check (nothing about money, deals or
+   who said no unless the research says it). Problems go back for a rewrite, up to twice.
+6. **Render**, status pushed at every step. You approve the video at the end.
+
+If it can't make a clean episode, nothing is saved and the admin card lists why.
+Needs one free key: `GEMINI_API_KEY` in the repo's Actions secrets (aistudio.google.com).
+Each run leaves `stories/<id>.autopilot-log.txt` showing what was checked and what was left out.
+
 ## One click: what the engine now does on its own (from episode 007)
 
 Everything Sarah did by hand on EP001–EP007 is built in. A render either comes
