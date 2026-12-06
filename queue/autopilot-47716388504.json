@@ -1,0 +1,26 @@
+{
+  "id": "autopilot-47716388504",
+  "title": "Autopilot: Die Another Day (2002) - the Bond film with the most product placements: every brand, who paid, who didn't",
+  "status": "blocked",
+  "checks": {
+    "pass": false,
+    "errors": [
+      ": Gemini didn't answer (gemini-3.5-flash-lite: HTTP 429 b'{\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\\n    \"status\": ')"
+    ],
+    "warnings": [],
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47716388504",
+    "at": "2026-12-06T23:35:53Z"
+  },
+  "progress": {
+    "stage": "blocked",
+    "at": "2026-12-06T23:35:53Z",
+    "run_id": "47716388504",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47716388504",
+    "history": [
+      {
+        "stage": "blocked",
+        "at": "2026-12-06T23:35:53Z"
+      }
+    ]
+  }
+}
