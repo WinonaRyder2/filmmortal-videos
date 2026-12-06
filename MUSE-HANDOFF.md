@@ -27,7 +27,7 @@ For every episode, two files with the same name:
 
 1. Find queue items with `"status": "ready"`, oldest first.
 2. Post **one per day** to the Filmmortal accounts:
-   - YouTube: upload as a Short. Use `title` as the title and `description` as the description.
+   - YouTube: upload as a Short. Use `title` as the title and `description_youtube` as the description (it's the same text plus #shorts).
    - Instagram: post as a Reel. Use `description` as the caption.
    - Facebook: post as a Reel on the Filmmortal page. Use `description` as the caption.
 3. Upload the mp4 exactly as it is. Do not trim it, add music, add a filter or re-caption it. The audio is already mixed and the captions are burned in.
@@ -53,6 +53,14 @@ Every episode, every platform: the caption's hashtag line is ONLY the brand's @ 
 - YouTube adds #shorts: @<brand> #fyp #viral #foryou #shorts
 NEVER add subject tags (no #topgun, no #sneakers, no #movies), never vanity tags (#Filmmortal, #ProductPlacement), never the artist/brand name as a hashtag. Sal narrowed this on 2026-12-04 ("Viral hashtags only") after EP004's viral-only-style performance; EP005 shipped with the viral-only line.
 
-## MONEY CARD WIDTH (measured, 2026-12-03)
+## MONEY CARD WIDTH (fixed in the engine, 2026-12-06)
 
-The engine's money scene draws "big" at a fixed 470px Archivo 900 with NO auto-fit, on a 1080px-wide canvas. Measured widths: "1.5B" = 1149px (overflows, crops), "$1.5B" = 1436px, "$70M" = 1371px, "$1B" = 966px (fits), "1.5" = 783px (fits). Rule: the money "big" string must measure 1000px or less at 470px in that font — in practice 3 glyphs max when one is a dot, or "$1B"-style. Put the full figure in the "sub" line and the narration. EP005 uses big "1.5" + sub "BILLION DOLLARS. WORLDWIDE."
+The money scene now fits "big" to the safe width on its own, and every scene is test-drawn before the render: anything touching the left or right edge blocks the render (that is how EP005's "$1.5B" crop would be caught). Write the figure the normal way ("$1.5B"); it comes from the research file via `"figure"`.
+
+## AUTOPILOT (Sal, 2026-12-06)
+
+New episodes start from a topic: admin → "New episode from a topic" → Make episode. The engine researches (every number checked on its source page), writes the research file and script, finds clips and photos, checks and renders. Nobody writes research files or scripts by hand anymore; a hand-written story still works the old way.
+
+## FROM EPISODE 007: research file + checks (Sal, 2026-12-06)
+
+Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. Nobody downloads clips: the render finds them itself (repo, pinned copy, direct link, the Internet Archive's copy of the YouTube video, archive searches) and logs each one in `clips/<ep>/clip-log.json`. Give each clip a "youtube" link, "search" words and a "find" line. Hashtags are fixed by the engine (@brand #fyp #viral #foryou, +#shorts on YouTube). Status (started / checked / landed / blocked) is pushed to the admins by the run itself. Full details in README "One click".
