@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "blocked",
   "progress": {
     "run_id": "47805456425",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47805456425",
@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-07T11:00:14+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-07T11:41:21+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T11:00:14+00:00"
+    "stage": "blocked",
+    "at": "2026-12-07T11:41:21+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -46,183 +50,32 @@
   ],
   "contains_ai_voice": true,
   "checks": {
-    "pass": true,
-    "research": "stories/007-die-another-day.research.json",
-    "motif": {
-      "shape": "wheel",
-      "colors": [
-        [
-          30,
-          30,
-          34
-        ],
-        [
-          180,
-          184,
-          190
-        ],
-        [
-          220,
-          60,
-          60
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "money",
-        "start": 0.0,
-        "dur": 3.91,
-        "clip_lane": false
-      },
-      {
-        "beat": 1,
-        "visual": "brand",
-        "start": 3.73,
-        "dur": 4.97,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "clip",
-        "start": 8.7,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 3,
-        "visual": "brand",
-        "start": 13.73,
-        "dur": 7.01,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "clip",
-        "start": 20.74,
-        "dur": 6.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 5,
-        "visual": "brand",
-        "start": 26.74,
-        "dur": 5.87,
-        "clip_lane": false
-      },
-      {
-        "beat": 6,
-        "visual": "clip",
-        "start": 32.61,
-        "dur": 6.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 7,
-        "visual": "brand",
-        "start": 38.64,
-        "dur": 5.71,
-        "clip_lane": false
-      },
-      {
-        "beat": 8,
-        "visual": "brand",
-        "start": 44.17,
-        "dur": 5.2,
-        "clip_lane": false
-      },
-      {
-        "beat": 9,
-        "visual": "chart",
-        "start": 49.19,
-        "dur": 5.17,
-        "clip_lane": false
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 54.36,
-        "dur": 5.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "brand",
-        "start": 59.36,
-        "dur": 5.42,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "clip",
-        "start": 64.78,
-        "dur": 4.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 68.78,
-        "dur": 5.64,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "clip",
-        "start": 74.42,
-        "dur": 4.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 15,
-        "visual": "brand",
-        "start": 78.46,
-        "dur": 5.23,
-        "clip_lane": false
-      },
-      {
-        "beat": 16,
-        "visual": "clip",
-        "start": 83.69,
-        "dur": 5.23,
-        "clip_lane": true
-      },
-      {
-        "beat": 17,
-        "visual": "brand",
-        "start": 88.92,
-        "dur": 5.57,
-        "clip_lane": false
-      },
-      {
-        "beat": 18,
-        "visual": "bars",
-        "start": 94.31,
-        "dur": 2.15,
-        "clip_lane": false
-      },
-      {
-        "beat": 19,
-        "visual": "endcard",
-        "start": 96.29,
-        "dur": 4.69,
-        "clip_lane": false
-      }
+    "pass": false,
+    "errors": [
+      "length 78.2s is outside the episode's 81-127s target: it's too short, add a beat"
     ],
-    "length": {
-      "sec": 100.0,
-      "target": [
-        81,
-        127
-      ]
-    },
-    "music_share": 0.12
+    "warnings": [
+      "scene 7: the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field) not seen in omega.mp4; shot dropped",
+      "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
+      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
+      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped",
+      "scene 18: the British Airways Boeing 747 first class cabin (Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo) not seen in british-airways.mp4; shot dropped",
+      "scene 'Bond's Aston Martin turns invi...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Zao drives a green Jaguar equi...' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'Bond wears his Omega watch, a ...' runs 5.0s: split it (change visuals every 2-4s)",
+      "scene 'Finlandia vodka replaced Smirn...' runs 4.9s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/007-die-another-day.research.json",
+    "at": "2026-12-07T11:41:21+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47805456425"
   },
   "last_render": {
-    "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47797182875",
-    "at": "2026-12-07T10:57:18+00:00"
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47805456425",
+    "at": "2026-12-07T11:41:21+00:00"
   },
   "file": "007-die-another-day.mp4",
   "aspect": "9:16",
