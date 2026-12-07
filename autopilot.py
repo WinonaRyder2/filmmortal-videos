@@ -338,7 +338,8 @@ placement in movies, TV, music videos, games). TOPIC: {topic}
 SOURCE PAGE: {url}
 Read ONLY the page text below. Copy facts from it; never add anything from memory.
 Find, for each brand placed in the work:
-- CASH: a fee paid for the placement (or reports that none was paid / it's disputed). A fee the page only
+- CASH: a fee paid for the placement INSIDE someone else's film/show/video (or reports that none was paid /
+  it's disputed). What a brand spends on its own commercial or airtime is PROMO, never CASH. A fee the page only
   says was "reportedly" / "said to have been" / "estimated" paid, or that the producers deny, is "disputed"
 - PROMO: the brand's own marketing spend tied to the work
 - VALUE: estimates of the exposure's worth
@@ -674,6 +675,10 @@ def _near_quote(quote, text, span=600):
     return text[max(0, m.start() - span): m.end() + span + len(quote)]
 
 
+def src_guess(f):
+    return f.get("source_url") or ""
+
+
 def off_topic(f, tag):
     """Why a figure isn't about this work's placements (None when it is). Stops e.g. a company's sale price,
     a yearly loss or a suit's shop price from being shown as a placement fee."""
@@ -685,6 +690,9 @@ def off_topic(f, tag):
             return "the sentence isn't about paying for or promoting a placement"
         if not (about_work(ctx) or WORK_WORDS.search(q)):
             return "the sentence isn't about this work"
+    if tag == "SALES" and not re.search(r"\b(sales?|sold|sell\w*|orders?|units|registrations|deliveries|demand|"
+                                        r"revenue|bookings|market share)\b", q, re.I):
+        return "it isn't a sales number (views, followers and web traffic aren't sales)"
     if tag == "SALES" and not (about_work(q) or WORK_WORDS.search(q)):
         return "the sales figure isn't tied to the work in its own sentence"
     return None
@@ -743,6 +751,11 @@ def verify_research(raw, topic, links):
                         "tried": "the source sentence doesn't name this brand"})
             report.append(f"left out (sentence doesn't name {brand}): {f.get('display')} {tag}")
             continue
+        if tag == "CASH" and re.search(r"\b(commercials?|ads?|adverts?|airtime|air time|spots?|super bowl|campaign)\b",
+                                       f.get("quote") or "", re.I) and not re.search(
+                r"\b(placement|to appear|appear(?:s|ed)? in|in the (?:film|movie|show|series|video))\b", f.get("quote") or "", re.I):
+            tag = "PROMO"   # the cost of the brand's own ad / airtime is its own spend, not a placement fee
+            f["tag"] = "PROMO"
         why_not = off_topic(f, tag)
         if why_not:
             cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})", "number": str(f.get("display") or value),
@@ -769,8 +782,11 @@ def verify_research(raw, topic, links):
             else:
                 report.append(f"same amount in another currency, kept once: {brand} {tag} {f.get('display')}")
                 continue
+        what_w = {w for w in _words(f.get("what") or "") if len(w) > 3}
         dup = next((g for g in figures if g["tag"] == tag and g.get("value") and rs._close(g["value"], value)
-                    and (g["brand"] == brand or set(_words(g["brand"])) & set(_words(brand)))), None)
+                    and (g["brand"] == brand or set(_words(g["brand"])) & set(_words(brand)))
+                    and (g.get("source") == src_guess(f) or not what_w
+                         or what_w & {w for w in _words(g.get("what") or "") if len(w) > 3})), None)
         if dup:
             dup.setdefault("also", []).append(src)
             report.append(f"same figure again (kept once): {brand} {tag} {f.get('display')} <- {src}")
@@ -1147,8 +1163,10 @@ def style_problems(story, research=None):
                        f'using its exact name in "item".')
     for i, b in enumerate(story["beats"], 1):   # each brand's own line says the brand's name out loud
         if b.get("visual") == "brand" and b.get("seq"):
-            bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the")]
-            if bw and not any(w in _words(b.get("say", "")) for w in bw[:2]):
+            bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the", "a", "an")]
+            sw = _words(b.get("say", ""))
+            also = [w for w in _words(b.get("also_name", "")) if len(w) > 2]
+            if bw and not any(w in sw for w in bw[:2]) and not (also and all(w in sw for w in also)):
                 out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
     m = re.search(r"\b(key tool|(?:a |the )?staple (?:of|in)|its presence|cultural (?:impact|icon)|lasting (?:impact|legacy)|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
                   r"during the (?:mission|action|film)|through(?:out)? the (?:film|movie)|it engages in|"
@@ -1590,6 +1608,8 @@ APPEARANCES_PROMPT = """List the most famous ON-SCREEN appearances of {brand} pr
 music videos and the brand's own film-like ads: the ones people remember, most famous first, at most {n}.
 Mix eras and kinds (films, TV, music videos). Only real, well-documented appearances where the product is
 clearly seen and used (driven, worn, drunk), not passing background shots.
+Put FIRST the appearances these checked facts talk about (they come with numbers the video can use):
+{facts}
 Return ONLY JSON: {{"appearances": [{{"work": "Austin Powers: International Man of Mystery", "short": "Austin Powers",
 "year": 1997, "kind": "film|tv|music video|ad", "product": "Jaguar E-Type 'Shaguar'", "scene": "Austin drives
 the Union Jack E-Type", "search": "Austin Powers Shaguar scene", "wikipedia": "Austin Powers: International Man
@@ -1650,8 +1670,9 @@ Return ONLY JSON:
  "hook": "the first words heard: 8 words or fewer: the most surprising checked fact (a screen car's sale price,
    a song a car ad turned into a hit, a show it starred in every episode of). {hero}",
  "setup": "1-2 short sentences (under 20 words): a concrete checked fact about why it keeps showing up (no filler)",
- "items": [{{"item": "exact name from the list", "line": "1-2 sentences, 10-18 words: name the work, what the
-   product does in it, and one checked twist (what it cost, sold for, how many episodes, who paid)",
+ "items": [{{"item": "exact name from the list", "line": "1-2 sentences, 10-18 words, starting with the work's name
+   ('In Austin Powers, ...'): what the {brand} does in it, and one checked twist (what it sold for, how many
+   episodes, who paid, what it did for a song)",
    "chip": "2-4 WORDS IN CAPS for the card, a checked number if there is one, e.g. 'ALL 33 EPISODES' or
    'SOLD FOR $880,000'; otherwise the role, e.g. 'THE VILLAIN'S CAR'"}}],
  "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to sales"}},
@@ -1706,6 +1727,7 @@ def build_appearance_story(plan, research, items, photos, clips, ep, sid, brand)
         card = {"visual": "brand", "brand_name": b["name"],
                 "product": f"{b['product']} · {b['year']}" if b.get("year") else b["product"],
                 "status": (x.get("chip") or "").upper()[:34], "status_kind": "fact", "seq": f"{i} OF {n}",
+                "also_name": brand,
                 "say": x.get("line") or f"{b['name']}: {b['product']}."}
         if not x.get("line"):
             card["_no_line"] = True
@@ -1898,7 +1920,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
                                             "source": "no documented fee found in the research pass"})
     else:
         # ONE brand across many works: each segment is one famous appearance (film, TV, music video, ad)
-        app_raw, _, _ = ask_json(APPEARANCES_PROMPT.format(brand=work, n=max_brands + 3), kind="write")
+        facts_hint = "\n".join(f"- {x['text']}" for x in research["facts"])[:6000] or "- (none)"
+        app_raw, _, _ = ask_json(APPEARANCES_PROMPT.format(brand=work, n=max_brands + 3, facts=facts_hint), kind="write")
         brands, seen_ = [], set()
         for x in app_raw.get("appearances") or []:
             t_ = (x.get("work") or "").strip()
