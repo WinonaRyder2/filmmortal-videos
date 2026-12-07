@@ -156,11 +156,18 @@ def run():
         ok = any(expect.lower() in e.lower() for e in errors)
         failed += not ok
         print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"\n     got: {errors}"))
+    # a disputed fee may be said only with a hedge ("reportedly")
+    s = copy.deepcopy(BASE)
+    s["beats"].append(beat(say="Brava reportedly paid three million dollars."))
+    errs, _ = static(s)
+    ok = not any("fee marked disputed" in e for e in errs)
+    failed += not ok
+    print(("PASS " if ok else "FAIL ") + "disputed fee with 'reportedly' is allowed" + ("" if ok else f"\n     got: {errs}"))
     errors, warnings = static(copy.deepcopy(BASE))
     clean = not errors
     failed += not clean
     print(("PASS " if clean else "FAIL ") + "clean fixture passes" + ("" if clean else f"\n     got: {errors}"))
-    print(f"\n{len(CASES) + 1 - failed}/{len(CASES) + 1} passed")
+    print(f"\n{len(CASES) + 2 - failed}/{len(CASES) + 2} passed")
     return failed
 
 

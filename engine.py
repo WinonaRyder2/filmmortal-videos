@@ -737,9 +737,15 @@ def v_counter(c, b, t, dur):
     c.tick_year = yr
 
 
-def tag_pill(fig, col):
+def tag_label(fig):
     tag = fig.get("tag", "")
-    return pill(f"{tag} \u00b7 {rs.TAG_LABEL.get(tag, '')}", col, fg=(12, 10, 8), size=34)
+    if tag == "CASH" and fig.get("status") == "disputed":
+        return f"{tag} \u00b7 {rs.REPORTED_LABEL}"
+    return f"{tag} \u00b7 {rs.TAG_LABEL.get(tag, '')}"
+
+
+def tag_pill(fig, col):
+    return pill(tag_label(fig), col, fg=(12, 10, 8), size=34)
 
 
 def v_money(c, b, t, dur):
@@ -1367,7 +1373,7 @@ def v_bars(c, b, t, dur):
         d.rounded_rectangle([x0, by, x0 + bw_, by + 46], 12, fill=c.acc + (255,))
         place(c.canvas, vl, 990 - vl.width / 2 + 24, y - 30 + vl.height / 2,      # right-aligned on the name row
               alpha=ease_out(prog(t, 0.55 + i * 0.28, 0.3)))
-        tg = pill(f"{f['tag']} · {rs.TAG_LABEL.get(f['tag'], '')}", (40, 40, 48), fg=INK, size=26)
+        tg = pill(tag_label(f), (40, 40, 48), fg=INK, size=26)
         place(c.canvas, tg, x0 + tg.width / 2, by + 86, alpha=rp)
         y += row_h
     notes = []

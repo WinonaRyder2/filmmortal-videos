@@ -48,6 +48,8 @@ import re
 import unicodedata
 
 TAGS = ("CASH", "PROMO", "VALUE", "SALES")
+HEDGE = re.compile(r"\b(reportedly|reported|is said to|was said to|said to have|estimated|rumou?red|allegedly|claimed)\b", re.I)
+REPORTED_LABEL = "REPORTED, NOT CONFIRMED"
 TAG_LABEL = {"CASH": "FEE PAID", "PROMO": "BRAND'S OWN AD SPEND", "VALUE": "ANALYST ESTIMATE",
              "SALES": "AS REPORTED"}
 
@@ -317,8 +319,11 @@ def fact_gate(story, research):
         for raw, v in extract_numbers(text):
             if any(_close(v, b) for b in banned):
                 f = next(f for b, f in banned.items() if _close(v, b))
+                if f.get("status") == "disputed" and HEDGE.search(text):
+                    continue   # "Ford reportedly paid thirty-five million": allowed, always with the hedge
                 errors.append(f"{where}: '{raw}' is the {f.get('brand', '')} fee marked {f.get('status')} "
-                              f"in the research. It can't be said or shown.")
+                              f"in the research. It can't be said or shown"
+                              f"{' without a hedge (say reportedly / is said to)' if f.get('status') == 'disputed' else ''}.")
                 continue
             if any(_close(v, a) for a in allowed):
                 continue
@@ -400,7 +405,11 @@ def bars_rows(research, b):
             if f.get("kind", "") == "growth":
                 continue
             if f.get("tag") == "CASH" and f.get("status") != "confirmed":
-                excluded.append(f)
+                if f.get("status") == "disputed" and f.get("value") is not None and b.get("reported", True) \
+                        and "CASH" in b.get("tags", ["CASH"]):
+                    rows.append(f)   # drawn with "REPORTED, NOT CONFIRMED" on its row
+                else:
+                    excluded.append(f)
                 continue
             if f.get("tag") not in b.get("tags", ["CASH"]):   # fees only, unless the story asks for PROMO/VALUE too
                 continue

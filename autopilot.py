@@ -327,7 +327,7 @@ Name the exact English Wikipedia article titles most likely to describe the prod
 and tie-in marketing for this topic: the work itself first, then up to 4 more (e.g. a marketing or
 "product placement" article, the hero brands' articles). Return ONLY JSON:
 {{"work": "title of the film/show/song/game", "year": 2002, "kind": "film|tv|music video|game",
- "aliases": ["other names a headline would use for it"],
+ "aliases": ["other names a headline would use for it, incl. the franchise / hero name (e.g. 'James Bond', '007', 'Bond 20')"],
  "wikipedia": ["Exact Title", "..."]}}"""
 
 EXTRACT_PROMPT = """You extract facts for a short documentary in the series "The Brand That Said No" (product
@@ -335,7 +335,8 @@ placement in movies, TV, music videos, games). TOPIC: {topic}
 SOURCE PAGE: {url}
 Read ONLY the page text below. Copy facts from it; never add anything from memory.
 Find, for each brand placed in the work:
-- CASH: a fee actually paid for the placement (or reports that none was paid / it's disputed)
+- CASH: a fee paid for the placement (or reports that none was paid / it's disputed). A fee the page only
+  says was "reportedly" / "said to have been" / "estimated" paid, or that the producers deny, is "disputed"
 - PROMO: the brand's own marketing spend tied to the work
 - VALUE: estimates of the exposure's worth
 - SALES: sales / orders / demand change after the release
@@ -386,10 +387,13 @@ def wiki_paragraphs(title):
         return None, []
     page_title = d["parse"]["title"]
     h = d["parse"]["text"]["*"].replace("&#95;", "_")   # ids come with underscores escaped
-    notes = {}
+    notes, note_text = {}, {}
     for m in re.finditer(r'<li\b[^>]*\bid="(cite_note-[^"]+)"[^>]*>(.*?)</li>', h, re.S):
         urls = re.findall(r'href="(https?://[^"]+)"', m.group(2))
         notes[m.group(1)] = [html.unescape(u) for u in urls if "wikipedia.org" not in u and "wikidata" not in u]
+        t_ = html_to_text(m.group(2).encode()).strip()[:300]
+        for u in notes[m.group(1)]:
+            note_text[u] = t_   # the citation's own title ("Bond: licensed to sell", ...)
     i_ = h.find("cite_note-")
     if not notes and i_ >= 0:
         say("  (reference markup sample: " + re.sub(r"\s+", " ", h[max(0, i_ - 120):i_ + 220]) + ")")
@@ -405,9 +409,11 @@ def wiki_paragraphs(title):
         inner = m.group(2)
         cites = [html.unescape(c) for c in re.findall(r'href="[^"#]*#(cite_note-[^"]+)"', inner)]
         text = html_to_text(re.sub(r'<sup\b[^>]*class="[^"]*reference[^"]*"[^>]*>.*?</sup>', "", inner, flags=re.S).encode()).strip()
+        urls = [u for c in cites for u in notes.get(c, [])]
         if len(text) > 60 and KEYWORDS.search(text):
-            urls = [u for c in cites for u in notes.get(c, [])]
-            paras.append({"text": text, "urls": urls})
+            paras.append({"text": text, "urls": urls, "notes": {u: note_text.get(u, "") for u in urls}})
+        elif len(text) > 60 and urls:   # kept for its citations only (a source about the work may sit here)
+            paras.append({"text": text, "urls": urls, "notes": {u: note_text.get(u, "") for u in urls}, "cites_only": True})
     if paras and not any(p_["urls"] for p_ in paras):   # couldn't map citations: use the page's outside links
         paras[0]["urls"] = [u for u, _ in all_links] if not note_links else note_links
         paras[0]["_anchors"] = dict(all_links)
@@ -424,30 +430,54 @@ def gather_sources(topic):
         titles += [x["title"] for x in hits]
     except Exception:  # noqa: BLE001
         pass
-    wiki_pages, urls = [], []
-    work = " ".join(_words(meta.get("work") or topic))
-
-    def about_work(text):   # the whole title as a phrase (or "bond"/"007" style aliases given by Gemini)
-        t = " ".join(_words(text))
-        return bool(work) and (work in t or any(" ".join(_words(a)) in t for a in meta.get("aliases") or []))
+    WORK.update(work=" ".join(_words(meta.get("work") or topic)), aliases=meta.get("aliases") or [])
+    wiki_pages, picked = [], {}
     for n, t in enumerate(list(dict.fromkeys(titles))[:7]):
         real, paras = wiki_paragraphs(t)
         if not real or not paras:
             continue
         wurl = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))
-        wiki_pages.append((wurl, "\n".join(p["text"] for p in paras if n == 0 or about_work(p["text"]))))
-        for p_ in paras:
-            anchors = p_.get("_anchors")
-            if n > 0 and not anchors and not about_work(p_["text"]):
-                continue   # broader pages (e.g. "Product placement") only lend paragraphs about this work
-            for u in p_["urls"]:
-                if n == 0 or not anchors or about_work(u + " " + anchors.get(u, "")):
-                    urls.append(u)
+        wiki_pages.append((wurl, "\n".join(p["text"] for p in paras
+                                           if not p.get("cites_only") and (n == 0 or about_work(p["text"])))))
+        WIKI_READ.add(real)
+        for u, why in cited_about_work(paras, main=(n == 0)):
+            picked[u] = max(picked.get(u, 0), why)
         say(f"wikipedia: {real}: {len(paras)} relevant paragraphs")
-    # trade / primary sources first, archive copies after their originals
-    urls = [u for u in dict.fromkeys(urls) if not re.search(r"\.(jpg|png|gif)$", u, re.I)]
-    urls.sort(key=lambda u: (0 if any(t in u for t in TRADE) else 1, "archive.org" in u))
-    return meta, wiki_pages, urls[:18]
+    return meta, wiki_pages, rank_sources(picked)[:22]
+
+
+WORK = {"work": "", "aliases": []}
+WIKI_READ = set()
+
+
+def about_work(text):
+    """True when the text names the work (the whole title as a phrase, or an alias such as '007')."""
+    t = " ".join(_words(text))
+    w = WORK["work"]
+    return bool(w) and (w in t or any(len(a_) > 2 and a_ in t for a_ in (" ".join(_words(x)) for x in WORK["aliases"])))
+
+
+def cited_about_work(paras, main=False):
+    """(url, how sure) for sources a Wikipedia page cites about the work: 2 = the citation's own title or address
+    names the work, 1 = a paragraph about the work cites it (the film's own page: any money paragraph)."""
+    out = []
+    for p_ in paras:
+        anchors = p_.get("_anchors")
+        para_ok = (main and not p_.get("cites_only")) or (not p_.get("cites_only") and about_work(p_["text"]))
+        for u in p_["urls"]:
+            label = (p_.get("notes") or {}).get(u, "") or (anchors or {}).get(u, "")
+            if about_work(u.replace("_", " ").replace("-", " ") + " " + label):
+                out.append((u, 2))
+            elif para_ok and (not anchors or main):
+                out.append((u, 1))
+    return out
+
+
+def rank_sources(picked):
+    """Sources named for the work first, then trade press; archive copies after their originals."""
+    urls = [u for u in picked if not re.search(r"\.(jpg|png|gif|pdf)$", u, re.I)]
+    urls.sort(key=lambda u: (-picked[u], 0 if any(t in u for t in TRADE) else 1, "archive.org" in u))
+    return urls
 
 
 def excerpt(text, limit=24000):
@@ -485,7 +515,22 @@ def research_topic(topic):
             raw["could_not_verify"].append({"claim": f"source wouldn't open: {u}", "tried": u})
     SOURCE_TEXTS[:] = pages + wiki_pages
     say(f"sources: {len(pages)} of {len(urls)} cited pages opened (live or Internet Archive copy)")
-    for url, text in pages + wiki_pages:
+    extract_into(raw, pages + wiki_pages, topic)
+    items = [f"- {f.get('brand')} {f.get('tag')} {f.get('display')} [{f.get('status')}] {f.get('what', '')}"
+             for f in raw["figures"]] + [f"- {x.get('text')}" for x in raw["facts"]] + \
+        [f"- said no: {x.get('brand')}: {x.get('what')}" for x in raw["said_no"]] + \
+        [f"- brand seen: {b.get('name')} ({b.get('product', '')})" for b in raw["brands"]]
+    syn, _, _ = ask_json(SYNTH_PROMPT.format(topic=topic, items="\n".join(dict.fromkeys(items))[:30000]))
+    raw["verdict"] = syn.get("verdict", "")
+    raw["subject"] = syn.get("subject", "")
+    raw["do_not_say"] = syn.get("do_not_say") or []
+    raw["brands"] = syn.get("brands") or raw["brands"]
+    return raw
+
+
+def extract_into(raw, pages, topic):
+    """Ask Gemini to copy the figures/facts out of each page (checked word for word later)."""
+    for url, text in pages:
         try:
             got, _, model = ask_json(EXTRACT_PROMPT.format(topic=topic, url=url, text=excerpt(text)))
         except SystemExit:
@@ -497,19 +542,77 @@ def research_topic(topic):
             for x in got.get(k) or []:
                 if isinstance(x, dict):
                     x["source_url"] = url
-                    raw[k].append(x)
+                    raw.setdefault(k, []).append(x)
+        raw.setdefault("brands", [])
         raw["brands"] += [b for b in got.get("brands") or [] if isinstance(b, dict) and b.get("name")]
         say(f"read {url[:90]}: {len(got.get('figures') or [])} figures, {len(got.get('facts') or [])} facts")
-    items = [f"- {f.get('brand')} {f.get('tag')} {f.get('display')} [{f.get('status')}] {f.get('what', '')}"
-             for f in raw["figures"]] + [f"- {x.get('text')}" for x in raw["facts"]] + \
-        [f"- said no: {x.get('brand')}: {x.get('what')}" for x in raw["said_no"]] + \
-        [f"- brand seen: {b.get('name')} ({b.get('product', '')})" for b in raw["brands"]]
-    syn, _, _ = ask_json(SYNTH_PROMPT.format(topic=topic, items="\n".join(dict.fromkeys(items))[:30000]))
-    raw["verdict"] = syn.get("verdict", "")
-    raw["subject"] = syn.get("subject", "")
-    raw["do_not_say"] = syn.get("do_not_say") or []
-    raw["brands"] = syn.get("brands") or raw["brands"]
-    return raw
+
+
+def brand_money_pass(brands, research, topic, work, per_brand=3, total=14):
+    """Second research pass, per brand: the brand's (and its product's) Wikipedia pages, plus Wikipedia's search
+    for pages naming both the work and the brand. Sources those pages cite about the work are read and every
+    number is checked on its page, same as the first pass. Finds e.g. 'Ford reportedly paid $35 million'."""
+    already = {u for u, _ in SOURCE_TEXTS}
+    chosen = []
+    for b in brands:
+        if any(f["brand"] == b["name"] and f.get("status") in ("confirmed", "disputed") for f in research["figures"]):
+            continue
+        titles = [b.get("wikipedia") or "", b.get("product") or "", b["name"]]
+        try:
+            hits = wiki_api({"action": "query", "list": "search", "srlimit": 3,
+                             "srsearch": f'"{work}" {b["name"]}'})["query"]["search"]
+            titles += [x["title"] for x in hits]
+        except Exception:  # noqa: BLE001
+            pass
+        picked = {}
+        for t in list(dict.fromkeys(t_ for t_ in titles if t_))[:5]:
+            real, paras = wiki_paragraphs(t)
+            if not real or not paras:
+                continue
+            for u, why in cited_about_work(paras):
+                if u not in already:
+                    picked[u] = max(picked.get(u, 0), why)
+            if real not in WIKI_READ:
+                WIKI_READ.add(real)
+                txt = "\n".join(p_["text"] for p_ in paras if not p_.get("cites_only") and about_work(p_["text"]))
+                if txt:
+                    SOURCE_TEXTS.append(("https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_")), txt))
+        for u in rank_sources(picked)[:per_brand]:
+            if u not in chosen and u not in already:
+                chosen.append(u)
+        say(f"{b['name']}: {len(picked)} more sources about the work")
+    pages = []
+    for u in chosen[:total]:
+        text, used = page_text(u)
+        if len(text) >= 800:
+            pages.append((u, text))
+    SOURCE_TEXTS.extend(pages)
+    raw = {"figures": [], "facts": [], "said_no": []}
+    extract_into(raw, pages, topic)
+    names = {b["name"].lower(): b["name"] for b in brands}
+    for f in raw["figures"]:   # "Ford Motor Co." -> "Ford" so the figure lands on the brand's segment
+        bn = str(f.get("brand", "")).lower()
+        hit = next((v for k, v in names.items() if k == bn or k in bn.split() or bn.startswith(k + " ")), None)
+        if hit:
+            f["brand"] = hit
+    more, report = verify_research(raw, topic, [])
+    for line in report:
+        say("  " + line)
+    for f in more["figures"]:
+        if f["status"] == "none":
+            continue
+        if any(g["brand"] == f["brand"] and g["tag"] == f["tag"] and g.get("value") and rs._close(g["value"], f["value"])
+               for g in research["figures"]):
+            continue
+        research["figures"] = [g for g in research["figures"]
+                               if not (g["brand"] == f["brand"] and g["tag"] == f["tag"] and g["status"] == "none")]
+        while any(g["id"] == f["id"] for g in research["figures"]):
+            f["id"] += "-2"
+        research["figures"].append(f)
+    research["facts"] += [x for x in more["facts"] if x["text"] not in {y["text"] for y in research["facts"]}]
+    research["could_not_verify"] += more["could_not_verify"]
+    say(f"brand pass: read {len(pages)} more sources; figures now: " +
+        ", ".join(f"{f['brand']} {f['tag']} {f.get('display', '')}" for f in research["figures"] if f["status"] != "none"))
 
 
 def verify_research(raw, topic, links):
@@ -924,6 +1027,16 @@ def style_problems(story):
     for k_ in set(keys):
         if keys.count(k_) > 1:
             out.append(f'two lines start with the same five words ("{k_}"): don\'t restate the hook or a line.')
+    m = re.search(r"\b(with|bringing|carrying|having|and|while|for) no fee on record\b", allsay)
+    if m:
+        out.append(f'"{m.group(0)}" reads badly. Make it its own short sentence: "No fee on record." '
+                   f'(or leave it out: the card shows it)')
+    if re.search(r"\b(acts as|serves as|plays the role of)\b", allsay):
+        out.append('"acts as" / "serves as" is stiff: say what happens ("Jinx drives a coral Thunderbird").')
+    for i, b in enumerate(story["beats"], 1):   # a reported fee is always said with its hedge
+        if b.get("status_kind") == "disputed" and re.search(r"\bpaid\b", b.get("say", ""), re.I) and \
+                not rs.HEDGE.search(b.get("say", "")):
+            out.append(f'beat {i}: the fee is only reported: say "reportedly paid" (never just "paid").')
     if allsay.count("no fee on record") > 2:
         out.append('"no fee on record" is said more than twice: the card shows it; lead with the moment instead.')
     if re.search(r"\b(features|is featured|are featured)\b", allsay):
@@ -1189,7 +1302,8 @@ Return ONLY JSON:
 WORDING RULES (automatic checks reject anything else):
 - Status NO FEE ON RECORD: say "no fee on record" (never "zero", "$0", "nothing", "free", "paying no fee",
   "without a fee", "no cash fee": nobody has shown they paid nothing, only that no fee is on record).
-- Never say a brand paid unless its status says PAID. Disputed fees are only "disputed".
+- Never say a brand paid unless its status says PAID. Status REPORTEDLY $X: say "reportedly paid" (or
+  "is said to have paid") with the amount, every time; never "paid" on its own.
 - Call something a record only if a fact calls that exact thing a record.
 - Numbers in words, whole numbers only; years like "nineteen ninety-five".
 - No trailing "...", no repeated sentences, no motives or claims that aren't in the facts.
@@ -1254,10 +1368,15 @@ def brand_evidence(work, brand, product):
     return {"verdict": "unclear"}
 
 
-VIDEO_PICK_PROMPT = """For each brand below, pick the YouTube video most likely to show that product ON SCREEN in
-{work}. Prefer the official studio channel (e.g. "James Bond 007") and real film scenes or the brand's own tie-in ad,
-in good quality. Never pick reactions, reviews, compilations of other films, music videos or games.
-Use -1 when none fits.
+VIDEO_PICK_PROMPT = """For each brand below, pick the YouTube video most likely to show that product BEING USED ON
+SCREEN in {work}. Order of preference:
+  1. a real scene from the film on the official studio channel (e.g. "James Bond 007") where the product is
+     used: a car in a chase, a watch on the hero's wrist in an action scene, the drink in his hand. A watch,
+     suit or phone can be in almost any scene with the hero, so a big official scene is a good pick for it;
+  2. the same scene uploaded by someone else, in good quality;
+  3. only if nothing above shows it: the brand's own tie-in commercial for the film.
+Two brands may share one scene video (e.g. two cars in the same chase). Never pick reactions, reviews,
+trailers, compilations of other films, music videos or games. Use -1 when none fits.
 {items}
 Return ONLY JSON: {{"picks": {{"<brand>": <video number or -1>}}}}"""
 
@@ -1283,8 +1402,16 @@ def choose_videos(work, brands):
             seen.add(c["id"])
             keep.append(c)
         pool[b["name"]] = keep[:12]
+    # official film scenes found for any brand are offered to every brand (the watch is in the car chase too)
+    scenes = [c for k in pool.values() for c in k
+              if any(o in c["channel"].lower() for o in OFFICIAL_CHANNELS)
+              and not re.search(r"commercial|\bad\b|advert|trailer|teaser|tv spot", c["title"], re.I)]
+    for b in brands:
+        own = pool[b["name"]]
+        ids = {c["id"] for c in own}
+        pool[b["name"]] = own + [c for c in dict((c["id"], c) for c in scenes).values() if c["id"] not in ids][:16 - len(own)]
         lines = "\n".join(f"  {i}. \"{c['title']}\" - {c['channel']} - {int(c['duration'])}s"
-                          for i, c in enumerate(keep[:12]))
+                          for i, c in enumerate(pool[b["name"]]))
         items.append(f"BRAND: {b['name']} (product: {b['product']}; scene: {b.get('scene', '')})\n{lines or '  (none)'}")
     if not any(pool.values()):
         return {}
@@ -1319,6 +1446,8 @@ def brand_status(research, brand):
     if cash and cash["status"] == "confirmed":
         return f"PAID {rs.figure_display(cash)}", "paid", cash["id"]
     if cash and cash["status"] == "disputed":
+        if cash.get("value") is not None:
+            return f"REPORTEDLY {rs.figure_display(cash)}", "disputed", cash["id"]
         return "FEE DISPUTED", "disputed", None
     if promo:
         return f"OWN CAMPAIGN {rs.figure_display(promo)}", "promo", promo["id"]
@@ -1444,6 +1573,7 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     if not brands:
         raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
     say("brands: " + ", ".join(b["name"] for b in brands))
+    brand_money_pass(brands, research, topic, work)
     for b in brands:
         if not any(f["brand"] == b["name"] and f["tag"] == "CASH" for f in research["figures"]):
             research["figures"].append({"id": slug(f"{b['name']}-cash", 40), "brand": b["name"], "tag": "CASH",
