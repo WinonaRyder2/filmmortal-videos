@@ -1362,7 +1362,7 @@ def v_bars(c, b, t, dur):
     x0, bar_max = 90, 880
     for i, f in enumerate(rows):
         rp = ease_out(prog(t, 0.35 + i * 0.28, 0.6))
-        name = f.get("brand", "").upper()
+        name = (f.get("label") or f.get("brand", "")).upper()
         val = rs.figure_display(f)
         vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
         room = (990 + 24 - vl.width) - (x0 - 24) - 36          # the name never runs into the amount
