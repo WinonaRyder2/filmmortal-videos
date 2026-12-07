@@ -189,7 +189,7 @@ def _words_to_numbers(text):
 
 
 _NUM_RE = re.compile(
-    r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?<![A-Za-z])(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
     r"(?:\s?(?P<mult>thousand|millions?|billions?|hundred|mil|bn|mm|[kmb])\b)?(?P<pct>\s?%|\s?percent)?",
     re.I)
 
@@ -209,6 +209,8 @@ def extract_numbers(text):
         mult = (m.group("mult") or "").lower()
         if mult:
             num *= _MULT.get(mult, 1)
+        if re.fullmatch(r"0\d+", m.group("num")):   # "007" is a name, not a figure
+            continue
         out.append((raw, num))
     return out
 
@@ -247,6 +249,8 @@ def allowed_values(research):
             vals.add(v)
     for _, v in extract_numbers((research or {}).get("verdict", "")):
         vals.add(v)
+    if (research or {}).get("year"):   # the work's release year
+        vals.add(float(research["year"]))
     return vals
 
 
