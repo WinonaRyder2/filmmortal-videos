@@ -1116,6 +1116,11 @@ def style_problems(story, research=None):
             bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the")]
             if bw and not any(w in _words(b.get("say", "")) for w in bw[:2]):
                 out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
+    m = re.search(r"\b(key tool|staple of|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
+                  r"during the (?:mission|action|film)|through(?:out)? the (?:film|movie)|it engages in|"
+                  r"historical arrangement|has long been|is a classic choice|adds? to the (?:style|glamour))\b", allsay)
+    if m:
+        out.append(f'"{m.group(0)}" is filler. Swap it for a real detail from the facts, or end the line earlier.')
     hook_nums = {v for _, v in rs.extract_numbers(says[0][1])} if says else set()
     for i, b in enumerate(story["beats"], 1):
         if b.get("visual") == "bars" and any(rs._close(v, h) for _, v in rs.extract_numbers(b.get("say", ""))
