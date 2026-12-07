@@ -1,0 +1,28 @@
+name: prepare-probe
+on:
+  push:
+    branches: [v5-test]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - name: Moment finder probe
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import clipfind, engine, os
+          os.makedirs("/tmp/p", exist_ok=True)
+          print(clipfind.download(clipfind.direct_link(""), "/tmp/p/omega.mp4"))
+          print(engine.find_moments("/tmp/p/omega.mp4", "the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field)", "Omega"))
+          PY
