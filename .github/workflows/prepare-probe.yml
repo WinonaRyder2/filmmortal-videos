@@ -23,6 +23,6 @@ jobs:
           python3 - <<'PY'
           import clipfind, engine, os
           os.makedirs("/tmp/p", exist_ok=True)
-          print(clipfind.download(clipfind.direct_link(""), "/tmp/p/omega.mp4"))
+          print(clipfind.download(clipfind.direct_link("https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk"), "/tmp/p/omega.mp4"))
           print(engine.find_moments("/tmp/p/omega.mp4", "the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field)", "Omega"))
           PY
