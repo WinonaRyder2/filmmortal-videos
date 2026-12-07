@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Aston Martin + Jaguar",
@@ -71,13 +71,31 @@
       {
         "stage": "started",
         "at": "2026-12-07T06:57:12+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-07T07:28:20+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T06:57:12+00:00"
+    "stage": "blocked",
+    "at": "2026-12-07T07:28:20+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
-  "contains_ai_voice": false
+  "contains_ai_voice": false,
+  "checks": {
+    "pass": false,
+    "errors": [],
+    "warnings": [],
+    "research": null,
+    "at": "2026-12-07T07:28:20+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47767744399"
+  },
+  "last_render": {
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47767744399",
+    "at": "2026-12-07T07:28:20+00:00"
+  }
 }
