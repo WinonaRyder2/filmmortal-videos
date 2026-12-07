@@ -994,7 +994,7 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                         "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=5:1,"
                                f"eq=brightness=-0.20:saturation=1.15:contrast=1.05,fps={FPS}",
-                        "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
+                        "-pix_fmt", "yuvj420p", "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
         n = len([f for f in os.listdir(outdir) if f.startswith("b_")])
         for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
             os.link(os.path.join(outdir, f"b_{i:04d}.jpg"), os.path.join(outdir, f"f_{i:04d}.jpg"))
@@ -1002,11 +1002,11 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False):
     grade = "eq=contrast=1.10:saturation=1.12:gamma=0.97,unsharp=5:5:0.7"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale=1080:-2:flags=lanczos,fps={FPS}",
-                    "-q:v", "2", os.path.join(outdir, "f_%04d.jpg")], check=True)
+                    "-pix_fmt", "yuvj420p", "-q:v", "2", os.path.join(outdir, "f_%04d.jpg")], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:480,crop=270:480,boxblur=18:2,"
                            f"eq=brightness=-0.22:saturation=1.2,scale={W}:{H},fps={FPS}",
-                    "-q:v", "4", os.path.join(outdir, "b_%04d.jpg")], check=True)
+                    "-pix_fmt", "yuvj420p", "-q:v", "4", os.path.join(outdir, "b_%04d.jpg")], check=True)
     return len([f for f in os.listdir(outdir) if f.startswith("f_")])
 
 
@@ -1815,6 +1815,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
             prev = next((x for x in reversed(beats[:k]) if x.get("clip") == b["clip"] and x.get("_lane")), None)
             if prev:
                 b["start"], b["dur"] = round(prev["start"] + prev.get("_cdur", prev["dur"]), 2), 10.0
+                total_ = source_len(src)
+                if total_ and b["start"] + 3.0 > total_:   # the video ends right after the shot: use what leads up to it
+                    b["start"] = round(max(0.0, prev["start"] - b["dur"]), 2)
         if b.get("find") and "start" not in b:
             st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
             b["start"], b["dur"] = st, b.get("dur", du)
@@ -1854,7 +1857,25 @@ def build(story_path, out_dir, preview=False, check_only=False):
             for f_ in os.listdir(d_):
                 os.remove(os.path.join(d_, f_))
         b["_dir"] = d_
-        b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
+        if not shot:   # footage behind a card never runs past the end of its video
+            total_ = source_len(src)
+            if total_ and start + dur > total_ - 0.1:
+                start = max(0.0, total_ - dur - 0.1)
+                dur = min(dur, max(1.0, total_ - start - 0.1))
+                b["start"], b["dur"] = round(start, 2), round(dur, 2)
+        try:
+            b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
+        except subprocess.CalledProcessError:
+            report["errors"].append(f"scene {k + 1}: couldn't cut {dur:.1f}s at {start:.1f}s from "
+                                    f"{os.path.basename(cdef['src'])} (the video may be shorter or damaged). "
+                                    f"Re-save that video and paste its link again.")
+            b["_skip"] = True
+            continue
+        if not b["_n"]:
+            report["errors"].append(f"scene {k + 1}: no frames came out of {os.path.basename(cdef['src'])} at "
+                                    f"{start:.1f}s. Re-save that video and paste its link again.")
+            b["_skip"] = True
+            continue
         b["_credit"] = cdef.get("credit", "")
         b["_src"] = src
         if shot:
