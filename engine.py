@@ -731,10 +731,10 @@ def v_endcard(c, b, t, dur):
     lp = prog(t, 0.45, 0.5)
     place(c.canvas, logo_plate(800), CX, MID + 20, scale=0.92 + 0.08 * ease_back(lp), alpha=ease_out(lp * 1.6))
     sp = ease_out(prog(t, 1.0, 0.4))
-    l2 = text_layer(b["line2"], "bold", 64, MUTE)
+    l2 = text_layer(b["line2"], "bold", fit_size(b["line2"], "bold", 64, 960), MUTE)
     place(c.canvas, l2, CX, MID + 250, alpha=sp)
     up = ease_out(prog(t, 1.3, 0.4))
-    url = text_layer(b["url"], "mono", 76, c.acc, c.acc)
+    url = text_layer(b["url"], "mono", fit_size(b["url"], "mono", 76, 960), c.acc, c.acc)
     place(c.canvas, url, CX, MID + 360, alpha=up)
 
 
@@ -776,11 +776,8 @@ def _norm_words(text):
     return re.findall(r"[a-z0-9']+", t)
 
 
-def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
-    """Find where a spoken/sung line happens in a source video, so a story can
-    say "find": "<the line>" instead of hand-pinned start/duration.
-    Transcribes once (cached next to the scratch frames) with word timings."""
-    import difflib
+def transcript_words(src, model_name="small"):
+    """Every spoken word in a source with its time (cached: each source is listened to once)."""
     cache = os.path.join(HERE, ".work", "transcripts",
                          re.sub(r"[^a-zA-Z0-9]+", "_", os.path.relpath(src, HERE)) + f".{model_name}.json")
     if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
@@ -802,6 +799,15 @@ def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
                  for sg in segs for w in (sg.words or [])]
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         json.dump(words, open(cache, "w"))
+    return words
+
+
+def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
+    """Find where a spoken/sung line happens in a source video, so a story can
+    say "find": "<the line>" instead of hand-pinned start/duration.
+    Transcribes once (cached next to the scratch frames) with word timings."""
+    import difflib
+    words = transcript_words(src, model_name)
     target = _norm_words(line)
     if not target or not words:
         raise SystemExit(f"could not find the line '{line}' (no speech found in {src})")
@@ -1043,8 +1049,11 @@ def v_product(c, b, t, dur):
 
 
 @lru_cache(None)
-def pill(text, col, fg=(12, 10, 8), size=46):
+def pill(text, col, fg=(12, 10, 8), size=46, max_w=980):
+    size = min(size, max(30, fit_size(text, "bold", size, max_w - 64)))   # long text shrinks to fit
     f = font("bold", size)
+    while len(text) > 8 and f.getbbox(text)[2] - f.getbbox(text)[0] > max_w - 64:   # then shortens
+        text = text[:-4].rstrip() + "…"
     bb = f.getbbox(text)
     w, h = bb[2] - bb[0] + 64, int(size * 1.75)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -1103,8 +1112,17 @@ def photo_path(c, b):
     return pdef, pdef["_path"]
 
 
-def credit_chip(text):
-    cr = text_layer(text, "mono", 22, (220, 220, 228), track=2)
+def credit_chip(text, max_w=960):
+    size = 22
+    while size > 14:
+        cr = text_layer(text, "mono", size, (220, 220, 228), track=2)
+        if cr.width - 10 <= max_w:
+            break
+        size -= 2
+    else:
+        while len(text) > 8 and cr.width - 10 > max_w:   # still too long: shorten it
+            text = text[:-4].rstrip() + "…"
+            cr = text_layer(text, "mono", size, (220, 220, 228), track=2)
     chip = Image.new("RGBA", (cr.width - 10, cr.height - 14), (0, 0, 0, 150))
     chip.alpha_composite(cr.crop((0, 7, cr.width - 10, cr.height - 7)))
     return chip
