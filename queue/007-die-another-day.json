@@ -10,7 +10,8 @@
       "title": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "channel": "James Bond 007",
       "seconds": 410,
-      "official": true
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
     },
     {
       "brand": "Omega",
@@ -59,6 +60,8 @@
     }
   ],
   "progress": {
+    "stage": "needs_clips",
+    "at": "2026-12-07T06:25:02+00:00",
     "run_id": "47761796299",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47761796299",
     "history": [
@@ -66,8 +69,10 @@
         "stage": "needs_clips",
         "at": "2026-12-07T06:25:02+00:00"
       }
-    ],
-    "stage": "needs_clips",
-    "at": "2026-12-07T06:25:02+00:00"
-  }
+    ]
+  },
+  "description": "",
+  "hashtags": [],
+  "sources": [],
+  "contains_ai_voice": false
 }
