@@ -553,6 +553,16 @@ def verify_research(raw, topic, links):
         except (TypeError, ValueError):
             cnv.append({"claim": f"{brand} {tag}: {f.get('display')}", "tried": "no usable number"})
             continue
+        # the sentence itself must be about this brand (stops a total being credited to one brand)
+        bwords = [w for w in _words(brand) if len(w) > 2 and w not in ("the", "and", "inc", "ltd", "company")]
+        qwords = set(_words(f.get("quote", "")))
+        named = bool(bwords) and (all(w in qwords for w in bwords[:2]) or
+                                  re.sub(r"[^a-z]", "", brand.lower()) in re.sub(r"[^a-z]", "", (f.get("quote") or "").lower()))
+        if not named:
+            cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})", "number": str(f.get("display") or value),
+                        "tried": "the source sentence doesn't name this brand"})
+            report.append(f"left out (sentence doesn't name {brand}): {f.get('display')} {tag}")
+            continue
         src = None if "wikipedia.org" in (f.get("source_url") or "") else check(f, value)
         if not src:
             cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})",
@@ -573,6 +583,12 @@ def verify_research(raw, topic, links):
             else:
                 report.append(f"same amount in another currency, kept once: {brand} {tag} {f.get('display')}")
                 continue
+        dup = next((g for g in figures if g["tag"] == tag and g.get("value") and rs._close(g["value"], value)
+                    and (g["brand"] == brand or set(_words(g["brand"])) & set(_words(brand)))), None)
+        if dup:
+            dup.setdefault("also", []).append(src)
+            report.append(f"same figure again (kept once): {brand} {tag} {f.get('display')} <- {src}")
+            continue
         rec = {"id": fid, "brand": brand, "tag": tag, "status": status if status in ("confirmed", "disputed") else "confirmed",
                "value": value, "display": f.get("display") or "", "what": f.get("what") or "", "source": src}
         if tag == "SALES":
@@ -684,6 +700,9 @@ def clip_pool(work, aliases, brands, ep, min_h, max_sources=4, kind="film"):
             # the work's own promo material only: trailers, TV spots, featurettes, tie-in ads
             promo = any(c.startswith("movie_trailers") for c in cols) or \
                 re.search(r"\b(trailer|teaser|tv spot|featurette|commercial|advert|ad|promo|clip|scene)\b", t)
+            if kind == "film" and re.search(r"\b(promo only|music video|official video|lyrics?|remix|"
+                                            r"karaoke|cover|live at|concert)\b", t):
+                continue
             game = re.search(r"\b(legends|gameplay|walkthrough|playstation|xbox|wii|ps[2-5]|gta|mod|nintendo|"
                              r"let s play|speedrun|review)\b", t) or \
                 any(re.search(r"g4video|computersandtech|gtasdb|gaming|game", c, re.I) for c in cols) or \
@@ -875,6 +894,26 @@ Plain descriptions of what is on screen are fine. "No fee on record" is supporte
 CASH figure has status none. Return ONLY JSON: {{"unsupported": [{{"beat": 1, "text": "...", "why": "..."}}]}}"""
 
 
+def style_problems(story):
+    """Cheap checks before the full one: no unfinished lines, no repeated sentences, a short hook."""
+    out, seen = [], {}
+    says = [(i, b.get("say", "")) for i, b in enumerate(story["beats"], 1) if b.get("visual") != "endcard"]
+    for i, t in says:
+        if re.search(r"(\.\.\.|…)\s*$", t) or re.search(r"\b(where|while|and|but|because|after|before)\W*$", t.strip(), re.I):
+            out.append(f'beat {i}: "{t}" is unfinished. End it as a full sentence.')
+        for sent in re.split(r"(?<=[.!?])\s+", t):
+            key = " ".join(_words(sent))
+            if len(key.split()) >= 4:
+                for k2, j in seen.items():
+                    if difflib.SequenceMatcher(None, key, k2).ratio() > 0.8:
+                        out.append(f'beat {i} repeats beat {j} ("{sent}"). Say each thing once.')
+                        break
+                seen[key] = i
+    if says and len(_words(re.split(r"(?<=[.!?])\s+", says[0][1])[0])) > 10:
+        out.append("the hook (first sentence) is too long: 10 words or fewer.")
+    return out
+
+
 def claim_check(story, figs_txt, facts_txt):
     lines = []
     for i, b in enumerate(story["beats"], 1):
@@ -1015,7 +1054,10 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
         story["target_sec"] = [length[0], length[1]]
         story["min_clip_height"] = min_clip_height
         json.dump(story, open(story_path, "w"), indent=2, ensure_ascii=False)
-        errors, warnings, secs = gate(story_path)
+        errors = style_problems(story)
+        warnings, secs = [], None
+        if not errors:
+            errors, warnings, secs = gate(story_path)
         if not errors:
             errors = claim_check(story, figs_txt, facts_txt)
         if not errors:
