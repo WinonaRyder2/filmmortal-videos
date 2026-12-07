@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "blocked",
   "progress": {
     "run_id": "47941058327",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47941058327",
@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-07T23:07:34+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-07T23:43:32+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T23:07:34+00:00"
+    "stage": "blocked",
+    "at": "2026-12-07T23:43:32+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -48,30 +52,23 @@
   "checks": {
     "pass": false,
     "errors": [
-      "Google's free AI ran out of today's quota during this render, so 5 shots couldn't be checked and the video came out too short. Nothing is wrong with the clips: press \"Try render again\" after midnight Pacific, when the free quota resets."
+      "scene 5: Google's free AI was busy or out of today's free quota while looking for the Jaguar XKR Convertible (Zao pursues Bond across the froz in aston-martin.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific).",
+      "scene 7: Google's free AI was busy or out of today's free quota while looking for the Omega Seamaster Professional 300M (Bond receives the wat in omega.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific).",
+      "scene 16: Google's free AI was busy or out of today's free quota while looking for the Sony Ericsson P800 / T68i mobile phones (Jinx uses the c in ford.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific)."
     ],
     "warnings": [
-      "scene 7: the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field) not seen in omega.mp4; shot dropped",
       "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
-      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
-      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped",
-      "scene 18: the British Airways Boeing 747 first class cabin (Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo) not seen in british-airways.mp4; shot dropped",
-      "scene 'Bond's Aston Martin turns invi...' runs 6.0s: split it (change visuals every 2-4s)",
-      "scene 'Zao drives a green Jaguar equi...' runs 5.1s: split it (change visuals every 2-4s)",
-      "scene 'Bond wears his Omega watch, a ...' runs 5.0s: split it (change visuals every 2-4s)",
-      "scene 'Finlandia vodka replaced Smirn...' runs 4.9s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
+      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped"
     ],
     "research": "stories/007-die-another-day.research.json",
-    "at": "2026-12-07T11:41:21+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47805456425"
+    "at": "2026-12-07T23:43:32+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47941058327"
   },
   "last_render": {
     "ok": false,
     "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47805456425",
-    "at": "2026-12-07T11:41:21+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47941058327",
+    "at": "2026-12-07T23:43:32+00:00"
   },
   "file": "007-die-another-day.mp4",
   "aspect": "9:16",
