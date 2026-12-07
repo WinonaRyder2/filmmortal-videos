@@ -911,6 +911,15 @@ def style_problems(story):
                 seen[key] = i
     if says and len(_words(re.split(r"(?<=[.!?])\s+", says[0][1])[0])) > 10:
         out.append("the hook (first sentence) is too long: 10 words or fewer.")
+    allsay = " ".join(t for _, t in says).lower()
+    if allsay.count("no fee on record") > 2:
+        out.append('"no fee on record" is said more than twice: the card shows it; lead with the moment instead.')
+    if re.search(r"\b(features|is featured|are featured)\b", allsay):
+        out.append('don\'t use "features" / "is featured": say what the product does on screen.')
+    starts = [" ".join(_words(t)[:2]) for _, t in says if t]
+    dup = {x for x in starts if starts.count(x) > 1 and x}
+    if dup:
+        out.append(f"several lines start the same way ({', '.join(sorted(dup))}): vary them.")
     return out
 
 
@@ -1106,7 +1115,7 @@ def youtube_candidates(query, n=10):
     return out
 
 
-def pick_video(work, brand, product, cands):
+def pick_video(work, brand, product, cands, scene=""):
     """Best video showing this product in this work: official channels first, then HD scene uploads."""
     ww, bw = set(_words(work)) - {"the", "a", "of"}, set(_words(f"{brand} {product}")) - {"the", "a", "of"}
     best, best_s = None, -1e9
@@ -1127,8 +1136,12 @@ def pick_video(work, brand, product, cands):
             continue
         brand_named = bool(set(_words(brand)) & t) or any(w in _words(ch) for w in _words(brand))
         prod_named = len((set(_words(product)) - set(_words(brand)) - {"the", "a", "of"}) & t) > 0
-        if not (brand_named or prod_named):   # and this brand or its product (no Ford ad for Revlon)
+        stop = {"the", "a", "of", "and", "in", "to", "his", "her", "with", "bond", "james", "during", "while", "from",
+                "for", "on", "at", "uses", "drives", "scene", "film", "movie"}
+        scene_hits = len((set(_words(scene)) - stop) & t)
+        if not (brand_named or prod_named or scene_hits >= 2):   # this brand, its product or its scene
             continue
+        s_ += 1.5 * min(scene_hits, 3)
         if s_ > best_s:
             best, best_s = dict(c, official=official, score=round(s_, 1)), s_
     return best if best and best_s >= 4 else None
@@ -1167,8 +1180,12 @@ WORDING RULES (automatic checks reject anything else):
 - Numbers in words, whole numbers only; years like "nineteen ninety-five".
 - No trailing "...", no repeated sentences, no motives or claims that aren't in the facts.
 - Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
-- The card already SHOWS each brand's status, so don't end every line with "no fee on record"; vary it and
-  say what's interesting about that brand's moment. Never repeat a sentence or the hook.
+- The card already SHOWS each brand's status, so say "no fee on record" at most twice in the whole script.
+  Lead each brand line with the moment itself (what the product DOES on screen), then the money angle.
+- Never use "features" or "is featured". No two brand lines may start the same way. Never repeat the hook.
+- Example lines (style only, don't copy the facts): "Bond's Aston Martin turns invisible on the ice. Aston
+  Martin's fee? None on record." / "That watch fires a laser. That's Omega, on Bond's wrist since GoldenEye."
+  / "Twenty brands. One Bond film. Seventy million dollars."
 {fix}"""
 
 
@@ -1228,7 +1245,7 @@ def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year
         if fid:
             card["figure"] = fid
         if b["key"] in clips:
-            beats.append({"visual": "clip", "clip": b["key"], "moment": clips[b["key"]]["_moment"]})
+            beats.append({"visual": "clip", "clip": b["key"], "moment": clips[b["key"]]["_moment"], "optional": True})
             card.update({"clip": b["key"], "after_shot": True})
         elif b["key"] in photos:
             card["backdrop"] = {"photo": b["key"], "dim": 0.45, "blur": 8}
@@ -1323,9 +1340,13 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     clips, needed = {}, []
     by_url = {}
     for b in brands:
+        scene_q = " ".join([w for w in _words(b.get("scene", "")) if len(w) > 3][:5])
         cands = (youtube_candidates(b["search"]) if b.get("search") else []) + \
             youtube_candidates(f"{work} {b['product']} scene", 8) + youtube_candidates(f"{work} {b['name']}", 6)
-        pick = pick_video(work, b["name"], b["product"], cands)
+        pick = pick_video(work, b["name"], b["product"], cands, b.get("scene", ""))
+        if not pick and scene_q:   # search by the scene itself; the moment finder confirms the product
+            pick = pick_video(work, b["name"], b["product"], youtube_candidates(f"{work} {scene_q} scene", 10),
+                              b.get("scene", ""))
         if not pick:
             say(f"no video found for {b['name']}: it gets a photo card")
             continue
@@ -1353,7 +1374,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
                          for f in research["figures"])
     facts_txt = "\n".join(f"- {x['text']}" for x in research["facts"]) or "- (none)"
     brands_txt = "\n".join(
-        f"- {b['name']} (product: {b['product']}) - status: {brand_status(research, b['name'])[0]} - "
+        f"- {b['name']} (product: {b['product']}; on screen: {b.get('scene') or 'seen in the film'}) - "
+        f"status: {brand_status(research, b['name'])[0]} - "
         f"facts: " + "; ".join(x["text"] for x in research["facts"]
                               if " ".join(_words(b["name"])) in " ".join(_words(x["text"])))[:400]
         for b in brands)
