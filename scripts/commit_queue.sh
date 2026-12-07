@@ -10,7 +10,7 @@ git add queue/
 # optional extra paths to commit (the autopilot's story, research, photos, log)
 for extra in "$@"; do if [ -e "$extra" ]; then git add "$extra"; fi; done
 # the per-episode clip logs (source, in/out, sound confirmed); never the clip files themselves
-for f in clips/*/clip-log.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+for f in clips/*/clip-log.json clips/*/moments.json; do if [ -f "$f" ]; then git add "$f"; fi; done
 if git diff --cached --quiet; then
   echo "queue unchanged"
   exit 0
