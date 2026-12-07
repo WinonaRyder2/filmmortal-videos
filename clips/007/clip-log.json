@@ -9,6 +9,10 @@
       "brand": "Aston Martin",
       "scene": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "via": "direct link",
+      "seconds_in_source": 409.7,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
     },
@@ -29,6 +33,10 @@
       "brand": "Omega",
       "scene": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
       "via": "direct link",
+      "seconds_in_source": 143.5,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk"
     },
@@ -40,6 +48,10 @@
       "brand": "Ford",
       "scene": "DIE ANOTHER DAY | Bond meets Jinx",
       "via": "direct link",
+      "seconds_in_source": 148.1,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1s-9IAXQZ3wTNJIu8YetmvEXW5eF-66O4/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1s-9IAXQZ3wTNJIu8YetmvEXW5eF-66O4/view?usp=drivesdk"
     },
@@ -51,6 +63,10 @@
       "brand": "Champagne Bollinger",
       "scene": "Die Another Day - Hotel Scene (HD)",
       "via": "direct link",
+      "seconds_in_source": 207.0,
+      "audio_confirmed": true,
+      "height": 1066,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk"
     },
@@ -62,6 +78,10 @@
       "brand": "Finlandia",
       "scene": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
       "via": "direct link",
+      "seconds_in_source": 231.8,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1HySA8k4Kxh_ZGV4A7Pbm-GFP5T6Fq-gc/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1HySA8k4Kxh_ZGV4A7Pbm-GFP5T6Fq-gc/view?usp=drivesdk"
     },
@@ -82,6 +102,10 @@
       "brand": "British Airways",
       "scene": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
       "via": "direct link",
+      "seconds_in_source": 24.8,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk"
     }
@@ -93,9 +117,9 @@
       "brand": "Aston Martin",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-      "in": 216.0,
-      "out": 220.0,
-      "seconds_used": 4.0,
+      "in": 140.0,
+      "out": 145.0,
+      "seconds_used": 5.0,
       "audio_confirmed": false
     },
     {
@@ -104,8 +128,8 @@
       "brand": "Aston Martin",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-      "in": 292.0,
-      "out": 296.0,
+      "in": 205.0,
+      "out": 209.0,
       "seconds_used": 4.0,
       "audio_confirmed": false
     },
@@ -115,9 +139,9 @@
       "brand": "Aston Martin",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-      "in": 206.0,
-      "out": 211.0,
-      "seconds_used": 5.0,
+      "in": 57.0,
+      "out": 62.03,
+      "seconds_used": 5.03,
       "audio_confirmed": true
     },
     {
@@ -126,8 +150,8 @@
       "brand": "Aston Martin",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-      "in": 211.0,
-      "out": 221.0,
+      "in": 62.03,
+      "out": 72.03,
       "seconds_used": 10.0,
       "audio_confirmed": false
     },
@@ -137,9 +161,9 @@
       "brand": "Jaguar",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "clips/007/aston-martin.mp4",
-      "in": 3.0,
-      "out": 7.0,
-      "seconds_used": 4.0,
+      "in": 35.0,
+      "out": 41.0,
+      "seconds_used": 6.0,
       "audio_confirmed": true
     },
     {
@@ -148,8 +172,8 @@
       "brand": "Jaguar",
       "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
       "source": "clips/007/aston-martin.mp4",
-      "in": 7.0,
-      "out": 17.0,
+      "in": 41.0,
+      "out": 51.0,
       "seconds_used": 10.0,
       "audio_confirmed": false
     },
@@ -159,9 +183,9 @@
       "brand": "Omega",
       "what": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
       "source": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk",
-      "in": 14.0,
-      "out": 18.03,
-      "seconds_used": 4.03,
+      "in": 114.0,
+      "out": 120.03,
+      "seconds_used": 6.03,
       "audio_confirmed": true
     },
     {
@@ -170,8 +194,8 @@
       "brand": "Omega",
       "what": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
       "source": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk",
-      "in": 18.03,
-      "out": 28.03,
+      "in": 120.03,
+      "out": 130.03,
       "seconds_used": 10.0,
       "audio_confirmed": false
     },
@@ -193,8 +217,8 @@
       "what": "Die Another Day - Hotel Scene (HD)",
       "source": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk",
       "in": 56.0,
-      "out": 62.0,
-      "seconds_used": 6.0,
+      "out": 61.0,
+      "seconds_used": 5.0,
       "audio_confirmed": true
     },
     {
@@ -203,8 +227,8 @@
       "brand": "Champagne Bollinger",
       "what": "Die Another Day - Hotel Scene (HD)",
       "source": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk",
-      "in": 62.0,
-      "out": 72.0,
+      "in": 61.0,
+      "out": 71.0,
       "seconds_used": 10.0,
       "audio_confirmed": false
     },
@@ -217,18 +241,18 @@
       "in": 0.0,
       "out": 4.0,
       "seconds_used": 4.0,
-      "audio_confirmed": false
+      "audio_confirmed": true
     },
     {
       "scene": 14,
-      "clip": "sony-ericsson",
-      "brand": "Sony Ericsson",
-      "what": "DIE ANOTHER DAY | Bond meets Jinx",
-      "source": "clips/007/ford.mp4",
-      "in": 102.0,
-      "out": 108.0,
-      "seconds_used": 6.0,
-      "audio_confirmed": true
+      "clip": "finlandia",
+      "brand": "Finlandia",
+      "what": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
+      "source": "https://drive.google.com/file/d/1HySA8k4Kxh_ZGV4A7Pbm-GFP5T6Fq-gc/view?usp=drivesdk",
+      "in": 4.0,
+      "out": 14.0,
+      "seconds_used": 10.0,
+      "audio_confirmed": false
     },
     {
       "scene": 15,
@@ -236,21 +260,21 @@
       "brand": "Sony Ericsson",
       "what": "DIE ANOTHER DAY | Bond meets Jinx",
       "source": "clips/007/ford.mp4",
-      "in": 108.0,
-      "out": 118.0,
-      "seconds_used": 10.0,
-      "audio_confirmed": false
+      "in": 25.0,
+      "out": 29.03,
+      "seconds_used": 4.03,
+      "audio_confirmed": true
     },
     {
       "scene": 16,
-      "clip": "british-airways",
-      "brand": "British Airways",
-      "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
-      "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
-      "in": 20.0,
-      "out": 24.73,
-      "seconds_used": 4.73,
-      "audio_confirmed": true
+      "clip": "sony-ericsson",
+      "brand": "Sony Ericsson",
+      "what": "DIE ANOTHER DAY | Bond meets Jinx",
+      "source": "clips/007/ford.mp4",
+      "in": 29.03,
+      "out": 39.03,
+      "seconds_used": 10.0,
+      "audio_confirmed": false
     },
     {
       "scene": 17,
@@ -258,8 +282,19 @@
       "brand": "British Airways",
       "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
       "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
-      "in": 10.0,
-      "out": 20.0,
+      "in": 19.5,
+      "out": 24.73,
+      "seconds_used": 5.23,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 18,
+      "clip": "british-airways",
+      "brand": "British Airways",
+      "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
+      "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
+      "in": 9.5,
+      "out": 19.5,
       "seconds_used": 10.0,
       "audio_confirmed": false
     }
