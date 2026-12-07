@@ -52,7 +52,7 @@
   "checks": {
     "pass": false,
     "errors": [
-      "length 78.2s is outside the episode's 81-127s target: it's too short, add a beat"
+      "Google's free AI ran out of today's quota during this render, so 5 shots couldn't be checked and the video came out too short. Nothing is wrong with the clips: press \"Try render again\" after midnight Pacific, when the free quota resets."
     ],
     "warnings": [
       "scene 7: the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field) not seen in omega.mp4; shot dropped",
