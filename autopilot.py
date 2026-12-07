@@ -63,7 +63,7 @@ PREFER = {
     "bulk": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite",
              "gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"],
     # "write": the script (few calls) -> the best Flash model, falling back to Flash-Lite
-    "write": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+    "write": ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite",
               "gemini-3.1-flash-lite", "gemini-2.5-flash"],
 }
 MIN_GAP = 4.5          # seconds between calls to one model (free tier: ~15 a minute on Flash-Lite)
@@ -666,12 +666,14 @@ def clip_pool(work, aliases, brands, ep, min_h, max_sources=4, kind="film"):
             queries.append(f"{b} {n}")
     want = [" ".join(_words(n)) for n in names]
     seen, cands = set(), []
-    for q in queries:
+    # exact-title searches first (reliable), then the looser ones
+    plan_q = [(n, True) for n in names] + [(q, False) for q in queries]
+    for q, exact in plan_q:
         try:
-            hits = clipfind.ia_search(q)
+            hits = clipfind.ia_search(q, title_only=exact)
         except Exception:  # noqa: BLE001
             continue
-        for score, ident, title, cols in hits[:10]:
+        for score, ident, title, cols in hits[:20 if exact else 10]:
             t = " ".join(_words(title))
             if ident in seen or not any(w and w in t for w in want):
                 continue
@@ -780,6 +782,7 @@ WORDING RULES (the checks reject anything else):
 - Call something a record only if a FACT above calls that exact thing a record.
 - Don't add explanations, motives or "never disclosed"-type claims that aren't in the facts.
 - Each sentence should be traceable to one figure or fact above.
+- Say numbers in words, whole numbers only (no "point five"); years like "nineteen ninety-five".
 
 Return ONLY JSON:
 {{"title": "<=60 chars, hooky, with the work and brand", "share_line": "one line", "description":
