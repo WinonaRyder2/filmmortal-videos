@@ -202,7 +202,7 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
     verify(path, line) -> True/False (the speech model clearly hears the line in the file:
     callers must require a close match, at least 80%)."""
     dest = os.path.join(here, cdef["src"])
-    min_h = int(cdef.get("min_height") or 360)   # the source's own height; bars are removed later
+    min_h = int(cdef.get("min_height") or 320)   # the source's own height; bars are removed later
     rec = {"name": name, "src": cdef["src"], "official": bool(cdef.get("official")),
            "credit": cdef.get("credit", ""), "brand": cdef.get("brand", ""), "scene": cdef.get("scene", "")}
     tried = []

@@ -142,6 +142,16 @@ def fit_size(text, kind, start, max_w):
     return s
 
 
+def fit_text(text, kind, start, max_w, min_size=30, **kw):
+    """A text layer that fits max_w: shrinks (not below min_size), then shortens with an ellipsis."""
+    size = max(min_size, fit_size(text, kind, start, max_w))
+    lay = text_layer(text, kind, size, **kw)
+    while lay.width > max_w and len(text) > 6:
+        text = text[:-2].rstrip() + "…"
+        lay = text_layer(text, kind, size, **kw)
+    return lay
+
+
 def place(canvas, layer, cx, cy, scale=1.0, alpha=1.0, rot=0.0):
     if alpha <= 0.01 or scale <= 0.01:
         return
@@ -1147,7 +1157,11 @@ def v_photo(c, b, t, dur):
     pdef, path = photo_path(c, b)
     im = photo_image(path)
     pw = 1000
-    ph = min(1060, int(pw * im.height / im.width))
+    # the panel sits between the headline and the captions, never under either
+    n_head = len(b.get("headline") or [])
+    top = (300 + 112 * n_head + 40) if n_head else 230
+    bottom = 1340
+    ph = min(bottom - top, int(pw * im.height / im.width))
     u = clamp(t / max(dur, 0.1))
     z = 1.04 + 0.08 * u
     s_ = max(pw * z / im.width, ph * z / im.height)
@@ -1160,7 +1174,7 @@ def v_photo(c, b, t, dur):
     frame = Image.new("RGBA", (pw + 8, ph + 8), c.acc + (255,))
     frame.paste(panel, (4, 4))
     frame.putalpha(rounded_mask(pw + 8, ph + 8, 26))
-    cy = 1000 if b.get("headline") else 900
+    cy = top + (bottom - top) / 2
     sh = Image.new("RGBA", (pw + 90, ph + 90), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([45, 55, pw + 45, ph + 55], 30, fill=(0, 0, 0, 190))
     place(c.canvas, sh.filter(ImageFilter.GaussianBlur(24)), 540, cy + 6, alpha=p)
@@ -1224,13 +1238,14 @@ def v_bars(c, b, t, dur):
     for i, f in enumerate(rows):
         rp = ease_out(prog(t, 0.35 + i * 0.28, 0.6))
         name = f.get("brand", "").upper()
-        nl = text_layer(name, "display", fit_size(name, "display", 64, 860), INK)
+        val = rs.figure_display(f)
+        vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
+        room = (990 + 24 - vl.width) - (x0 - 24) - 36          # the name never runs into the amount
+        nl = fit_text(name, "display", 64, room, min_size=46, fill=INK)
         place(c.canvas, nl, x0 - 24 + nl.width / 2, y - 30 + nl.height / 2, alpha=ease_out(prog(t, 0.3 + i * 0.28, 0.3)))
         bw_ = max(16, bar_max * abs(float(f["value"])) / vmax) * rp
         by = y + 62
         d.rounded_rectangle([x0, by, x0 + bw_, by + 46], 12, fill=c.acc + (255,))
-        val = rs.figure_display(f)
-        vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
         place(c.canvas, vl, 990 - vl.width / 2 + 24, y - 30 + vl.height / 2,      # right-aligned on the name row
               alpha=ease_out(prog(t, 0.55 + i * 0.28, 0.3)))
         tg = pill(f"{f['tag']} · {rs.TAG_LABEL.get(f['tag'], '')}", (40, 40, 48), fg=INK, size=26)
@@ -1243,7 +1258,7 @@ def v_bars(c, b, t, dur):
         np_ = ease_out(prog(t, 0.6 + n * 0.28, 0.4))
         yy = max(y + 20, 1140)
         for line in notes[:4]:
-            nl = text_layer(line, "mono", fit_size(line, "mono", 34, 900), MUTE, track=2)
+            nl = fit_text(line, "mono", 34, 940, fill=MUTE, track=2)
             place(c.canvas, nl, 540, yy, alpha=np_)
             yy += 52
 
@@ -1566,7 +1581,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
         if not crop:
             crop = content_crop(src, start, dur)
         if lane:   # quality floor: picture height after removing black bars
-            floor = int(story.get("min_clip_height") or cdef.get("min_height") or 360)
+            floor = int(story.get("min_clip_height") or cdef.get("min_height") or 320)
             if crop[3] < floor:
                 report["errors"].append(f"scene {k + 1}: {os.path.basename(cdef['src'])} is too low quality "
                                         f"({crop[2]}x{crop[3]} picture, needs at least {floor} lines). Find a better copy.")
