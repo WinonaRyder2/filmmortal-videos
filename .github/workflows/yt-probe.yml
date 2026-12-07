@@ -1,0 +1,21 @@
+name: yt-probe
+on:
+  push:
+    branches: [yt-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: pip install -q -U yt-dlp && yt-dlp --version
+      - name: Search + formats (plain, no login)
+        run: |
+          set +e
+          yt-dlp --no-warnings --print "%(id)s | %(channel)s | %(title)s | %(duration)s" "ytsearch5:Die Another Day official trailer 007" ; echo "exit=$?"
+          ID=$(yt-dlp --no-warnings --print id "ytsearch1:Die Another Day official trailer James Bond 007" 2>/dev/null | head -1)
+          echo "ID=$ID"
+          yt-dlp -F "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -25
+          yt-dlp -f "bv*[height<=1080]+ba/b" --download-sections "*10-20" -o "/tmp/t.%(ext)s" "https://www.youtube.com/watch?v=$ID" 2>&1 | tail -8
+          ls -la /tmp/t.* 2>/dev/null
