@@ -1646,13 +1646,21 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     research["made_by"] = "autopilot " + datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
 
     # brand line-up: the brands actually seen on screen (the moment finder later proves each one)
-    lineup_raw, _, _ = ask_json(LINEUP_PROMPT.format(work=work, year=year or "", n=max_brands + 2))
+    lineup_raw, _, _ = ask_json(LINEUP_PROMPT.format(work=work, year=year or "", n=max_brands + 2), kind="write")
     research_by = {(b.get("name") or "").lower(): b for b in research["brands"]}
     for b in lineup_raw.get("brands") or []:
         if b.get("name"):
             research_by.setdefault(b["name"].lower(), {}).update({k: v for k, v in b.items() if v})
-    research["brands"] = [research_by[(b.get("name") or "").lower()] for b in lineup_raw.get("brands") or []
-                          if b.get("name")] or research["brands"]
+    listed = [research_by[(b.get("name") or "").lower()] for b in lineup_raw.get("brands") or [] if b.get("name")]
+    # brands the checked facts put on screen ("Zao drives a new Jaguar") stay even if the line-up forgot them
+    names_ = {(b.get("name") or "").lower() for b in listed}
+    for b in research["brands"]:
+        nm = (b.get("name") or "").strip()
+        if nm and nm.lower() not in names_ and any(
+                " ".join(_words(nm)) in " ".join(_words(x["text"])) for x in research["facts"]):
+            listed.append(b)
+            names_.add(nm.lower())
+    research["brands"] = listed or research["brands"]
 
     def mentioned(name):
         n = " ".join(_words(name))
