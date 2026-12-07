@@ -426,7 +426,7 @@ def gather_sources(topic):
     titles = [t for t in meta.get("wikipedia") or [] if isinstance(t, str)][:5]
     try:   # plus Wikipedia's own search, in case a title was off
         hits = wiki_api({"action": "query", "list": "search", "srlimit": 3,
-                         "srsearch": f"{meta.get('work') or topic} product placement"})["query"]["search"]
+                         "srsearch": f'"{meta.get("work") or topic}" product placement'})["query"]["search"]
         titles += [x["title"] for x in hits]
     except Exception:  # noqa: BLE001
         pass
@@ -461,28 +461,36 @@ def about_work(text):
     return bool(w) and (w in t or any(len(a_) > 2 and a_ in t for a_ in (" ".join(_words(x)) for x in WORK["aliases"])))
 
 
+JUNK_SOURCES = re.compile(r"rottentomatoes|metacritic|imdb\.|blu-ray\.com|allmusic|cduniverse|soundtrack\.net|"
+                          r"amazon\.|ebay\.|countingdown|discogs|letterboxd|screenocean|boxofficemojo|the-numbers|"
+                          r"youtube\.com|twitter\.com|x\.com/|facebook\.com|instagram\.com", re.I)
+MONEY_LABEL = re.compile(r"placement|brand|deal|partner|promot|tie-?in|marketing|sponsor|paid|pay|fee|million|"
+                         r"billion|\$|£|sales|advert|commercial|licen|merchandis|business|money|cash|ads?\b", re.I)
+
+
 def cited_about_work(paras, main=False):
-    """(url, how sure) for sources a Wikipedia page cites about the work: 2 = the citation's own title or address
-    names the work, 1 = a paragraph about the work cites it (the film's own page: any money paragraph)."""
+    """(url, score) for sources a Wikipedia page cites about the work's money. Higher = read first:
+    a money paragraph about the work cites it (+3), the citation's own title names the work (+2) or the
+    franchise (+1), it's from the release years (+1), its title talks money/marketing (+2), the film's own page (+1)."""
     out = []
     yr = WORK.get("year")
     near = {str(y) for y in range(yr - 1, yr + 2)} if yr else set()
     for p_ in paras:
         anchors = p_.get("_anchors")
-        para_ok = (main and not p_.get("cites_only")) or (not p_.get("cites_only") and about_work(p_["text"]))
+        money_para = not p_.get("cites_only") and (main or about_work(p_["text"]))
         for u in p_["urls"]:
+            if JUNK_SOURCES.search(u):
+                continue
             label = (p_.get("notes") or {}).get(u, "") or (anchors or {}).get(u, "")
             both = u.replace("_", " ").replace("-", " ") + " " + label
-            dated = bool(near & set(re.findall(r"(?:19|20)\d\d", both)))
-            bonus = 1 if main else 0
-            if WORK["work"] and WORK["work"] in " ".join(_words(both)):
-                out.append((u, 4 + bonus))       # the citation itself names the work
-            elif about_work(both) and dated:
-                out.append((u, 3 + bonus))       # "James Bond ..." from the release year
-            elif para_ok and (not anchors or main):
-                out.append((u, 1 + bonus + dated))
-            elif about_work(both):
-                out.append((u, 0.5))             # franchise name only, any year: last
+            named = bool(WORK["work"]) and WORK["work"] in " ".join(_words(both))
+            franchise = not named and about_work(both)
+            if not (named or franchise or (money_para and not anchors)):
+                continue
+            score = (3 if money_para and not anchors else 0) + (2 if named else 1 if franchise else 0) + \
+                (1 if near & set(re.findall(r"(?:19|20)\d\d", both)) else 0) + \
+                (2 if MONEY_LABEL.search(label or u) else 0) + (1 if main else 0)
+            out.append((u, score))
     return out
 
 
@@ -1534,6 +1542,7 @@ def hero_figure(research):
 def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year):
     beats = []
     hero = hero_figure(research)
+    confirmed = {f["id"]: f for f in research["figures"] if f.get("status") == "confirmed"}
     first_clip = next((b["key"] for b in brands if b["key"] in clips), None)
     any_photo = next(iter(photos), None)
 
@@ -1574,8 +1583,9 @@ def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year
         if sales and (plan.get("growth") or {}).get(sales["id"]):
             beats.append({"visual": "chart", "figure": sales["id"], "say": plan["growth"][sales["id"]]})
     # 4. who paid what
-    rows = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO", "VALUE")]
-    if len(rows) + sum(1 for f in research["figures"] if f["tag"] == "CASH" and f["status"] != "confirmed") >= 2 \
+    rows = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO", "VALUE")] + \
+        [f for f in research["figures"] if f["tag"] == "CASH" and f["status"] == "disputed" and f.get("value")]
+    if len(rows) + sum(1 for f in research["figures"] if f["tag"] == "CASH" and f["status"] == "none") >= 2 \
             and rows:
         tags = sorted({f["tag"] for f in rows}, key=["CASH", "PROMO", "VALUE"].index)
         beats.append({"visual": "bars", "mode": "paid", "tags": tags, "say": plan.get("money_line", "")})
