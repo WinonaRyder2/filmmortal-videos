@@ -1,0 +1,262 @@
+autopilot: episode 008: Jaguar (the car brand) across movies, TV shows and music videos
+  Jaguar Cars: 114 references, 102 with links, 136 outside links
+wikipedia: Jaguar Cars: 90 relevant paragraphs
+  Jaguar XJ: 57 references, 43 with links, 54 outside links
+wikipedia: Jaguar XJ: 32 relevant paragraphs
+  Jaguar E-Type: 68 references, 48 with links, 76 outside links
+wikipedia: Jaguar E-Type: 36 relevant paragraphs
+  Jaguar XK: 26 references, 26 with links, 31 outside links
+wikipedia: Jaguar XK: 12 relevant paragraphs
+  Burning Desire (song): 20 references, 19 with links, 26 outside links
+wikipedia: Burning Desire (song): 10 relevant paragraphs
+  Kjell Qvale: 14 references, 13 with links, 23 outside links
+wikipedia: Kjell Qvale: 11 relevant paragraphs
+  IDMS: 8 references, 5 with links, 8 outside links
+wikipedia: IDMS: 33 relevant paragraphs
+seed sources: 14 (seeds/*.txt), read and checked like the rest
+sources: 23 of 24 cited pages opened (live or Internet Archive copy)
+read https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601: 0 figures, 4 facts
+read https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-: 0 figures, 5 facts
+read https://www.aroundosceola.com/news/mecum-kissimmee-closed-again-over-200-million-sales: 1 figures, 1 facts
+read https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/: 0 figures, 5 facts
+read https://www.songfacts.com/facts/sting/desert-rose: 1 figures, 2 facts
+read https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-120: 0 figures, 2 facts
+read https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-v: 1 figures, 2 facts
+read https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/: 0 figures, 6 facts
+read https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflatteri: 1 figures, 3 facts
+read https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partne: 0 figures, 3 facts
+read https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-lan: 2 figures, 2 facts
+read https://archive.jaguar.com/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-laun: 2 figures, 2 facts
+read https://media.jaguar.com/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-fi: 1 figures, 2 facts
+read https://www.bbc.com/news/business-56072019: 0 figures, 2 facts
+read https://www.bbc.com/news/articles/cgr0pw00n7qo: 0 figures, 2 facts
+read https://www.ft.com/content/87b75a03-4fa3-4072-bfd2-0d23733dee8a: 0 figures, 0 facts
+read https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebr: 2 figures, 2 facts
+read https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres: 1 figures, 6 facts
+read http://timesofindia.indiatimes.com/Tata_set_to_clinch_Jaguar-Land_Rover_deal_Report/articl: 1 figures, 1 facts
+read http://www.leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jagua: 1 figures, 2 facts
+read http://www.autoweek.com/apps/pbcs.dll/article?AID=/20080630/FREE/940478590/1528/newsletter: 0 figures, 0 facts
+read https://www.motor1.com/news/726576/jaguar-discontinues-six-models/: 0 figures, 0 facts
+read https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/: 0 figures, 6 facts
+read https://en.wikipedia.org/wiki/Jaguar_Cars: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Jaguar_XJ: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Jaguar_E-Type: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Jaguar_XK: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Burning_Desire_%28song%29: 0 figures, 4 facts
+read https://en.wikipedia.org/wiki/Kjell_Qvale: 0 figures, 1 facts
+read https://en.wikipedia.org/wiki/IDMS: 0 figures, 0 facts
+  left out (it isn't a sales number (views, followers and web traffic aren't sales)): Jaguar SALES $880,000 - auction price
+  checked on the page: Jaguar PROMO $8 million (confirmed) <- https://www.songfacts.com/facts/sting/desert-rose
+  left out (sentence doesn't name Jaguar): not pay CASH
+  checked on the page: Jaguar SALES $65,000 (confirmed) <- https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record
+  left out (the sentence isn't about paying for or promoting a placement): Jaguar VALUE $23.8 billion - Revenues
+  checked on the page: Jaguar SALES 41 percent (confirmed) <- https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial
+  left out (sentence doesn't name Jaguar): 180,000 SALES
+  left out (sentence doesn't name Jaguar): 67,000 SALES
+  left out (the sales figure isn't tied to the work in its own sentence): Range Rover SALES 6,000 - Range Rover SVs sold
+  left out (sentence doesn't name Jaguar): 1-billion pound CASH
+  checked on the page: Tata VALUE $2.3 billion (confirmed) <- https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/
+  checked on the page: Inspector Morse's burgundy Jaguar Mk II, registration 248 RPA, was sol <- https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601
+  checked on the page: The auction winner plonked down between £120,000 and £150,000 in a sea <- https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601
+  checked on the page: The Jaguar appeared in all 33 episodes of Inspector Morse when it ran  <- https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601
+  checked on the page: In May 2002, the car underwent a nut and bolt restoration costing over <- https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601
+  checked on the page: The 'Shaguar' used in all three 'Austin Powers' films sold for $880k a <- http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction
+  checked on the page: No other Jaguar E-Type was used in filming, making this the only vehic <- http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction
+  checked on the page: Since filming, the car has resided in a private collection, occasional <- http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction
+  checked on the page: Complete with the Union Jack paint scheme, the car is an unmistakable  <- http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction
+  checked on the page: The record for any 1967 Jaguar E-Type at auction in recent years was $ <- http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction
+  checked on the page: The 1967 Jaguar E-Type known as the Shaguar and driven by Mike Myers i <- https://www.aroundosceola.com/news/mecum-kissimmee-closed-again-over-200-million-sales
+  checked on the page: The 1967 Jaguar E-Type Roadster known as the 'Shaguar' was the only E- <- https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/
+  checked on the page: The car appeared in Madonna's Beautiful Stranger music video, which wa <- https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/
+  checked on the page: The car features a Union Jack livery and dark blue trimmings in the ca <- https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/
+  checked on the page: The car was fully restored by Jaguar Land Rover in the mid-2000s and r <- https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/
+  checked on the page: The odometer shows the E-Type has been driven a touch over 63,900 mile <- https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/
+  checked on the page: Director Paul Boyd used a new Jaguar S-Type in Sting's Desert Rose mus <- https://www.songfacts.com/facts/sting/desert-rose
+  checked on the page: Sales of Jaguars jumped as younger buyers checked out the cars. <- https://www.songfacts.com/facts/sting/desert-rose
+  checked on the page: Sting appeared in a major car commercial for Jaguar where he scored hi <- https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-1203161143/
+  checked on the page: Sting's Jaguar commercial originated from a last-minute product integr <- https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-1203161143/
+  checked on the page: The Jaguar F-Type features in a music video by Lana Del Rey for her so <- https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-video-1874/
+  checked on the page: The F-Type is available in three models priced at £58,500, £67,500 and <- https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-video-1874/
+  checked on the page: Today's Jaguar Cars did not advertise in Mad Men, nor did it pay for a <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: Jaguar received more searches and traffic to its website during the Ma <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: Jaguar ran an ad in Advertising Age congratulating the producers and c <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: Writers or researchers for Mad Men called Jaguar anonymously, posing a <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: David Pryor told the caller that loosening the wires to the distributo <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: Jaguar co-hosted a party at the Pebble Beach Concours d'Elegance with  <- http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  checked on the page: Jaguar did not ask to be written into Mad Men and does not pay for pro <- https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal
+  checked on the page: Series story researchers contacted Jaguar when episodes were being wri <- https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal
+  checked on the page: Jaguar set up a special PR team to directly respond to episodes on Twi <- https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal
+  checked on the page: Jaguar Land Rover announced a partnership to feature vehicles includin <- https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure
+  checked on the page: The Jaguar C-X75 vehicles were built in collaboration with Williams Ad <- https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure
+  checked on the page: Previously, a Defender 110 Double Cab Pick Up was driven by field agen <- https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure
+  checked on the page: The Jaguar C-X75, Land Rover Sport SVR and Defender Big Foot appear in <- https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre
+  checked on the page: Special Vehicle Operations modified the cars for the movie. <- https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre
+  checked on the page: "Rendezvous" is Jaguar's first ever Super Bowl commercial. <- https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record
+  checked on the page: The commercial achieved 8.5 million YouTube views in 6 days. <- https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record
+  checked on the page: Jaguar announced its first Super Bowl commercial titled Rendezvous to  <- https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial
+  checked on the page: The commercial stars Sir Ben Kingsley, Tom Hiddleston, and Mark Strong <- https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial
+  checked on the page: Jaguar Land Rover's Jaguar brand will be all-electric by 2025. <- https://www.bbc.com/news/business-56072019
+  checked on the page: The company plans to spend about £2.5bn a year on new technology for i <- https://www.bbc.com/news/business-56072019
+  checked on the page: Luxury car manufacturer Jaguar has unveiled a new logo and branding ah <- https://www.bbc.com/news/articles/cgr0pw00n7qo
+  checked on the page: The British vehicle maker, owned by Tata Motors, will launch three new <- https://www.bbc.com/news/articles/cgr0pw00n7qo
+  checked on the page: Jaguar's road version of the Type 00 is set to be released in 2026 wit <- https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars
+  checked on the page: Jaguar sales fell from 180,000 in 2018 to fewer than 67,000 in 2023. <- https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars
+  checked on the page: The average sale price for a car from the group was £44,000 ($55,000)  <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: By early 2023, the average sale price for a JLR car was £71,000 ($89,0 <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: JLR was selling 660,000 units a year in 2019. <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: By 2023, JLR volume had dropped to 300,000 units. <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: Jaguar sold 64,241 units worldwide in 2023 out of JLR's total of 431,7 <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: The company is investing £15 billion over five years to electrify Jagu <- http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/
+  checked on the page: Tatas are set to be named the top choice for buying Ford's iconic Brit <- http://web.archive.org/web/20090103010149/http://timesofindia.indiatimes.com:80/Tata_set_to_clinch_Jaguar-Land_Rover_deal_Report/articleshow/2637533.cms
+  checked on the page: Tata Motors acquired Jaguar and Land Rover. <- https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/
+  checked on the page: Rights to Daimler, Rover, and Lanchester were included in the deal fro <- https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/
+  checked on the page: In the year ending last March, Jaguar sold just under 43,000 cars glob <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: In the U.S., 8,000 Jaguars found homes compared to 66,000 Land Rovers. <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: Volumes declined catastrophically since 2017 when Jaguar moved 179,000 <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: JLR announced that Jaguar would become an EV-only brand by 2025. <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: A fully electric XJ was cancelled in 2021 after most development work  <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: More than 40 Jaguar dealers in the States have voluntarily surrendered <- https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/
+  checked on the page: Lana Del Rey was named the new figurehead of the latest brand of the J <- https://en.wikipedia.org/wiki/Burning_Desire_%28song%29
+  checked on the page: Del Rey sang 'Burning Desire' at the Paris Motor Show to promote the p <- https://en.wikipedia.org/wiki/Burning_Desire_%28song%29
+  checked on the page: A promotional video for 'Burning Desire' featuring the Jaguar F-Type a <- https://en.wikipedia.org/wiki/Burning_Desire_%28song%29
+  checked on the page: The song 'Burning Desire' serves as the title track to a 13-minute pro <- https://en.wikipedia.org/wiki/Burning_Desire_%28song%29
+  checked on the page: Kjell Qvale added Jaguar to the car brands imported into the United St <- https://en.wikipedia.org/wiki/Kjell_Qvale
+gemini-3.6-flash: no answer after 420s (The read operation timed out); trying again
+gemini-3.6-flash: busy (HTTP 503), trying again in 30s
+gemini-3.6-flash: answered in 107s
+appearances: Inspector Morse (1987), Austin Powers (1997), Beautiful Stranger (1999), Desert Rose (1999), Mad Men (2012), Burning Desire (2013), Rendezvous (2014), Spectre (2015)
+  Inspector Morse (TV series): 20 references, 18 with links, 33 outside links
+  Jaguar Mark II: 18 references, 10 with links, 12 outside links
+  Inspector Morse: 27 references, 20 with links, 29 outside links
+  John Thaw: 31 references, 20 with links, 40 outside links
+Inspector Morse: 13 more sources about the work
+  Austin Powers: International Man of Mystery: 34 references, 32 with links, 46 outside links
+  Austin Powers: 58 references, 52 with links, 58 outside links
+  Swinging Sixties: 41 references, 32 with links, 35 outside links
+  Greek Australians: 34 references, 27 with links, 50 outside links
+Austin Powers: 0 more sources about the work
+  Beautiful Stranger: 144 references, 127 with links, 195 outside links
+Beautiful Stranger: 0 more sources about the work
+  Desert Rose (Sting song): 73 references, 59 with links, 91 outside links
+  Jaguar S-Type: 0 references, 0 with links, 0 outside links
+  Desert Rose: 0 references, 0 with links, 1 outside links
+Desert Rose: 6 more sources about the work
+  Mad Men: 215 references, 205 with links, 375 outside links
+  Jaguar E-Type: 68 references, 48 with links, 76 outside links
+  The Other Woman (Mad Men): 17 references, 17 with links, 23 outside links
+  Christmas Waltz (Mad Men): 8 references, 8 with links, 13 outside links
+  Lane Pryce: 11 references, 2 with links, 8 outside links
+Mad Men: 55 more sources about the work
+  Burning Desire (song): 20 references, 19 with links, 26 outside links
+  Jaguar F-Type: 53 references, 53 with links, 64 outside links
+  Burning Desire: 1 references, 1 with links, 7 outside links
+  Paradise (Lana Del Rey EP): 87 references, 85 with links, 154 outside links
+Burning Desire: 72 more sources about the work
+  Rendezvous: 0 references, 0 with links, 2 outside links
+Rendezvous: 0 more sources about the work
+  Spectre (2015 film): 229 references, 219 with links, 438 outside links
+  Jaguar C-X75: 21 references, 20 with links, 23 outside links
+  Spectre: 0 references, 0 with links, 4 outside links
+  Rolls-Royce Motor Cars: 48 references, 47 with links, 89 outside links
+Spectre: 48 more sources about the work
+read http://news.bbc.co.uk/1/hi/entertainment/4485816.stm: 2 figures, 4 facts
+read https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html: 1 figures, 2 facts
+read https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084: 0 figures, 6 facts
+read https://www.chicagotribune.com/2003/10/03/sting-rides-again/: 1 figures, 2 facts
+read https://www.talenthouse.com/articles/music-director-paul-boyd-gives-us-a-few-pointers-to-s: 0 figures, 0 facts
+read https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11: 0 figures, 2 facts
+read http://www.supercars.net/cars/4926.html: 0 figures, 2 facts
+read https://www.independent.co.uk/arts-entertainment/music/features/lana-del-rey-talks-striden: 1 figures, 5 facts
+read http://www.businessinsider.com/jaguars-super-bowl-ad-explains-why-all-the-best-movie-villa: 0 figures, 1 facts
+read http://thefilmstage.com/news/watch-teaser-for-ridley-scott-produced-jaguar-short-desire-wi: 0 figures, 1 facts
+read https://www.bbc.co.uk/news/business-13307919: 0 figures, 5 facts
+read http://www.jaguar.com/news/jlr-james-bond-partnership.html: 0 figures, 4 facts
+  left out (the sentence isn't about paying for or promoting a placement): Jaguar VALUE 100,000 - auction price
+  left out (sentence doesn't name Jaguar): 53,200 VALUE
+  left out (sentence doesn't name Jaguar): £53,200 SALES
+  left out (sentence doesn't name Jaguar): $18.5 million PROMO
+  checked on the page: The burgundy Mark II Jaguar used on TV's Inspector Morse series was so <- http://news.bbc.co.uk/1/hi/entertainment/4485816.stm
+  checked on the page: The 1960 car was bought by Morse producers Carlton TV in 1987 and rema <- http://news.bbc.co.uk/1/hi/entertainment/4485816.stm
+  checked on the page: In July 2004, the car beat Chitty Chitty Bang Bang and James Bond's As <- http://news.bbc.co.uk/1/hi/entertainment/4485816.stm
+  checked on the page: Actor John Thaw once described the Jaguar as a beggar to drive. <- http://news.bbc.co.uk/1/hi/entertainment/4485816.stm
+  checked on the page: Inspector Morse's Jaguar MkII was actually included by accident becaus <- https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html
+  checked on the page: A couple of hundred pounds was paid for the Jaguar at a scrapyard. <- https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html
+  checked on the page: Jaguar teamed up with rock star Sting for a co-branded campaign for it <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: Sting appeared without a fee in return for excerpts from his Desert Ro <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: Jaguar believed the campaign would bolster its image among younger car <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: The idea originated from Sting choosing the car in his Desert Rose vid <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: Polydor Records approached Jaguar to develop the video into an adverti <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: The advertisement was created by J Walter Thompson and launched on Bri <- http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084
+  checked on the page: Jaguar executives offered to air a portion of Sting's music video as a <- https://www.chicagotribune.com/2003/10/03/sting-rides-again/
+  checked on the page: The album Brand New Day became one of the biggest sellers of Sting's p <- https://www.chicagotribune.com/2003/10/03/sting-rides-again/
+  checked on the page: Pete Campbell actively pursued the idea of Joan selling her body so to <- https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11
+  checked on the page: Ken attributes Don's actions to a belief that SCDP had lost Jaguar. <- https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11
+  checked on the page: In 1964, the E-Type received several important upgrades including a 4. <- https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/
+  checked on the page: Total production of 4.2 coupes was 7,770 cars with just 1,957 made in  <- https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/
+  checked on the page: Lana Del Rey features a red Jaguar F-Type in her music video "Burning  <- https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html
+  checked on the page: Lana Del Rey signed a six-figure deal to be the face of Jaguar. <- https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html
+  checked on the page: Jaguar's global marketing communications director is Ian Armstrong. <- https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html
+  checked on the page: Jaguar is getting Ridley Scott to make a film called Desire with Damia <- https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html
+  checked on the page: Lana Del Rey was hired to drape herself across car bonnets at the Pari <- https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html
+  checked on the page: Jaguar's Super Bowl ad features actors Sir Ben Kingsley, Tom Hiddlesto <- https://www.businessinsider.com/jaguars-super-bowl-ad-explains-why-all-the-best-movie-villains-are-british-2014-1
+  checked on the page: Ridley Scott produced a car-related short film titled Desire featuring <- https://thefilmstage.com/watch-teaser-for-ridley-scott-produced-jaguar-short-desire-with-damian-lewis-tarsems-sony-commercial/
+  checked on the page: Jaguar unveiled plans to build a £700,000 ($1.15m) petrol-electric hyb <- https://www.bbc.co.uk/news/business-13307919
+  checked on the page: The partners will build 250 cars. <- https://www.bbc.co.uk/news/business-13307919
+  checked on the page: The C-X75 can accelerate from nought to 60mph in three seconds and has <- https://www.bbc.co.uk/news/business-13307919
+  checked on the page: The move is part of a £5bn investment plan announced by Jaguar Land Ro <- https://www.bbc.co.uk/news/business-13307919
+  checked on the page: Production of the C-X75 will create more than 100 highly-skilled jobs  <- https://www.bbc.co.uk/news/business-13307919
+  checked on the page: Jaguar Land Rover announced its vehicle line-up for the 24th James Bon <- http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html
+  checked on the page: The Jaguar C-X75 features in a car chase sequence through Rome in Spec <- http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html
+  checked on the page: The C-X75 vehicles were built in collaboration with Williams Advanced  <- http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html
+  checked on the page: Land Rover Defender 110 Double Cab Pick Up was driven by field agent E <- http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html
+brand pass: read 12 more sources; figures now: Jaguar PROMO $8 million, Jaguar SALES $65,000, Jaguar SALES 41 percent, Tata VALUE $2.3 billion
+gemini-3.6-flash: no answer after 420s (The read operation timed out); trying again
+gemini-3.6-flash: busy (HTTP 503), trying again in 30s
+gemini-3.6-flash: answered in 377s
+  Jaguar Mark II: 18 references, 10 with links, 12 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Inspector Morse (TV series): 20 references, 18 with links, 33 outside links
+checked: Inspector Morse is in the film <- https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Austin Powers: International Man of Mystery: 34 references, 32 with links, 46 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Beautiful Stranger: 144 references, 127 with links, 195 outside links
+  Jaguar S-Type: 0 references, 0 with links, 0 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Desert Rose (Sting song): 73 references, 59 with links, 91 outside links
+  Jaguar E-Type: 68 references, 48 with links, 76 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Mad Men: 215 references, 205 with links, 375 outside links
+checked: Mad Men is in the film <- https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/
+  Jaguar F-Type: 53 references, 53 with links, 64 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Burning Desire (song): 20 references, 19 with links, 26 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Jaguar C-X75: 21 references, 20 with links, 23 outside links
+  Jaguar: 154 references, 139 with links, 284 outside links
+  Spectre (2015 film): 229 references, 219 with links, 438 outside links
+checked: Spectre is in the film <- https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure
+video for Inspector Morse: Inspector Morse, The Remorseful Day, Ensanguining the Skies Scene (DaedulasandOz, 105s) https://www.youtube.com/watch?v=DcYuXkwyM5w
+video for Austin Powers: Austin Powers International Man of Mystery Austin Powers Jumps to his  (NA, 35s) https://www.youtube.com/watch?v=SSZd65D458U
+video for Beautiful Stranger: Madonna - Beautiful Stranger (Official Video) [HD] (Madonna, 276s) https://www.youtube.com/watch?v=Dsh0TfIKhoE
+video for Desert Rose: Sting - Desert Rose (Sting, 284s) https://www.youtube.com/watch?v=C3lWwBslWqg
+video for Mad Men: Mad Men || S5 EP12 || Lane's Jaguar. (DisEnchanted Snark , 118s) https://www.youtube.com/watch?v=aaAvrwhNv2Q
+video for Burning Desire: Lana Del Rey - Burning Desire (Lana Del Rey, 227s) https://www.youtube.com/watch?v=zx_dTSPzXlk
+video for Rendezvous: TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official  (Motoren & Mehr, 61s) https://www.youtube.com/watch?v=1gX2JJ4MKAo
+video for Spectre: SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond (James Bond 007, 394s) https://www.youtube.com/watch?v=EVRGvFwgNMU
+gemini-3.6-flash: no answer after 420s (The read operation timed out); trying again
+gemini-3.6-flash: busy (HTTP 503), trying again in 30s
+gemini-3.6-flash: busy (HTTP 503), trying again in 45s
+gemini-3.5-flash: answered in 418s
+script attempt 1 blocked: beat 19 say: '20' is not in the research file (every number must come from it)
+gemini-3.5-flash: answered in 132s
+script attempt 2 blocked: beat 1 say: '800000' is not in the research file (every number must come from it) | "with no fee on record" reads badly. Make it its own short sentence: "No fee on record." (or leave it out: the card shows it)
+gemini-3.8-flash: busy (HTTP 503), trying again in 15s
+gemini-3.8-flash: busy (HTTP 503), trying again in 30s
+gemini-3.8-flash: busy (HTTP 503), trying again in 45s
+gemini-3.8-flash: busy (HTTP 503), trying again in 60s
+gemini-3.8-flash: busy (HTTP 503), trying again in 15s
+gemini-3.8-flash: busy (HTTP 503), trying again in 30s
+gemini-3.8-flash: busy (HTTP 503), trying again in 45s
+gemini-3.8-flash: busy (HTTP 503), trying again in 60s
+script passes the checks (attempt 3); about 104s
