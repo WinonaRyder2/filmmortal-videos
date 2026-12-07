@@ -456,6 +456,7 @@ def research_topic(topic):
     """Read the sources (no searching by Gemini) and return the raw research to be checked."""
     meta, wiki_pages, urls = gather_sources(topic)
     raw = {"title_of_work": meta.get("work") or topic, "year": meta.get("year"), "kind": meta.get("kind"),
+           "aliases": meta.get("aliases") or [],
            "brands": [], "figures": [], "facts": [], "said_no": [], "could_not_verify": []}
     pages = []
     for u in urls:
@@ -490,17 +491,6 @@ def research_topic(topic):
     raw["do_not_say"] = syn.get("do_not_say") or []
     raw["brands"] = syn.get("brands") or raw["brands"]
     return raw
-
-
-SCENES_PROMPT = """For the short video about: {topic}
-List the moments where each brand is on screen or named: {brands}. Give at least {n} moments,
-the most famous first.
-For each, give words that would find a short official clip of it on the Internet Archive (archive.org):
-the trailer, a TV spot, the brand's own tie-in commercial, or a featurette, e.g. "goldeneye trailer 1995",
-"bmw z3 commercial 1995". If the moment has a spoken line, give it exactly as spoken (short).
-Return ONLY JSON:
-{{"scenes": [{{"id": "short-id", "brand": "...", "what": "what we see", "line": "exact spoken line or ''",
-              "search": ["2-4 search phrases"], "official": true}}]}}"""
 
 
 def verify_research(raw, topic, links):
@@ -619,7 +609,7 @@ def commons_photo(title_or_query, ep, key):
             names = [h["title"].split(":", 1)[1] for h in json.loads(raw)["query"]["search"]]
         except Exception:  # noqa: BLE001
             names = []
-    for name in names[:5]:
+    for name in [n for n in names if not re.search(r"logo|wordmark|icon|\.svg$|emblem|flag", n, re.I)][:5]:
         try:
             _, raw, _ = _get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
                 "action": "query", "format": "json", "titles": f"File:{name}", "prop": "imageinfo",
@@ -650,6 +640,98 @@ def commons_photo(title_or_query, ep, key):
 
 
 # ------------------------------------------------------------------ script
+# ------------------------------------------------------------------ clips: real lines from real sources
+def clip_pool(work, aliases, brands, ep, min_h, max_sources=4, kind="film"):
+    """Find the work's trailers, TV spots and tie-in ads on the Internet Archive, keep the sharp ones
+    with sound, listen to them, and return their spoken lines with times. The script can only pick
+    from these, so every clip it chooses exists."""
+    import engine
+    names = [work] + [a for a in aliases if a and len(a) > 2][:2]
+    queries = [f"{work} trailer", work, f"{work} tv spot", f"{work} featurette"]
+    for b in brands[:6]:
+        for n in names[:2]:
+            queries.append(f"{b} {n}")
+    want = [" ".join(_words(n)) for n in names]
+    seen, cands = set(), []
+    for q in queries:
+        try:
+            hits = clipfind.ia_search(q)
+        except Exception:  # noqa: BLE001
+            continue
+        for score, ident, title, cols in hits[:10]:
+            t = " ".join(_words(title))
+            if ident in seen or not any(w and w in t for w in want):
+                continue
+            # the work's own promo material only: trailers, TV spots, featurettes, tie-in ads
+            promo = any(c.startswith("movie_trailers") for c in cols) or \
+                re.search(r"\b(trailer|teaser|tv spot|featurette|commercial|advert|ad|promo|clip|scene)\b", t)
+            game = re.search(r"\b(legends|gameplay|walkthrough|playstation|xbox|wii|ps[2-5]|gta|mod|nintendo|"
+                             r"let s play|speedrun|review)\b", t) or \
+                any(re.search(r"g4video|computersandtech|gtasdb|gaming|game", c, re.I) for c in cols) or \
+                ident.startswith(("gtasdb", "g4tv"))
+            if not promo or (game and kind != "game"):
+                continue
+            seen.add(ident)
+            cands.append((score, ident, title, cols))
+    say(f"clip sources to check: {len(cands)}")
+    pool = []
+    for score, ident, title, cols in cands[:14]:
+        try:
+            md, vids, info = clipfind._ia_files(ident)
+        except Exception:  # noqa: BLE001
+            continue
+        vids = [v for v in vids if 8 <= (v["length"] or 60) <= clipfind.MAX_SOURCE_SEC and v["size"] <= clipfind.MAX_BYTES]
+        if not vids:
+            continue
+        best = max(vids, key=lambda v: v["size"] / max(1.0, v["length"] or 60.0))
+        pool.append((score, best["size"] / max(1.0, best["length"] or 60.0), ident, title, cols, best, info))
+    pool.sort(key=lambda x: (-round(x[0]), -x[1]))
+    sources = []
+    for score, rate, ident, title, cols, best, info in pool:
+        if len(sources) >= max_sources:
+            break
+        key = f"src{len(sources) + 1}"
+        rel = f"clips/{ep}/{key}.mp4"
+        dest = os.path.join(HERE, rel)
+        try:
+            clipfind.download(best["url"], dest)
+        except Exception as e:  # noqa: BLE001
+            say(f"clip source {ident}: download failed ({e})")
+            continue
+        dur, has_v, has_a = clipfind._probe(dest)
+        h = engine.content_crop(dest, min(10, dur / 3), 6)[3]
+        if not has_a or h < min_h:
+            say(f"clip source {title[:50]}: skipped ({'no sound' if not has_a else f'only {h} lines of picture'})")
+            os.remove(dest)
+            continue
+        words = engine.transcript_words(dest)
+        lines, cur = [], []
+        for w in words:   # sentences: split on punctuation or a pause
+            ends = cur and cur[-1]["w"].endswith((".", "?", "!")) and \
+                cur[-1]["w"].lower().rstrip(".") not in ("mr", "mrs", "ms", "dr", "st", "no")
+            if cur and (w["s"] - cur[-1]["e"] > 0.7 or ends):
+                lines.append(cur)
+                cur = []
+            cur.append(w)
+        if cur:
+            lines.append(cur)
+        segs = []
+        for ln in lines:
+            text = " ".join(x["w"] for x in ln).strip()
+            if len(_words(text)) >= 3 and 0.8 <= ln[-1]["e"] - ln[0]["s"] <= 7.5:
+                segs.append({"id": f"{key}-{len(segs) + 1}", "start": ln[0]["s"], "end": ln[-1]["e"], "text": text})
+        if not segs:
+            os.remove(dest)
+            continue
+        official = any(c in ("movie_trailers", "movie_trailers_unsorted") for c in cols) or \
+            bool(re.search(r"trailer|tv spot|official|featurette|commercial", title, re.I))
+        sources.append({"key": key, "src": rel, "title": title, "page": f"https://archive.org/details/{ident}",
+                        "download_url": best["url"], "official": official, "height": h, "segments": segs,
+                        "credit": f"{title[:44].upper()} · ARCHIVE.ORG"})
+        say(f"clip source {key}: {title[:60]} ({h} lines, {len(segs)} lines of dialogue) <- archive.org/details/{ident}")
+    return sources
+
+
 PLAN_PROMPT = """Write the script plan for a 30-40 second vertical short in the series "THE BRAND THAT SAID NO"
 (faceless, punchy, viral; the hook is a surprising money twist; ends looping back to the start).
 TOPIC: {topic}
@@ -663,11 +745,14 @@ FACTS:
 DO NOT SAY: {dns}
 
 PHOTOS you can show (by key): {photos}
-CLIPS found and checked (by key; each plays with its own sound, no narration over it): {clips}
+REAL CLIPS you can use (each id is one spoken line in an official trailer / TV spot / ad; the shot plays
+with its own sound, no narration over it; you may NOT claim what is on screen in a clip):
+{clips}
 
 Beat types:
 - {{"type":"photo","photo":"<key>","headline":["2-4 WORDS","2-4 WORDS"],"say":"<=14 words"}}  (use for the hook)
-- {{"type":"clip","clip":"<key>"}}  (the real scene; at most one per key; put a spoken beat before AND after it)
+- {{"type":"clip","clip":"<clip id, e.g. src1-3>"}}  (a real moment; each id once; ids from the same source
+  must not be next to each other; put a spoken beat before AND after every clip)
 - {{"type":"money","figure":"<figure id, confirmed only>","photo":"<key>","say":"..."}}
 - {{"type":"bars","mode":"paid","say":"..."}}   (who paid what: fees, and 'no documented fee' notes)
 - {{"type":"bars","mode":"growth","say":"..."}} (only if there are SALES figures)
@@ -687,6 +772,8 @@ Return ONLY JSON:
 
 def build_story(plan, research, photos, clips, ep, sid):
     beats = []
+    segs = {sg["id"]: (k, sg) for k, v in clips.items() for sg in v.get("_segments", [])}
+    used_segs = set()
     # only confirmed figures can be shown; a fee only if the CASH figure itself is confirmed
     confirmed = {f["id"]: f for f in research["figures"] if f.get("status") == "confirmed"}
     money_tags = [t for t in ("CASH", "PROMO", "VALUE") if any(f["tag"] == t for f in confirmed.values())]
@@ -698,11 +785,14 @@ def build_story(plan, research, photos, clips, ep, sid):
         t = b.get("type")
         if t == "photo" and b.get("photo") in photos:
             beats.append({"visual": "photo", "photo": b["photo"], "headline": b.get("headline") or [], "say": b.get("say", "")})
-        elif t == "clip" and b.get("clip") in clips:
-            beat = {"visual": "clip", "clip": b["clip"]}
-            if clips[b["clip"]].get("_find"):
-                beat["find"] = clips[b["clip"]]["_find"]
-            beats.append(beat)
+        elif t == "clip" and b.get("clip") in segs:
+            src_key, seg = segs[b["clip"]]
+            if b["clip"] in used_segs:
+                continue
+            used_segs.add(b["clip"])
+            start = max(0.0, seg["start"] - 0.25)
+            dur = min(8.0, max(4.0, seg["end"] - seg["start"] + 1.0))
+            beats.append({"visual": "clip", "clip": src_key, "start": round(start, 2), "dur": round(dur, 2)})
         elif t == "money" and b.get("figure") in confirmed:
             beat = {"visual": "money", "figure": b["figure"], "say": b.get("say", "")}
             ph = b.get("photo") if b.get("photo") in photos else next(iter(photos), None)
@@ -852,43 +942,19 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
         raise SystemExit("AUTOPILOT STOPPED: no freely licensed photo found for any brand, so no beat would have a "
                          "real visual. Try a topic with the product's exact name.")
 
-    # 4. scenes -> clips actually found
-    scenes_raw, _, _ = ask_json(SCENES_PROMPT.format(
-        topic=topic, n=shp["clips_max"] + 3, brands=", ".join(b.get("name", "") for b in research["brands"][:12])))
+    # 4. clips: real lines from the work's trailers, TV spots and tie-in ads
+    brand_names = [b.get("name", "") for b in research["brands"] if b.get("name")]
+    sources = clip_pool(raw.get("title_of_work") or topic, raw.get("aliases") or [], brand_names, epd,
+                        min_clip_height, max_sources=shp["clips_max"] + 1, kind=(raw.get("kind") or "film"))
     clips = {}
-    import engine
-
-    def heard(path, line):
-        try:
-            return engine.locate_line(path, line)[3] >= engine.VERIFY_MATCH
-        except SystemExit:
-            return False
-    for sc in (scenes_raw.get("scenes") or [])[: shp["clips_max"] + 4]:
-        key = slug(sc.get("id") or sc.get("what") or "scene", 20) or f"scene{len(clips) + 1}"
-        cdef = {"src": f"clips/{epd}/{key}.mp4", "search": sc.get("search") or [],
-                "official": bool(sc.get("official")), "brand": sc.get("brand", ""), "scene": sc.get("what", ""),
-                "min_height": min_clip_height,
-                "credit": f"{work.upper()}{' (' + str(raw.get('year')) + ')' if raw.get('year') else ''}"}
-        tries = [x for x in [sc.get("line"), sc.get("brand")] if x]
-        for line in tries:
-            try:
-                rec = clipfind.resolve(HERE, key, cdef, [line], {}, heard, log=say)
-            except clipfind.NotFound as e:
-                say(f"clip '{key}' with line '{line}': not found ({'; '.join(e.tried)[:200]})")
-                continue
-            except Exception as e:  # noqa: BLE001
-                say(f"clip '{key}': {e}")
-                continue
-            cdef["_find"] = line
-            cdef["_rec"] = rec
-            cdef["credit"] = (rec.get("title") or cdef["credit"])[:60].upper() + " · ARCHIVE.ORG" \
-                if "archive.org" in (rec.get("page") or "") else cdef["credit"]
-            clips[key] = cdef
-            break
-        if len(clips) >= shp["clips_max"]:
-            break
-    say(f"clips found: {', '.join(clips) or 'none'}")
-    pins = [dict(v.get("_rec") or {}, name=k) for k, v in clips.items()]
+    for src in sources:
+        clips[src["key"]] = {"src": src["src"], "official": src["official"], "credit": src["credit"],
+                             "url": src["download_url"], "scene": src["title"], "_segments": src["segments"],
+                             "_rec": {"via": "archive.org (autopilot clip pool)", "page": src["page"],
+                                      "download_url": src["download_url"], "title": src["title"],
+                                      "official": src["official"], "height": src["height"]}}
+    say(f"clips: {len(sources)} sources, {sum(len(x['segments']) for x in sources)} usable lines")
+    pins = [dict(v["_rec"], name=k, src=v["src"]) for k, v in clips.items()]
     if pins:   # the render reuses these exact copies (no second search)
         clipfind.write_log(HERE, epd, "autopilot", pins, [])
 
@@ -896,13 +962,15 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     res_path = os.path.join(HERE, "stories", f"{sid}.research.json")
     story_path = os.path.join(HERE, "stories", f"{sid}.json")
     research_out = {k: v for k, v in research.items()}
-    research_out["scenes"] = [{"id": k, "clip": k, "what": v.get("scene", "")} for k, v in clips.items()]
+    research_out["scenes"] = [{"id": k, "clip": k, "what": v.get("scene", ""), "page": v["_rec"]["page"]}
+                              for k, v in clips.items()]
     json.dump(research_out, open(res_path, "w"), indent=2, ensure_ascii=False)
     figs_txt = "\n".join(f"- {f['id']}: {f['brand']} {f['tag']} {f.get('display') or ''} [{f['status']}] {f.get('what', '')}"
                          for f in research["figures"])
     facts_txt = "\n".join(f"- {x['text']}" for x in research["facts"]) or "- (none)"
     photos_txt = ", ".join(f"{k} ({v['src'].rsplit('/', 1)[-1]})" for k, v in photos.items())
-    clips_txt = ", ".join(f"{k} ({v.get('scene', '')})" for k, v in clips.items()) or "(none found: use photos)"
+    clips_txt = "\n".join(f"- {sg['id']} [{v['scene'][:40]}] \"{sg['text']}\"" for k, v in clips.items()
+                          for sg in v["_segments"][:25]) or "(none found: use photos only)"
     fix = ""
     for attempt in range(3):
         plan, _, _ = ask_json(kind="write", prompt=PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
