@@ -1111,6 +1111,11 @@ def style_problems(story, research=None):
         if b.get("status_kind") == "disputed" and re.search(r"\bpaid\b", b.get("say", ""), re.I) and \
                 not rs.HEDGE.search(b.get("say", "")):
             out.append(f'beat {i}: the fee is only reported: say "reportedly paid" (never just "paid").')
+    for i, b in enumerate(story["beats"], 1):   # each brand's own line says the brand's name out loud
+        if b.get("visual") == "brand" and b.get("seq"):
+            bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the")]
+            if bw and not any(w in _words(b.get("say", "")) for w in bw[:2]):
+                out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
     hook_nums = {v for _, v in rs.extract_numbers(says[0][1])} if says else set()
     for i, b in enumerate(story["beats"], 1):
         if b.get("visual") == "bars" and any(rs._close(v, h) for _, v in rs.extract_numbers(b.get("say", ""))
@@ -1401,6 +1406,8 @@ WORDING RULES (automatic checks reject anything else):
 - When there's no money story for a brand, don't mention money at all: tell the moment (the card shows the
   status). Only 1-2 lines in the whole script may say "no fee on record".
 - Write each line the way you'd say it to a friend: subject first, natural word order, no odd inversions.
+- Each brand line is a mini story in 2 beats: the moment (what the product DOES, who uses it, where) + a
+  twist from the facts (since when, how many made, what it cost, who it replaced). Say the brand's name.
 - Example lines (style only, don't copy the facts): "Bond's Aston Martin turns invisible on the ice. Aston
   Martin's fee? None on record." / "That watch fires a laser. That's Omega, on Bond's wrist since GoldenEye."
   / "Twenty brands. One Bond film. Seventy million dollars."
