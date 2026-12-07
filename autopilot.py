@@ -914,6 +914,16 @@ def style_problems(story):
     if says and len(_words(re.split(r"(?<=[.!?])\s+", says[0][1])[0])) > 10:
         out.append("the hook (first sentence) is too long: 10 words or fewer.")
     allsay = " ".join(t for _, t in says).lower()
+    m = re.search(r"\b(paying no|paid no|pays no|no cash fee|without (?:a|any|paying)[\w ]{0,12}fee|"
+                  r"didn'?t pay|did not pay|never paid|for free|free of charge|paid nothing|zero dollars|"
+                  r"at no cost|no money changed)\b", allsay)
+    if m:
+        out.append(f'"{m.group(0)}" claims they paid nothing. The sources only show no fee ON RECORD: '
+                   f'say "no fee on record", or just describe the moment.')
+    keys = [" ".join(_words(t)[:5]) for _, t in says if len(_words(t)) >= 5]
+    for k_ in set(keys):
+        if keys.count(k_) > 1:
+            out.append(f'two lines start with the same five words ("{k_}"): don\'t restate the hook or a line.')
     if allsay.count("no fee on record") > 2:
         out.append('"no fee on record" is said more than twice: the card shows it; lead with the moment instead.')
     if re.search(r"\b(features|is featured|are featured)\b", allsay):
@@ -1173,11 +1183,12 @@ Return ONLY JSON:
  "setup": "1-2 short sentences (under 20 words) that set up the record / the money",
  "brands": [{{"brand": "exact name from the list", "line": "1-2 sentences, 10-18 words: say the brand name, what its product does in the film, and its money status in plain words"}}],
  "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to that brand's sales"}},
- "money_line": "under 14 words introducing the who-paid-what chart",
+ "money_line": "under 14 words introducing the who-paid-what chart (don't repeat the hook)",
  "headline": ["2-3 WORDS", "2-3 WORDS"]}}
 
 WORDING RULES (automatic checks reject anything else):
-- Status NO FEE ON RECORD: say "no fee on record" (never "zero", "$0", "nothing", "free", "for free").
+- Status NO FEE ON RECORD: say "no fee on record" (never "zero", "$0", "nothing", "free", "paying no fee",
+  "without a fee", "no cash fee": nobody has shown they paid nothing, only that no fee is on record).
 - Never say a brand paid unless its status says PAID. Disputed fees are only "disputed".
 - Call something a record only if a fact calls that exact thing a record.
 - Numbers in words, whole numbers only; years like "nineteen ninety-five".
