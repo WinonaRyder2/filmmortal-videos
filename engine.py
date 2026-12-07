@@ -1815,6 +1815,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
             prev = next((x for x in reversed(beats[:k]) if x.get("clip") == b["clip"] and x.get("_lane")), None)
             if prev:
                 b["start"], b["dur"] = round(prev["start"] + prev.get("_cdur", prev["dur"]), 2), 10.0
+                total_ = source_len(src)
+                if total_ and b["start"] + 3.0 > total_:   # the video ends right after the shot: use what leads up to it
+                    b["start"] = round(max(0.0, prev["start"] - b["dur"]), 2)
         if b.get("find") and "start" not in b:
             st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
             b["start"], b["dur"] = st, b.get("dur", du)
@@ -1854,7 +1857,25 @@ def build(story_path, out_dir, preview=False, check_only=False):
             for f_ in os.listdir(d_):
                 os.remove(os.path.join(d_, f_))
         b["_dir"] = d_
-        b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
+        if not shot:   # footage behind a card never runs past the end of its video
+            total_ = source_len(src)
+            if total_ and start + dur > total_ - 0.1:
+                start = max(0.0, total_ - dur - 0.1)
+                dur = min(dur, max(1.0, total_ - start - 0.1))
+                b["start"], b["dur"] = round(start, 2), round(dur, 2)
+        try:
+            b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
+        except subprocess.CalledProcessError:
+            report["errors"].append(f"scene {k + 1}: couldn't cut {dur:.1f}s at {start:.1f}s from "
+                                    f"{os.path.basename(cdef['src'])} (the video may be shorter or damaged). "
+                                    f"Re-save that video and paste its link again.")
+            b["_skip"] = True
+            continue
+        if not b["_n"]:
+            report["errors"].append(f"scene {k + 1}: no frames came out of {os.path.basename(cdef['src'])} at "
+                                    f"{start:.1f}s. Re-save that video and paste its link again.")
+            b["_skip"] = True
+            continue
         b["_credit"] = cdef.get("credit", "")
         b["_src"] = src
         if shot:
