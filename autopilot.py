@@ -70,6 +70,7 @@ MIN_GAP = 4.5          # seconds between calls to one model (free tier: ~15 a mi
 _last_call = {}
 _dead = {}             # model -> why it can't be used today (daily quota spent / not free)
 _available = None
+_no_think_cfg = set()
 
 
 def _key():
@@ -135,11 +136,15 @@ def _retry_delay(err):
 def gemini(prompt, kind="bulk", temperature=0.3):
     """One call, paced to the free tier. On 429 it waits as long as Google says (never
     retrying straight into the limit); a spent daily quota moves on to the next model."""
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature}}
     tried = []
     for model in models_for(kind):
+        cfg = {"temperature": temperature}
+        if model not in _no_think_cfg:   # short thinking: reading pages and fixing scripts don't need long
+            cfg["thinkingConfig"] = ({"thinkingLevel": "low" if kind == "bulk" else "medium"}
+                                     if model.startswith("gemini-3") else {"thinkingBudget": 1024})
+        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": cfg}
         for attempt in range(4):
+            t0 = time.time()
             gap = MIN_GAP - (time.time() - _last_call.get(model, 0))
             if gap > 0:
                 time.sleep(gap)
@@ -148,7 +153,7 @@ def gemini(prompt, kind="bulk", temperature=0.3):
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": _key()})
             try:
-                with urllib.request.urlopen(req, timeout=240) as r:
+                with urllib.request.urlopen(req, timeout=420) as r:
                     d = json.loads(r.read())
             except urllib.error.HTTPError as e:
                 err = e.read().decode("utf-8", "replace")
@@ -161,18 +166,26 @@ def gemini(prompt, kind="bulk", temperature=0.3):
                     say(f"{model}: free-tier limit reached, waiting {wait + 2:.0f}s as Google asks")
                     time.sleep(wait + 2)
                     continue
+                if e.code == 400 and "thinking" in err.lower() and model not in _no_think_cfg:
+                    _no_think_cfg.add(model)   # this model doesn't take the setting: ask again without it
+                    body["generationConfig"].pop("thinkingConfig", None)
+                    continue
                 if e.code in (500, 503):
+                    say(f"{model}: busy (HTTP {e.code}), trying again in {15 * (attempt + 1)}s")
                     time.sleep(15 * (attempt + 1))
                     continue
                 tried.append(f"{model}: HTTP {e.code} {err[:160]}")
                 break   # 400/403/404: this model isn't usable, try the next
             except Exception as e:  # noqa: BLE001
+                say(f"{model}: no answer after {time.time() - t0:.0f}s ({e}); trying again")
                 tried.append(f"{model}: {e}")
                 time.sleep(10)
                 continue
             cand = (d.get("candidates") or [{}])[0]
             text = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []))
             if text:
+                if time.time() - t0 > 90:
+                    say(f"{model}: answered in {time.time() - t0:.0f}s")
                 return text, [], model
             tried.append(f"{model}: empty answer ({cand.get('finishReason')})")
             break
@@ -762,6 +775,11 @@ use every clip listed if it fits) and about {w_lo}-{w_hi} spoken words in total,
 counting the end card). Short sentences, numbers
 written as words in "say" (e.g. "three million dollars"). Never say a brand "paid" anything unless a
 confirmed CASH figure says so. Disputed numbers can only be called disputed.
+WORDING RULES (the checks reject anything else):
+- A brand whose CASH figure is [none]: say "no fee on record". Never "zero", "$0", "nothing", "free", "for free".
+- Call something a record only if a FACT above calls that exact thing a record.
+- Don't add explanations, motives or "never disclosed"-type claims that aren't in the facts.
+- Each sentence should be traceable to one figure or fact above.
 
 Return ONLY JSON:
 {{"title": "<=60 chars, hooky, with the work and brand", "share_line": "one line", "description":
@@ -971,8 +989,8 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     photos_txt = ", ".join(f"{k} ({v['src'].rsplit('/', 1)[-1]})" for k, v in photos.items())
     clips_txt = "\n".join(f"- {sg['id']} [{v['scene'][:40]}] \"{sg['text']}\"" for k, v in clips.items()
                           for sg in v["_segments"][:25]) or "(none found: use photos only)"
-    fix = ""
-    for attempt in range(3):
+    fix, problems = "", []
+    for attempt in range(5):
         plan, _, _ = ask_json(kind="write", prompt=PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
                                                  facts=facts_txt, dns=json.dumps(research["do_not_say"]),
                                                  photos=photos_txt, clips=clips_txt, fix=fix, **shp))
@@ -987,10 +1005,11 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
             say(f"script passes every check (attempt {attempt + 1}): {secs}s, {len(warnings)} warnings")
             break
         say(f"script attempt {attempt + 1} blocked: " + " | ".join(errors)[:600])
-        fix = ("\nYOUR LAST PLAN WAS REJECTED BY THE FACT/VISUAL CHECKS. Fix exactly these problems:\n- "
-               + "\n- ".join(errors))
+        problems += [e for e in errors if e not in problems]
+        fix = ("\nEARLIER PLANS WERE REJECTED BY THE CHECKS. Your new plan must avoid ALL of these problems "
+               "(not just the latest), keeping everything else that passed:\n- " + "\n- ".join(problems[-14:]))
     else:
-        raise SystemExit("AUTOPILOT STOPPED: the script still breaks the checks after 3 tries:\n- " + "\n- ".join(errors))
+        raise SystemExit("AUTOPILOT STOPPED: the script still breaks the checks after 5 tries:\n- " + "\n- ".join(errors))
     for p in (story_path, res_path):
         with open(p, "a") as f:
             f.write("\n")
