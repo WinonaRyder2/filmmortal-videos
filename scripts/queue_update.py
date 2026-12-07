@@ -7,6 +7,7 @@ Write a render result back into queue/<id>.json (used by the render workflow).
     python3 scripts/queue_update.py blocked  <story.json> <out_dir> <run_url>
     python3 scripts/queue_update.py started  <story.json> <run_url>
     python3 scripts/queue_update.py checked  <story.json> <out_dir> <run_url>
+    python3 scripts/queue_update.py needclips <story.json> <needed.json> <run_url>
 
 Every mode also records the render's stage in "progress" (started -> checked ->
 landed, or blocked / error) with times, so the admin and the status ping always
@@ -70,6 +71,18 @@ def main():
         save(qpath, q)
         return
 
+    if mode == "needclips":
+        # the autopilot wrote the script; these videos must be saved into the repo before rendering
+        need_path, run_url = sys.argv[3], sys.argv[4]
+        q["id"] = sid
+        q.setdefault("title", story.get("title", sid))
+        q["title"] = story.get("title", q.get("title", sid))
+        q["status"] = "needs_clips"
+        q["clips_needed"] = load(need_path) if os.path.exists(need_path) else []
+        stage(q, "needs_clips", run_url)
+        save(qpath, q)
+        return
+
     if mode == "checked":
         out_dir, run_url = sys.argv[3], sys.argv[4]
         checks = load(os.path.join(out_dir, f"{sid}_checks.json"))
@@ -125,6 +138,7 @@ def main():
         "rendered_at": now(),
     }
     q["last_render"] = {"ok": True, "run_url": run_url, "at": now()}
+    q.pop("clips_needed", None)
     stage(q, "landed", run_url)
     save(qpath, q)
 

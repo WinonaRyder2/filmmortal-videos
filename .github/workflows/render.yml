@@ -38,6 +38,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # natural voice, clip moments, research (free tier)
     steps:
       - uses: actions/checkout@v4
 
@@ -84,12 +85,20 @@ jobs:
           EP=""; if [ -n "$EPISODE" ]; then EP="--episode $(echo "$EPISODE" | tr -cd 0-9)"; fi
           LEN=$(echo "${LENGTH:-30-40}" | tr -cd '0-9-')
           set -o pipefail
-          python3 autopilot.py "$TOPIC" $EP --length "${LEN:-30-40}" 2>&1 | tee autopilot.log
+          python3 autopilot.py "$TOPIC" $EP 2>&1 | tee autopilot.log
           STORY=$(grep '^STORY=' autopilot.log | tail -1 | cut -d= -f2)
           echo "STORY=$STORY" >> "$GITHUB_ENV"
           SID=$(basename "$STORY" .json); EPD=${SID:0:3}
+          NEED=$(grep '^CLIPS_NEEDED=' autopilot.log | tail -1 | cut -d= -f2-)
+          if [ -n "$NEED" ] && [ "$NEED" != "[]" ]; then
+            # the script is ready; Muse saves the listed videos, then presses Render on the card
+            echo "$NEED" > /tmp/needed.json
+            python3 scripts/queue_update.py needclips "$STORY" /tmp/needed.json "$RUN_URL"
+            echo "needs_clips=1" >> "$GITHUB_OUTPUT"
+          fi
           bash scripts/commit_queue.sh "Autopilot: $SID (run ${{ github.run_id }})" \
             "$STORY" "stories/$SID.research.json" "stories/$SID.autopilot-log.txt" "assets/$EPD"
+          if [ -n "$NEED" ] && [ "$NEED" != "[]" ]; then bash scripts/ping_status.sh "$SID"; fi
 
       - name: Autopilot stopped (report it)
         if: failure() && steps.auto.outcome == 'failure'
@@ -122,6 +131,7 @@ jobs:
       # admins get a notification and email. Nobody has to watch a job page.
       - name: Status - started
         id: sid
+        if: steps.auto.outputs.needs_clips != '1'
         run: |
           SID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$STORY")
           echo "id=$SID" >> "$GITHUB_OUTPUT"
@@ -140,16 +150,18 @@ jobs:
       # to queue/<id>.json so admin shows exactly what to fix.
       - name: Checks (facts, clips, visuals, length, layout)
         id: checks
+        if: steps.auto.outputs.needs_clips != '1'
         run: python3 engine.py "$STORY" --out out/ --check
 
       - name: Status - checked
-        if: inputs.preview == ''
+        if: steps.auto.outputs.needs_clips != '1' && inputs.preview == ''
         run: |
           python3 scripts/queue_update.py checked "$STORY" out "$RUN_URL"
           bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: checks passed (run ${{ github.run_id }})" || true
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
 
       - name: Render
+        if: steps.auto.outputs.needs_clips != '1'
         run: |
           if [ -n "${{ inputs.preview }}" ]; then
             python3 engine.py "$STORY" --out out/ --preview "${{ inputs.preview }}"
@@ -160,6 +172,7 @@ jobs:
       # Slim artifact: just the mp4, posting JSON and preview images (scratch
       # frames live in .work/ and never ship).
       - name: Upload rendered episode
+        if: steps.auto.outputs.needs_clips != '1'
         uses: actions/upload-artifact@v4
         with:
           name: rendered-${{ steps.sid.outputs.id }}
@@ -167,7 +180,7 @@ jobs:
 
       # The admin plays the video inline from this (private) release asset.
       - name: Publish mp4 to the episode release
-        if: inputs.preview == ''
+        if: steps.auto.outputs.needs_clips != '1' && inputs.preview == ''
         id: rel
         run: |
           TAG="ep-${{ steps.sid.outputs.id }}"
@@ -181,7 +194,7 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Mark the queue file rendered (with viral check)
-        if: inputs.preview == ''
+        if: steps.auto.outputs.needs_clips != '1' && inputs.preview == ''
         run: |
           python3 scripts/queue_update.py rendered "$STORY" out "${{ steps.rel.outputs.tag }}" "$RUN_URL"
           bash scripts/commit_queue.sh "Queue ${{ steps.sid.outputs.id }}: rendered (run ${{ github.run_id }})"
