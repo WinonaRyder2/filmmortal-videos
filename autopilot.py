@@ -326,7 +326,10 @@ WIKI_TITLES_PROMPT = """TOPIC: {topic}
 Name the exact English Wikipedia article titles most likely to describe the product placement, brand deals
 and tie-in marketing for this topic: the work itself first, then up to 4 more (e.g. a marketing or
 "product placement" article, the hero brands' articles). Return ONLY JSON:
-{{"work": "title of the film/show/song/game", "year": 2002, "kind": "film|tv|music video|game",
+If the topic is ONE BRAND across many films / shows / music videos (e.g. "Jaguar in movies"), set kind
+"brand", work = the brand's name, year = null, and list the brand's article and its most famous on-screen
+models' articles.
+{{"work": "title of the film/show/song/game (or the brand)", "year": 2002, "kind": "film|tv|music video|game|brand",
  "aliases": ["other names a headline would use for it, incl. the franchise / hero name (e.g. 'James Bond', '007', 'Bond 20')"],
  "wikipedia": ["Exact Title", "..."]}}"""
 
@@ -335,7 +338,8 @@ placement in movies, TV, music videos, games). TOPIC: {topic}
 SOURCE PAGE: {url}
 Read ONLY the page text below. Copy facts from it; never add anything from memory.
 Find, for each brand placed in the work:
-- CASH: a fee paid for the placement (or reports that none was paid / it's disputed). A fee the page only
+- CASH: a fee paid for the placement INSIDE someone else's film/show/video (or reports that none was paid /
+  it's disputed). What a brand spends on its own commercial or airtime is PROMO, never CASH. A fee the page only
   says was "reportedly" / "said to have been" / "estimated" paid, or that the producers deny, is "disputed"
 - PROMO: the brand's own marketing spend tied to the work
 - VALUE: estimates of the exposure's worth
@@ -350,7 +354,8 @@ Return ONLY JSON:
  "facts": [{{"text": "short fact in plain words", "quote": "sentence from the page, word for word"}}],
  "said_no": [{{"brand": "...", "what": "what they turned down / lost", "quote": "..."}}]}}
 Only figures about THIS work and the brands placed in it (ignore other films/shows on the page).
-SALES means a brand's own sales after the release; box-office grosses are facts, not figures.
+SALES means a brand's own sales after the release; box-office grosses, auction / resale prices of screen
+cars and episode counts are facts (with their numbers), not figures.
 "said_no" only when the page says a brand refused, turned down or pulled out; being replaced is a fact.
 Use empty lists when the page has nothing. Never round or convert numbers (value is the number as written:
 "$3 million" -> 3000000, "45%" -> 45).
@@ -524,6 +529,15 @@ def excerpt(text, limit=24000):
 def research_topic(topic):
     """Read the sources (no searching by Gemini) and return the raw research to be checked."""
     meta, wiki_pages, urls = gather_sources(topic)
+    seeds = []
+    for name in dict.fromkeys([slug(meta.get("work") or topic, 40), slug(topic, 40),
+                               slug((meta.get("work") or topic).split()[0], 40)]):
+        f_ = os.path.join(HERE, "seeds", f"{name}.txt")
+        if os.path.exists(f_):
+            seeds += [ln.strip() for ln in open(f_) if ln.strip().startswith("http")]
+    if seeds:
+        say(f"seed sources: {len(seeds)} (seeds/*.txt), read and checked like the rest")
+        urls = list(dict.fromkeys(seeds + urls))[:max(22, len(seeds) + 10)]
     raw = {"title_of_work": meta.get("work") or topic, "year": meta.get("year"), "kind": meta.get("kind"),
            "aliases": meta.get("aliases") or [],
            "brands": [], "figures": [], "facts": [], "said_no": [], "could_not_verify": []}
@@ -590,8 +604,10 @@ def brand_money_pass(brands, research, topic, work, per_brand=3, total=14):
             continue
         titles = [b.get("wikipedia") or "", b.get("product") or "", b["name"]]
         try:
+            wt_ = re.sub(r"\(\d{4}\)", "", b.get("work") or "").strip()
+            q_ = f'"{wt_}" {b["brand"]}' if wt_ else f'"{work}" {b["name"]}'
             hits = wiki_api({"action": "query", "list": "search", "srlimit": 3,
-                             "srsearch": f'"{work}" {b["name"]}'})["query"]["search"]
+                             "srsearch": q_})["query"]["search"]
             titles += [x["title"] for x in hits]
         except Exception:  # noqa: BLE001
             pass
@@ -659,6 +675,10 @@ def _near_quote(quote, text, span=600):
     return text[max(0, m.start() - span): m.end() + span + len(quote)]
 
 
+def src_guess(f):
+    return f.get("source_url") or ""
+
+
 def off_topic(f, tag):
     """Why a figure isn't about this work's placements (None when it is). Stops e.g. a company's sale price,
     a yearly loss or a suit's shop price from being shown as a placement fee."""
@@ -670,6 +690,11 @@ def off_topic(f, tag):
             return "the sentence isn't about paying for or promoting a placement"
         if not (about_work(ctx) or WORK_WORDS.search(q)):
             return "the sentence isn't about this work"
+    if tag == "SALES" and re.search(r"\b(auction\w*|sold for|sale price|bids?|hammer|resale)\b", q, re.I):
+        return "one car's sale price is a fact, not a sales figure"
+    if tag == "SALES" and not re.search(r"\b(sales?|sold|sell\w*|orders?|units|registrations|deliveries|demand|"
+                                        r"revenue|bookings|market share)\b", q, re.I):
+        return "it isn't a sales number (views, followers and web traffic aren't sales)"
     if tag == "SALES" and not (about_work(q) or WORK_WORDS.search(q)):
         return "the sales figure isn't tied to the work in its own sentence"
     return None
@@ -728,6 +753,11 @@ def verify_research(raw, topic, links):
                         "tried": "the source sentence doesn't name this brand"})
             report.append(f"left out (sentence doesn't name {brand}): {f.get('display')} {tag}")
             continue
+        if tag == "CASH" and re.search(r"\b(commercials?|ads?|adverts?|airtime|air time|spots?|super bowl|campaign)\b",
+                                       f.get("quote") or "", re.I) and not re.search(
+                r"\b(placement|to appear|appear(?:s|ed)? in|in the (?:film|movie|show|series|video))\b", f.get("quote") or "", re.I):
+            tag = "PROMO"   # the cost of the brand's own ad / airtime is its own spend, not a placement fee
+            f["tag"] = "PROMO"
         why_not = off_topic(f, tag)
         if why_not:
             cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})", "number": str(f.get("display") or value),
@@ -754,8 +784,11 @@ def verify_research(raw, topic, links):
             else:
                 report.append(f"same amount in another currency, kept once: {brand} {tag} {f.get('display')}")
                 continue
+        what_w = {w for w in _words(f.get("what") or "") if len(w) > 3}
         dup = next((g for g in figures if g["tag"] == tag and g.get("value") and rs._close(g["value"], value)
-                    and (g["brand"] == brand or set(_words(g["brand"])) & set(_words(brand)))), None)
+                    and (g["brand"] == brand or set(_words(g["brand"])) & set(_words(brand)))
+                    and (g.get("source") == src_guess(f) or not what_w
+                         or what_w & {w for w in _words(g.get("what") or "") if len(w) > 3})), None)
         if dup:
             dup.setdefault("also", []).append(src)
             report.append(f"same figure again (kept once): {brand} {tag} {f.get('display')} <- {src}")
@@ -1109,7 +1142,11 @@ def style_problems(story, research=None):
     m = re.search(r"\b(paying no|paid no|pays no|no cash fee|without (?:a|any|paying)[\w ]{0,12}fee|"
                   r"didn'?t pay|did not pay|never paid|for free|free of charge|paid nothing|zero dollars|"
                   r"at no cost|no money changed)\b", allsay)
-    if m:
+    sourced_zero = any(f.get("tag") == "CASH" and f.get("status") == "confirmed" and f.get("value") == 0
+                       for f in (research or {}).get("figures") or []) or any(
+        re.search(r"\b(did not pay|didn'?t pay|never paid|not pay for|paid nothing|no money)\b", x.get("text", ""), re.I)
+        for x in (research or {}).get("facts") or [])
+    if m and not sourced_zero:
         out.append(f'"{m.group(0)}" claims they paid nothing. The sources only show no fee ON RECORD: '
                    f'say "no fee on record", or just describe the moment.')
     keys = [" ".join(_words(t)[:5]) for _, t in says if len(_words(t)) >= 5]
@@ -1126,12 +1163,18 @@ def style_problems(story, research=None):
         if b.get("status_kind") == "disputed" and re.search(r"\bpaid\b", b.get("say", ""), re.I) and \
                 not rs.HEDGE.search(b.get("say", "")):
             out.append(f'beat {i}: the fee is only reported: say "reportedly paid" (never just "paid").')
+    for i, b in enumerate(story["beats"], 1):
+        if b.get("_no_line"):
+            out.append(f'beat {i}: no line was written for "{b.get("brand_name")}". Write one for every item, '
+                       f'using its exact name in "item".')
     for i, b in enumerate(story["beats"], 1):   # each brand's own line says the brand's name out loud
         if b.get("visual") == "brand" and b.get("seq"):
-            bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the")]
-            if bw and not any(w in _words(b.get("say", "")) for w in bw[:2]):
+            bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the", "a", "an")]
+            sw = _words(b.get("say", ""))
+            also = [w for w in _words(b.get("also_name", "")) if len(w) > 2]
+            if bw and not any(w in sw for w in bw[:2]) and not (also and all(w in sw for w in also)):
                 out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
-    m = re.search(r"\b(key tool|staple of|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
+    m = re.search(r"\b(key tool|(?:a |the )?staple (?:of|in)|its presence|cultural (?:impact|icon)|lasting (?:impact|legacy)|in the spotlight|reach new (?:drivers|audiences|fans)|connects? with (?:audiences|fans)|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
                   r"during the (?:mission|action|film)|through(?:out)? the (?:film|movie)|it engages in|"
                   r"historical arrangement|has long been|is a classic choice|adds? to the (?:style|glamour))\b", allsay)
     if m:
@@ -1272,6 +1315,15 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
         clipfind.write_log(HERE, epd, "autopilot", pins, [])
 
     # 5. script, checked by the engine's gates, fixed up to twice
+    if mode == "brand":
+        def about_item(b, text):
+            t = " ".join(_words(text))
+            return " ".join(_words(b["name"])) in t or " ".join(_words(re.sub(r"\(\d{4}\)", "", b["work"]))) in t
+        brands_txt = "\n".join(
+            f"- {b['name']} ({b.get('kind')}, {b.get('year')}; {b['work']}; product: {b['product']}; "
+            + (f"checked: {b['checked']}" if b.get("checked") else "has a clip; describe only what's on screen")
+            + ") - facts: " + "; ".join(x["text"] for x in research["facts"] if about_item(b, x["text"]))[:500]
+            for b in brands)
     res_path = os.path.join(HERE, "stories", f"{sid}.research.json")
     story_path = os.path.join(HERE, "stories", f"{sid}.json")
     research_out = {k: v for k, v in research.items()}
@@ -1449,10 +1501,10 @@ PASSAGES:
 {passages}"""
 
 
-def brand_evidence(work, brand, product):
+def brand_evidence(work, brand, product, extra_titles=()):
     """What the sources say about this brand in this work: shown, not in it, or unclear (+ the checked sentence)."""
     pages = list(SOURCE_TEXTS)
-    for t in dict.fromkeys([product, brand]):   # the product's / brand's own Wikipedia article
+    for t in dict.fromkeys([t_ for t_ in [product, brand, *extra_titles] if t_]):   # the product's / brand's / work's own article
         try:
             real, paras = wiki_paragraphs(t)
         except Exception:  # noqa: BLE001
@@ -1468,8 +1520,9 @@ def brand_evidence(work, brand, product):
             for m in re.finditer(re.escape(n.lower()), low):
                 a, b = max(0, m.start() - 400), min(len(text), m.end() + 400)
                 chunk = text[a:b]
-                if " ".join(_words(work)) in " ".join(_words(chunk)) or "bond" in chunk.lower() or url.endswith(
-                        urllib.parse.quote(work.replace(" ", "_"))):
+                wk = " ".join(_words(re.sub(r"\(\d{4}\)", "", work)))
+                if wk in " ".join(_words(chunk)) or about_work(chunk) and WORK["work"] != " ".join(_words(brand)) \
+                        or url.endswith(urllib.parse.quote(re.sub(r"\s*\(\d{4}\)", "", work).replace(" ", "_"))):
                     snips.append((url, chunk))
                 if len(snips) > 10:
                     break
@@ -1488,7 +1541,8 @@ def brand_evidence(work, brand, product):
 
 
 VIDEO_PICK_PROMPT = """For each brand below, pick the YouTube video most likely to show that product BEING USED ON
-SCREEN in {work}. Order of preference:
+SCREEN in {work} (or in the work named on the item, when it names one: then a music video / ad item may pick
+the official music video / the ad itself). Order of preference:
   1. a real scene from the film on the official studio channel (e.g. "James Bond 007") where the product is
      used: a car in a chase, a watch on the hero's wrist in an action scene, the drink in his hand. A watch,
      suit or phone can be in almost any scene with the hero, so a big official scene is a good pick for it;
@@ -1507,16 +1561,22 @@ def choose_videos(work, brands):
     for b in brands:
         scene_q = " ".join([w for w in _words(b.get("scene", "")) if len(w) > 3][:5])
         cands = []
-        for q in [b.get("search"), f"{work} {b['product']} scene", f"{work} {b['name']}",
-                  f"{work} {scene_q} scene" if scene_q else None, f"{b['name']} {work} commercial"]:
+        w_ = b.get("work") or work
+        for q in ([b.get("search"), f"{w_} {b['product']}", f"{w_} {b.get('brand', '')} scene",
+                   f"{w_} {scene_q}" if scene_q else None] if b.get("work") else
+                  [b.get("search"), f"{work} {b['product']} scene", f"{work} {b['name']}",
+                   f"{work} {scene_q} scene" if scene_q else None, f"{b['name']} {work} commercial"]):
             if q:
                 cands += youtube_candidates(q, 8)
         keep, seen = [], set()
+        ph = " ".join(_words(re.sub(r"\(\d{4}\)", "", b.get("work") or ""))) or phrase
+        mv = b.get("kind") in ("music video", "ad", "commercial")
         for c in cands:
-            if c["id"] in seen or phrase not in " ".join(_words(c["title"])) or JUNK.search(c["title"]) or \
-                    not (15 <= c["duration"] <= 900) or re.search(
+            if c["id"] in seen or ph not in " ".join(_words(c["title"])) or JUNK.search(c["title"]) or \
+                    not (15 <= c["duration"] <= 900) or (not mv and re.search(
                         r"music video|official video|lyrics?|\bfeat\b|\blive at\b|concert|cover|remix|contest|"
-                        r"giveaway|sweepstake|karaoke|arena", c["title"], re.I):
+                        r"giveaway|sweepstake|karaoke|arena", c["title"], re.I)) or (mv and re.search(
+                        r"lyrics?|\blive at\b|concert|cover|remix|karaoke|reaction", c["title"], re.I)):
                 continue
             seen.add(c["id"])
             keep.append(c)
@@ -1531,7 +1591,8 @@ def choose_videos(work, brands):
         pool[b["name"]] = own + [c for c in dict((c["id"], c) for c in scenes).values() if c["id"] not in ids][:16 - len(own)]
         lines = "\n".join(f"  {i}. \"{c['title']}\" - {c['channel']} - {int(c['duration'])}s"
                           for i, c in enumerate(pool[b["name"]]))
-        items.append(f"BRAND: {b['name']} (product: {b['product']}; scene: {b.get('scene', '')})\n{lines or '  (none)'}")
+        items.append(f"BRAND: {b['name']} (product: {b['product']}; scene: {b.get('scene', '')}"
+                     + (f"; in: {b['work']} ({b.get('kind', '')})" if b.get("work") else "") + f")\n{lines or '  (none)'}")
     if not any(pool.values()):
         return {}
     got, _, _ = ask_json(VIDEO_PICK_PROMPT.format(work=work, items="\n\n".join(items)), kind="write")
@@ -1547,6 +1608,18 @@ def choose_videos(work, brands):
             official = any(o in ch for o in OFFICIAL_CHANNELS) or any(w in _words(ch) for w in _words(name))
             picks[name] = dict(c, official=official)
     return picks
+
+
+APPEARANCES_PROMPT = """List the most famous ON-SCREEN appearances of {brand} products across films, TV series,
+music videos and the brand's own film-like ads: the ones people remember, most famous first, at most {n}.
+Mix eras and kinds (films, TV, music videos). Only real, well-documented appearances where the product is
+clearly seen and used (driven, worn, drunk), not passing background shots.
+Put FIRST the appearances these checked facts talk about (they come with numbers the video can use):
+{facts}
+Return ONLY JSON: {{"appearances": [{{"work": "Austin Powers: International Man of Mystery", "short": "Austin Powers",
+"year": 1997, "kind": "film|tv|music video|ad", "product": "Jaguar E-Type 'Shaguar'", "scene": "Austin drives
+the Union Jack E-Type", "search": "Austin Powers Shaguar scene", "wikipedia": "Austin Powers: International Man
+of Mystery"}}]}}"""
 
 
 LINEUP_PROMPT = """List the brands whose products are clearly SEEN ON SCREEN in {work} ({year}).
@@ -1578,6 +1651,127 @@ def hero_figure(research):
     money = [f for f in research["figures"] if f.get("status") == "confirmed" and f["tag"] in ("CASH", "PROMO")
              and f.get("value")]
     return max(money, key=lambda f: (f["tag"] == "CASH", f["value"])) if money else None
+
+
+APPEAR_PLAN_PROMPT_HEAD = """You write a punchy vertical short in the series "THE BRAND THAT SAID NO" about product
+placement: ONE brand, {brand}, across the films, shows and music videos it shows up in. TOPIC: {topic}
+Use ONLY these checked figures and facts; never state anything else as fact.
+FIGURES (ids):
+{figures}
+FACTS:
+{facts}
+DO NOT SAY: {dns}
+
+THE APPEARANCES, in the order they appear in the video (each gets a segment: a real clip of the product in that
+work, then a card with the work's name, the product and a short chip, then your line):
+{items}
+
+Return ONLY JSON:
+{{"title": "<=60 chars, names the brand + the money or the count, e.g. 'Jaguar: 8 Screen Roles, $880K Car'
+ (numbers only from the figures/facts)",
+ "description": "2-3 plain sentences, no hashtags",
+ "pinned_comment": "a question that makes people comment",
+ "brand_handle": "@official handle of {brand}",
+ "next": "NEXT: <another brand or film with famous placements> · FOLLOW",
+ "hook": "the first words heard: 8 words or fewer: the most surprising checked fact (a screen car's sale price,
+   a song a car ad turned into a hit, a show it starred in every episode of). {hero}",
+ "setup": "1-2 short sentences (under 20 words): a concrete checked fact about why it keeps showing up (no filler)",
+ "items": [{{"item": "exact name from the list", "line": "1-2 sentences, 10-18 words, starting with the work's name
+   ('In Austin Powers, ...'): what the {brand} does in it, and one checked twist (what it sold for, how many
+   episodes, who paid, what it did for a song)",
+   "chip": "2-4 WORDS IN CAPS for the card, a checked number if there is one, e.g. 'ALL 33 EPISODES' or
+   'SOLD FOR $880,000'; otherwise the role, e.g. 'THE VILLAIN'S CAR'"}}],
+ "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to sales"}},
+ "money_line": "under 10 words introducing the money chart, no number, e.g. 'So what did it pay off?'",
+ "headline": ["2-3 WORDS", "2-3 WORDS"]}}
+
+"""
+
+
+APPEAR_PLAN_PROMPT = APPEAR_PLAN_PROMPT_HEAD + BRAND_PLAN_PROMPT[BRAND_PLAN_PROMPT.index("WORDING RULES"):]
+
+
+def build_appearance_story(plan, research, items, photos, clips, ep, sid, brand):
+    """One brand across many works: hook -> setup -> per appearance (clip + card) -> money chart -> end card."""
+    beats = []
+    hero = hero_figure(research)
+    confirmed = {f["id"]: f for f in research["figures"] if f.get("status") == "confirmed"}
+    first_clip = next((b["key"] for b in items if b["key"] in clips), None)
+    any_photo = next(iter(photos), None)
+
+    def backdrop(beat, rank=2):
+        if first_clip:
+            beat.update({"clip": first_clip, "moment": clips[first_clip]["_moment"], "moment_rank": rank})
+        elif any_photo:
+            beat["backdrop"] = {"photo": any_photo, "dim": 0.45, "blur": 8}
+        return beat
+    if hero and hero["tag"] == "CASH":
+        beats.append(backdrop({"visual": "money", "figure": hero["id"], "say": plan.get("hook", "")}))
+    else:
+        beats.append(backdrop({"visual": "brand", "brand_name": brand, "product": "ON SCREEN",
+                               "say": plan.get("hook", "")}))
+    beats.append(backdrop({"visual": "brand", "brand_name": brand, "product": " ".join(plan.get("headline") or []),
+                           "say": plan.get("setup", "")}, rank=3))
+    sales = next((f for f in confirmed.values() if f["tag"] == "SALES" and (plan.get("growth") or {}).get(f["id"])), None)
+    if sales:
+        beats.append({"visual": "chart", "figure": sales["id"], "say": plan["growth"][sales["id"]]})
+    lst = [x for x in (plan.get("items") or plan.get("appearances") or plan.get("brands") or []) if isinstance(x, dict)]
+
+    def find(b, idx):
+        key = " ".join(_words(b["name"]))
+        for x in lst:
+            if (x.get("item") or x.get("name") or x.get("brand")) == b["name"]:
+                return x
+        for x in lst:
+            k2 = " ".join(_words(x.get("item") or x.get("name") or x.get("brand") or ""))
+            if k2 and (key in k2 or k2 in key):
+                return x
+        return lst[idx] if len(lst) == len(items) else {}
+    n = len(items)
+    for i, b in enumerate(items, 1):
+        x = find(b, i - 1)
+        card = {"visual": "brand", "brand_name": b["name"],
+                "product": f"{b['product']} · {b['year']}" if b.get("year") else b["product"],
+                "status": (x.get("chip") or "").upper()[:34], "status_kind": "fact", "seq": f"{i} OF {n}",
+                "also_name": brand,
+                "say": x.get("line") or f"{b['name']}: {b['product']}."}
+        if not x.get("line"):
+            card["_no_line"] = True
+        if not card["status"]:
+            card.pop("status")
+        if b["key"] in clips:
+            beats.append({"visual": "clip", "clip": b["key"], "moment": clips[b["key"]]["_moment"], "optional": True})
+            card.update({"clip": b["key"], "after_shot": True})
+        elif b["key"] in photos:
+            card["backdrop"] = {"photo": b["key"], "dim": 0.45, "blur": 8}
+        else:
+            backdrop(card, rank=4)
+        beats.append(card)
+    rows = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO", "VALUE")] + \
+        [f for f in research["figures"] if f["tag"] == "CASH" and f["status"] == "disputed" and f.get("value")]
+    if len(rows) >= 2:
+        tags = sorted({f["tag"] for f in rows}, key=["CASH", "PROMO", "VALUE"].index)
+        beats.append({"visual": "bars", "mode": "paid", "tags": tags, "say": plan.get("money_line", "")})
+    beats.append({"visual": "endcard", "line1": "DON'T BE THE BRAND", "line1b": "THAT SAID NO.",
+                  "line2": "Brands + filmmakers meet here", "url": "filmmortal.com",
+                  "next": plan.get("next") or "NEXT EPISODE · FOLLOW",
+                  "say": "Filmmortal dot com. Don't be the brand that said no.",
+                  "speak": "Film mortal dot com. Don't be the brand that said no."})
+    handle = plan.get("brand_handle") or ""
+    sources = sorted({f["source"] for f in research["figures"] if str(f.get("source", "")).startswith("http")} |
+                     {f["source"] for f in research["facts"] if str(f.get("source", "")).startswith("http")})
+    secs = 5 + 5 + (4 if sales else 0) + 9.5 * len(items) + (6 if len(rows) >= 2 else 0) + 6
+    return {
+        "id": sid, "episode": ep, "series": "THE BRAND THAT SAID NO", "look": "violet", "loop": True,
+        "tts": "natural", "narrator": "Charon", "voice": "am_michael", "speed": 1.05, "clip_lane": True,
+        "title": plan.get("title", sid), "share_line": "", "description": re.sub(r"#\w+", "", plan.get("description", "")).strip(),
+        "pinned_comment": plan.get("pinned_comment", ""), "brand_handle": handle,
+        "hashtags": [handle] if handle else [], "sources": sources,
+        "photos": {k: {kk: v[kk] for kk in ("src", "url", "credit")} for k, v in photos.items()},
+        "clips": {k: {kk: v[kk] for kk in v if not kk.startswith("_")} for k, v in clips.items()},
+        "beats": beats, "made_by": "autopilot v5 (brand episode)", "topic": research["topic"],
+        "target_sec": [int(secs * 0.8), int(secs * 1.25)],
+    }
 
 
 def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year):
@@ -1682,51 +1876,78 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     research["id"] = sid
     research["made_by"] = "autopilot " + datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
 
-    # brand line-up: the brands actually seen on screen (the moment finder later proves each one)
-    lineup_raw, _, _ = ask_json(LINEUP_PROMPT.format(work=work, year=year or "", n=max_brands + 2), kind="write")
-    research_by = {(b.get("name") or "").lower(): b for b in research["brands"]}
-    for b in lineup_raw.get("brands") or []:
-        if b.get("name"):
-            research_by.setdefault(b["name"].lower(), {}).update({k: v for k, v in b.items() if v})
-    listed = [research_by[(b.get("name") or "").lower()] for b in lineup_raw.get("brands") or [] if b.get("name")]
-    # brands the checked facts put on screen ("Zao drives a new Jaguar") stay even if the line-up forgot them
-    names_ = {(b.get("name") or "").lower() for b in listed}
-    for b in research["brands"]:
-        nm = (b.get("name") or "").strip()
-        if nm and nm.lower() not in names_ and any(
-                " ".join(_words(nm)) in " ".join(_words(x["text"])) for x in research["facts"]):
-            listed.append(b)
-            names_.add(nm.lower())
-    research["brands"] = listed or research["brands"]
+    mode = "brand" if str(raw.get("kind") or "").startswith("brand") else "work"
+    brand_name = work if mode == "brand" else None
+    if mode == "work":
+        # brand line-up: the brands actually seen on screen (the moment finder later proves each one)
+        lineup_raw, _, _ = ask_json(LINEUP_PROMPT.format(work=work, year=year or "", n=max_brands + 2), kind="write")
+        research_by = {(b.get("name") or "").lower(): b for b in research["brands"]}
+        for b in lineup_raw.get("brands") or []:
+            if b.get("name"):
+                research_by.setdefault(b["name"].lower(), {}).update({k: v for k, v in b.items() if v})
+        listed = [research_by[(b.get("name") or "").lower()] for b in lineup_raw.get("brands") or [] if b.get("name")]
+        # brands the checked facts put on screen ("Zao drives a new Jaguar") stay even if the line-up forgot them
+        names_ = {(b.get("name") or "").lower() for b in listed}
+        for b in research["brands"]:
+            nm = (b.get("name") or "").strip()
+            if nm and nm.lower() not in names_ and any(
+                    " ".join(_words(nm)) in " ".join(_words(x["text"])) for x in research["facts"]):
+                listed.append(b)
+                names_.add(nm.lower())
+        research["brands"] = listed or research["brands"]
 
-    def mentioned(name):
-        n = " ".join(_words(name))
-        return sum(1 for x in research["facts"] if n and n in " ".join(_words(x["text"])))
-    seen, lineup = set(), []
-    for b in research["brands"]:
-        name = (b.get("name") or "").strip()
-        if not name or name.lower() in seen or re.search(r"compan|partner|brands|unnamed|multiple", name, re.I):
-            continue
-        seen.add(name.lower())
-        has_money = any(f["brand"] == name and f["status"] == "confirmed" for f in research["figures"])
-        lineup.append((has_money, mentioned(name), b))
-    lineup.sort(key=lambda x: -x[0] * 0)   # keep the on-screen order (most famous first)
-    brands = []
-    for _, _, b in lineup[:max_brands]:
-        brands.append({"name": b["name"], "product": b.get("product") or b["name"], "handle": b.get("handle", ""),
-                       "wikipedia": b.get("wikipedia", ""), "key": slug(b["name"], 24),
-                       "scene": b.get("scene", ""), "search": b.get("search", "")})
-    if not brands:
-        raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
-    say("brands: " + ", ".join(b["name"] for b in brands))
-    for f in research["figures"]:
-        f["brand"] = match_brand(f["brand"], brands)
-    brand_money_pass(brands, research, topic, work)
-    for b in brands:
-        if not any(f["brand"] == b["name"] and f["tag"] == "CASH" for f in research["figures"]):
-            research["figures"].append({"id": slug(f"{b['name']}-cash", 40), "brand": b["name"], "tag": "CASH",
-                                        "status": "none", "what": "Fee paid for the placement",
-                                        "source": "no documented fee found in the research pass"})
+        def mentioned(name):
+            n = " ".join(_words(name))
+            return sum(1 for x in research["facts"] if n and n in " ".join(_words(x["text"])))
+        seen, lineup = set(), []
+        for b in research["brands"]:
+            name = (b.get("name") or "").strip()
+            if not name or name.lower() in seen or re.search(r"compan|partner|brands|unnamed|multiple", name, re.I):
+                continue
+            seen.add(name.lower())
+            has_money = any(f["brand"] == name and f["status"] == "confirmed" for f in research["figures"])
+            lineup.append((has_money, mentioned(name), b))
+        lineup.sort(key=lambda x: -x[0] * 0)   # keep the on-screen order (most famous first)
+        brands = []
+        for _, _, b in lineup[:max_brands]:
+            brands.append({"name": b["name"], "product": b.get("product") or b["name"], "handle": b.get("handle", ""),
+                           "wikipedia": b.get("wikipedia", ""), "key": slug(b["name"], 24),
+                           "scene": b.get("scene", ""), "search": b.get("search", "")})
+        if not brands:
+            raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
+        say("brands: " + ", ".join(b["name"] for b in brands))
+        for f in research["figures"]:
+            f["brand"] = match_brand(f["brand"], brands)
+        brand_money_pass(brands, research, topic, work)
+        for b in brands:
+            if not any(f["brand"] == b["name"] and f["tag"] == "CASH" for f in research["figures"]):
+                research["figures"].append({"id": slug(f"{b['name']}-cash", 40), "brand": b["name"], "tag": "CASH",
+                                            "status": "none", "what": "Fee paid for the placement",
+                                            "source": "no documented fee found in the research pass"})
+    else:
+        # ONE brand across many works: each segment is one famous appearance (film, TV, music video, ad)
+        facts_hint = "\n".join(f"- {x['text']}" for x in research["facts"])[:6000] or "- (none)"
+        app_raw, _, _ = ask_json(APPEARANCES_PROMPT.format(brand=work, n=max_brands + 3, facts=facts_hint), kind="write")
+        brands, seen_ = [], set()
+        for x in app_raw.get("appearances") or []:
+            t_ = (x.get("work") or "").strip()
+            if not t_ or t_.lower() in seen_:
+                continue
+            seen_.add(t_.lower())
+            yr_ = x.get("year")
+            brands.append({"name": x.get("short") or t_, "work": f"{t_} ({yr_})" if yr_ else t_, "year": yr_,
+                           "kind": x.get("kind", "film"), "brand": work,
+                           "product": re.sub(r"^(?:19|20)\d\d\s+", "", x.get("product") or work),
+                           "wikipedia": x.get("wikipedia", ""), "key": slug(x.get("short") or t_, 24),
+                           "scene": x.get("scene", ""), "search": x.get("search", ""), "handle": ""})
+        brands = brands[:max_brands]
+        if not brands:
+            raise SystemExit("AUTOPILOT STOPPED: the research found no on-screen appearances to feature.")
+        say("appearances: " + ", ".join(f"{b['name']} ({b.get('year')})" for b in brands))
+        brand_money_pass(brands, research, topic, work)
+        research["figures"] = [f for f in research["figures"] if f["status"] != "none"]   # other brands' "no fee" rows
+        for f in research["figures"]:   # charts label each number by what it was, not the (single) brand
+            f.setdefault("label", (f.get("what") or f["brand"])[:28])
 
     # the exact video for each brand (Muse saves these; the engine finds the moment inside)
     clips, needed = {}, []
@@ -1735,7 +1956,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     # a brand stays only if a source shows it in the work, or (unclear) its video will prove it on screen
     kept = []
     for b in brands:
-        ev = brand_evidence(work, b["name"], b["product"])
+        ev = (brand_evidence(b["work"], brand_name, b["product"], extra_titles=[b.get("wikipedia")])
+              if mode == "brand" else brand_evidence(work, b["name"], b["product"]))
         if ev["verdict"] == "not_in_film":
             say(f"dropped {b['name']}: source says it isn't in the film ({ev.get('quote', '')[:90]})")
             continue
@@ -1769,7 +1991,7 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
 
     photos = {}
     for b in brands:
-        got = commons_photo(b.get("wikipedia") or b["product"], epd, b["key"])
+        got = commons_photo((b["product"] if mode == "brand" else b.get("wikipedia")) or b["product"], epd, b["key"])
         if got:
             photos[b["key"]] = got
 
@@ -1784,6 +2006,15 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
         f"facts: " + "; ".join(x["text"] for x in research["facts"]
                               if " ".join(_words(b["name"])) in " ".join(_words(x["text"])))[:400]
         for b in brands)
+    if mode == "brand":
+        def about_item(b, text):
+            t = " ".join(_words(text))
+            return " ".join(_words(b["name"])) in t or " ".join(_words(re.sub(r"\(\d{4}\)", "", b["work"]))) in t
+        brands_txt = "\n".join(
+            f"- {b['name']} ({b.get('kind')}, {b.get('year')}; {b['work']}; product: {b['product']}; "
+            + (f"checked: {b['checked']}" if b.get("checked") else "has a clip; describe only what's on screen")
+            + ") - facts: " + "; ".join(x["text"] for x in research["facts"] if about_item(b, x["text"]))[:500]
+            for b in brands)
     res_path = os.path.join(HERE, "stories", f"{sid}.research.json")
     story_path = os.path.join(HERE, "stories", f"{sid}.json")
     json.dump(dict(research, brands_lineup=brands, clips_needed=needed), open(res_path, "w"), indent=2, ensure_ascii=False)
@@ -1791,12 +2022,20 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     hero_txt = (f"The screen shows {hero['display']} ({hero['brand']}: {hero.get('what', '')}) as it starts: "
                 f"say THAT number, in words, and what it was for." if hero else
                 "The most surprising checked fact or twist (no number unless it's in the figures).")
+    if mode == "brand" and not (hero and hero["tag"] == "CASH"):
+        hero_txt = "No number on screen yet: the line alone carries it."
     fix, problems = "", []
     for attempt in range(5):
-        plan, _, _ = ask_json(kind="write", prompt=BRAND_PLAN_PROMPT.format(
-            topic=topic, figures=figs_txt, facts=facts_txt, dns=json.dumps(research["do_not_say"]),
-            brands=brands_txt, fix=fix, hero=hero_txt))
-        story = build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year)
+        if mode == "brand":
+            plan, _, _ = ask_json(kind="write", prompt=APPEAR_PLAN_PROMPT.format(
+                topic=topic, brand=work, figures=figs_txt, facts=facts_txt, dns=json.dumps(research["do_not_say"]),
+                items=brands_txt, fix=fix, hero=hero_txt))
+            story = build_appearance_story(plan, research, brands, photos, clips, ep, sid, work)
+        else:
+            plan, _, _ = ask_json(kind="write", prompt=BRAND_PLAN_PROMPT.format(
+                topic=topic, figures=figs_txt, facts=facts_txt, dns=json.dumps(research["do_not_say"]),
+                brands=brands_txt, fix=fix, hero=hero_txt))
+            story = build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year)
         json.dump(story, open(story_path, "w"), indent=2, ensure_ascii=False)
         import engine
         errors, _warn = engine.static_checks(story, rs.load_research(story_path, story))
