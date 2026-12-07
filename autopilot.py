@@ -245,6 +245,7 @@ def html_to_text(raw):
 
 
 _PAGES = {}
+SOURCE_TEXTS = []   # (url, text) of every source the research read
 
 
 def page_text(url):
@@ -482,6 +483,7 @@ def research_topic(topic):
             pages.append((u, text))
         else:
             raw["could_not_verify"].append({"claim": f"source wouldn't open: {u}", "tried": u})
+    SOURCE_TEXTS[:] = pages + wiki_pages
     say(f"sources: {len(pages)} of {len(urls)} cited pages opened (live or Internet Archive copy)")
     for url, text in pages + wiki_pages:
         try:
@@ -917,7 +919,7 @@ def style_problems(story):
     if re.search(r"\b(features|is featured|are featured)\b", allsay):
         out.append('don\'t use "features" / "is featured": say what the product does on screen.')
     starts = [" ".join(_words(t)[:2]) for _, t in says if t]
-    dup = {x for x in starts if starts.count(x) > 1 and x}
+    dup = {x for x in starts if starts.count(x) > 2 and x}
     if dup:
         out.append(f"several lines start the same way ({', '.join(sorted(dup))}): vary them.")
     return out
@@ -1183,11 +1185,111 @@ WORDING RULES (automatic checks reject anything else):
 - Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
 - The card already SHOWS each brand's status, so say "no fee on record" at most twice in the whole script.
   Lead each brand line with the moment itself (what the product DOES on screen), then the money angle.
-- Never use "features" or "is featured". No two brand lines may start the same way. Never repeat the hook.
+- Never use "features" or "is featured". Mix up how lines start. Never repeat the hook.
+- Write each line the way you'd say it to a friend: subject first, natural word order, no odd inversions.
 - Example lines (style only, don't copy the facts): "Bond's Aston Martin turns invisible on the ice. Aston
   Martin's fee? None on record." / "That watch fires a laser. That's Omega, on Bond's wrist since GoldenEye."
   / "Twenty brands. One Bond film. Seventy million dollars."
 {fix}"""
+
+
+EVIDENCE_PROMPT = """Work: {work}. Brand: {brand} (product: {product}).
+Below are passages from sources. Based ONLY on them: is this brand's product shown or used IN the work itself?
+- "on_screen": a passage says it appears / is used / is placed in the work
+- "not_in_film": a passage says it was replaced, dropped, lost the deal, or only advertised outside the work
+- "unclear": the passages don't say
+Return ONLY JSON: {{"verdict": "on_screen|not_in_film|unclear", "quote": "the exact sentence that shows it, word for
+word", "what": "how it appears, in plain words (only what the quote says)"}}
+
+PASSAGES:
+{passages}"""
+
+
+def brand_evidence(work, brand, product):
+    """What the sources say about this brand in this work: shown, not in it, or unclear (+ the checked sentence)."""
+    pages = list(SOURCE_TEXTS)
+    for t in dict.fromkeys([product, brand]):   # the product's / brand's own Wikipedia article
+        try:
+            real, paras = wiki_paragraphs(t)
+        except Exception:  # noqa: BLE001
+            real, paras = None, []
+        if real:
+            pages.append(("https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_")),
+                          "\n".join(p_["text"] for p_ in paras)))
+    names = [n for n in dict.fromkeys([brand, product]) if n]
+    snips = []
+    for url, text in pages:
+        low = text.lower()
+        for n in names:
+            for m in re.finditer(re.escape(n.lower()), low):
+                a, b = max(0, m.start() - 400), min(len(text), m.end() + 400)
+                chunk = text[a:b]
+                if " ".join(_words(work)) in " ".join(_words(chunk)) or "bond" in chunk.lower() or url.endswith(
+                        urllib.parse.quote(work.replace(" ", "_"))):
+                    snips.append((url, chunk))
+                if len(snips) > 10:
+                    break
+    if not snips:
+        return {"verdict": "unclear"}
+    got, _, _ = ask_json(EVIDENCE_PROMPT.format(work=work, brand=brand, product=product,
+                                                passages="\n---\n".join(f"[{u}] {c}" for u, c in snips[:10])))
+    v = got.get("verdict", "unclear")
+    if v in ("on_screen", "not_in_film") and got.get("quote"):
+        src = next((u for u, c in snips if sentence_on_page(got["quote"], c)), None)
+        if not src:
+            return {"verdict": "unclear"}
+        got["source"] = src
+        return got
+    return {"verdict": "unclear"}
+
+
+VIDEO_PICK_PROMPT = """For each brand below, pick the YouTube video most likely to show that product ON SCREEN in
+{work}. Prefer the official studio channel (e.g. "James Bond 007") and real film scenes or the brand's own tie-in ad,
+in good quality. Never pick reactions, reviews, compilations of other films, music videos or games.
+Use -1 when none fits.
+{items}
+Return ONLY JSON: {{"picks": {{"<brand>": <video number or -1>}}}}"""
+
+
+def choose_videos(work, brands):
+    """Search YouTube's listing for every brand, then let the AI choose the best video per brand."""
+    phrase = " ".join(_words(work))
+    pool, items = {}, []
+    for b in brands:
+        scene_q = " ".join([w for w in _words(b.get("scene", "")) if len(w) > 3][:5])
+        cands = []
+        for q in [b.get("search"), f"{work} {b['product']} scene", f"{work} {b['name']}",
+                  f"{work} {scene_q} scene" if scene_q else None, f"{b['name']} {work} commercial"]:
+            if q:
+                cands += youtube_candidates(q, 8)
+        keep, seen = [], set()
+        for c in cands:
+            if c["id"] in seen or phrase not in " ".join(_words(c["title"])) or JUNK.search(c["title"]) or \
+                    not (15 <= c["duration"] <= 900) or re.search(
+                        r"music video|official video|lyrics?|\bfeat\b|\blive at\b|concert|cover|remix|contest|"
+                        r"giveaway|sweepstake|karaoke|arena", c["title"], re.I):
+                continue
+            seen.add(c["id"])
+            keep.append(c)
+        pool[b["name"]] = keep[:12]
+        lines = "\n".join(f"  {i}. \"{c['title']}\" - {c['channel']} - {int(c['duration'])}s"
+                          for i, c in enumerate(keep[:12]))
+        items.append(f"BRAND: {b['name']} (product: {b['product']}; scene: {b.get('scene', '')})\n{lines or '  (none)'}")
+    if not any(pool.values()):
+        return {}
+    got, _, _ = ask_json(VIDEO_PICK_PROMPT.format(work=work, items="\n\n".join(items)), kind="write")
+    picks = {}
+    for name, idx in (got.get("picks") or {}).items():
+        try:
+            idx = int(idx)
+        except (TypeError, ValueError):
+            continue
+        if name in pool and 0 <= idx < len(pool[name]):
+            c = pool[name][idx]
+            ch = c["channel"].lower()
+            official = any(o in ch for o in OFFICIAL_CHANNELS) or any(w in _words(ch) for w in _words(name))
+            picks[name] = dict(c, official=official)
+    return picks
 
 
 LINEUP_PROMPT = """List the brands whose products are clearly SEEN ON SCREEN in {work} ({year}).
@@ -1340,14 +1442,25 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     # the exact video for each brand (Muse saves these; the engine finds the moment inside)
     clips, needed = {}, []
     by_url = {}
+    picks = choose_videos(work, brands)
+    # a brand stays only if a source shows it in the work, or (unclear) its video will prove it on screen
+    kept = []
     for b in brands:
-        scene_q = " ".join([w for w in _words(b.get("scene", "")) if len(w) > 3][:5])
-        cands = (youtube_candidates(b["search"]) if b.get("search") else []) + \
-            youtube_candidates(f"{work} {b['product']} scene", 8) + youtube_candidates(f"{work} {b['name']}", 6)
-        pick = pick_video(work, b["name"], b["product"], cands, b.get("scene", ""))
-        if not pick and scene_q:   # search by the scene itself; the moment finder confirms the product
-            pick = pick_video(work, b["name"], b["product"], youtube_candidates(f"{work} {scene_q} scene", 10),
-                              b.get("scene", ""))
+        ev = brand_evidence(work, b["name"], b["product"])
+        if ev["verdict"] == "not_in_film":
+            say(f"dropped {b['name']}: source says it isn't in the film ({ev.get('quote', '')[:90]})")
+            continue
+        if ev["verdict"] == "on_screen":
+            b["checked"] = ev.get("what") or ev.get("quote")
+            research["facts"].append({"text": ev.get("what") or ev["quote"], "source": ev["source"], "kind": "on_screen"})
+            say(f"checked: {b['name']} is in the film <- {ev['source']}")
+        elif b["name"] not in picks:
+            say(f"dropped {b['name']}: no source and no video to prove it's in the film")
+            continue
+        kept.append(b)
+    brands[:] = kept
+    for b in brands:
+        pick = picks.get(b["name"])
         if not pick:
             say(f"no video found for {b['name']}: it gets a photo card")
             continue
@@ -1375,7 +1488,9 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
                          for f in research["figures"])
     facts_txt = "\n".join(f"- {x['text']}" for x in research["facts"]) or "- (none)"
     brands_txt = "\n".join(
-        f"- {b['name']} (product: {b['product']}; on screen: {b.get('scene') or 'seen in the film'}) - "
+        f"- {b['name']} (product: {b['product']}; "
+        + (f"checked: {b['checked']}" if b.get("checked") else "has a clip of the product; describe only the product")
+        + ") - "
         f"status: {brand_status(research, b['name'])[0]} - "
         f"facts: " + "; ".join(x["text"] for x in research["facts"]
                               if " ".join(_words(b["name"])) in " ".join(_words(x["text"])))[:400]
