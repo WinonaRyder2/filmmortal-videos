@@ -1141,12 +1141,16 @@ def style_problems(story, research=None):
         if b.get("status_kind") == "disputed" and re.search(r"\bpaid\b", b.get("say", ""), re.I) and \
                 not rs.HEDGE.search(b.get("say", "")):
             out.append(f'beat {i}: the fee is only reported: say "reportedly paid" (never just "paid").')
+    for i, b in enumerate(story["beats"], 1):
+        if b.get("_no_line"):
+            out.append(f'beat {i}: no line was written for "{b.get("brand_name")}". Write one for every item, '
+                       f'using its exact name in "item".')
     for i, b in enumerate(story["beats"], 1):   # each brand's own line says the brand's name out loud
         if b.get("visual") == "brand" and b.get("seq"):
             bw = [w for w in _words(b.get("brand_name", "")) if w not in ("champagne", "the")]
             if bw and not any(w in _words(b.get("say", "")) for w in bw[:2]):
                 out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
-    m = re.search(r"\b(key tool|staple of|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
+    m = re.search(r"\b(key tool|(?:a |the )?staple (?:of|in)|its presence|cultural (?:impact|icon)|lasting (?:impact|legacy)|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
                   r"during the (?:mission|action|film)|through(?:out)? the (?:film|movie)|it engages in|"
                   r"historical arrangement|has long been|is a classic choice|adds? to the (?:style|glamour))\b", allsay)
     if m:
@@ -1643,8 +1647,9 @@ Return ONLY JSON:
  "pinned_comment": "a question that makes people comment",
  "brand_handle": "@official handle of {brand}",
  "next": "NEXT: <another brand or film with famous placements> · FOLLOW",
- "hook": "the first words heard: 8 words or fewer. {hero}",
- "setup": "1-2 short sentences (under 20 words): why this brand keeps showing up on screen",
+ "hook": "the first words heard: 8 words or fewer: the most surprising checked fact (a screen car's sale price,
+   a song a car ad turned into a hit, a show it starred in every episode of). {hero}",
+ "setup": "1-2 short sentences (under 20 words): a concrete checked fact about why it keeps showing up (no filler)",
  "items": [{{"item": "exact name from the list", "line": "1-2 sentences, 10-18 words: name the work, what the
    product does in it, and one checked twist (what it cost, sold for, how many episodes, who paid)",
    "chip": "2-4 WORDS IN CAPS for the card, a checked number if there is one, e.g. 'ALL 33 EPISODES' or
@@ -1673,7 +1678,7 @@ def build_appearance_story(plan, research, items, photos, clips, ep, sid, brand)
         elif any_photo:
             beat["backdrop"] = {"photo": any_photo, "dim": 0.45, "blur": 8}
         return beat
-    if hero:
+    if hero and hero["tag"] == "CASH":
         beats.append(backdrop({"visual": "money", "figure": hero["id"], "say": plan.get("hook", "")}))
     else:
         beats.append(backdrop({"visual": "brand", "brand_name": brand, "product": "ON SCREEN",
@@ -1683,14 +1688,27 @@ def build_appearance_story(plan, research, items, photos, clips, ep, sid, brand)
     sales = next((f for f in confirmed.values() if f["tag"] == "SALES" and (plan.get("growth") or {}).get(f["id"])), None)
     if sales:
         beats.append({"visual": "chart", "figure": sales["id"], "say": plan["growth"][sales["id"]]})
-    got = {x.get("item"): x for x in plan.get("items") or []}
+    lst = [x for x in (plan.get("items") or plan.get("appearances") or plan.get("brands") or []) if isinstance(x, dict)]
+
+    def find(b, idx):
+        key = " ".join(_words(b["name"]))
+        for x in lst:
+            if (x.get("item") or x.get("name") or x.get("brand")) == b["name"]:
+                return x
+        for x in lst:
+            k2 = " ".join(_words(x.get("item") or x.get("name") or x.get("brand") or ""))
+            if k2 and (key in k2 or k2 in key):
+                return x
+        return lst[idx] if len(lst) == len(items) else {}
     n = len(items)
     for i, b in enumerate(items, 1):
-        x = got.get(b["name"]) or {}
+        x = find(b, i - 1)
         card = {"visual": "brand", "brand_name": b["name"],
                 "product": f"{b['product']} · {b['year']}" if b.get("year") else b["product"],
                 "status": (x.get("chip") or "").upper()[:34], "status_kind": "fact", "seq": f"{i} OF {n}",
                 "say": x.get("line") or f"{b['name']}: {b['product']}."}
+        if not x.get("line"):
+            card["_no_line"] = True
         if not card["status"]:
             card.pop("status")
         if b["key"] in clips:
@@ -1889,7 +1907,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
             seen_.add(t_.lower())
             yr_ = x.get("year")
             brands.append({"name": x.get("short") or t_, "work": f"{t_} ({yr_})" if yr_ else t_, "year": yr_,
-                           "kind": x.get("kind", "film"), "brand": work, "product": x.get("product") or work,
+                           "kind": x.get("kind", "film"), "brand": work,
+                           "product": re.sub(r"^(?:19|20)\d\d\s+", "", x.get("product") or work),
                            "wikipedia": x.get("wikipedia", ""), "key": slug(x.get("short") or t_, 24),
                            "scene": x.get("scene", ""), "search": x.get("search", ""), "handle": ""})
         brands = brands[:max_brands]
@@ -1974,6 +1993,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     hero_txt = (f"The screen shows {hero['display']} ({hero['brand']}: {hero.get('what', '')}) as it starts: "
                 f"say THAT number, in words, and what it was for." if hero else
                 "The most surprising checked fact or twist (no number unless it's in the figures).")
+    if mode == "brand" and not (hero and hero["tag"] == "CASH"):
+        hero_txt = "No number on screen yet: the line alone carries it."
     fix, problems = "", []
     for attempt in range(5):
         if mode == "brand":
