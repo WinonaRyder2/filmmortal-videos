@@ -1,0 +1,670 @@
+{
+  "topic": "Die Another Day (2002)",
+  "verdict": "",
+  "subject": "Aston Martin Vanquish",
+  "title_of_work": "Die Another Day",
+  "year": 2002,
+  "brands": [
+    {
+      "name": "Aston Martin",
+      "product": "Aston Martin V12 Vanquish",
+      "wikipedia": "Aston Martin V12 Vanquish",
+      "handle": "@astonmartin",
+      "scene": "Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland",
+      "search": "Die Another Day Aston Martin ice chase scene"
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar XKR Convertible",
+      "wikipedia": "Jaguar XK",
+      "handle": "@jaguar",
+      "scene": "Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR",
+      "search": "Die Another Day Aston Martin vs Jaguar ice chase"
+    },
+    {
+      "name": "Omega",
+      "product": "Omega Seamaster Professional 300M",
+      "wikipedia": "Omega Seamaster",
+      "handle": "@omega",
+      "scene": "Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field",
+      "search": "Die Another Day Omega watch Q scene"
+    },
+    {
+      "name": "Ford",
+      "product": "2002 Ford Thunderbird",
+      "wikipedia": "Ford Thunderbird (eleventh generation)",
+      "handle": "@ford",
+      "scene": "Jinx arrives in Havana driving a coral-pink Ford Thunderbird",
+      "search": "Die Another Day Jinx Ford Thunderbird scene"
+    },
+    {
+      "name": "Champagne Bollinger",
+      "product": "Bollinger 1961 vintage champagne",
+      "scene": "Bond orders a bottle of Bollinger '61 after walking into The Peninsula Hong Kong hotel",
+      "search": "Die Another Day Bond orders Bollinger 61",
+      "wikipedia": "Bollinger",
+      "handle": "@champagne_bollinger"
+    },
+    {
+      "name": "Finlandia",
+      "product": "Finlandia Vodka bottle",
+      "wikipedia": "Finlandia (vodka)",
+      "handle": "@finlandiavodka",
+      "scene": "Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland",
+      "search": "Die Another Day ice palace bar scene"
+    },
+    {
+      "name": "Sony Ericsson",
+      "product": "Sony Ericsson P800 / T68i mobile phones",
+      "scene": "Jinx uses the camera and communication features on her Sony Ericsson phone",
+      "search": "Die Another Day Sony Ericsson phone scene",
+      "wikipedia": "Sony Ericsson",
+      "handle": "@sonyxperia"
+    },
+    {
+      "name": "British Airways",
+      "product": "British Airways Boeing 747 first class cabin",
+      "scene": "Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo",
+      "search": "Die Another Day British Airways flight scene",
+      "wikipedia": "British Airways",
+      "handle": "@british_airways"
+    },
+    {
+      "name": "Revlon",
+      "product": "Revlon lipstick",
+      "wikipedia": "Revlon",
+      "handle": "@revlon",
+      "scene": "Jinx applies Revlon makeup and lipstick in Cuba before meeting Bond",
+      "search": "Die Another Day Jinx Revlon makeup scene"
+    },
+    {
+      "name": "Ski-Doo",
+      "product": "Ski-Doo snowmobiles",
+      "scene": "Colonel Moon's henchmen chase Bond and Jinx across the Icelandic glacier on Ski-Doo snowmobiles",
+      "search": "Die Another Day snowmobile chase scene",
+      "wikipedia": "Ski-Doo",
+      "handle": "@skidooofficial"
+    },
+    {
+      "name": "Barbie",
+      "product": "Bond Barbie figure",
+      "wikipedia": "Barbie",
+      "handle": "@barbie"
+    },
+    {
+      "name": "Smirnoff",
+      "product": "Smirnoff vodka",
+      "wikipedia": "Smirnoff",
+      "handle": "@smirnoffus"
+    }
+  ],
+  "figures": [
+    {
+      "id": "twenty-companies-combined-cash",
+      "brand": "Twenty companies (combined)",
+      "tag": "CASH",
+      "status": "confirmed",
+      "value": 70000000.0,
+      "display": "$70m",
+      "what": "total placement fee",
+      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm"
+    },
+    {
+      "id": "aston-martin-cash",
+      "brand": "Aston Martin",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "jaguar-cash",
+      "brand": "Jaguar",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "ford-cash",
+      "brand": "Ford",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "omega-cash",
+      "brand": "Omega",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "finlandia-cash",
+      "brand": "Finlandia",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "revlon-cash",
+      "brand": "Revlon",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "barbie-cash",
+      "brand": "Barbie",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "smirnoff-cash",
+      "brand": "Smirnoff",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "ford-sales",
+      "brand": "Ford",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 700.0,
+      "display": "700",
+      "what": "limited edition units sold",
+      "source": "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+      "kind": "growth"
+    },
+    {
+      "id": "champagne-bollinger-cash",
+      "brand": "Champagne Bollinger",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "sony-ericsson-cash",
+      "brand": "Sony Ericsson",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "british-airways-cash",
+      "brand": "British Airways",
+      "tag": "CASH",
+      "status": "none",
+      "what": "Fee paid for the placement",
+      "source": "no documented fee found in the research pass"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Twenty companies paid a combined $70m for product placement in Die Another Day, setting a record for a feature film.",
+      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Die Another Day is called Buy Another Day by people in the marketing industry due to the amount of product placement.",
+      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The last three Bond films have grossed more than $1bn at the box office.",
+      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "James Bond 20 made over a million pounds in one day at the box office.",
+      "source": "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Fans spent 1.2m pounds on tickets when it was released on Wednesday.",
+      "source": "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The last three Bond films made more than 70m pounds between them in the UK.",
+      "source": "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Bond drives an Aston Martin Vanquish equipped with an invisibility option by Q.",
+      "source": "https://variety.com/2002/film/awards/die-another-day-1200544820/",
+      "kind": "facts"
+    },
+    {
+      "text": "Zao drives a new Jaguar in an ice field car battle.",
+      "source": "https://variety.com/2002/film/awards/die-another-day-1200544820/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jinx drives a new T-Bird in Iceland.",
+      "source": "https://variety.com/2002/film/awards/die-another-day-1200544820/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film features product placement from twenty companies.",
+      "source": "https://web.archive.org/web/20121112195613/http://news.bbc.co.uk/2/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The $70m total is a record for product placement in a feature film.",
+      "source": "https://web.archive.org/web/20121112195613/http://news.bbc.co.uk/2/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Critics and marketing industry professionals have nicknamed the film 'Buy Another Day' due to the high volume of product placement.",
+      "source": "https://web.archive.org/web/20121112195613/http://news.bbc.co.uk/2/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The previous three Bond films grossed more than $1bn at the box office.",
+      "source": "https://web.archive.org/web/20121112195613/http://news.bbc.co.uk/2/hi/business/2488151.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Die Another Day made over £1 million at the box office in a single day.",
+      "source": "https://web.archive.org/web/20051110055820/http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Fans spent £1.2 million on tickets for the film's Wednesday release.",
+      "source": "https://web.archive.org/web/20051110055820/http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The previous three Bond films earned over £70 million combined in the UK.",
+      "source": "https://web.archive.org/web/20051110055820/http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The film Die Another Day was the twentieth film in the James Bond series and marked the franchise’s 40th anniversary.",
+      "source": "https://kentfilmoffice.co.uk/filmed-in-kent/2002/02/die-another-day-2002/",
+      "kind": "facts"
+    },
+    {
+      "text": "The production team filmed the Antonov cargo plane scenes at Manston Airport in Ramsgate.",
+      "source": "https://kentfilmoffice.co.uk/filmed-in-kent/2002/02/die-another-day-2002/",
+      "kind": "facts"
+    },
+    {
+      "text": "The Aston Martin V12 Vanquish, nicknamed 'The Vanish', was featured in 'Die Another Day'.",
+      "source": "https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+      "kind": "facts"
+    },
+    {
+      "text": "The villain Zao drove a green Jaguar XKR in the film.",
+      "source": "https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Halle Berry's character, Jinx, drove a coral Ford Thunderbird in the film.",
+      "source": "https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+      "kind": "facts"
+    },
+    {
+      "text": "'Die Another Day' earned $47 million at the box office during its opening weekend.",
+      "source": "https://www.upi.com/Odd_News/2002/11/24/Die-Another-Day-tops-US-box-office/67221038164084/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film features a scene where Pierce Brosnan neglects to hold a luxury-goods manufacturer's logo up to the camera.",
+      "source": "http://web.archive.org/web/20030622044611/http://www.theonionavclub.com:80/reviews/cinema/cinema_d/dieanotherday01.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Die Another Day led the U.S. box office with $47 million in its opening weekend.",
+      "source": "https://web.archive.org/web/20220313180112/https://www.upi.com/Odd_News/2002/11/24/Die-Another-Day-tops-US-box-office/67221038164084/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film featured an invisible Aston Martin.",
+      "source": "https://www.telegraph.co.uk/films/0/die-another-day-stupidest-james-bond-film-ever-made/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film featured a Jaguar XKR equipped with rockets and ramming spikes.",
+      "source": "https://www.telegraph.co.uk/films/0/die-another-day-stupidest-james-bond-film-ever-made/",
+      "kind": "facts"
+    },
+    {
+      "text": "Die Another Day was nicknamed 'Buy Another Day' due to the high number of advertising partners.",
+      "source": "https://www.theguardian.com/media-network/2015/oct/22/spectre-james-bond-007-brands-marketing-sony-heineken-belvedere",
+      "kind": "facts"
+    },
+    {
+      "text": "The frozen lake car chase scene was filmed at Jökulsárlón, also known as Glacier Lagoon, in Iceland.",
+      "source": "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+      "kind": "facts"
+    },
+    {
+      "text": "To create the frozen surface required for the scene, a dam was built to block salt water from the Atlantic Ocean.",
+      "source": "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+      "kind": "facts"
+    },
+    {
+      "text": "The cars used in the scene were modified to have four-wheel drive.",
+      "source": "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+      "kind": "facts"
+    },
+    {
+      "text": "Several vehicles were destroyed during the filming of the sequence.",
+      "source": "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+      "kind": "facts"
+    },
+    {
+      "text": "Pierce Brosnan did not travel to Iceland for the filming of the car chase.",
+      "source": "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+      "kind": "facts"
+    },
+    {
+      "text": "The opening surfing scene in 'Die Another Day' helped increase box office ticket sales.",
+      "source": "https://www.surfertoday.com/surfing/the-famous-james-bond-surfing-scenes-in-007-die-another-day",
+      "kind": "facts"
+    },
+    {
+      "text": "Madonna received a cameo appearance in the film as payment for providing the theme song.",
+      "source": "https://preview.reelviews.net/movies/d/die_another.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Promotion for Die Another Day focused heavily on the character Jinx, arguably as much as or more than Bond.",
+      "source": "https://filmstories.co.uk/news/die-another-days-jinx-and-the-lost-james-bond-spin-off-franchise/",
+      "kind": "facts"
+    },
+    {
+      "text": "Merchandising for the film included a Bond Barbie figure and a line of Revlon lipsticks with themed names.",
+      "source": "https://filmstories.co.uk/news/die-another-days-jinx-and-the-lost-james-bond-spin-off-franchise/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film featured a record number of product placements at the time.",
+      "source": "https://en.wikipedia.org/wiki/Die_Another_Day",
+      "kind": "facts"
+    },
+    {
+      "text": "The film received criticism for its heavy use of product placement, leading to a mocking nickname.",
+      "source": "https://en.wikipedia.org/wiki/Die_Another_Day",
+      "kind": "facts"
+    },
+    {
+      "text": "The producers limited product placement for the next film due to criticism.",
+      "source": "https://en.wikipedia.org/wiki/Die_Another_Day",
+      "kind": "facts"
+    },
+    {
+      "text": "Ford produced a limited-edition car to tie in with the film.",
+      "source": "https://en.wikipedia.org/wiki/Die_Another_Day",
+      "kind": "facts"
+    },
+    {
+      "text": "Omega has been associated with James Bond movies since 1995.",
+      "source": "https://en.wikipedia.org/wiki/Omega_SA",
+      "kind": "facts"
+    },
+    {
+      "text": "In all films following GoldenEye, Pierce Brosnan wore an Omega Seamaster Professional Chronometer.",
+      "source": "https://en.wikipedia.org/wiki/Omega_SA",
+      "kind": "facts"
+    },
+    {
+      "text": "Ford released a special 'James Bond Edition' Thunderbird to promote the movie.",
+      "source": "https://en.wikipedia.org/wiki/Ford_Thunderbird_%28eleventh_generation%29",
+      "kind": "facts"
+    },
+    {
+      "text": "The partnership with Ford for this film restored a long-standing tradition of exclusive Ford product placement in Bond films.",
+      "source": "https://en.wikipedia.org/wiki/Ford_Thunderbird_%28eleventh_generation%29",
+      "kind": "facts"
+    },
+    {
+      "text": "Smirnoff vodka was replaced by Finlandia vodka in the film Die Another Day.",
+      "source": "https://en.wikipedia.org/wiki/James_Bond_fandom",
+      "kind": "facts"
+    },
+    {
+      "text": "Smirnoff: lost interest in the Bond audience",
+      "source": "https://en.wikipedia.org/wiki/James_Bond_fandom",
+      "kind": "said_no"
+    },
+    {
+      "text": "The 2003 Thunderbird 'James Bond 007' Special Edition was created as a promotional tie-in for the film Die Another Day.",
+      "source": "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+      "kind": "facts"
+    },
+    {
+      "text": "The car driven by Halle Berry in the film was a 2002 model, not the 2003 model sold as the special edition.",
+      "source": "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+      "kind": "facts"
+    },
+    {
+      "text": "The special edition car's paint color was chosen to match the bikini worn by Halle Berry's character, Jinx.",
+      "source": "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+      "kind": "facts"
+    },
+    {
+      "text": "While marketed as the first appearance of a Thunderbird in the James Bond franchise, a Thunderbird was previously seen in the film Goldfinger.",
+      "source": "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+      "kind": "facts"
+    },
+    {
+      "text": "The film introduces the agent's new Aston Martin Vanquish, which is equipped with an invisibility option and used by Bond in a car battle.",
+      "source": "https://variety.com/2002/film/awards/die-another-day-1200544820/",
+      "kind": "on_screen"
+    },
+    {
+      "text": "The Jaguar XKR is used in a car chase against the Aston Martin.",
+      "source": "https://www.telegraph.co.uk/films/0/die-another-day-stupidest-james-bond-film-ever-made/",
+      "kind": "on_screen"
+    },
+    {
+      "text": "Pierce Brosnan’s James Bond wears an Omega watch in the film.",
+      "source": "https://www.theguardian.com/media-network/2015/oct/22/spectre-james-bond-007-brands-marketing-sony-heineken-belvedere",
+      "kind": "on_screen"
+    },
+    {
+      "text": "The car is driven by the character Jinx in the movie.",
+      "source": "https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+      "kind": "on_screen"
+    },
+    {
+      "text": "The passage states that Smirnoff was replaced with Finlandia vodka in the film Die Another Day, implying its inclusion as a product placement.",
+      "source": "https://en.wikipedia.org/wiki/James_Bond_fandom",
+      "kind": "on_screen"
+    }
+  ],
+  "do_not_say": [
+    "The film was nicknamed 'Buy Another Day' because it was a box office flop.",
+    "Pierce Brosnan refused to drive the Aston Martin.",
+    "The $100 million product placement figure is confirmed."
+  ],
+  "could_not_verify": [
+    {
+      "claim": "source wouldn't open: https://web.archive.org/web/20130730080148/http://kentfilmoffice.co.uk/2002/02/die-another-day-2002/",
+      "tried": "https://web.archive.org/web/20130730080148/http://kentfilmoffice.co.uk/2002/02/die-another-day-2002/"
+    },
+    {
+      "claim": "source wouldn't open: https://web.archive.org/web/20191204200217/https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+      "tried": "https://web.archive.org/web/20191204200217/https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html"
+    },
+    {
+      "claim": "source wouldn't open: http://www.movie-locations.com/movies/d/dieanother.html",
+      "tried": "http://www.movie-locations.com/movies/d/dieanother.html"
+    },
+    {
+      "claim": "Various brands: $70m (cash)",
+      "number": "$70m",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Various (20 companies): $70 million (cash)",
+      "number": "$70 million",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Various (20 companies): $100 million (cash)",
+      "number": "$100 million",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Ford: 700 (sales)",
+      "number": "700",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Ford: $43,995 (promo)",
+      "number": "$43,995",
+      "tried": "the source sentence doesn't name this brand"
+    }
+  ],
+  "id": "007-die-another-day",
+  "made_by": "autopilot 2026-12-07T06:15Z",
+  "brands_lineup": [
+    {
+      "name": "Aston Martin",
+      "product": "Aston Martin V12 Vanquish",
+      "handle": "@astonmartin",
+      "wikipedia": "Aston Martin V12 Vanquish",
+      "key": "aston-martin",
+      "scene": "Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland",
+      "search": "Die Another Day Aston Martin ice chase scene",
+      "checked": "The film introduces the agent's new Aston Martin Vanquish, which is equipped with an invisibility option and used by Bond in a car battle."
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar XKR Convertible",
+      "handle": "@jaguar",
+      "wikipedia": "Jaguar XK",
+      "key": "jaguar",
+      "scene": "Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR",
+      "search": "Die Another Day Aston Martin vs Jaguar ice chase",
+      "checked": "The Jaguar XKR is used in a car chase against the Aston Martin."
+    },
+    {
+      "name": "Omega",
+      "product": "Omega Seamaster Professional 300M",
+      "handle": "@omega",
+      "wikipedia": "Omega Seamaster",
+      "key": "omega",
+      "scene": "Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field",
+      "search": "Die Another Day Omega watch Q scene",
+      "checked": "Pierce Brosnan’s James Bond wears an Omega watch in the film."
+    },
+    {
+      "name": "Ford",
+      "product": "2002 Ford Thunderbird",
+      "handle": "@ford",
+      "wikipedia": "Ford Thunderbird (eleventh generation)",
+      "key": "ford",
+      "scene": "Jinx arrives in Havana driving a coral-pink Ford Thunderbird",
+      "search": "Die Another Day Jinx Ford Thunderbird scene",
+      "checked": "The car is driven by the character Jinx in the movie."
+    },
+    {
+      "name": "Champagne Bollinger",
+      "product": "Bollinger 1961 vintage champagne",
+      "handle": "@champagne_bollinger",
+      "wikipedia": "Bollinger",
+      "key": "champagne-bollinger",
+      "scene": "Bond orders a bottle of Bollinger '61 after walking into The Peninsula Hong Kong hotel",
+      "search": "Die Another Day Bond orders Bollinger 61"
+    },
+    {
+      "name": "Finlandia",
+      "product": "Finlandia Vodka bottle",
+      "handle": "@finlandiavodka",
+      "wikipedia": "Finlandia (vodka)",
+      "key": "finlandia",
+      "scene": "Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland",
+      "search": "Die Another Day ice palace bar scene",
+      "checked": "The passage states that Smirnoff was replaced with Finlandia vodka in the film Die Another Day, implying its inclusion as a product placement."
+    },
+    {
+      "name": "Sony Ericsson",
+      "product": "Sony Ericsson P800 / T68i mobile phones",
+      "handle": "@sonyxperia",
+      "wikipedia": "Sony Ericsson",
+      "key": "sony-ericsson",
+      "scene": "Jinx uses the camera and communication features on her Sony Ericsson phone",
+      "search": "Die Another Day Sony Ericsson phone scene"
+    },
+    {
+      "name": "British Airways",
+      "product": "British Airways Boeing 747 first class cabin",
+      "handle": "@british_airways",
+      "wikipedia": "British Airways",
+      "key": "british-airways",
+      "scene": "Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo",
+      "search": "Die Another Day British Airways flight scene"
+    }
+  ],
+  "clips_needed": [
+    {
+      "brand": "Aston Martin + Jaguar",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/007/aston-martin.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true
+    },
+    {
+      "brand": "Omega",
+      "url": "https://www.youtube.com/watch?v=ICmuFRBvPmk",
+      "save_as": "clips/007/omega.mp4",
+      "title": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
+      "channel": "RED Lion Movie Shorts",
+      "seconds": 144,
+      "official": false
+    },
+    {
+      "brand": "Ford + Sony Ericsson",
+      "url": "https://www.youtube.com/watch?v=DonM7tDGzEg",
+      "save_as": "clips/007/ford.mp4",
+      "title": "DIE ANOTHER DAY | Bond meets Jinx",
+      "channel": "James Bond 007",
+      "seconds": 148,
+      "official": true
+    },
+    {
+      "brand": "Champagne Bollinger",
+      "url": "https://www.youtube.com/watch?v=0kOj30HOB2w",
+      "save_as": "clips/007/champagne-bollinger.mp4",
+      "title": "Die Another Day - Hotel Scene (HD)",
+      "channel": "Captain Darrow",
+      "seconds": 207,
+      "official": false
+    },
+    {
+      "brand": "Finlandia",
+      "url": "https://www.youtube.com/watch?v=tlq2aJP07zM",
+      "save_as": "clips/007/finlandia.mp4",
+      "title": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
+      "channel": "NA",
+      "seconds": 232,
+      "official": false
+    },
+    {
+      "brand": "British Airways",
+      "url": "https://www.youtube.com/watch?v=teNrH8lrnQQ",
+      "save_as": "clips/007/british-airways.mp4",
+      "title": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
+      "channel": "Alican Harry Reilly",
+      "seconds": 25,
+      "official": false
+    }
+  ]
+}

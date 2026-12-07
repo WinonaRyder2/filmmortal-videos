@@ -1,0 +1,343 @@
+{
+  "id": "007-die-another-day",
+  "episode": 7,
+  "series": "THE BRAND THAT SAID NO",
+  "look": "violet",
+  "loop": true,
+  "tts": "natural",
+  "narrator": "Charon",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "clip_lane": true,
+  "title": "Die Another Day: The Ultimate Sellout?",
+  "share_line": "",
+  "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.",
+  "pinned_comment": "Which product placement in a movie do you find the most distracting?",
+  "brand_handle": "@astonmartin",
+  "hashtags": [
+    "@astonmartin"
+  ],
+  "sources": [
+    "http://news.bbc.co.uk/1/hi/business/2488151.stm",
+    "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+    "http://web.archive.org/web/20030622044611/http://www.theonionavclub.com:80/reviews/cinema/cinema_d/dieanotherday01.html",
+    "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+    "https://en.wikipedia.org/wiki/Die_Another_Day",
+    "https://en.wikipedia.org/wiki/Ford_Thunderbird_%28eleventh_generation%29",
+    "https://en.wikipedia.org/wiki/James_Bond_fandom",
+    "https://en.wikipedia.org/wiki/Omega_SA",
+    "https://filmstories.co.uk/news/die-another-days-jinx-and-the-lost-james-bond-spin-off-franchise/",
+    "https://kentfilmoffice.co.uk/filmed-in-kent/2002/02/die-another-day-2002/",
+    "https://preview.reelviews.net/movies/d/die_another.html",
+    "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
+    "https://variety.com/2002/film/awards/die-another-day-1200544820/",
+    "https://web.archive.org/web/20051110055820/http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
+    "https://web.archive.org/web/20121112195613/http://news.bbc.co.uk/2/hi/business/2488151.stm",
+    "https://web.archive.org/web/20220313180112/https://www.upi.com/Odd_News/2002/11/24/Die-Another-Day-tops-US-box-office/67221038164084/",
+    "https://www.cnbc.com/2015/03/24/35-million-worth-of-james-bonds-cars.html",
+    "https://www.surfertoday.com/surfing/the-famous-james-bond-surfing-scenes-in-007-die-another-day",
+    "https://www.telegraph.co.uk/films/0/die-another-day-stupidest-james-bond-film-ever-made/",
+    "https://www.theguardian.com/media-network/2015/oct/22/spectre-james-bond-007-brands-marketing-sony-heineken-belvedere",
+    "https://www.upi.com/Odd_News/2002/11/24/Die-Another-Day-tops-US-box-office/67221038164084/"
+  ],
+  "photos": {
+    "aston-martin": {
+      "src": "assets/007/photo-aston-martin.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Aston_Martin_Vanquish_S_-_prawy_prz%C3%B3d_%28MSP17%29.jpg/1920px-Aston_Martin_Vanquish_S_-_prawy_prz%C3%B3d_%28MSP17%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: JAKUB \"FLYZ1\" MACIEJEWSKI (CC BY-SA 3.0, WIKIMEDIA COMMONS)"
+    },
+    "jaguar": {
+      "src": "assets/007/photo-jaguar.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Coup%C3%A9_Jaguar_XKR_%28X150%29_ventral.jpg/1920px-Coup%C3%A9_Jaguar_XKR_%28X150%29_ventral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: DIDIER DESCOUENS (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
+    },
+    "omega": {
+      "src": "assets/007/photo-omega.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Omega_Seamaster_Co-Axial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": "PHOTO: SAPTARSHI2005 (CC BY 4.0, WIKIMEDIA COMMONS)"
+    },
+    "ford": {
+      "src": "assets/007/photo-ford.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2005_Ford_Thunderbird_Hardtop_front_4.28.18.jpg/1920px-2005_Ford_Thunderbird_Hardtop_front_4.28.18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: KEVAUTO (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
+    },
+    "champagne-bollinger": {
+      "src": "assets/007/photo-champagne-bollinger.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bollinger_NV.jpg/1920px-Bollinger_NV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: GEOGRAPHER (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
+    },
+    "finlandia": {
+      "src": "assets/007/photo-finlandia.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Finlandia_Classic_vodka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": "PHOTO: UNDICCA (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
+    },
+    "sony-ericsson": {
+      "src": "assets/007/photo-sony-ericsson.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sony_Ericsson_Xperia_X1_on_sale_20081229.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": "PHOTO: ALPHA (CC BY-SA 2.0, WIKIMEDIA COMMONS)"
+    },
+    "british-airways": {
+      "src": "assets/007/photo-british-airways.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/G-XWBF%28A350-1041%29EVENING-ESSO-27L-TAKEOFF.jpg/1920px-G-XWBF%28A350-1041%29EVENING-ESSO-27L-TAKEOFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: JCSIGMA2000 (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
+    }
+  },
+  "clips": {
+    "aston-martin": {
+      "src": "clips/007/aston-martin.mp4",
+      "youtube": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "official": true,
+      "brand": "Aston Martin",
+      "scene": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
+      "credit": "JAMES BOND 007 · YOUTUBE",
+      "min_height": 480
+    },
+    "jaguar": {
+      "src": "clips/007/aston-martin.mp4",
+      "youtube": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "official": true,
+      "brand": "Jaguar",
+      "scene": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
+      "credit": "JAMES BOND 007 · YOUTUBE",
+      "min_height": 480
+    },
+    "omega": {
+      "src": "clips/007/omega.mp4",
+      "youtube": "https://www.youtube.com/watch?v=ICmuFRBvPmk",
+      "official": false,
+      "brand": "Omega",
+      "scene": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
+      "credit": "RED LION MOVIE SHORTS · YOUTUBE",
+      "min_height": 480
+    },
+    "ford": {
+      "src": "clips/007/ford.mp4",
+      "youtube": "https://www.youtube.com/watch?v=DonM7tDGzEg",
+      "official": true,
+      "brand": "Ford",
+      "scene": "DIE ANOTHER DAY | Bond meets Jinx",
+      "credit": "JAMES BOND 007 · YOUTUBE",
+      "min_height": 480
+    },
+    "champagne-bollinger": {
+      "src": "clips/007/champagne-bollinger.mp4",
+      "youtube": "https://www.youtube.com/watch?v=0kOj30HOB2w",
+      "official": false,
+      "brand": "Champagne Bollinger",
+      "scene": "Die Another Day - Hotel Scene (HD)",
+      "credit": "CAPTAIN DARROW · YOUTUBE",
+      "min_height": 480
+    },
+    "finlandia": {
+      "src": "clips/007/finlandia.mp4",
+      "youtube": "https://www.youtube.com/watch?v=tlq2aJP07zM",
+      "official": false,
+      "brand": "Finlandia",
+      "scene": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
+      "credit": "NA · YOUTUBE",
+      "min_height": 480
+    },
+    "sony-ericsson": {
+      "src": "clips/007/ford.mp4",
+      "youtube": "https://www.youtube.com/watch?v=DonM7tDGzEg",
+      "official": true,
+      "brand": "Sony Ericsson",
+      "scene": "DIE ANOTHER DAY | Bond meets Jinx",
+      "credit": "JAMES BOND 007 · YOUTUBE",
+      "min_height": 480
+    },
+    "british-airways": {
+      "src": "clips/007/british-airways.mp4",
+      "youtube": "https://www.youtube.com/watch?v=teNrH8lrnQQ",
+      "official": false,
+      "brand": "British Airways",
+      "scene": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
+      "credit": "ALICAN HARRY REILLY · YOUTUBE",
+      "min_height": 480
+    }
+  },
+  "beats": [
+    {
+      "visual": "money",
+      "figure": "twenty-companies-combined-cash",
+      "say": "Seventy million dollars for one Bond film.",
+      "clip": "aston-martin",
+      "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
+      "moment_rank": 2
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Die Another Day",
+      "product": "BUY ANOTHER DAY",
+      "say": "Twenty companies paid that record total to appear in Die Another Day.",
+      "clip": "aston-martin",
+      "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
+      "moment_rank": 3
+    },
+    {
+      "visual": "clip",
+      "clip": "aston-martin",
+      "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Aston Martin",
+      "product": "Aston Martin V12 Vanquish",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 1 OF 8",
+      "say": "Bond's Aston Martin turns invisible during the ice battle. Aston Martin has no fee on record.",
+      "clip": "aston-martin",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "jaguar",
+      "moment": "the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Jaguar",
+      "product": "Jaguar XKR Convertible",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 2 OF 8",
+      "say": "Zao drives a green Jaguar equipped with rockets and spikes in the ice field chase.",
+      "clip": "jaguar",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "omega",
+      "moment": "the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Omega",
+      "product": "Omega Seamaster Professional 300M",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 3 OF 8",
+      "say": "Bond wears his Omega watch, a staple on his wrist since nineteen ninety-five.",
+      "clip": "omega",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "ford",
+      "moment": "the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Ford",
+      "product": "2002 Ford Thunderbird",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 4 OF 8",
+      "say": "Jinx drives a coral Ford Thunderbird through the ice in this action sequence.",
+      "clip": "ford",
+      "after_shot": true
+    },
+    {
+      "visual": "chart",
+      "figure": "ford-sales",
+      "say": "Ford sold seven hundred limited edition units of its special Thunderbird model."
+    },
+    {
+      "visual": "clip",
+      "clip": "champagne-bollinger",
+      "moment": "the Bollinger 1961 vintage champagne (Bond orders a bottle of Bollinger '61 after walking into The Peninsula Hong Kong hotel)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Champagne Bollinger",
+      "product": "Bollinger 1961 vintage champagne",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 5 OF 8",
+      "say": "Bond enjoys a glass of vintage Bollinger champagne after his mission is complete.",
+      "clip": "champagne-bollinger",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "finlandia",
+      "moment": "the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Finlandia",
+      "product": "Finlandia Vodka bottle",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 6 OF 8",
+      "say": "Finlandia vodka replaced Smirnoff in this film, marking a change for the secret agent.",
+      "clip": "finlandia",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "sony-ericsson",
+      "moment": "the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Sony Ericsson",
+      "product": "Sony Ericsson P800 / T68i mobile phones",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 7 OF 8",
+      "say": "Bond uses a Sony Ericsson mobile phone to communicate during his dangerous mission.",
+      "clip": "sony-ericsson",
+      "after_shot": true
+    },
+    {
+      "visual": "clip",
+      "clip": "british-airways",
+      "moment": "the British Airways Boeing 747 first class cabin (Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo)",
+      "optional": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "British Airways",
+      "product": "British Airways Boeing 747 first class cabin",
+      "status": "NO FEE ON RECORD",
+      "status_kind": "none",
+      "seq": "BRAND 8 OF 8",
+      "say": "The secret agent travels in the first class cabin of a British Airways jet.",
+      "clip": "british-airways",
+      "after_shot": true
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "CASH"
+      ],
+      "say": "So who actually paid?"
+    },
+    {
+      "visual": "endcard",
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "url": "filmmortal.com",
+      "next": "NEXT: GoldenEye · FOLLOW",
+      "say": "Filmmortal dot com. Don't be the brand that said no.",
+      "speak": "Film mortal dot com. Don't be the brand that said no."
+    }
+  ],
+  "made_by": "autopilot v5",
+  "topic": "Die Another Day (2002)",
+  "target_sec": [
+    81,
+    127
+  ]
+}

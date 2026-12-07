@@ -1,0 +1,73 @@
+{
+  "id": "007-die-another-day",
+  "title": "Die Another Day: The Ultimate Sellout?",
+  "status": "needs_clips",
+  "clips_needed": [
+    {
+      "brand": "Aston Martin + Jaguar",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/007/aston-martin.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true
+    },
+    {
+      "brand": "Omega",
+      "url": "https://www.youtube.com/watch?v=ICmuFRBvPmk",
+      "save_as": "clips/007/omega.mp4",
+      "title": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
+      "channel": "RED Lion Movie Shorts",
+      "seconds": 144,
+      "official": false
+    },
+    {
+      "brand": "Ford + Sony Ericsson",
+      "url": "https://www.youtube.com/watch?v=DonM7tDGzEg",
+      "save_as": "clips/007/ford.mp4",
+      "title": "DIE ANOTHER DAY | Bond meets Jinx",
+      "channel": "James Bond 007",
+      "seconds": 148,
+      "official": true
+    },
+    {
+      "brand": "Champagne Bollinger",
+      "url": "https://www.youtube.com/watch?v=0kOj30HOB2w",
+      "save_as": "clips/007/champagne-bollinger.mp4",
+      "title": "Die Another Day - Hotel Scene (HD)",
+      "channel": "Captain Darrow",
+      "seconds": 207,
+      "official": false
+    },
+    {
+      "brand": "Finlandia",
+      "url": "https://www.youtube.com/watch?v=tlq2aJP07zM",
+      "save_as": "clips/007/finlandia.mp4",
+      "title": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
+      "channel": "NA",
+      "seconds": 232,
+      "official": false
+    },
+    {
+      "brand": "British Airways",
+      "url": "https://www.youtube.com/watch?v=teNrH8lrnQQ",
+      "save_as": "clips/007/british-airways.mp4",
+      "title": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
+      "channel": "Alican Harry Reilly",
+      "seconds": 25,
+      "official": false
+    }
+  ],
+  "progress": {
+    "run_id": "47761796299",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47761796299",
+    "history": [
+      {
+        "stage": "needs_clips",
+        "at": "2026-12-07T06:25:02+00:00"
+      }
+    ],
+    "stage": "needs_clips",
+    "at": "2026-12-07T06:25:02+00:00"
+  }
+}
