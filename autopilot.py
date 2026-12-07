@@ -1065,10 +1065,25 @@ Plain descriptions of what is on screen are fine. "No fee on record" is supporte
 CASH figure has status none. Return ONLY JSON: {{"unsupported": [{{"beat": 1, "text": "...", "why": "..."}}]}}"""
 
 
+SELLOUT = re.compile(r"\b(sell[- ]?outs?|selling out|sold out|sells out|cash[- ]grabs?|shill\w*|greed\w*|"
+                     r"bought and paid for|money[- ]grab)\b", re.I)
+
+
 def style_problems(story, research=None):
     """Cheap checks before the full one: no unfinished lines, no repeated sentences, a short hook."""
     out, seen = [], {}
     says = [(i, b.get("say", "")) for i, b in enumerate(story["beats"], 1) if b.get("visual") != "endcard"]
+    # house rule: placement is smart money that funds films, never "selling out" (in our own words anywhere)
+    ours = [("title", story.get("title", "")), ("description", story.get("description", "")),
+            ("pinned comment", story.get("pinned_comment", "")), ("share line", story.get("share_line", ""))] + \
+        [(f"beat {i}", " ".join(str(x) for x in [b.get("say", ""), b.get("product", ""), b.get("headline", "")]
+                                if isinstance(x, str)) + " " + " ".join(b.get("headline") or [] if isinstance(b.get("headline"), list) else []))
+         for i, b in enumerate(story["beats"], 1)]
+    for where, txt in ours:
+        m = SELLOUT.search(txt or "")
+        if m:
+            out.append(f'{where}: "{m.group(0)}" breaks the house rule. Placement is smart money that funds films; '
+                       f'never call it selling out. Say what the brands paid or did instead.')
     for i, t in says:
         if re.search(r"(\.\.\.|…)\s*$", t) or re.search(r"\b(where|while|and|but|because|after|before)\W*$", t.strip(), re.I):
             out.append(f'beat {i}: "{t}" is unfinished. End it as a full sentence.')
@@ -1382,7 +1397,7 @@ the film, then a card with the brand's name and its status, then your line):
 {brands}
 
 Return ONLY JSON:
-{{"title": "<=60 chars, hooky, names the work",
+{{"title": "<=60 chars, names the work + the money, e.g. 'Die Another Day: $70 Million in Brands' (a number only from the figures)",
  "description": "2-3 plain sentences, no hashtags",
  "pinned_comment": "a question that makes people comment",
  "brand_handle": "@official handle of the most important brand",
@@ -1405,6 +1420,9 @@ WORDING RULES (automatic checks reject anything else):
 - Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
 - The card already SHOWS each brand's status, so say "no fee on record" at most twice in the whole script.
   Lead each brand line with the moment itself (what the product DOES on screen), then the money angle.
+- HOUSE RULE: product placement is smart money that funds films. Never frame it as selling out, greed or a cash
+  grab, in the title, description, hook or any line ("sellout", "sold out", "shill", "cash grab" are banned).
+  A critics' nickname from the time (e.g. "Buy Another Day") may be quoted as history.
 - Never use "features" or "is featured". Mix up how lines start. Never repeat the hook.
 - Never say model numbers (747, 300M, V12, 007 edition): name the product without its number ("the jumbo jet",
   "his Seamaster"). Don't say a brand "provided" or "supplied" something unless a fact says so.
