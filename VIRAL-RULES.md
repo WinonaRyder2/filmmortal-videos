@@ -3,7 +3,7 @@
 The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these rules. Fix every warning before posting.
 
 1. THE HOOK (first 0-3 s). Voice, big text and real footage all land on frame 0. The first line is the most shocking fact, under 3.5 s, e.g. "M&M's said no to the biggest movie ever." Never open with a logo, an intro or "In 1982...".
-2. LENGTH: 30-40 s. The check warns above 45 s.
+2. LENGTH: set by the number of brands (about 10 s per brand plus hook, setup, chart and end card). An 8-brand record episode runs about 80-100 s; a 2-brand story about 35 s.
 3. PACE: the visuals change every 2-4 s. The check warns when one scene runs past 4.8 s.
 4. RE-HOOK at about the halfway point: "Crazy part?" or "But here's the thing..."
 5. REAL NUMBERS on screen (65%, $0, 11 years), always with a source in the description.
@@ -24,6 +24,12 @@ The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these r
 # Research and checks (required from episode 007)
 17. RESEARCH FILE: one deep-research pass BEFORE scripting, trade sources first (Variety, Ad Age, Campaign, BBC, Guinness, brand annual reports, IRI/Nielsen for sales). stories/<id>.research.json holds the verdict, every figure per brand (tagged CASH / PROMO / VALUE / SALES, status confirmed / disputed / none, with a source), the scene list, the do-not-say list and the could-not-verify list (a famous number that traces to nothing checkable goes there, never in the script). Every number the episode says or shows must be in it. Fee graphics only for confirmed CASH figures.
 18. EVERY BEAT HAS A REAL VISUAL: clip, photo, document, product photo or research chart. Text cards need a backdrop photo.
-19. LENGTH: 30-40 s (or the story's "target_sec"). Outside it, the render is blocked.
+19. LENGTH: the story's "target_sec", worked out from the number of brands. Outside it, the render is blocked.
 20. HASHTAGS: fixed by the engine, @brand #fyp #viral #foryou (+#shorts on YouTube). Set "brand_handle".
 21. RUN THE CHECKS FIRST: python3 engine.py stories/<id>.json --out out/ --check. The Render button runs them too and won't render a blocked episode.
+
+# v5 (from episode 007)
+22. EACH BRAND GETS ITS SEGMENT: a 4-8 s clip of the product being used on screen (film scene first, the brand's tie-in ad only if no scene shows it), then the brand's card over that footage: "BRAND i OF n", name, product, status and the money tag.
+23. MONEY WORDS: "PAID $X" only for a confirmed fee. A fee that's only reported is shown as "REPORTEDLY $X" with the tag "REPORTED, NOT CONFIRMED" and always said with "reportedly". No documented fee: "no fee on record" (never "paid nothing", "for free", "without a fee").
+24. GROWTH CHART: added for any brand with a checked SALES figure.
+25. VOICE: one natural take (Gemini voice "Charon", free tier), split into the beats; Kokoro is only the fallback.
