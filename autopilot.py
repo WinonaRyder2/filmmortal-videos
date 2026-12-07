@@ -1111,6 +1111,12 @@ def style_problems(story, research=None):
         if b.get("status_kind") == "disputed" and re.search(r"\bpaid\b", b.get("say", ""), re.I) and \
                 not rs.HEDGE.search(b.get("say", "")):
             out.append(f'beat {i}: the fee is only reported: say "reportedly paid" (never just "paid").')
+    hook_nums = {v for _, v in rs.extract_numbers(says[0][1])} if says else set()
+    for i, b in enumerate(story["beats"], 1):
+        if b.get("visual") == "bars" and any(rs._close(v, h) for _, v in rs.extract_numbers(b.get("say", ""))
+                                             for h in hook_nums):
+            out.append(f"beat {i}: the chart line repeats the hook's number. Introduce the chart instead "
+                       f"(e.g. \"So who actually paid?\").")
     if allsay.count("no fee on record") > 2:
         out.append('"no fee on record" is said more than twice: the card shows it; lead with the moment instead.')
     if re.search(r"\b(features|is featured|are featured)\b", allsay):
@@ -1295,7 +1301,8 @@ OFFICIAL_CHANNELS = ("james bond 007", "mgm", "movieclips", "sony pictures", "wa
                      "universal pictures", "20th century", "disney", "lionsgate", "netflix", "hbo", "rotten tomatoes")
 JUNK = re.compile(r"\b(reaction|review|explained|ranking|top \d+|tier list|gameplay|walkthrough|fan made|fanmade|"
                   r"edit|amv|parody|recap|analysis|breakdown|podcast|interview|behind the scenes|unboxing|"
-                  r"lego|toy|model kit|diecast|1:\d+|scale model|rc car|gta|forza|need for speed)\b", re.I)
+                  r"lego|toy|model kit|diecast|1:\d+|scale model|rc car|gta|forza|need for speed|pop culture|"
+                  r"retrospective|ranked|history of|essay|documentary|auction|for sale|museum|exhibit\w*|replica)\b", re.I)
 
 
 def youtube_candidates(query, n=10):
@@ -1374,7 +1381,7 @@ Return ONLY JSON:
  "setup": "1-2 short sentences (under 20 words) that set up the record / the money",
  "brands": [{{"brand": "exact name from the list", "line": "1-2 sentences, 10-18 words: say the brand name, what its product does in the film, and its money status in plain words"}}],
  "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to that brand's sales"}},
- "money_line": "under 14 words introducing the who-paid-what chart (don't repeat the hook)",
+ "money_line": "under 10 words introducing the who-paid-what chart, no number (the chart shows them), e.g. 'So who actually paid?'",
  "headline": ["2-3 WORDS", "2-3 WORDS"]}}
 
 WORDING RULES (automatic checks reject anything else):
