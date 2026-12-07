@@ -11,7 +11,7 @@
   "clip_lane": true,
   "title": "Jaguar: 8 Screen Roles, $880K Car",
   "share_line": "",
-  "description": "Discover how Jaguar dominated the screen across movies, television, and music videos. From classic television to blockbuster action, this brand leaves a mark.",
+  "description": "Inspector Morse, Austin Powers, Sting, Lana Del Rey and James Bond: eight famous Jaguar screen roles, and what they were worth.",
   "pinned_comment": "Which of these iconic Jaguar screen moments is your absolute favorite?",
   "brand_handle": "@Jaguar",
   "hashtags": [
@@ -125,11 +125,11 @@
     },
     "mad-men": {
       "src": "clips/008/mad-men.mp4",
-      "youtube": "https://www.youtube.com/watch?v=aaAvrwhNv2Q",
+      "youtube": "https://www.youtube.com/watch?v=y-po2PAEZ1M",
       "official": false,
       "brand": "Mad Men",
-      "scene": "Mad Men || S5 EP12 || Lane's Jaguar.",
-      "credit": "DISENCHANTED SNARK  · YOUTUBE",
+      "scene": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "credit": "MAN TALK · YOUTUBE",
       "min_height": 480
     },
     "burning-desire": {
@@ -165,7 +165,7 @@
       "visual": "brand",
       "brand_name": "Jaguar",
       "product": "ON SCREEN",
-      "say": "Eight screen roles made this car legendary.",
+      "say": "One movie Jaguar sold for eight hundred eighty thousand dollars.",
       "clip": "inspector-morse",
       "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
       "moment_rank": 2
@@ -173,8 +173,8 @@
     {
       "visual": "brand",
       "brand_name": "Jaguar",
-      "product": "EIGHT SCREEN ROLES ICONS ONLY",
-      "say": "From television dramas to blockbuster films, this luxury brand steals every scene.",
+      "product": "8 SCREEN ROLES",
+      "say": "From Inspector Morse to James Bond, Jaguar keeps landing the role.",
       "clip": "inspector-morse",
       "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
       "moment_rank": 3
@@ -182,7 +182,7 @@
     {
       "visual": "chart",
       "figure": "jaguar-sales-5",
-      "say": "U.S. sales jumped forty-one percent in twenty thirteen as younger buyers checked out the cars."
+      "say": "In twenty thirteen, the year of Burning Desire, Jaguar's U.S. sales jumped forty-one percent."
     },
     {
       "visual": "clip",
@@ -230,7 +230,7 @@
       "visual": "brand",
       "brand_name": "Beautiful Stranger",
       "product": "Jaguar E-Type Roadster 'Shaguar' · 1999",
-      "status": "THE SHAGUAR",
+      "status": "THE SAME SHAGUAR",
       "status_kind": "fact",
       "seq": "3 OF 8",
       "also_name": "Jaguar",
@@ -248,11 +248,11 @@
       "visual": "brand",
       "brand_name": "Desert Rose",
       "product": "Jaguar S-Type · 1999",
-      "status": "DESERT ROSE",
+      "status": "$8M OF AIRTIME",
       "status_kind": "fact",
       "seq": "4 OF 8",
       "also_name": "Jaguar",
-      "say": "In Desert Rose, a black sedan cruises the desert, launching Sting to a massive hit.",
+      "say": "In Desert Rose, Sting rides in an S-Type. Jaguar's eight million dollars of airtime gave him his biggest U.S. hit in six years.",
       "clip": "desert-rose",
       "after_shot": true
     },
@@ -266,11 +266,11 @@
       "visual": "brand",
       "brand_name": "Mad Men",
       "product": "Jaguar E-Type · 2012",
-      "status": "NO PAID ADS",
+      "status": "NEVER PAID A FEE",
       "status_kind": "fact",
       "seq": "5 OF 8",
       "also_name": "Jaguar",
-      "say": "In Mad Men, advertising partners chase the brand, driving massive website traffic without paid ads.",
+      "say": "In Mad Men, Jaguar never paid for placement, yet got more web traffic than the show's real advertisers.",
       "clip": "mad-men",
       "after_shot": true
     },
@@ -284,11 +284,11 @@
       "visual": "brand",
       "brand_name": "Burning Desire",
       "product": "Jaguar F-Type · 2013",
-      "status": "BURNING DESIRE",
+      "status": "THE FACE OF JAGUAR",
       "status_kind": "fact",
       "seq": "6 OF 8",
       "also_name": "Jaguar",
-      "say": "In Burning Desire, a red sports car stars alongside Lana Del Rey in a promotional video.",
+      "say": "In Burning Desire, Lana Del Rey drives a red F-Type. She signed on as the face of Jaguar.",
       "clip": "burning-desire",
       "after_shot": true
     },
@@ -320,22 +320,13 @@
       "visual": "brand",
       "brand_name": "Spectre",
       "product": "Jaguar C-X75 · 2015",
-      "status": "CHASE SEQUENCE",
+      "status": "ROME CAR CHASE",
       "status_kind": "fact",
       "seq": "8 OF 8",
       "also_name": "Jaguar",
       "say": "In Spectre, a sleek concept sports car tears through Rome in a high-speed chase sequence.",
       "clip": "spectre",
       "after_shot": true
-    },
-    {
-      "visual": "bars",
-      "mode": "paid",
-      "tags": [
-        "PROMO",
-        "VALUE"
-      ],
-      "say": "So what did it pay off?"
     },
     {
       "visual": "endcard",
