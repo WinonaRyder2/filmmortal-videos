@@ -430,7 +430,11 @@ def gather_sources(topic):
         titles += [x["title"] for x in hits]
     except Exception:  # noqa: BLE001
         pass
-    WORK.update(work=" ".join(_words(meta.get("work") or topic)), aliases=meta.get("aliases") or [])
+    try:
+        yr_ = int(meta.get("year") or 0) or None
+    except (TypeError, ValueError):
+        yr_ = None
+    WORK.update(work=" ".join(_words(meta.get("work") or topic)), aliases=meta.get("aliases") or [], year=yr_)
     wiki_pages, picked = [], {}
     for n, t in enumerate(list(dict.fromkeys(titles))[:7]):
         real, paras = wiki_paragraphs(t)
@@ -446,7 +450,7 @@ def gather_sources(topic):
     return meta, wiki_pages, rank_sources(picked)[:22]
 
 
-WORK = {"work": "", "aliases": []}
+WORK = {"work": "", "aliases": [], "year": None}
 WIKI_READ = set()
 
 
@@ -461,15 +465,24 @@ def cited_about_work(paras, main=False):
     """(url, how sure) for sources a Wikipedia page cites about the work: 2 = the citation's own title or address
     names the work, 1 = a paragraph about the work cites it (the film's own page: any money paragraph)."""
     out = []
+    yr = WORK.get("year")
+    near = {str(y) for y in range(yr - 1, yr + 2)} if yr else set()
     for p_ in paras:
         anchors = p_.get("_anchors")
         para_ok = (main and not p_.get("cites_only")) or (not p_.get("cites_only") and about_work(p_["text"]))
         for u in p_["urls"]:
             label = (p_.get("notes") or {}).get(u, "") or (anchors or {}).get(u, "")
-            if about_work(u.replace("_", " ").replace("-", " ") + " " + label):
-                out.append((u, 2))
+            both = u.replace("_", " ").replace("-", " ") + " " + label
+            dated = bool(near & set(re.findall(r"(?:19|20)\d\d", both)))
+            bonus = 1 if main else 0
+            if WORK["work"] and WORK["work"] in " ".join(_words(both)):
+                out.append((u, 4 + bonus))       # the citation itself names the work
+            elif about_work(both) and dated:
+                out.append((u, 3 + bonus))       # "James Bond ..." from the release year
             elif para_ok and (not anchors or main):
-                out.append((u, 1))
+                out.append((u, 1 + bonus + dated))
+            elif about_work(both):
+                out.append((u, 0.5))             # franchise name only, any year: last
     return out
 
 
@@ -548,6 +561,16 @@ def extract_into(raw, pages, topic):
         say(f"read {url[:90]}: {len(got.get('figures') or [])} figures, {len(got.get('facts') or [])} facts")
 
 
+def match_brand(name, brands):
+    """'Ford Motor Co.' -> 'Ford' so a figure lands on the brand's own segment."""
+    bn = str(name or "").lower().strip()
+    for b in brands:
+        k = b["name"].lower()
+        if k == bn or bn.startswith(k + " ") or bn.startswith(k + "'"):
+            return b["name"]
+    return name
+
+
 def brand_money_pass(brands, research, topic, work, per_brand=3, total=14):
     """Second research pass, per brand: the brand's (and its product's) Wikipedia pages, plus Wikipedia's search
     for pages naming both the work and the brand. Sources those pages cite about the work are read and every
@@ -589,12 +612,8 @@ def brand_money_pass(brands, research, topic, work, per_brand=3, total=14):
     SOURCE_TEXTS.extend(pages)
     raw = {"figures": [], "facts": [], "said_no": []}
     extract_into(raw, pages, topic)
-    names = {b["name"].lower(): b["name"] for b in brands}
-    for f in raw["figures"]:   # "Ford Motor Co." -> "Ford" so the figure lands on the brand's segment
-        bn = str(f.get("brand", "")).lower()
-        hit = next((v for k, v in names.items() if k == bn or k in bn.split() or bn.startswith(k + " ")), None)
-        if hit:
-            f["brand"] = hit
+    for f in raw["figures"]:
+        f["brand"] = match_brand(f.get("brand", ""), brands)
     more, report = verify_research(raw, topic, [])
     for line in report:
         say("  " + line)
@@ -613,6 +632,39 @@ def brand_money_pass(brands, research, topic, work, per_brand=3, total=14):
     research["could_not_verify"] += more["could_not_verify"]
     say(f"brand pass: read {len(pages)} more sources; figures now: " +
         ", ".join(f"{f['brand']} {f['tag']} {f.get('display', '')}" for f in research["figures"] if f["status"] != "none"))
+
+
+DEAL_WORDS = re.compile(r"\b(pa(?:y|id|ys|ying)|fees?|deals?|spen[dt]|spending|invest\w*|promot\w*|campaigns?|tie-?ins?|"
+                        r"placements?|marketing|advertis\w*|sponsor\w*|worth|exposure|licen[cs]\w*|rights|partners?|"
+                        r"commercials?|official)\b", re.I)
+WORK_WORDS = re.compile(r"\b(film|movie|picture|release[ds]?|premiere|cinemas?|box office|screen)\b", re.I)
+
+
+def _near_quote(quote, text, span=600):
+    """The page text around the quote (to see what the sentence is about)."""
+    if not text or not quote:
+        return ""
+    w = _words(quote)[:6]
+    m = re.search(r"\W+".join(re.escape(x) for x in w), text, re.I) if w else None
+    if not m:
+        return ""
+    return text[max(0, m.start() - span): m.end() + span + len(quote)]
+
+
+def off_topic(f, tag):
+    """Why a figure isn't about this work's placements (None when it is). Stops e.g. a company's sale price,
+    a yearly loss or a suit's shop price from being shown as a placement fee."""
+    q = f.get("quote") or ""
+    page = next((t for u, t in SOURCE_TEXTS if u == f.get("source_url")), "")
+    ctx = q + " " + _near_quote(q, page)
+    if tag in ("CASH", "PROMO", "VALUE"):
+        if not DEAL_WORDS.search(q):
+            return "the sentence isn't about paying for or promoting a placement"
+        if not (about_work(ctx) or WORK_WORDS.search(q)):
+            return "the sentence isn't about this work"
+    if tag == "SALES" and not (about_work(q) or WORK_WORDS.search(q)):
+        return "the sales figure isn't tied to the work in its own sentence"
+    return None
 
 
 def verify_research(raw, topic, links):
@@ -667,6 +719,12 @@ def verify_research(raw, topic, links):
             cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})", "number": str(f.get("display") or value),
                         "tried": "the source sentence doesn't name this brand"})
             report.append(f"left out (sentence doesn't name {brand}): {f.get('display')} {tag}")
+            continue
+        why_not = off_topic(f, tag)
+        if why_not:
+            cnv.append({"claim": f"{brand}: {f.get('display') or value} ({tag.lower()})", "number": str(f.get("display") or value),
+                        "tried": why_not})
+            report.append(f"left out ({why_not}): {brand} {tag} {f.get('display')} - {f.get('what', '')}")
             continue
         src = None if "wikipedia.org" in (f.get("source_url") or "") else check(f, value)
         if not src:
@@ -999,7 +1057,7 @@ Plain descriptions of what is on screen are fine. "No fee on record" is supporte
 CASH figure has status none. Return ONLY JSON: {{"unsupported": [{{"beat": 1, "text": "...", "why": "..."}}]}}"""
 
 
-def style_problems(story):
+def style_problems(story, research=None):
     """Cheap checks before the full one: no unfinished lines, no repeated sentences, a short hook."""
     out, seen = [], {}
     says = [(i, b.get("say", "")) for i, b in enumerate(story["beats"], 1) if b.get("visual") != "endcard"]
@@ -1014,6 +1072,14 @@ def style_problems(story):
                         out.append(f'beat {i} repeats beat {j} ("{sent}"). Say each thing once.')
                         break
                 seen[key] = i
+    figs = {f["id"]: f for f in (research or {}).get("figures") or []}
+    for i, b in enumerate(story["beats"], 1):
+        f = figs.get(b.get("figure")) if b.get("visual") == "money" else None
+        if f and f.get("value") is not None:
+            nums = [v for _, v in rs.extract_numbers(b.get("say", ""))]
+            if nums and not any(rs._close(v, f["value"]) for v in nums):
+                out.append(f'beat {i}: the screen shows {f.get("display")} ({f.get("what", "")}) but the line says a '
+                           f'different number. Say {f.get("display")} or no number.')
     if says and len(_words(re.split(r"(?<=[.!?])\s+", says[0][1])[0])) > 10:
         out.append("the hook (first sentence) is too long: 10 words or fewer.")
     allsay = " ".join(t for _, t in says).lower()
@@ -1179,6 +1245,10 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     photos_txt = ", ".join(f"{k} ({v['src'].rsplit('/', 1)[-1]})" for k, v in photos.items())
     clips_txt = "\n".join(f"- {sg['id']} [{v['scene'][:40]}] \"{sg['text']}\"" for k, v in clips.items()
                           for sg in v["_segments"][:25]) or "(none found: use photos only)"
+    hero = hero_figure(research)
+    hero_txt = (f"The screen shows {hero['display']} ({hero['brand']}: {hero.get('what', '')}) as it starts: "
+                f"say THAT number, in words, and what it was for." if hero else
+                "The most surprising checked fact or twist (no number unless it's in the figures).")
     fix, problems = "", []
     for attempt in range(5):
         plan, _, _ = ask_json(kind="write", prompt=PLAN_PROMPT.format(topic=topic, verdict=research["verdict"], figures=figs_txt,
@@ -1292,7 +1362,7 @@ Return ONLY JSON:
  "pinned_comment": "a question that makes people comment",
  "brand_handle": "@official handle of the most important brand",
  "next": "NEXT: <another film with famous placements> · FOLLOW",
- "hook": "the first words heard: 8 words or fewer, the most surprising checked number or twist",
+ "hook": "the first words heard: 8 words or fewer. {hero}",
  "setup": "1-2 short sentences (under 20 words) that set up the record / the money",
  "brands": [{{"brand": "exact name from the list", "line": "1-2 sentences, 10-18 words: say the brand name, what its product does in the film, and its money status in plain words"}}],
  "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to that brand's sales"}},
@@ -1454,11 +1524,16 @@ def brand_status(research, brand):
     return "NO FEE ON RECORD", "none", None
 
 
+def hero_figure(research):
+    """The number on screen in the first second: the biggest confirmed fee (or brand ad spend)."""
+    money = [f for f in research["figures"] if f.get("status") == "confirmed" and f["tag"] in ("CASH", "PROMO")
+             and f.get("value")]
+    return max(money, key=lambda f: (f["tag"] == "CASH", f["value"])) if money else None
+
+
 def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year):
     beats = []
-    confirmed = {f["id"]: f for f in research["figures"] if f.get("status") == "confirmed"}
-    money = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO") and f.get("value")]
-    hero = max(money, key=lambda f: (f["tag"] == "CASH", f["value"])) if money else None
+    hero = hero_figure(research)
     first_clip = next((b["key"] for b in brands if b["key"] in clips), None)
     any_photo = next(iter(photos), None)
 
@@ -1573,6 +1648,8 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     if not brands:
         raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
     say("brands: " + ", ".join(b["name"] for b in brands))
+    for f in research["figures"]:
+        f["brand"] = match_brand(f["brand"], brands)
     brand_money_pass(brands, research, topic, work)
     for b in brands:
         if not any(f["brand"] == b["name"] and f["tag"] == "CASH" for f in research["figures"]):
@@ -1639,16 +1716,20 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     res_path = os.path.join(HERE, "stories", f"{sid}.research.json")
     story_path = os.path.join(HERE, "stories", f"{sid}.json")
     json.dump(dict(research, brands_lineup=brands, clips_needed=needed), open(res_path, "w"), indent=2, ensure_ascii=False)
+    hero = hero_figure(research)
+    hero_txt = (f"The screen shows {hero['display']} ({hero['brand']}: {hero.get('what', '')}) as it starts: "
+                f"say THAT number, in words, and what it was for." if hero else
+                "The most surprising checked fact or twist (no number unless it's in the figures).")
     fix, problems = "", []
     for attempt in range(5):
         plan, _, _ = ask_json(kind="write", prompt=BRAND_PLAN_PROMPT.format(
             topic=topic, figures=figs_txt, facts=facts_txt, dns=json.dumps(research["do_not_say"]),
-            brands=brands_txt, fix=fix))
+            brands=brands_txt, fix=fix, hero=hero_txt))
         story = build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year)
         json.dump(story, open(story_path, "w"), indent=2, ensure_ascii=False)
         import engine
         errors, _warn = engine.static_checks(story, rs.load_research(story_path, story))
-        errors = [e for e in errors if "has nothing to find it with" not in e] + style_problems(story)
+        errors = [e for e in errors if "has nothing to find it with" not in e] + style_problems(story, research)
         if not errors:
             errors = claim_check(story, figs_txt, facts_txt)
         if not errors:
