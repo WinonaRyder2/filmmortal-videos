@@ -57,7 +57,7 @@ REAL_VISUALS = {"clip", "photo", "document", "product", "bars", "chart"}
 # beat fields that are spoken or shown on screen (numbers in these must be researched)
 GATED_FIELDS = ("say", "speak", "caption_text", "big", "headline", "sub", "label", "caption",
                 "stamp", "lost", "won", "chip", "from", "to", "kicker", "line1", "line1b", "line2",
-                "note")
+                "note", "status")
 # story fields that get published (caption / description)
 GATED_STORY_FIELDS = ("title", "description", "share_line")  # pinned comment / next chip only name episodes
 
@@ -419,7 +419,7 @@ def visual_gate(story):
             continue
         if vis in REAL_VISUALS:
             continue
-        if b.get("backdrop") or (vis in ("statement", "fomo") and b.get("product") and
+        if b.get("clip") or b.get("backdrop") or (vis in ("statement", "fomo") and b.get("product") and
                                  (vis == "statement" or b.get("show_product"))):
             continue
         if b.get("clip_slot"):

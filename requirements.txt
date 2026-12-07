@@ -4,3 +4,4 @@ numpy
 scipy
 pillow
 faster-whisper
+yt-dlp

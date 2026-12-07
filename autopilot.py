@@ -1078,6 +1078,279 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     return story_path
 
 
+# ================================================================== v5: one segment per brand
+OFFICIAL_CHANNELS = ("james bond 007", "007", "mgm", "movieclips", "sony pictures", "warner bros", "paramount",
+                     "universal pictures", "20th century", "disney", "lionsgate", "netflix", "hbo", "rotten tomatoes")
+JUNK = re.compile(r"\b(reaction|review|explained|ranking|top \d+|tier list|gameplay|walkthrough|fan made|fanmade|"
+                  r"edit|amv|parody|recap|analysis|breakdown|podcast|interview|behind the scenes|unboxing|"
+                  r"lego|toy|model kit|diecast|1:\d+|scale model|rc car|gta|forza|need for speed)\b", re.I)
+
+
+def youtube_candidates(query, n=10):
+    """Search YouTube's listing (titles, channels, lengths). The server only reads the search page;
+    it never opens or downloads a video."""
+    r = subprocess.run(["yt-dlp", "--flat-playlist", "--no-warnings", "--print",
+                        "%(id)s\t%(channel)s\t%(duration)s\t%(title)s", f"ytsearch{n}:{query}"],
+                       capture_output=True, text=True, timeout=120)
+    out = []
+    for line in r.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 4:
+            vid, ch, dur, title = parts
+            try:
+                dur = float(dur)
+            except ValueError:
+                dur = 0.0
+            out.append({"id": vid, "channel": ch, "duration": dur, "title": title,
+                        "url": f"https://www.youtube.com/watch?v={vid}"})
+    return out
+
+
+def pick_video(work, brand, product, cands):
+    """Best video showing this product in this work: official channels first, then HD scene uploads."""
+    ww, bw = set(_words(work)) - {"the", "a", "of"}, set(_words(f"{brand} {product}")) - {"the", "a", "of"}
+    best, best_s = None, -1e9
+    for c in cands:
+        t = set(_words(c["title"]))
+        if JUNK.search(c["title"]) or not (20 <= c["duration"] <= 900):
+            continue
+        s_ = 3 * len(ww & t) / max(1, len(ww)) + 4 * len(bw & t) / max(1, len(bw))
+        ch = c["channel"].lower()
+        official = any(o in ch for o in OFFICIAL_CHANNELS) or any(w in _words(ch) for w in _words(brand))
+        s_ += 4 if official else 0
+        s_ += 1 if re.search(r"1080|4k|hd", c["title"], re.I) else 0
+        s_ += 1 if re.search(r"scene|clip|commercial|ad\b|chase|official", c["title"], re.I) else 0
+        if len(ww & t) == 0 and not official:
+            continue
+        if s_ > best_s:
+            best, best_s = dict(c, official=official, score=round(s_, 1)), s_
+    return best if best and best_s >= 4 else None
+
+
+BRAND_PLAN_PROMPT = """You write a punchy vertical short in the series "THE BRAND THAT SAID NO" about product
+placement. TOPIC: {topic}
+Use ONLY these checked figures and facts; never state anything else as fact.
+FIGURES (ids):
+{figures}
+FACTS:
+{facts}
+DO NOT SAY: {dns}
+
+THE BRANDS, in the order they appear in the video (each gets its own segment: a real clip of the product in
+the film, then a card with the brand's name and its status, then your line):
+{brands}
+
+Return ONLY JSON:
+{{"title": "<=60 chars, hooky, names the work",
+ "description": "2-3 plain sentences, no hashtags",
+ "pinned_comment": "a question that makes people comment",
+ "brand_handle": "@official handle of the most important brand",
+ "next": "NEXT: <another film with famous placements> · FOLLOW",
+ "hook": "the first words heard: 8 words or fewer, the most surprising checked number or twist",
+ "setup": "1-2 short sentences (under 20 words) that set up the record / the money",
+ "brands": [{{"brand": "exact name from the list", "line": "1-2 sentences, 10-18 words: say the brand name, what its product does in the film, and its money status in plain words"}}],
+ "growth": {{"<SALES figure id>": "one sentence under 14 words about what happened to that brand's sales"}},
+ "money_line": "under 14 words introducing the who-paid-what chart",
+ "headline": ["2-3 WORDS", "2-3 WORDS"]}}
+
+WORDING RULES (automatic checks reject anything else):
+- Status NO FEE ON RECORD: say "no fee on record" (never "zero", "$0", "nothing", "free", "for free").
+- Never say a brand paid unless its status says PAID. Disputed fees are only "disputed".
+- Call something a record only if a fact calls that exact thing a record.
+- Numbers in words, whole numbers only; years like "nineteen ninety-five".
+- No trailing "...", no repeated sentences, no motives or claims that aren't in the facts.
+- Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
+{fix}"""
+
+
+def brand_status(research, brand):
+    figs = [f for f in research["figures"] if f["brand"] == brand]
+    cash = next((f for f in figs if f["tag"] == "CASH"), None)
+    promo = next((f for f in figs if f["tag"] == "PROMO" and f["status"] == "confirmed"), None)
+    if cash and cash["status"] == "confirmed":
+        return f"PAID {rs.figure_display(cash)}", "paid", cash["id"]
+    if cash and cash["status"] == "disputed":
+        return "FEE DISPUTED", "disputed", None
+    if promo:
+        return f"OWN CAMPAIGN {rs.figure_display(promo)}", "promo", promo["id"]
+    return "NO FEE ON RECORD", "none", None
+
+
+def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year):
+    beats = []
+    confirmed = {f["id"]: f for f in research["figures"] if f.get("status") == "confirmed"}
+    money = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO") and f.get("value")]
+    hero = max(money, key=lambda f: (f["tag"] == "CASH", f["value"])) if money else None
+    first_clip = next((b["key"] for b in brands if b["key"] in clips), None)
+    any_photo = next(iter(photos), None)
+
+    def backdrop(beat, rank=2):
+        if first_clip:
+            beat.update({"clip": first_clip, "moment": clips[first_clip]["_moment"], "moment_rank": rank})
+        elif any_photo:
+            beat["backdrop"] = {"photo": any_photo, "dim": 0.45, "blur": 8}
+        return beat
+    # 1. hook: the big number on screen at once, over real footage
+    if hero:
+        beats.append(backdrop({"visual": "money", "figure": hero["id"], "say": plan.get("hook", "")}))
+    else:
+        beats.append(backdrop({"visual": "brand", "brand_name": work, "product": str(year or ""),
+                               "say": plan.get("hook", "")}))
+    # 2. setup
+    beats.append(backdrop({"visual": "brand", "brand_name": work, "product": " ".join(plan.get("headline") or []),
+                           "say": plan.get("setup", "")}, rank=3))
+    # 3. one segment per brand
+    lines = {x.get("brand"): x.get("line", "") for x in plan.get("brands") or []}
+    n = len(brands)
+    for i, b in enumerate(brands, 1):
+        status, kind, fid = brand_status(research, b["name"])
+        card = {"visual": "brand", "brand_name": b["name"], "product": b.get("product") or "",
+                "status": status, "status_kind": kind, "kicker": f"BRAND {i} OF {n}",
+                "say": lines.get(b["name"]) or f"{b['name']}. {status.lower()}."}
+        if fid:
+            card["figure"] = fid
+        if b["key"] in clips:
+            beats.append({"visual": "clip", "clip": b["key"], "moment": clips[b["key"]]["_moment"]})
+            card.update({"clip": b["key"], "after_shot": True})
+        elif b["key"] in photos:
+            card["backdrop"] = {"photo": b["key"], "dim": 0.45, "blur": 8}
+        elif any_photo:
+            card["backdrop"] = {"photo": any_photo, "dim": 0.45, "blur": 8}
+        beats.append(card)
+        sales = next((f for f in confirmed.values() if f["brand"] == b["name"] and f["tag"] == "SALES"), None)
+        if sales and (plan.get("growth") or {}).get(sales["id"]):
+            beats.append({"visual": "chart", "figure": sales["id"], "say": plan["growth"][sales["id"]]})
+    # 4. who paid what
+    rows = [f for f in confirmed.values() if f["tag"] in ("CASH", "PROMO", "VALUE")]
+    if len(rows) + sum(1 for f in research["figures"] if f["tag"] == "CASH" and f["status"] != "confirmed") >= 2 \
+            and rows:
+        tags = sorted({f["tag"] for f in rows}, key=["CASH", "PROMO", "VALUE"].index)
+        beats.append({"visual": "bars", "mode": "paid", "tags": tags, "say": plan.get("money_line", "")})
+    beats.append({"visual": "endcard", "line1": "DON'T BE THE BRAND", "line1b": "THAT SAID NO.",
+                  "line2": "Brands + filmmakers meet here", "url": "filmmortal.com",
+                  "next": plan.get("next") or "NEXT EPISODE · FOLLOW",
+                  "say": "Filmmortal dot com. Don't be the brand that said no.",
+                  "speak": "Film mortal dot com. Don't be the brand that said no."})
+    handle = plan.get("brand_handle") or next((b.get("handle") for b in brands if b.get("handle")), "")
+    sources = sorted({f["source"] for f in research["figures"] if str(f.get("source", "")).startswith("http")} |
+                     {f["source"] for f in research["facts"] if str(f.get("source", "")).startswith("http")})
+    secs = 5 + 5 + sum(9.5 + (4 if any(f["brand"] == b["name"] and f["tag"] == "SALES" for f in confirmed.values())
+                              else 0) for b in brands) + 6 + 6
+    return {
+        "id": sid, "episode": ep, "series": "THE BRAND THAT SAID NO", "look": "violet", "loop": True,
+        "tts": "natural", "narrator": "Charon", "voice": "am_michael", "speed": 1.05, "clip_lane": True,
+        "title": plan.get("title", sid), "share_line": "", "description": re.sub(r"#\w+", "", plan.get("description", "")).strip(),
+        "pinned_comment": plan.get("pinned_comment", ""), "brand_handle": handle,
+        "hashtags": [handle] if handle else [], "sources": sources,
+        "photos": {k: {kk: v[kk] for kk in ("src", "url", "credit")} for k, v in photos.items()},
+        "clips": {k: {kk: v[kk] for kk in v if not kk.startswith("_")} for k, v in clips.items()},
+        "beats": beats, "made_by": "autopilot v5", "topic": research["topic"],
+        "target_sec": [int(secs * 0.8), int(secs * 1.25)],
+    }
+
+
+def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
+    """Research -> brand line-up -> the exact YouTube video for each brand's scene (for Muse to save) ->
+    a script with one segment per brand, checked. Rendering happens once the videos are in the repo."""
+    ep = int(episode or next_episode())
+    epd = f"{ep:03d}"
+    say(f"autopilot: episode {epd}: {topic}")
+    raw = research_topic(topic)
+    research, report = verify_research(raw, topic, [])
+    for line in report:
+        say("  " + line)
+    research["verdict"] = ""
+    work = raw.get("title_of_work") or topic
+    year = raw.get("year")
+    sid = f"{epd}-{slug(work, 30)}"
+    research["id"] = sid
+    research["made_by"] = "autopilot " + datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+
+    # brand line-up: brands with checked money first, then brands named in checked facts
+    def mentioned(name):
+        n = " ".join(_words(name))
+        return sum(1 for x in research["facts"] if n and n in " ".join(_words(x["text"])))
+    seen, lineup = set(), []
+    for b in research["brands"]:
+        name = (b.get("name") or "").strip()
+        if not name or name.lower() in seen or re.search(r"compan|partner|brands|unnamed|multiple", name, re.I):
+            continue
+        seen.add(name.lower())
+        has_money = any(f["brand"] == name and f["status"] == "confirmed" for f in research["figures"])
+        lineup.append((has_money, mentioned(name), b))
+    lineup.sort(key=lambda x: (-x[0], -x[1]))
+    brands = []
+    for _, _, b in lineup[:max_brands]:
+        brands.append({"name": b["name"], "product": b.get("product") or b["name"], "handle": b.get("handle", ""),
+                       "wikipedia": b.get("wikipedia", ""), "key": slug(b["name"], 24)})
+    if not brands:
+        raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
+    say("brands: " + ", ".join(b["name"] for b in brands))
+
+    # the exact video for each brand (Muse saves these; the engine finds the moment inside)
+    clips, needed = {}, []
+    for b in brands:
+        cands = youtube_candidates(f"{work} {b['product']} scene") + \
+            youtube_candidates(f"{work} {b['name']}", 6) + youtube_candidates(f"{b['name']} {work} commercial", 6)
+        pick = pick_video(work, b["name"], b["product"], cands)
+        if not pick:
+            say(f"no video found for {b['name']}: it gets a photo card")
+            continue
+        rel = f"clips/{epd}/{b['key']}.mp4"
+        clips[b["key"]] = {"src": rel, "youtube": pick["url"], "official": pick["official"], "brand": b["name"],
+                           "scene": pick["title"], "credit": f"{pick['channel'].upper()} · YOUTUBE",
+                           "min_height": min_clip_height, "_moment": f"the {b['product']}"}
+        needed.append({"brand": b["name"], "url": pick["url"], "save_as": rel, "title": pick["title"],
+                       "channel": pick["channel"], "seconds": int(pick["duration"]), "official": pick["official"]})
+        say(f"video for {b['name']}: {pick['title'][:70]} ({pick['channel']}, {int(pick['duration'])}s) {pick['url']}")
+
+    photos = {}
+    for b in brands:
+        got = commons_photo(b.get("wikipedia") or b["product"], epd, b["key"])
+        if got:
+            photos[b["key"]] = got
+
+    figs_txt = "\n".join(f"- {f['id']}: {f['brand']} {f['tag']} {f.get('display') or ''} [{f['status']}] {f.get('what', '')}"
+                         for f in research["figures"])
+    facts_txt = "\n".join(f"- {x['text']}" for x in research["facts"]) or "- (none)"
+    brands_txt = "\n".join(
+        f"- {b['name']} (product: {b['product']}) - status: {brand_status(research, b['name'])[0]} - "
+        f"facts: " + "; ".join(x["text"] for x in research["facts"]
+                              if " ".join(_words(b["name"])) in " ".join(_words(x["text"])))[:400]
+        for b in brands)
+    res_path = os.path.join(HERE, "stories", f"{sid}.research.json")
+    story_path = os.path.join(HERE, "stories", f"{sid}.json")
+    json.dump(dict(research, brands_lineup=brands, clips_needed=needed), open(res_path, "w"), indent=2, ensure_ascii=False)
+    fix, problems = "", []
+    for attempt in range(5):
+        plan, _, _ = ask_json(kind="write", prompt=BRAND_PLAN_PROMPT.format(
+            topic=topic, figures=figs_txt, facts=facts_txt, dns=json.dumps(research["do_not_say"]),
+            brands=brands_txt, fix=fix))
+        story = build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year)
+        json.dump(story, open(story_path, "w"), indent=2, ensure_ascii=False)
+        import engine
+        errors, _warn = engine.static_checks(story, rs.load_research(story_path, story))
+        errors = [e for e in errors if "has nothing to find it with" not in e] + style_problems(story)
+        if not errors:
+            errors = claim_check(story, figs_txt, facts_txt)
+        if not errors:
+            say(f"script passes the checks (attempt {attempt + 1}); about {sum(story['target_sec']) // 2}s")
+            break
+        say(f"script attempt {attempt + 1} blocked: " + " | ".join(errors)[:600])
+        problems += [e for e in errors if e not in problems]
+        fix = ("\nEARLIER PLANS WERE REJECTED BY THE CHECKS. Avoid ALL of these problems:\n- "
+               + "\n- ".join(problems[-14:]))
+    else:
+        raise SystemExit("AUTOPILOT STOPPED: the script still breaks the checks after 5 tries:\n- " + "\n- ".join(errors))
+    for p_ in (story_path, res_path):
+        open(p_, "a").write("\n")
+    open(os.path.join(HERE, "stories", f"{sid}.autopilot-log.txt"), "w").write("\n".join(LOG) + "\n")
+    missing = [x for x in needed if not os.path.exists(os.path.join(HERE, x["save_as"]))]
+    print(f"STORY={os.path.relpath(story_path, HERE)}")
+    print("CLIPS_NEEDED=" + json.dumps(missing))
+    return story_path, missing
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("topic")
@@ -1085,6 +1358,7 @@ if __name__ == "__main__":
     ap.add_argument("--length", default="30-40", help="target seconds, e.g. 45-60")
     ap.add_argument("--min-clip-height", type=int, default=320, help="sharpness floor for clips (picture lines)")
     ap.add_argument("--research-only", action="store_true", help="research + source check only; print it")
+    ap.add_argument("--max-brands", type=int, default=8, help="how many brands get a segment")
     a = ap.parse_args()
     if a.research_only:
         raw_ = research_topic(a.topic)
@@ -1093,8 +1367,7 @@ if __name__ == "__main__":
             say("  " + line)
         print(json.dumps(res_, indent=2, ensure_ascii=False))
         sys.exit(0)
-    lo, hi = (int(x) for x in re.findall(r"\d+", a.length)[:2])
-    path = run(a.topic, a.episode, length=(lo, hi), min_clip_height=a.min_clip_height)
+    path, missing = run_brands(a.topic, a.episode, max_brands=a.max_brands)
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a") as f:
