@@ -690,7 +690,11 @@ def off_topic(f, tag):
             return "the sentence isn't about paying for or promoting a placement"
         if not (about_work(ctx) or WORK_WORDS.search(q)):
             return "the sentence isn't about this work"
-    if tag == "SALES" and re.search(r"\b(auction\w*|sold for|sale price|bids?|hammer|resale)\b", q, re.I):
+    if tag == "VALUE" and not re.search(r"\b(worth|value[ds]?|exposure|equivalent|estimat\w*|media value|"
+                                        r"impressions?)\b", q, re.I):
+        return "a VALUE figure must be what the exposure was worth"
+    if tag == "SALES" and re.search(r"\b(auction\w*|sold for|sale price|bids?|hammer|resale|price[ds]?|"
+                                    r"starting at|costs?|msrp)\b", q, re.I):
         return "one car's sale price is a fact, not a sales figure"
     if tag == "SALES" and not re.search(r"\b(sales?|sold|sell\w*|orders?|units|registrations|deliveries|demand|"
                                         r"revenue|bookings|market share)\b", q, re.I):
