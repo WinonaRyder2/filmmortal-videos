@@ -142,6 +142,18 @@ def fit_size(text, kind, start, max_w):
     return s
 
 
+def fit_text(text, kind, start, max_w, min_size=30, **kw):
+    """A text layer that fits max_w: shrinks (not below min_size), then shortens with an ellipsis."""
+    size = max(min_size, fit_size(text, kind, start, max_w))
+
+    def width(t_):   # the letters themselves (a glow's padding doesn't count)
+        bb = font(kind, size).getbbox(t_)
+        return bb[2] - bb[0] + kw.get("track", 0) * len(t_)
+    while width(text) > max_w and len(text) > 6:
+        text = text[:-2].rstrip() + "…"
+    return text_layer(text, kind, size, **kw)
+
+
 def place(canvas, layer, cx, cy, scale=1.0, alpha=1.0, rot=0.0):
     if alpha <= 0.01 or scale <= 0.01:
         return
@@ -198,6 +210,113 @@ def tts_beats(beats, voice, speed):
                 out.append(np.zeros(int(b.get("pause", SENT_PAUSE) * SR), np.float32))
         clips.append(np.concatenate(out))
     return clips
+
+
+# ---------------------------------------------------------------- natural voice (Gemini TTS, free tier)
+GEMINI_TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts",
+                     "gemini-3.8-flash-lite-tts"]
+VOICE_STYLE = ("Read this as a confident, warm documentary narrator on a viral short: natural human pace, "
+               "a little energy, clear brand names, a short pause between paragraphs. Read only the text:")
+
+
+def gemini_tts(text, voice="Charon", style=VOICE_STYLE):
+    """One natural-voice recording (24 kHz mono float). Cached by text, so re-renders cost nothing."""
+    import base64
+    import hashlib
+    import time
+    import urllib.error
+    import urllib.request
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return None
+    h = hashlib.sha1(f"{voice}|{style}|{text}".encode()).hexdigest()[:16]
+    cache = os.path.join(HERE, ".work", "tts", f"{h}.npy")
+    if os.path.exists(cache):
+        return np.load(cache)
+    body = {"contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = ""
+    for model in GEMINI_TTS_MODELS:
+        for attempt in range(3):
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    d = json.loads(r.read())
+                part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+                pcm = np.frombuffer(base64.b64decode(part["data"]), dtype="<i2").astype(np.float32) / 32768.0
+                os.makedirs(os.path.dirname(cache), exist_ok=True)
+                np.save(cache, pcm)
+                print(f"voice: {model} ({voice}), {len(pcm) / 24000:.1f}s", flush=True)
+                return pcm
+            except urllib.error.HTTPError as e:
+                last = f"{model}: HTTP {e.code} {e.read()[:160]!r}"
+                if e.code == 429 and attempt < 2:
+                    time.sleep(30 * (attempt + 1))
+                    continue
+                break
+            except Exception as e:  # noqa: BLE001
+                last = f"{model}: {e}"
+                time.sleep(5)
+    print(f"natural voice unavailable ({last}); using the built-in voice", flush=True)
+    return None
+
+
+def _resample(a, sr_from, sr_to=None):
+    sr_to = sr_to or SR
+    a = np.asarray(a, dtype=np.float32)
+    n = int(len(a) * sr_to / sr_from)
+    return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+
+
+def natural_voice_beats(beats, voice):
+    """The whole narration read in ONE take (so it flows like a person reading it), then cut
+    back into one clip per beat at the pauses between paragraphs, using word timings."""
+    import difflib
+    idx = [i for i, b in enumerate(beats) if not b.get("_lane") and (b.get("speak") or b.get("say"))]
+    if not idx:
+        return [None] * len(beats)
+    texts = [beats[i].get("speak", beats[i].get("say")).strip() for i in idx]
+    pcm = gemini_tts("\n\n".join(texts), voice=voice)
+    if pcm is None:
+        return None
+    audio = _resample(pcm, 24000)
+    heard = hear_words(audio, prompt=" ".join(texts))
+    hw = [re.sub(r"[^a-z0-9]", "", w.lower()) for w, _, _ in heard]
+    want, owner = [], []
+    for k, t in enumerate(texts):
+        for w in t.split():
+            n = re.sub(r"[^a-z0-9]", "", w.lower())
+            if n:
+                want.append(n)
+                owner.append(k)
+    sm = difflib.SequenceMatcher(None, want, hw, autojunk=False)
+    first, last = {}, {}
+    for a, b_, size in sm.get_matching_blocks():
+        for j in range(size):
+            k = owner[a + j]
+            st, en = heard[b_ + j][1], heard[b_ + j][2]
+            first.setdefault(k, st)
+            last[k] = en
+    if len(first) < len(texts) or sm.ratio() < 0.6:   # couldn't follow the take: one take per beat instead
+        out = [None] * len(beats)
+        for i, t in zip(idx, texts):
+            p = gemini_tts(t, voice=voice)
+            if p is None:
+                return None
+            out[i] = _trim(_resample(p, 24000), SR)
+        return out
+    cuts = [0.0]
+    for k in range(len(texts) - 1):
+        cuts.append((last[k] + first[k + 1]) / 2)   # middle of the pause between paragraphs
+    cuts.append(len(audio) / SR)
+    out = [None] * len(beats)
+    for k, i in enumerate(idx):
+        seg = audio[int(cuts[k] * SR):int(cuts[k + 1] * SR)]
+        out[i] = _trim(seg, SR) if len(seg) > SR * 0.2 else seg
+    return out
 
 
 _WHISPER = {}
@@ -618,9 +737,15 @@ def v_counter(c, b, t, dur):
     c.tick_year = yr
 
 
-def tag_pill(fig, col):
+def tag_label(fig):
     tag = fig.get("tag", "")
-    return pill(f"{tag} \u00b7 {rs.TAG_LABEL.get(tag, '')}", col, fg=(12, 10, 8), size=34)
+    if tag == "CASH" and fig.get("status") == "disputed":
+        return f"{tag} \u00b7 {rs.REPORTED_LABEL}"
+    return f"{tag} \u00b7 {rs.TAG_LABEL.get(tag, '')}"
+
+
+def tag_pill(fig, col):
+    return pill(tag_label(fig), col, fg=(12, 10, 8), size=34)
 
 
 def v_money(c, b, t, dur):
@@ -731,10 +856,10 @@ def v_endcard(c, b, t, dur):
     lp = prog(t, 0.45, 0.5)
     place(c.canvas, logo_plate(800), CX, MID + 20, scale=0.92 + 0.08 * ease_back(lp), alpha=ease_out(lp * 1.6))
     sp = ease_out(prog(t, 1.0, 0.4))
-    l2 = text_layer(b["line2"], "bold", 64, MUTE)
+    l2 = text_layer(b["line2"], "bold", fit_size(b["line2"], "bold", 64, 960), MUTE)
     place(c.canvas, l2, CX, MID + 250, alpha=sp)
     up = ease_out(prog(t, 1.3, 0.4))
-    url = text_layer(b["url"], "mono", 76, c.acc, c.acc)
+    url = text_layer(b["url"], "mono", fit_size(b["url"], "mono", 76, 960), c.acc, c.acc)
     place(c.canvas, url, CX, MID + 360, alpha=up)
 
 
@@ -776,11 +901,8 @@ def _norm_words(text):
     return re.findall(r"[a-z0-9']+", t)
 
 
-def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
-    """Find where a spoken/sung line happens in a source video, so a story can
-    say "find": "<the line>" instead of hand-pinned start/duration.
-    Transcribes once (cached next to the scratch frames) with word timings."""
-    import difflib
+def transcript_words(src, model_name="small"):
+    """Every spoken word in a source with its time (cached: each source is listened to once)."""
     cache = os.path.join(HERE, ".work", "transcripts",
                          re.sub(r"[^a-zA-Z0-9]+", "_", os.path.relpath(src, HERE)) + f".{model_name}.json")
     if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(src):
@@ -802,6 +924,15 @@ def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
                  for sg in segs for w in (sg.words or [])]
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         json.dump(words, open(cache, "w"))
+    return words
+
+
+def locate_line(src, line, model_name="small", pad_before=0.25, pad_after=0.4):
+    """Find where a spoken/sung line happens in a source video, so a story can
+    say "find": "<the line>" instead of hand-pinned start/duration.
+    Transcribes once (cached next to the scratch frames) with word timings."""
+    import difflib
+    words = transcript_words(src, model_name)
     target = _norm_words(line)
     if not target or not words:
         raise SystemExit(f"could not find the line '{line}' (no speech found in {src})")
@@ -854,10 +985,20 @@ def video_height(path):
     return full_frame_crop(path)[3]
 
 
-def extract_clip(src, start, dur, crop, outdir):
-    """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop."""
+def extract_clip(src, start, dur, crop, outdir, behind_text=False):
+    """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop.
+    behind_text: the footage fills the screen, lightly blurred and dimmed, behind a card."""
     os.makedirs(outdir, exist_ok=True)
     x, y, w, h = crop
+    if behind_text:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
+                        "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=5:1,"
+                               f"eq=brightness=-0.20:saturation=1.15:contrast=1.05,fps={FPS}",
+                        "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
+        n = len([f for f in os.listdir(outdir) if f.startswith("b_")])
+        for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
+            os.link(os.path.join(outdir, f"b_{i:04d}.jpg"), os.path.join(outdir, f"f_{i:04d}.jpg"))
+        return n
     grade = "eq=contrast=1.10:saturation=1.12:gamma=0.97,unsharp=5:5:0.7"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale=1080:-2:flags=lanczos,fps={FPS}",
@@ -1043,8 +1184,11 @@ def v_product(c, b, t, dur):
 
 
 @lru_cache(None)
-def pill(text, col, fg=(12, 10, 8), size=46):
+def pill(text, col, fg=(12, 10, 8), size=46, max_w=980):
+    size = min(size, max(30, fit_size(text, "bold", size, max_w - 64)))   # long text shrinks to fit
     f = font("bold", size)
+    while len(text) > 8 and f.getbbox(text)[2] - f.getbbox(text)[0] > max_w - 64:   # then shortens
+        text = text[:-4].rstrip() + "…"
     bb = f.getbbox(text)
     w, h = bb[2] - bb[0] + 64, int(size * 1.75)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -1103,8 +1247,17 @@ def photo_path(c, b):
     return pdef, pdef["_path"]
 
 
-def credit_chip(text):
-    cr = text_layer(text, "mono", 22, (220, 220, 228), track=2)
+def credit_chip(text, max_w=960):
+    size = 22
+    while size > 14:
+        cr = text_layer(text, "mono", size, (220, 220, 228), track=2)
+        if cr.width - 10 <= max_w:
+            break
+        size -= 2
+    else:
+        while len(text) > 8 and cr.width - 10 > max_w:   # still too long: shorten it
+            text = text[:-4].rstrip() + "…"
+            cr = text_layer(text, "mono", size, (220, 220, 228), track=2)
     chip = Image.new("RGBA", (cr.width - 10, cr.height - 14), (0, 0, 0, 150))
     chip.alpha_composite(cr.crop((0, 7, cr.width - 10, cr.height - 7)))
     return chip
@@ -1129,7 +1282,11 @@ def v_photo(c, b, t, dur):
     pdef, path = photo_path(c, b)
     im = photo_image(path)
     pw = 1000
-    ph = min(1060, int(pw * im.height / im.width))
+    # the panel sits between the headline and the captions, never under either
+    n_head = len(b.get("headline") or [])
+    top = (300 + 112 * n_head + 40) if n_head else 230
+    bottom = 1340
+    ph = min(bottom - top, int(pw * im.height / im.width))
     u = clamp(t / max(dur, 0.1))
     z = 1.04 + 0.08 * u
     s_ = max(pw * z / im.width, ph * z / im.height)
@@ -1142,7 +1299,7 @@ def v_photo(c, b, t, dur):
     frame = Image.new("RGBA", (pw + 8, ph + 8), c.acc + (255,))
     frame.paste(panel, (4, 4))
     frame.putalpha(rounded_mask(pw + 8, ph + 8, 26))
-    cy = 1000 if b.get("headline") else 900
+    cy = top + (bottom - top) / 2
     sh = Image.new("RGBA", (pw + 90, ph + 90), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([45, 55, pw + 45, ph + 55], 30, fill=(0, 0, 0, 190))
     place(c.canvas, sh.filter(ImageFilter.GaussianBlur(24)), 540, cy + 6, alpha=p)
@@ -1206,16 +1363,17 @@ def v_bars(c, b, t, dur):
     for i, f in enumerate(rows):
         rp = ease_out(prog(t, 0.35 + i * 0.28, 0.6))
         name = f.get("brand", "").upper()
-        nl = text_layer(name, "display", fit_size(name, "display", 64, 860), INK)
+        val = rs.figure_display(f)
+        vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
+        room = (990 + 24 - vl.width) - (x0 - 24) - 36          # the name never runs into the amount
+        nl = fit_text(name, "display", 64, room, min_size=46, fill=INK)
         place(c.canvas, nl, x0 - 24 + nl.width / 2, y - 30 + nl.height / 2, alpha=ease_out(prog(t, 0.3 + i * 0.28, 0.3)))
         bw_ = max(16, bar_max * abs(float(f["value"])) / vmax) * rp
         by = y + 62
         d.rounded_rectangle([x0, by, x0 + bw_, by + 46], 12, fill=c.acc + (255,))
-        val = rs.figure_display(f)
-        vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
         place(c.canvas, vl, 990 - vl.width / 2 + 24, y - 30 + vl.height / 2,      # right-aligned on the name row
               alpha=ease_out(prog(t, 0.55 + i * 0.28, 0.3)))
-        tg = pill(f"{f['tag']} · {rs.TAG_LABEL.get(f['tag'], '')}", (40, 40, 48), fg=INK, size=26)
+        tg = pill(tag_label(f), (40, 40, 48), fg=INK, size=26)
         place(c.canvas, tg, x0 + tg.width / 2, by + 86, alpha=rp)
         y += row_h
     notes = []
@@ -1225,9 +1383,110 @@ def v_bars(c, b, t, dur):
         np_ = ease_out(prog(t, 0.6 + n * 0.28, 0.4))
         yy = max(y + 20, 1140)
         for line in notes[:4]:
-            nl = text_layer(line, "mono", fit_size(line, "mono", 34, 900), MUTE, track=2)
+            nl = fit_text(line, "mono", 34, 940, fill=MUTE, track=2)
             place(c.canvas, nl, 540, yy, alpha=np_)
             yy += 52
+
+
+def find_moments(src, product, brand=""):
+    """Google's AI watches the saved video and lists the best 4-8 s shots of the product in use."""
+    import base64
+    import hashlib
+    import time
+    import urllib.error
+    import urllib.request
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    h = hashlib.sha1(f"{os.path.getsize(src)}|{src}|{product}|{brand}".encode()).hexdigest()[:16]
+    cache = os.path.join(HERE, ".work", "moments", f"{h}.json")
+    if os.path.exists(cache):
+        return json.load(open(cache))
+    if not key:
+        return []
+    total = source_len(src)
+    small = os.path.join(HERE, ".work", "moments", f"{h}.mp4")
+    os.makedirs(os.path.dirname(small), exist_ok=True)
+    for fps, crf in ((2, 32), (1, 34), (1, 38)):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-t", "900", "-i", src, "-vf", "scale=-2:360",
+                        "-r", str(fps), "-c:v", "libx264", "-crf", str(crf), "-an", small], check=True)
+        if os.path.getsize(small) < 18_000_000:
+            break
+    data = base64.b64encode(open(small, "rb").read()).decode()
+    prompt = (f"Find up to 4 separate moments in this video where {product}"
+              f"{' (' + brand + ')' if brand and brand.lower() not in product.lower() else ''} is clearly on screen "
+              "and being used (driven, worn, poured, held, drunk, flown...). Prefer close, well-lit, exciting shots; "
+              "avoid on-screen text, channel logos and black frames. Each moment is one continuous shot 4 to 8 "
+              "seconds long. Times in seconds from the start of the video. JSON only, best first: "
+              '[{"start": 12.5, "end": 18.0, "what": "what we see", "score": 1-10}]. '
+              "Return [] if the product never appears.")
+    body = {"contents": [{"parts": [{"inlineData": {"mimeType": "video/mp4", "data": data}}, {"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2}}
+    out = []
+    for model in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash-lite",
+                  "gemini-flash-latest"):
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                d = json.loads(r.read())
+            text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+            m = re.search(r"\[.*\]", text, re.S)
+            raw = json.loads(m.group(0)) if m else []
+            for x in raw:
+                st, en = float(x.get("start", 0)), float(x.get("end", 0))
+                if en - st < 2 or st < 0 or st >= total:
+                    continue
+                en = min(en, total, st + LANE_MAX)
+                if en - st < LANE_MIN:                       # widen short shots forward, inside the video
+                    en = min(total, st + LANE_MIN)
+                    st = max(0.0, en - LANE_MIN)
+                out.append({"start": round(st, 2), "end": round(en, 2), "what": x.get("what", ""),
+                            "score": x.get("score", 0)})
+            print(f"moments for {product} in {os.path.basename(src)} ({model}): "
+                  + "; ".join(f"{o['start']}-{o['end']}s {o['what'][:40]}" for o in out[:4]), flush=True)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(30)
+            continue
+        except Exception as e:  # noqa: BLE001
+            print(f"moment finder ({model}): {e}", flush=True)
+            continue
+    json.dump(out, open(cache, "w"))
+    return out
+
+
+def v_brand(c, b, t, dur):
+    """A brand's own card: big brand name, the product, and what it paid (or didn't), over moving footage."""
+    name = (b.get("brand_name") or "").upper()
+    if b.get("seq") or b.get("kicker"):   # "BRAND 2 OF 6" (made by code, not a claim)
+        kicker(c, b.get("seq") or b["kicker"], t + 0.3, y=330)
+    p = ease_back(prog(t, 0.0, 0.32))
+    # big name: one line if it fits large, otherwise two balanced lines (never cut off)
+    lines = [name]
+    if fit_size(name, "display", 150, 960) < 110 and " " in name:
+        words = name.split()
+        best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        lines = [" ".join(words[:best]), " ".join(words[best:])]
+    size = min(fit_size(ln, "display", 150, 960) for ln in lines)
+    y0 = 560 - (len(lines) - 1) * size * 0.48
+    for j, ln in enumerate(lines):
+        nl = fit_text(ln, "display", size, 960, min_size=60, fill=INK, glow=c.acc)
+        place(c.canvas, nl, CX, y0 + j * size * 0.96, scale=1 + 0.35 * (1 - p), alpha=ease_out(prog(t, 0.05 * j, 0.25)))
+    shift = (len(lines) - 1) * size * 0.48
+    if b.get("product"):
+        pl = fit_text(b["product"].upper(), "bold", 54, 920, min_size=34, fill=MUTE)
+        place(c.canvas, pl, CX, 680 + shift, alpha=ease_out(prog(t, 0.25, 0.3)))
+    sp = prog(t, 0.55, 0.35)
+    if b.get("status") and sp > 0:
+        col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
+        pil = pill(b["status"], col, size=52, max_w=980)
+        place(c.canvas, pil, CX, 800 + shift, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+    if b.get("figure") and c.figures.get(b["figure"]):
+        f = c.figures[b["figure"]]
+        tp = prog(t, 0.8, 0.3)
+        if tp > 0:
+            place(c.canvas, tag_pill(f, (40, 40, 48)), CX, 890 + shift, alpha=ease_out(tp))
 
 
 VISUALS = {
@@ -1235,9 +1494,10 @@ VISUALS = {
     "handoff": v_handoff, "counter": v_counter, "money": v_money, "trail": v_trail,
     "chart": v_chart, "statement": v_statement, "endcard": v_endcard,
     "clip": v_clip, "fomo": v_fomo, "product": v_product,
-    "photo": v_photo, "document": v_document, "bars": v_bars,
+    "photo": v_photo, "document": v_document, "bars": v_bars, "brand": v_brand,
 }
 SFX_AT = {  # (offset into beat, kind)
+    "brand": [(0.02, "impact")],
     "cold_open": [(0.05, "whoosh")], "stamp": [(0.32, "impact")],
     "script_lock": [(0.0, "whoosh"), (0.75, "impact_soft")], "handoff": [(0.9, "whoosh")],
     "money": [(0.08, "impact")], "chart": [(0.25, "riser_short")],
@@ -1341,7 +1601,7 @@ def static_checks(story, research):
             if not findable and not os.path.exists(os.path.join(HERE, cdef["src"])):
                 errors.append(f"beat {i + 1}: clip '{b['clip']}' has nothing to find it with: give it a \"youtube\" "
                               f"link, \"search\" words or a direct \"url\"")
-            if lane and not cdef.get("official"):
+            if lane and not cdef.get("official") and b.get("visual") == "clip":
                 # third-party uploads: short, and always wrapped in commentary (a narrated beat each side)
                 beats_ = story.get("beats", [])
                 def narrated(j):
@@ -1351,7 +1611,7 @@ def static_checks(story, research):
                         f"beat {i + 1}: '{b['clip']}' isn't an official upload, so it needs narration right before "
                         f"and right after it (commentary around every third-party clip). Mark \"official\": true "
                         f"if it's the studio's, brand's or a trailer.")
-            if lane:
+            if lane and b.get("visual") == "clip":
                 if b.get("say") or b.get("speak"):
                     warnings.append(f"beat {i + 1}: narration on a clip is dropped (clips play with their own sound): "
                                     f"'{(b.get('say') or '')[:50]}'")
@@ -1486,6 +1746,16 @@ def build(story_path, out_dir, preview=False, check_only=False):
     # YouTube video -> archive searches), checked by hearing the scene's line in it
     pins = clipfind.load_pins(HERE, ep_dir(story))
     clip_recs = {}
+    # links Muse pasted on the episode's admin card (Google Drive, Dropbox, any direct link)
+    try:
+        qfile = json.load(open(os.path.join(HERE, "queue", f"{story['id']}.json")))
+    except (FileNotFoundError, ValueError):
+        qfile = {}
+    for need in qfile.get("clips_needed") or []:
+        if need.get("file_url"):
+            for cdef in story.get("clips", {}).values():
+                if cdef.get("src") == need.get("save_as") and not os.path.exists(os.path.join(HERE, cdef["src"])):
+                    cdef["url"] = need["file_url"]
 
     def _verify(path, line):   # a search hit counts only when the line is clearly heard (80%+)
         try:
@@ -1505,9 +1775,14 @@ def build(story_path, out_dir, preview=False, check_only=False):
                     shutil.copyfile(os.path.join(tdir, key(cand_)), os.path.join(tdir, key(os.path.join(HERE, cdef["src"]))))
             clip_recs[name] = rec_
         except clipfind.NotFound as e:
-            report["errors"].append(f"clip '{name}' couldn't be found anywhere the server may download from. "
-                                    f"Tried: {'; '.join(e.tried) or 'nothing'}. Swap the scene, or add a direct "
-                                    f"link or better \"search\" words.")
+            if cdef.get("youtube"):   # the usual case: Muse hasn't saved this one yet
+                report["errors"].append(f"video for {cdef.get('brand') or name} isn't saved yet: save "
+                                        f"{cdef['youtube']} and paste its link on the episode's card "
+                                        f"(or commit it as {cdef['src']}).")
+            else:
+                report["errors"].append(f"clip '{name}' couldn't be found anywhere the server may download from. "
+                                        f"Tried: {'; '.join(e.tried) or 'nothing'}. Swap the scene, or add a direct "
+                                        f"link or better \"search\" words.")
         except Exception as e:  # noqa: BLE001
             report["errors"].append(f"clip '{name}': fetching failed ({e})")
     if report["errors"]:
@@ -1518,12 +1793,34 @@ def build(story_path, out_dir, preview=False, check_only=False):
         cdef = story["clips"][b["clip"]]
         src = fetch_source(cdef)
         crop = cdef.get("crop")   # no crop given -> the picture minus any black bars (worked out below)
+        shot = lane and b.get("visual") == "clip"   # a real shot with its own sound (other beats: footage behind text)
+        if b.get("moment") and "start" not in b:      # the AI watches the saved video and picks the product shot
+            ms = find_moments(src, b["moment"], cdef.get("brand", ""))
+            taken = [(a0, a1) for (_, a0, a1) in shots.get(cdef["src"], [])]
+            rank = int(b.get("moment_rank", 1)) - 1
+            free = [m for m in ms if all(m["end"] <= a0 or m["start"] >= a1 for a0, a1 in taken)]
+            pick = (free or ms or [None])[min(rank, max(0, len(free or ms) - 1))] if (free or ms) else None
+            if not pick:
+                if b.get("optional"):   # the brand keeps its card; only this shot is dropped
+                    report["warnings"].append(f"scene {k + 1}: {b['moment']} not seen in {os.path.basename(src)}; "
+                                              f"shot dropped")
+                    b["_skip"] = True
+                    continue
+                report["errors"].append(f"scene {k + 1}: couldn't find {b['moment']} on screen in "
+                                        f"{os.path.basename(src)}. Check it's the right video.")
+                continue
+            b["start"], b["dur"] = pick["start"], max(LANE_MIN, min(LANE_MAX, pick["end"] - pick["start"]))
+            b["_found"] = {"moment": b["moment"], "what": pick.get("what", ""), "start": pick["start"]}
+        if b.get("after_shot") and "start" not in b:   # footage that continues right after the brand's shot
+            prev = next((x for x in reversed(beats[:k]) if x.get("clip") == b["clip"] and x.get("_lane")), None)
+            if prev:
+                b["start"], b["dur"] = round(prev["start"] + prev.get("_cdur", prev["dur"]), 2), 10.0
         if b.get("find") and "start" not in b:
             st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
             b["start"], b["dur"] = st, b.get("dur", du)
             b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
         start, dur = float(b.get("start", 0.0)), float(b.get("dur", 4.0))
-        if lane:
+        if shot:
             b["_lane"] = True
             if not has_audio(src):
                 report["errors"].append(f"scene {k + 1}: {cdef['src']} has no sound. Clips play with their own "
@@ -1547,8 +1844,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
         b["start"], b["dur"] = round(start, 2), round(dur, 2)
         if not crop:
             crop = content_crop(src, start, dur)
-        if lane:   # quality floor: picture height after removing black bars
-            floor = int(story.get("min_clip_height") or cdef.get("min_height") or 360)
+        if shot:   # quality floor: picture height after removing black bars
+            floor = int(story.get("min_clip_height") or cdef.get("min_height") or 320)
             if crop[3] < floor:
                 report["errors"].append(f"scene {k + 1}: {os.path.basename(cdef['src'])} is too low quality "
                                         f"({crop[2]}x{crop[3]} picture, needs at least {floor} lines). Find a better copy.")
@@ -1557,10 +1854,10 @@ def build(story_path, out_dir, preview=False, check_only=False):
             for f_ in os.listdir(d_):
                 os.remove(os.path.join(d_, f_))
         b["_dir"] = d_
-        b["_n"] = extract_clip(src, start, dur, crop, d_)
+        b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
         b["_credit"] = cdef.get("credit", "")
         b["_src"] = src
-        if lane:
+        if shot:
             b["_cdur"] = b["_n"] / FPS     # the beat lasts exactly as long as the shot: no loop, stretch or freeze
             if b["_cdur"] < LANE_MIN - 0.1:
                 report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
@@ -1574,6 +1871,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             im.save(os.path.join(clip_prev_dir, f"{k:02d}_{b['clip']}_{tag}.jpg"), quality=88)
             picks.append(im)
         clip_rows.append((k, b, picks))
+    beats[:] = [b for b in beats if not b.get("_skip")]   # shots the AI couldn't confirm are left out
     if report["errors"]:
         fail(out_dir, story, report, "clip lane")
     # the clip log: brand, scene, source, in/out seconds used, sound confirmed (kept in the episode folder)
@@ -1610,7 +1908,12 @@ def build(story_path, out_dir, preview=False, check_only=False):
 
     # ---- 4. voice (narrated beats only), with real pauses
     print("voice...", flush=True)
-    vclips = tts_beats(beats, story.get("voice", "am_michael"), story.get("speed", 1.0))
+    vclips = None
+    if story.get("tts", "natural") == "natural":   # Google's natural voice when the key is there
+        vclips = natural_voice_beats(beats, story.get("narrator", "Charon"))
+        report["voice"] = f"natural ({story.get('narrator', 'Charon')})" if vclips else "built-in"
+    if vclips is None:
+        vclips = tts_beats(beats, story.get("voice", "am_michael"), story.get("speed", 1.0))
 
     # ---- 5. timeline: narration and clips take turns, nothing overlaps
     loop = bool(story.get("loop"))

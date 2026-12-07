@@ -48,6 +48,8 @@ import re
 import unicodedata
 
 TAGS = ("CASH", "PROMO", "VALUE", "SALES")
+HEDGE = re.compile(r"\b(reportedly|reported|is said to|was said to|said to have|estimated|rumou?red|allegedly|claimed)\b", re.I)
+REPORTED_LABEL = "REPORTED, NOT CONFIRMED"
 TAG_LABEL = {"CASH": "FEE PAID", "PROMO": "BRAND'S OWN AD SPEND", "VALUE": "ANALYST ESTIMATE",
              "SALES": "AS REPORTED"}
 
@@ -57,7 +59,7 @@ REAL_VISUALS = {"clip", "photo", "document", "product", "bars", "chart"}
 # beat fields that are spoken or shown on screen (numbers in these must be researched)
 GATED_FIELDS = ("say", "speak", "caption_text", "big", "headline", "sub", "label", "caption",
                 "stamp", "lost", "won", "chip", "from", "to", "kicker", "line1", "line1b", "line2",
-                "note")
+                "note", "status")
 # story fields that get published (caption / description)
 GATED_STORY_FIELDS = ("title", "description", "share_line")  # pinned comment / next chip only name episodes
 
@@ -105,31 +107,91 @@ def _plain(text):
     return "".join(ch for ch in t if not unicodedata.combining(ch))
 
 
+_SCALES = {"hundred": 100, "thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
+_SCALE_WORDS = {"thousand": "thousand", "million": "million", "billion": "billion"}
+
+
+def _spoken_value(words):
+    """['four','hundred','thirty','two','million'] -> 432000000 ; ['nineteen','ninety','five'] -> 1995."""
+    vals = [w for w in words if w != "and"]
+    if not vals:
+        return None
+    # a year said as two pairs: "nineteen ninety-five", "twenty twenty"
+    if not any(w in _SCALES for w in vals):
+        groups, cur = [], None
+        for w in vals:
+            v = _WORDNUM.get(w, 1 if w == "one" else None)
+            if v is None:
+                return None
+            if cur is not None and cur >= 20 and cur % 10 == 0 and v < 10:
+                cur += v
+            else:
+                if cur is not None:
+                    groups.append(cur)
+                cur = v
+        groups.append(cur)
+        if len(groups) == 2 and 10 <= groups[0] <= 99 and 0 <= groups[1] <= 99:
+            return groups[0] * 100 + groups[1]
+        if len(groups) == 1:
+            return groups[0]
+        return None
+    total, cur = 0, 0
+    for w in vals:
+        if w in ("hundred",):
+            cur = max(cur, 1) * 100
+        elif w in _SCALES:
+            total += max(cur, 1) * _SCALES[w]
+            cur = 0
+        else:
+            v = _WORDNUM.get(w, 1 if w == "one" else None)
+            if v is None:
+                return None
+            cur += v
+    return total + cur
+
+
 def _words_to_numbers(text):
-    """Turn spelled-out numbers ("twenty-six", "three million") into digits so the
-    gate sees them. Leaves everything else as is."""
-    toks = re.split(r"(\s+|-)", text)
+    """Turn spelled-out numbers ("twenty-six", "four hundred and thirty-two million",
+    "nineteen ninety-five") into digits so the gate sees them. Everything else stays.
+    A lone "one" is left alone ("no one", "one of them" are not figures); a trailing
+    scale word stays a word when it multiplies a digit already there ("3 million")."""
+    parts = re.split(r"(\s+|-)", text)
     out, i = [], 0
-    while i < len(toks):
-        w = toks[i].lower().strip(".,!?;:'\"")
-        if w in _WORDNUM:
-            val = _WORDNUM[w]
-            j = i + 1
-            # twenty-six / twenty six
-            if j + 1 < len(toks) and toks[j] in ("-", " ") and toks[j + 1].lower().strip(".,!?;:") in _WORDNUM \
-                    and val >= 20 and val % 10 == 0 and _WORDNUM[toks[j + 1].lower().strip(".,!?;:")] < 10:
-                val += _WORDNUM[toks[j + 1].lower().strip(".,!?;:")]
-                j += 2
-            out.append(str(val))
-            i = j
+
+    def word(k):
+        return parts[k].lower().strip(".,!?;:'\"") if 0 <= k < len(parts) else ""
+
+    def is_num(w):
+        return w in _WORDNUM or w in _SCALES or w == "one"
+    while i < len(parts):
+        w = word(i)
+        if w in _WORDNUM or (w == "one" and is_num(word(i + 2)) and word(i + 2) != "one"):
+            run, j, last = [w], i + 1, i
+            while j + 1 < len(parts) and parts[j] in ("-", " ") or (j < len(parts) and parts[j].isspace()):
+                nxt = word(j + 1)
+                if is_num(nxt) or (nxt == "and" and is_num(word(j + 3))):
+                    run.append(nxt)
+                    last = j + 1
+                    j += 2
+                else:
+                    break
+            # keep a final scale word as text so "$4 hundred million"-style forms still read as a multiplier
+            val = _spoken_value(run)
+            if val is None:
+                out.append(parts[i])
+                i += 1
+                continue
+            trail = parts[last][len(parts[last].rstrip(".,!?;:'\"")):]
+            out.append(str(val) + trail)
+            i = last + 1
             continue
-        out.append(toks[i])
+        out.append(parts[i])
         i += 1
     return "".join(out)
 
 
 _NUM_RE = re.compile(
-    r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?<![A-Za-z])(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
     r"(?:\s?(?P<mult>thousand|millions?|billions?|hundred|mil|bn|mm|[kmb])\b)?(?P<pct>\s?%|\s?percent)?",
     re.I)
 
@@ -149,6 +211,8 @@ def extract_numbers(text):
         mult = (m.group("mult") or "").lower()
         if mult:
             num *= _MULT.get(mult, 1)
+        if re.fullmatch(r"0\d+", m.group("num")):   # "007" is a name, not a figure
+            continue
         out.append((raw, num))
     return out
 
@@ -187,6 +251,13 @@ def allowed_values(research):
             vals.add(v)
     for _, v in extract_numbers((research or {}).get("verdict", "")):
         vals.add(v)
+    for b in list((research or {}).get("brands") or []) + list((research or {}).get("brands_lineup") or []):
+        if isinstance(b, dict):   # model numbers in product names ("Seamaster 300M", "Boeing 747")
+            for k in ("name", "product"):
+                for _, v in extract_numbers(str(b.get(k) or "")):
+                    vals.add(v)
+    if (research or {}).get("year"):   # the work's release year
+        vals.add(float(research["year"]))
     return vals
 
 
@@ -253,8 +324,11 @@ def fact_gate(story, research):
         for raw, v in extract_numbers(text):
             if any(_close(v, b) for b in banned):
                 f = next(f for b, f in banned.items() if _close(v, b))
+                if f.get("status") == "disputed" and HEDGE.search(text):
+                    continue   # "Ford reportedly paid thirty-five million": allowed, always with the hedge
                 errors.append(f"{where}: '{raw}' is the {f.get('brand', '')} fee marked {f.get('status')} "
-                              f"in the research. It can't be said or shown.")
+                              f"in the research. It can't be said or shown"
+                              f"{' without a hedge (say reportedly / is said to)' if f.get('status') == 'disputed' else ''}.")
                 continue
             if any(_close(v, a) for a in allowed):
                 continue
@@ -336,7 +410,11 @@ def bars_rows(research, b):
             if f.get("kind", "") == "growth":
                 continue
             if f.get("tag") == "CASH" and f.get("status") != "confirmed":
-                excluded.append(f)
+                if f.get("status") == "disputed" and f.get("value") is not None and b.get("reported", True) \
+                        and "CASH" in b.get("tags", ["CASH"]):
+                    rows.append(f)   # drawn with "REPORTED, NOT CONFIRMED" on its row
+                else:
+                    excluded.append(f)
                 continue
             if f.get("tag") not in b.get("tags", ["CASH"]):   # fees only, unless the story asks for PROMO/VALUE too
                 continue
@@ -359,7 +437,7 @@ def visual_gate(story):
             continue
         if vis in REAL_VISUALS:
             continue
-        if b.get("backdrop") or (vis in ("statement", "fomo") and b.get("product") and
+        if b.get("clip") or b.get("backdrop") or (vis in ("statement", "fomo") and b.get("product") and
                                  (vis == "statement" or b.get("show_product"))):
             continue
         if b.get("clip_slot"):
