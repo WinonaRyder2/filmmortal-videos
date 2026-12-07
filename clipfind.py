@@ -82,8 +82,21 @@ def _probe(path):
     return float(d.get("format", {}).get("duration") or 0), "video" in types, "audio" in types
 
 
+def direct_link(url):
+    """Share links -> the file itself: Google Drive, Dropbox, OneDrive-style ?download, or as-is."""
+    m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=download&)?id=)([\w-]{20,})", url) or \
+        re.search(r"drive\.usercontent\.google\.com/.*[?&]id=([\w-]{20,})", url)
+    if m:   # confirm=t skips Drive's "too big to scan for viruses" page
+        return f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t"
+    if "dropbox.com" in url:
+        base = re.sub(r"([?&])dl=0(&|$)", lambda m_: m_.group(1) if m_.group(2) else "", url).rstrip("?&")
+        return base + ("&" if "?" in base else "?") + "dl=1"
+    return url
+
+
 def download(url, dest):
     """Download a video and leave a plain mp4 (H.264 + AAC, sound kept) at dest."""
+    url = direct_link(url)
     os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
     tmp = dest + ".part"
     subprocess.run(["curl", "-sSfL", "--retry", "3", "-A", UA, "--max-filesize", str(MAX_BYTES), "-o", tmp, url],
@@ -92,7 +105,8 @@ def download(url, dest):
     if not has_v or dur <= 0:
         os.remove(tmp)
         raise RuntimeError(f"not a playable video: {url}")
-    ok_mp4 = url.lower().split("?")[0].endswith((".mp4", ".m4v"))
+    ok_mp4 = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=format_name", "-of", "csv=p=0", tmp],
+                            capture_output=True, text=True).stdout.strip().startswith("mov,mp4")
     if ok_mp4:
         os.replace(tmp, dest)
     else:
@@ -158,8 +172,8 @@ def _tokens(s):
     return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - {"the", "a", "of", "and", "in", "to", "with"}
 
 
-def ia_search(terms, rows=50):
-    q = f"({terms}) AND mediatype:movies"
+def ia_search(terms, rows=50, title_only=False):
+    q = (f'title:("{terms}")' if title_only else f"({terms})") + " AND mediatype:movies"
     url = ("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
         {"q": q, "rows": rows, "output": "json"}) + "&fl[]=identifier&fl[]=title&fl[]=collection")
     docs = _get_json(url).get("response", {}).get("docs", [])
@@ -202,7 +216,7 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
     verify(path, line) -> True/False (the speech model clearly hears the line in the file:
     callers must require a close match, at least 80%)."""
     dest = os.path.join(here, cdef["src"])
-    min_h = int(cdef.get("min_height") or 360)   # the source's own height; bars are removed later
+    min_h = int(cdef.get("min_height") or 320)   # the source's own height; bars are removed later
     rec = {"name": name, "src": cdef["src"], "official": bool(cdef.get("official")),
            "credit": cdef.get("credit", ""), "brand": cdef.get("brand", ""), "scene": cdef.get("scene", "")}
     tried = []
