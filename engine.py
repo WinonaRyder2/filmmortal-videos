@@ -1780,6 +1780,11 @@ def build(story_path, out_dir, preview=False, check_only=False):
             free = [m for m in ms if all(m["end"] <= a0 or m["start"] >= a1 for a0, a1 in taken)]
             pick = (free or ms or [None])[min(rank, max(0, len(free or ms) - 1))] if (free or ms) else None
             if not pick:
+                if b.get("optional"):   # the brand keeps its card; only this shot is dropped
+                    report["warnings"].append(f"scene {k + 1}: {b['moment']} not seen in {os.path.basename(src)}; "
+                                              f"shot dropped")
+                    b["_skip"] = True
+                    continue
                 report["errors"].append(f"scene {k + 1}: couldn't find {b['moment']} on screen in "
                                         f"{os.path.basename(src)}. Check it's the right video.")
                 continue
@@ -1845,6 +1850,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             im.save(os.path.join(clip_prev_dir, f"{k:02d}_{b['clip']}_{tag}.jpg"), quality=88)
             picks.append(im)
         clip_rows.append((k, b, picks))
+    beats[:] = [b for b in beats if not b.get("_skip")]   # shots the AI couldn't confirm are left out
     if report["errors"]:
         fail(out_dir, story, report, "clip lane")
     # the clip log: brand, scene, source, in/out seconds used, sound confirmed (kept in the episode folder)
