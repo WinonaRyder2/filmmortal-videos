@@ -251,6 +251,11 @@ def allowed_values(research):
             vals.add(v)
     for _, v in extract_numbers((research or {}).get("verdict", "")):
         vals.add(v)
+    for b in list((research or {}).get("brands") or []) + list((research or {}).get("brands_lineup") or []):
+        if isinstance(b, dict):   # model numbers in product names ("Seamaster 300M", "Boeing 747")
+            for k in ("name", "product"):
+                for _, v in extract_numbers(str(b.get(k) or "")):
+                    vals.add(v)
     if (research or {}).get("year"):   # the work's release year
         vals.add(float(research["year"]))
     return vals

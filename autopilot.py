@@ -1074,7 +1074,7 @@ def style_problems(story, research=None):
             out.append(f'beat {i}: "{t}" is unfinished. End it as a full sentence.')
         for sent in re.split(r"(?<=[.!?])\s+", t):
             key = " ".join(_words(sent))
-            if len(key.split()) >= 6:
+            if len(key.split()) >= 6 and "no fee on record" not in key:   # that phrase has its own limit
                 for k2, j in seen.items():
                     if difflib.SequenceMatcher(None, key, k2).ratio() > 0.8:
                         out.append(f'beat {i} repeats beat {j} ("{sent}"). Say each thing once.')
@@ -1389,6 +1389,10 @@ WORDING RULES (automatic checks reject anything else):
 - The card already SHOWS each brand's status, so say "no fee on record" at most twice in the whole script.
   Lead each brand line with the moment itself (what the product DOES on screen), then the money angle.
 - Never use "features" or "is featured". Mix up how lines start. Never repeat the hook.
+- Never say model numbers (747, 300M, V12, 007 edition): name the product without its number ("the jumbo jet",
+  "his Seamaster"). Don't say a brand "provided" or "supplied" something unless a fact says so.
+- When there's no money story for a brand, don't mention money at all: tell the moment (the card shows the
+  status). Only 1-2 lines in the whole script may say "no fee on record".
 - Write each line the way you'd say it to a friend: subject first, natural word order, no odd inversions.
 - Example lines (style only, don't copy the facts): "Bond's Aston Martin turns invisible on the ice. Aston
   Martin's fee? None on record." / "That watch fires a laser. That's Omega, on Bond's wrist since GoldenEye."
@@ -1563,6 +1567,18 @@ def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year
                            "say": plan.get("setup", "")}, rank=3))
     # 3. one segment per brand
     lines = {x.get("brand"): x.get("line", "") for x in plan.get("brands") or []}
+    # "X has no fee on record." tacked onto every line: keep the first two, drop the rest (the card shows it)
+    nf = 0
+    for k in list(lines):
+        sents = re.split(r"(?<=[.!?])\s+", lines[k] or "")
+        keep = []
+        for snt in sents:
+            if "no fee on record" in snt.lower() or "none on record" in snt.lower():
+                nf += 1
+                if nf > 2 and len(sents) > 1:
+                    continue
+            keep.append(snt)
+        lines[k] = " ".join(keep)
     n = len(brands)
     for i, b in enumerate(brands, 1):
         status, kind, fid = brand_status(research, b["name"])
