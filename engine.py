@@ -1740,6 +1740,16 @@ def build(story_path, out_dir, preview=False, check_only=False):
     # YouTube video -> archive searches), checked by hearing the scene's line in it
     pins = clipfind.load_pins(HERE, ep_dir(story))
     clip_recs = {}
+    # links Muse pasted on the episode's admin card (Google Drive, Dropbox, any direct link)
+    try:
+        qfile = json.load(open(os.path.join(HERE, "queue", f"{story['id']}.json")))
+    except (FileNotFoundError, ValueError):
+        qfile = {}
+    for need in qfile.get("clips_needed") or []:
+        if need.get("file_url"):
+            for cdef in story.get("clips", {}).values():
+                if cdef.get("src") == need.get("save_as") and not os.path.exists(os.path.join(HERE, cdef["src"])):
+                    cdef["url"] = need["file_url"]
 
     def _verify(path, line):   # a search hit counts only when the line is clearly heard (80%+)
         try:
@@ -1759,9 +1769,14 @@ def build(story_path, out_dir, preview=False, check_only=False):
                     shutil.copyfile(os.path.join(tdir, key(cand_)), os.path.join(tdir, key(os.path.join(HERE, cdef["src"]))))
             clip_recs[name] = rec_
         except clipfind.NotFound as e:
-            report["errors"].append(f"clip '{name}' couldn't be found anywhere the server may download from. "
-                                    f"Tried: {'; '.join(e.tried) or 'nothing'}. Swap the scene, or add a direct "
-                                    f"link or better \"search\" words.")
+            if cdef.get("youtube"):   # the usual case: Muse hasn't saved this one yet
+                report["errors"].append(f"video for {cdef.get('brand') or name} isn't saved yet: save "
+                                        f"{cdef['youtube']} and paste its link on the episode's card "
+                                        f"(or commit it as {cdef['src']}).")
+            else:
+                report["errors"].append(f"clip '{name}' couldn't be found anywhere the server may download from. "
+                                        f"Tried: {'; '.join(e.tried) or 'nothing'}. Swap the scene, or add a direct "
+                                        f"link or better \"search\" words.")
         except Exception as e:  # noqa: BLE001
             report["errors"].append(f"clip '{name}': fetching failed ({e})")
     if report["errors"]:
