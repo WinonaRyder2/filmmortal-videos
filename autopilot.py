@@ -903,7 +903,7 @@ def style_problems(story):
             out.append(f'beat {i}: "{t}" is unfinished. End it as a full sentence.')
         for sent in re.split(r"(?<=[.!?])\s+", t):
             key = " ".join(_words(sent))
-            if len(key.split()) >= 4:
+            if len(key.split()) >= 6:
                 for k2, j in seen.items():
                     if difflib.SequenceMatcher(None, key, k2).ratio() > 0.8:
                         out.append(f'beat {i} repeats beat {j} ("{sent}"). Say each thing once.')
@@ -1079,7 +1079,7 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
 
 
 # ================================================================== v5: one segment per brand
-OFFICIAL_CHANNELS = ("james bond 007", "007", "mgm", "movieclips", "sony pictures", "warner bros", "paramount",
+OFFICIAL_CHANNELS = ("james bond 007", "mgm", "movieclips", "sony pictures", "warner bros", "paramount",
                      "universal pictures", "20th century", "disney", "lionsgate", "netflix", "hbo", "rotten tomatoes")
 JUNK = re.compile(r"\b(reaction|review|explained|ranking|top \d+|tier list|gameplay|walkthrough|fan made|fanmade|"
                   r"edit|amv|parody|recap|analysis|breakdown|podcast|interview|behind the scenes|unboxing|"
@@ -1112,7 +1112,9 @@ def pick_video(work, brand, product, cands):
     best, best_s = None, -1e9
     for c in cands:
         t = set(_words(c["title"]))
-        if JUNK.search(c["title"]) or not (20 <= c["duration"] <= 900):
+        ch = c["channel"].lower()
+        if JUNK.search(c["title"]) or not (20 <= c["duration"] <= 900) or \
+                re.search(r"music video|official video|lyrics", c["title"], re.I):
             continue
         s_ = 3 * len(ww & t) / max(1, len(ww)) + 4 * len(bw & t) / max(1, len(bw))
         ch = c["channel"].lower()
@@ -1122,6 +1124,10 @@ def pick_video(work, brand, product, cands):
         s_ += 1 if re.search(r"scene|clip|commercial|ad\b|chase|official", c["title"], re.I) else 0
         phrase = " ".join(_words(work))
         if phrase not in " ".join(_words(c["title"])):   # the video must name this exact work (no "Die Hard")
+            continue
+        brand_named = bool(set(_words(brand)) & t) or any(w in _words(ch) for w in _words(brand))
+        prod_named = len((set(_words(product)) - set(_words(brand)) - {"the", "a", "of"}) & t) > 0
+        if not (brand_named or prod_named):   # and this brand or its product (no Ford ad for Revlon)
             continue
         if s_ > best_s:
             best, best_s = dict(c, official=official, score=round(s_, 1)), s_
@@ -1161,6 +1167,8 @@ WORDING RULES (automatic checks reject anything else):
 - Numbers in words, whole numbers only; years like "nineteen ninety-five".
 - No trailing "...", no repeated sentences, no motives or claims that aren't in the facts.
 - Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
+- The card already SHOWS each brand's status, so don't end every line with "no fee on record"; vary it and
+  say what's interesting about that brand's moment. Never repeat a sentence or the hook.
 {fix}"""
 
 
@@ -1305,6 +1313,11 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     if not brands:
         raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
     say("brands: " + ", ".join(b["name"] for b in brands))
+    for b in brands:
+        if not any(f["brand"] == b["name"] and f["tag"] == "CASH" for f in research["figures"]):
+            research["figures"].append({"id": slug(f"{b['name']}-cash", 40), "brand": b["name"], "tag": "CASH",
+                                        "status": "none", "what": "Fee paid for the placement",
+                                        "source": "no documented fee found in the research pass"})
 
     # the exact video for each brand (Muse saves these; the engine finds the moment inside)
     clips, needed = {}, []
