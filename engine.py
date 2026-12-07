@@ -1419,12 +1419,17 @@ def find_moments(src, product, brand=""):
     import urllib.error
     import urllib.request
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    h = hashlib.sha1(f"{os.path.getsize(src)}|{src}|{product}|{brand}".encode()).hexdigest()[:16]
-    cache = os.path.join(HERE, ".work", "moments", f"{h}.json")
-    if os.path.exists(cache):
-        return json.load(open(cache))
+    h = hashlib.sha1(f"{os.path.getsize(src)}|{os.path.basename(src)}|{product}|{brand}".encode()).hexdigest()[:16]
+    # answers are kept next to the clips (committed with the episode), so a re-render never asks again
+    memo_path = os.path.join(os.path.dirname(src), "moments.json")
+    try:
+        memo = json.load(open(memo_path))
+    except (OSError, ValueError):
+        memo = {}
+    if h in memo:
+        return memo[h]
     if not key:
-        return []
+        return None
     total = source_len(src)
     small = os.path.join(HERE, ".work", "moments", f"{h}.mp4")
     os.makedirs(os.path.dirname(small), exist_ok=True)
@@ -1494,8 +1499,14 @@ def find_moments(src, product, brand=""):
         except Exception as e:  # noqa: BLE001
             print(f"moment finder ({model}): {e}", flush=True)
             continue
-    if out:   # an empty answer isn't kept: the next run asks again
-        json.dump(out, open(cache, "w"))
+    if not out and tried_empty == 0:
+        return None          # no model could answer (busy / out of free quota): unknown, not "not there"
+    if out or tried_empty >= 2:   # found, or two models agree it isn't there: remember the answer
+        memo[h] = out
+        try:
+            json.dump(memo, open(memo_path, "w"), indent=1)
+        except OSError:
+            pass
     return out
 
 
@@ -1853,6 +1864,12 @@ def build(story_path, out_dir, preview=False, check_only=False):
         shot = lane and b.get("visual") == "clip"   # a real shot with its own sound (other beats: footage behind text)
         if b.get("moment") and "start" not in b:      # the AI watches the saved video and picks the product shot
             ms = find_moments(src, b["moment"], cdef.get("brand", ""))
+            if ms is None:
+                report["errors"].append(
+                    f"scene {k + 1}: Google's free AI was busy or out of today's free quota while looking for "
+                    f"{b['moment'][:60]} in {os.path.basename(src)}. Nothing is wrong with the video: press "
+                    f"\"Try render again\" later (the free quota resets at midnight Pacific).")
+                continue
             taken = [(a0, a1) for (_, a0, a1) in shots.get(cdef["src"], [])]
             rank = int(b.get("moment_rank", 1)) - 1
             free = [m for m in ms if all(m["end"] <= a0 or m["start"] >= a1 for a0, a1 in taken)]
