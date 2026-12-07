@@ -71,31 +71,43 @@
       {
         "stage": "started",
         "at": "2026-12-07T08:58:59+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-07T09:39:12+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T08:58:59+00:00"
+    "stage": "checked",
+    "at": "2026-12-07T09:39:12+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
   "contains_ai_voice": false,
   "checks": {
-    "pass": false,
-    "errors": [
-      "scene 1: couldn't find the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) on screen in aston-martin.mp4. Check it's the right video.",
-      "scene 2: couldn't find the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) on screen in aston-martin.mp4. Check it's the right video."
-    ],
+    "pass": true,
+    "errors": [],
     "warnings": [
-      "scene 3: the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) not seen in aston-martin.mp4; shot dropped",
-      "scene 5: the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR) not seen in aston-martin.mp4; shot dropped",
       "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
       "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
-      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped"
+      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped",
+      "scene 'Bond's Aston Martin turns invi...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Zao drives a green Jaguar equi...' runs 5.2s: split it (change visuals every 2-4s)",
+      "scene 'Finlandia vodka replaced Smirn...' runs 4.9s: split it (change visuals every 2-4s)",
+      "scene 'The secret agent travels in th...' runs 4.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
     "research": "stories/007-die-another-day.research.json",
-    "at": "2026-12-07T08:36:03+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47776932198"
+    "at": "2026-12-07T09:39:12+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47785275378",
+    "length": {
+      "sec": 88.9,
+      "target": [
+        81,
+        127
+      ]
+    }
   },
   "last_render": {
     "ok": false,
