@@ -1420,7 +1420,7 @@ def find_moments(src, product, brand=""):
               "Return [] if the product never appears.")
     body = {"contents": [{"parts": [{"inlineData": {"mimeType": "video/mp4", "data": data}}, {"text": prompt}]}],
             "generationConfig": {"temperature": 0.2}}
-    out = []
+    out, tried_empty = [], 0
     for model in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash-lite",
                   "gemini-flash-latest"):
         req = urllib.request.Request(
@@ -1429,11 +1429,19 @@ def find_moments(src, product, brand=""):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.loads(r.read())
-            text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+            text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]
+                           if not p.get("thought"))
             m = re.search(r"\[.*\]", text, re.S)
-            raw = json.loads(m.group(0)) if m else []
-            for x in raw:
-                st, en = float(x.get("start", 0)), float(x.get("end", 0))
+            try:
+                raw = json.loads(m.group(0)) if m else []
+            except ValueError:
+                raw = []
+            if isinstance(raw, dict):
+                raw = next((v for v in raw.values() if isinstance(v, list)), [])
+            for x in raw if isinstance(raw, list) else []:
+                if not isinstance(x, dict):
+                    continue
+                st, en = _secs(x.get("start", 0)), _secs(x.get("end", 0))
                 if en - st < 2 or st < 0 or st >= total:
                     continue
                 en = min(en, total, st + LANE_MAX)
@@ -1442,18 +1450,39 @@ def find_moments(src, product, brand=""):
                     st = max(0.0, en - LANE_MIN)
                 out.append({"start": round(st, 2), "end": round(en, 2), "what": x.get("what", ""),
                             "score": x.get("score", 0)})
-            print(f"moments for {product} in {os.path.basename(src)} ({model}): "
-                  + "; ".join(f"{o['start']}-{o['end']}s {o['what'][:40]}" for o in out[:4]), flush=True)
-            break
+            print(f"moments for {product} in {os.path.basename(src)} ({model}, video {total:.0f}s): "
+                  + ("; ".join(f"{o['start']}-{o['end']}s {o['what'][:40]}" for o in out[:4])
+                     or "none. The AI said: " + re.sub(r"\s+", " ", text)[:300]), flush=True)
+            if out:
+                break
+            tried_empty += 1
+            if tried_empty >= 2:    # two models agree it isn't there
+                break
         except urllib.error.HTTPError as e:
+            print(f"moment finder ({model}): HTTP {e.code} {e.read()[:200]!r}", flush=True)
             if e.code == 429:
                 time.sleep(30)
             continue
         except Exception as e:  # noqa: BLE001
             print(f"moment finder ({model}): {e}", flush=True)
             continue
-    json.dump(out, open(cache, "w"))
+    if out:   # an empty answer isn't kept: the next run asks again
+        json.dump(out, open(cache, "w"))
     return out
+
+
+def _secs(v):
+    """12.5, "12.5", "0:12.5", "00:01:02" -> seconds."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    parts = str(v).strip().rstrip("s").split(":")
+    try:
+        sec = 0.0
+        for p_ in parts:
+            sec = sec * 60 + float(p_)
+        return sec
+    except ValueError:
+        return -1.0
 
 
 def v_brand(c, b, t, dur):
