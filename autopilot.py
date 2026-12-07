@@ -1123,7 +1123,8 @@ def pick_video(work, brand, product, cands, scene=""):
         t = set(_words(c["title"]))
         ch = c["channel"].lower()
         if JUNK.search(c["title"]) or not (20 <= c["duration"] <= 900) or \
-                re.search(r"music video|official video|lyrics", c["title"], re.I):
+                re.search(r"music video|official video|lyrics?|\bfeat\b|\blive at\b|concert|cover|remix|"
+                          r"contest|giveaway|sweepstake|karaoke|arena", c["title"], re.I):
             continue
         s_ = 3 * len(ww & t) / max(1, len(ww)) + 4 * len(bw & t) / max(1, len(bw))
         ch = c["channel"].lower()
