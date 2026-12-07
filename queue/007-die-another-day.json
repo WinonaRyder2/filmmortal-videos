@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Aston Martin + Jaguar",
@@ -71,10 +71,14 @@
       {
         "stage": "started",
         "at": "2026-12-07T08:04:39+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-07T08:36:03+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T08:04:39+00:00"
+    "stage": "blocked",
+    "at": "2026-12-07T08:36:03+00:00"
   },
   "description": "",
   "hashtags": [],
@@ -82,16 +86,25 @@
   "contains_ai_voice": false,
   "checks": {
     "pass": false,
-    "errors": [],
-    "warnings": [],
-    "research": null,
-    "at": "2026-12-07T07:28:20+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47767744399"
+    "errors": [
+      "scene 1: couldn't find the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) on screen in aston-martin.mp4. Check it's the right video.",
+      "scene 2: couldn't find the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) on screen in aston-martin.mp4. Check it's the right video."
+    ],
+    "warnings": [
+      "scene 3: the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland) not seen in aston-martin.mp4; shot dropped",
+      "scene 5: the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR) not seen in aston-martin.mp4; shot dropped",
+      "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
+      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
+      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped"
+    ],
+    "research": "stories/007-die-another-day.research.json",
+    "at": "2026-12-07T08:36:03+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47776932198"
   },
   "last_render": {
     "ok": false,
     "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47767744399",
-    "at": "2026-12-07T07:28:20+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47776932198",
+    "at": "2026-12-07T08:36:03+00:00"
   }
 }
