@@ -1447,7 +1447,9 @@ def find_moments(src, product, brand=""):
               '[{"start": 12.5, "end": 18.0, "what": "what we see", "score": 1-10}]. '
               "Return [] if the product never appears.")
     body = {"contents": [{"parts": [{"inlineData": {"mimeType": "video/mp4", "data": data}}, {"text": prompt}]}],
-            "generationConfig": {"temperature": 0.2}}
+            # low media resolution: ~66 tokens a frame instead of ~258, so a whole film scene fits the free
+            # tier's tokens-per-minute limit (product shots are still easy to spot at this size)
+            "generationConfig": {"temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     out, tried_empty = [], 0
     # full Flash models only: the Lite models "see" products that aren't there (a phone on a beach in a bikini scene)
     for model in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-flash-latest"):
@@ -1455,8 +1457,26 @@ def find_moments(src, product, brand=""):
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                d = json.loads(r.read())
+            d = None
+            for attempt in range(3):   # a per-minute limit clears in under a minute: wait and ask the same model
+                try:
+                    with urllib.request.urlopen(req, timeout=300) as r:
+                        d = json.loads(r.read())
+                    break
+                except urllib.error.HTTPError as e:
+                    msg = e.read().decode("utf-8", "replace")
+                    if e.code == 429 and attempt < 2 and not re.search(r"PerDay|per day", msg, re.I):
+                        m_ = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', msg)
+                        wait = min(70.0, float(m_.group(1)) + 2) if m_ else 45.0
+                        print(f"moment finder ({model}): per-minute limit, waiting {wait:.0f}s", flush=True)
+                        time.sleep(wait)
+                        continue
+                    if e.code == 503 and attempt < 2:
+                        time.sleep(20)
+                        continue
+                    raise urllib.error.HTTPError(e.url, e.code, msg[:300], e.headers, None)
+            if d is None:
+                continue
             text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]
                            if not p.get("thought"))
             m = re.search(r"\[.*\]", text, re.S)
@@ -1492,9 +1512,7 @@ def find_moments(src, product, brand=""):
             if tried_empty >= 2:    # two models agree it isn't there
                 break
         except urllib.error.HTTPError as e:
-            print(f"moment finder ({model}): HTTP {e.code} {e.read()[:200]!r}", flush=True)
-            if e.code == 429:
-                time.sleep(30)
+            print(f"moment finder ({model}): HTTP {e.code} {str(e.msg)[:200]}", flush=True)
             continue
         except Exception as e:  # noqa: BLE001
             print(f"moment finder ({model}): {e}", flush=True)
