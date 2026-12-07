@@ -778,9 +778,32 @@ def v_trail(c, b, t, dur):
     draw_big_lines(c, b["big"], t, dur, color_last=False, y0=300, start=0.2, max_w=860)
 
 
+def v_count(c, b, t, dur, fig, v):
+    """A checked count (e.g. 700 cars made): one bar that fills up and the number counting up. Never a %."""
+    gp = ease_out(prog(t, 0.25, dur * 0.6))
+    base_y = MID + 390
+    d = ImageDraw.Draw(c.canvas)
+    hb = 420 * gp
+    d.rounded_rectangle([CX - 140, base_y - hb, CX + 140, base_y], 16, fill=c.acc + (255,))
+    disp = str((fig or {}).get("display") or "")
+    unit = re.sub(r"^[\s\d.,$£€+]+", "", disp).strip()
+    pre = "$" if disp.strip().startswith("$") else "£" if disp.strip().startswith("£") else ""
+    num = f"{pre}{int(round(v * gp)):,}" + (f" {unit.upper()}" if unit and len(unit) < 12 else "")
+    big = text_layer(num, "display", fit_size(num, "display", 200, 960), c.acc, c.acc)
+    place(c.canvas, big, CX, base_y - 420 - 170, alpha=ease_out(prog(t, 0.2, 0.3)))
+    capt = b.get("caption") or (fig or {}).get("what", "").upper()
+    cap = fit_text(capt, "mono", 40, 960, min_size=24, fill=MUTE, track=6)
+    place(c.canvas, cap, CX, base_y - 420 - 330, alpha=ease_out(prog(t, 0, 0.4)))
+    if fig:
+        place(c.canvas, tag_pill(fig, c.acc), CX, base_y + 118, alpha=ease_out(prog(t, 0.6, 0.35)))
+    c.tick_pct = int(round(100 * gp))
+
+
 def v_chart(c, b, t, dur):
     fig = c.figures.get(b.get("figure")) if b.get("figure") else None
     v = float(fig["value"]) if fig else b["value"]
+    if fig and not re.search(r"%|percent", f"{fig.get('display', '')} {fig.get('what', '')}", re.I):
+        return v_count(c, b, t, dur, fig, v)   # a count or amount, not a growth percentage
     gp = ease_out(prog(t, 0.25, dur * 0.6))
     has_pill = bool(b.get("prompt"))
     base_y = MID + (300 if has_pill else 390)          # labels end above the pill at y~1250
