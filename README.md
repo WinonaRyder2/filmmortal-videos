@@ -60,26 +60,31 @@ the posting JSON (`asset_credits`) and adds Commons credits to the description.
 - Every render writes `out/<id>_clips.jpg` (first / middle / last frame of each
   clip) and `out/<id>_clips/`, so a wrong shot is caught before posting.
 
-## Autopilot: a topic in, a finished episode out
+## Autopilot: a topic in, a finished episode out (v5)
 
-Admin → **Make episode** (or Actions → Render episode → fill **topic**), with a length:
-Standard 30–40 s (2 clips), Long 45–60 s (3 clips) or Extra long 60–75 s (4 clips). One run does it all:
+Admin → **New episode from a topic** → type e.g. `Die Another Day (2002)` → **Make episode**. No length to
+pick: the length follows the number of brands (about 10 s per brand + hook, setup, chart, end card).
 
-1. **Research** with Google's Gemini (free tier) and Google Search, trade press first.
-2. **Source check, no AI**: every figure and fact is looked up on its source page (or the
-   Internet Archive's copy). The number and the exact sentence must be on the page, or it
-   goes to `could_not_verify` and never into the video. A brand with no checkable fee gets
-   "no documented fee".
-3. **Photos** from Wikipedia / Wikimedia Commons, free licences only, credited.
-4. **Clips** found with the clip finder; only scenes actually found and clearly heard (80%+ match)
-   are used. The sharpest copy is tried first, black bars are cut off, and anything under 320
-   picture lines is refused.
-5. **Script** written from the checked research only, then run through every engine check
-   (facts, visuals, clips, length, layout) plus a claim check (nothing about money, deals or
-   who said no unless the research says it). Problems go back for a rewrite, up to twice.
-6. **Render**, status pushed at every step. You approve the video at the end.
+**Run 1, prepare (about 10-15 min, on GitHub, nothing on anyone's computer):**
+1. **Research, free.** Wikipedia finds the sources (the film's article, the brands' and products' articles,
+   and Wikipedia's search for pages naming both the film and each brand); the cited trade/news pages are
+   read (Internet Archive copy if a page is gone). Gemini (free tier) copies figures out of each page and
+   code checks every quote and number is really on that page. Unchecked numbers go to `could_not_verify`
+   and are never said or shown.
+2. **Brand line-up.** Brands actually seen on screen; each is kept only if a source puts it in the film
+   (a source saying it isn't, like Smirnoff in Die Another Day, drops it).
+3. **One YouTube video per brand**, chosen by the AI from YouTube's search listing: real film scenes on the
+   official channel first, the brand's tie-in ad only as a last resort. Two brands can share a scene.
+4. **Script** with a segment per brand, checked (facts, wording, length, claims). Money words:
+   PAID $X (confirmed), REPORTEDLY $X (reported only, always said with "reportedly"), NO FEE ON RECORD.
+5. The card turns **Needs clips** and lists the videos. GitHub can't download from YouTube (bot wall), so
+   Muse saves each one to Drive/Dropbox and pastes the link on the card.
 
-If it can't make a clean episode, nothing is saved and the admin card lists why.
+**Run 2, render ("Clips saved: render"):** downloads the linked videos, finds the exact seconds the product
+is on screen (Gemini watches a small copy), records the voice in one natural take (Gemini voice **Charon**,
+free; Kokoro as fallback), builds hook → setup → each brand's clip + brand card (+ growth chart when a
+SALES figure exists) → who-paid chart → end card, captions, music, and pushes it to the queue as ready.
+
 Needs one free key: `GEMINI_API_KEY` in the repo's Actions secrets (aistudio.google.com).
 Each run leaves `stories/<id>.autopilot-log.txt` showing what was checked and what was left out.
 

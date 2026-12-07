@@ -1,5 +1,27 @@
 # Filmmortal "Placement Files": what Muse needs to do
 
+## MAKING AN EPISODE (from v5, Sal 2026-12-06): 3 steps, nothing else
+
+1. **Start it.** Admin → Videos → "New episode from a topic". Type the film/show and year, e.g.
+   `Die Another Day (2002)`, and press **Make episode**. The engine researches the brands and the money (every
+   number checked on its source page), picks the brands that are really on screen, writes the script and
+   chooses one YouTube video per brand. This takes about 10-15 minutes. Nothing for you to do meanwhile.
+2. **Save the videos it lists.** The card turns amber: **"Needs clips"**, with one row per video (brand, YouTube
+   link, file name). For each row: save that exact YouTube video as an mp4 (best quality you can get, 720p or
+   better), upload it to Google Drive or Dropbox, set sharing to **"Anyone with the link"**, paste the share link
+   into the row's box and press **Save**. Don't trim or edit the video: the engine finds the exact seconds
+   where the product is on screen by itself.
+3. **Render.** When every row has a link, press **"Clips saved: render"**. The card shows progress and turns
+   green ("ready") with the finished mp4. Then post it as below.
+
+If a card says **blocked**, open it: it lists exactly what's wrong in plain words. If it's a video link that
+won't open, fix the sharing setting and press "Try render again". Anything else: send the list to Sal/Claude.
+
+You never write scripts, research files or JSON by hand. Voice (Charon), music, captions, charts, brand cards
+and hashtags are all done by the engine.
+
+---
+
 The engine makes every video on its own: research notes, script, voice, music,
 graphics, captions and the finished file. **Muse only uploads.**
 
@@ -63,4 +85,4 @@ New episodes start from a topic: admin → "New episode from a topic" → Make e
 
 ## FROM EPISODE 007: research file + checks (Sal, 2026-12-06)
 
-Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. Nobody downloads clips: the render finds them itself (repo, pinned copy, direct link, the Internet Archive's copy of the YouTube video, archive searches) and logs each one in `clips/<ep>/clip-log.json`. Give each clip a "youtube" link, "search" words and a "find" line. Hashtags are fixed by the engine (@brand #fyp #viral #foryou, +#shorts on YouTube). Status (started / checked / landed / blocked) is pushed to the admins by the run itself. Full details in README "One click".
+Every new episode needs `stories/<id>.research.json` (verdict, every figure tagged CASH / PROMO / VALUE / SALES with status and source, scene list, do-not-say list). The Render button runs the checks first; a blocked episode shows the list of problems on its admin card and nothing is rendered. Clips play with their own sound, 4-8 s each, no narration over them. Clips: since v5 Muse saves the exact YouTube videos the engine lists (step 2 at the top); the render finds the product moment inside each one and logs it in `clips/<ep>/clip-log.json`. Hashtags are fixed by the engine (@brand #fyp #viral #foryou, +#shorts on YouTube). Status (started / checked / landed / blocked) is pushed to the admins by the run itself. Full details in README "One click".
