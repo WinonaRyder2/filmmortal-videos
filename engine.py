@@ -1444,8 +1444,8 @@ def find_moments(src, product, brand=""):
     body = {"contents": [{"parts": [{"inlineData": {"mimeType": "video/mp4", "data": data}}, {"text": prompt}]}],
             "generationConfig": {"temperature": 0.2}}
     out, tried_empty = [], 0
-    for model in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash-lite",
-                  "gemini-flash-latest"):
+    # full Flash models only: the Lite models "see" products that aren't there (a phone on a beach in a bikini scene)
+    for model in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-flash-latest"):
         req = urllib.request.Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -1464,6 +1464,11 @@ def find_moments(src, product, brand=""):
             for x in raw if isinstance(raw, list) else []:
                 if not isinstance(x, dict):
                     continue
+                try:
+                    if float(x.get("score", 10)) < 6:   # a weak, unsure sighting isn't used
+                        continue
+                except (TypeError, ValueError):
+                    pass
                 st, en = _secs(x.get("start", 0)), _secs(x.get("end", 0))
                 if en - st < 2 or st < 0 or st >= total:
                     continue
