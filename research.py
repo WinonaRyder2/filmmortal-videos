@@ -251,6 +251,8 @@ def allowed_values(research):
             vals.add(v)
     for _, v in extract_numbers((research or {}).get("verdict", "")):
         vals.add(v)
+    if (research or {}).get("brands_lineup"):   # "7 roles", "8 brands": the episode's own count
+        vals.add(float(len(research["brands_lineup"])))
     for b in list((research or {}).get("brands") or []) + list((research or {}).get("brands_lineup") or []):
         if isinstance(b, dict):   # model numbers in product names ("Seamaster 300M", "Boeing 747")
             for k in ("name", "product", "work"):

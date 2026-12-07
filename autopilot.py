@@ -690,6 +690,8 @@ def off_topic(f, tag):
             return "the sentence isn't about paying for or promoting a placement"
         if not (about_work(ctx) or WORK_WORDS.search(q)):
             return "the sentence isn't about this work"
+    if tag == "SALES" and re.search(r"\b(auction\w*|sold for|sale price|bids?|hammer|resale)\b", q, re.I):
+        return "one car's sale price is a fact, not a sales figure"
     if tag == "SALES" and not re.search(r"\b(sales?|sold|sell\w*|orders?|units|registrations|deliveries|demand|"
                                         r"revenue|bookings|market share)\b", q, re.I):
         return "it isn't a sales number (views, followers and web traffic aren't sales)"
@@ -1140,7 +1142,11 @@ def style_problems(story, research=None):
     m = re.search(r"\b(paying no|paid no|pays no|no cash fee|without (?:a|any|paying)[\w ]{0,12}fee|"
                   r"didn'?t pay|did not pay|never paid|for free|free of charge|paid nothing|zero dollars|"
                   r"at no cost|no money changed)\b", allsay)
-    if m:
+    sourced_zero = any(f.get("tag") == "CASH" and f.get("status") == "confirmed" and f.get("value") == 0
+                       for f in (research or {}).get("figures") or []) or any(
+        re.search(r"\b(did not pay|didn'?t pay|never paid|not pay for|paid nothing|no money)\b", x.get("text", ""), re.I)
+        for x in (research or {}).get("facts") or [])
+    if m and not sourced_zero:
         out.append(f'"{m.group(0)}" claims they paid nothing. The sources only show no fee ON RECORD: '
                    f'say "no fee on record", or just describe the moment.')
     keys = [" ".join(_words(t)[:5]) for _, t in says if len(_words(t)) >= 5]
@@ -1168,7 +1174,7 @@ def style_problems(story, research=None):
             also = [w for w in _words(b.get("also_name", "")) if len(w) > 2]
             if bw and not any(w in sw for w in bw[:2]) and not (also and all(w in sw for w in also)):
                 out.append(f'beat {i}: the {b.get("brand_name")} line never says "{b.get("brand_name")}". Name the brand.')
-    m = re.search(r"\b(key tool|(?:a |the )?staple (?:of|in)|its presence|cultural (?:impact|icon)|lasting (?:impact|legacy)|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
+    m = re.search(r"\b(key tool|(?:a |the )?staple (?:of|in)|its presence|cultural (?:impact|icon)|lasting (?:impact|legacy)|in the spotlight|reach new (?:drivers|audiences|fans)|connects? with (?:audiences|fans)|part of his (?:lifestyle|arsenal|kit)|plays? (?:a|an) (?:key |big )?role|"
                   r"during the (?:mission|action|film)|through(?:out)? the (?:film|movie)|it engages in|"
                   r"historical arrangement|has long been|is a classic choice|adds? to the (?:style|glamour))\b", allsay)
     if m:
