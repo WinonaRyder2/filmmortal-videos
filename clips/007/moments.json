@@ -1,0 +1,57 @@
+{
+ "060cfdc423b07379": [
+  {
+   "start": 70.0,
+   "end": 74.0,
+   "what": "An overhead shot of the Aston Martin V12 Vanquish as it speeds across the frozen lake, pursued by a green Jaguar.",
+   "score": 8
+  },
+  {
+   "start": 139.0,
+   "end": 144.0,
+   "what": "The Aston Martin V12 Vanquish uses its ejector seat to flip itself back onto its wheels after sliding on its roof.",
+   "score": 9
+  },
+  {
+   "start": 248.0,
+   "end": 253.0,
+   "what": "The Aston Martin V12 Vanquish drives through the corridors of the ice palace as it begins to flood.",
+   "score": 8
+  },
+  {
+   "start": 403.0,
+   "end": 408.0,
+   "what": "The Aston Martin V12 Vanquish jumps out of the collapsing ice palace and onto the frozen lake.",
+   "score": 9
+  }
+ ],
+ "cc4c90987548f3cf": [
+  {
+   "start": 56.0,
+   "end": 63.0,
+   "what": "A chilled bottle of Bollinger champagne sitting in a silver ice bucket on the table in the hotel suite",
+   "score": 8.5
+  }
+ ],
+ "41501f32673bf087": [],
+ "7d34b573c8300df8": [
+  {
+   "start": 16.0,
+   "end": 20.0,
+   "what": "James Bond relaxes in the British Airways first class cabin seat holding a martini and reading a magazine",
+   "score": 9
+  },
+  {
+   "start": 10.0,
+   "end": 14.0,
+   "what": "James Bond sits in the first class cabin seat as he receives his martini drink",
+   "score": 8
+  },
+  {
+   "start": 1.0,
+   "end": 7.0,
+   "what": "Exterior shot of the British Airways Boeing 747 flying, displaying the airline's logo and livery",
+   "score": 7
+  }
+ ]
+}
