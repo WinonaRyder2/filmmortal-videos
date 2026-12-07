@@ -158,8 +158,8 @@ def _tokens(s):
     return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - {"the", "a", "of", "and", "in", "to", "with"}
 
 
-def ia_search(terms, rows=50):
-    q = f"({terms}) AND mediatype:movies"
+def ia_search(terms, rows=50, title_only=False):
+    q = (f'title:("{terms}")' if title_only else f"({terms})") + " AND mediatype:movies"
     url = ("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
         {"q": q, "rows": rows, "output": "json"}) + "&fl[]=identifier&fl[]=title&fl[]=collection")
     docs = _get_json(url).get("response", {}).get("docs", [])
