@@ -347,6 +347,9 @@ Return ONLY JSON:
               word for word, containing the number", "note": "why disputed, if it is"}}],
  "facts": [{{"text": "short fact in plain words", "quote": "sentence from the page, word for word"}}],
  "said_no": [{{"brand": "...", "what": "what they turned down / lost", "quote": "..."}}]}}
+Only figures about THIS work and the brands placed in it (ignore other films/shows on the page).
+SALES means a brand's own sales after the release; box-office grosses are facts, not figures.
+"said_no" only when the page says a brand refused, turned down or pulled out; being replaced is a fact.
 Use empty lists when the page has nothing. Never round or convert numbers (value is the number as written:
 "$3 million" -> 3000000, "45%" -> 45).
 
@@ -431,11 +434,12 @@ def gather_sources(topic):
         if not real or not paras:
             continue
         wurl = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))
-        wiki_pages.append((wurl, "\n".join(p["text"] for p in paras)))
+        wiki_pages.append((wurl, "\n".join(p["text"] for p in paras if n == 0 or about_work(p["text"]))))
         for p_ in paras:
             anchors = p_.get("_anchors")
+            if n > 0 and not anchors and not about_work(p_["text"]):
+                continue   # broader pages (e.g. "Product placement") only lend paragraphs about this work
             for u in p_["urls"]:
-                # pages about something broader (e.g. "Product placement") only lend the links about this work
                 if n == 0 or not anchors or about_work(u + " " + anchors.get(u, "")):
                     urls.append(u)
         say(f"wikipedia: {real}: {len(paras)} relevant paragraphs")
@@ -752,7 +756,6 @@ PLAN_PROMPT = """Write the script plan for a 30-40 second vertical short in the 
 TOPIC: {topic}
 
 You may ONLY use these checked facts and figures. Do not state anything else as fact.
-VERDICT: {verdict}
 FIGURES (refer to them by id; never type a number yourself unless it appears in a fact below):
 {figures}
 FACTS:
@@ -777,6 +780,9 @@ use every clip listed if it fits) and about {w_lo}-{w_hi} spoken words in total,
 counting the end card). Short sentences, numbers
 written as words in "say" (e.g. "three million dollars"). Never say a brand "paid" anything unless a
 confirmed CASH figure says so. Disputed numbers can only be called disputed.
+STYLE: the first sentence is the hook: under 10 words, a surprising money twist. Each spoken beat 1-2 short
+sentences (under 4 seconds). Plain, punchy, natural; no trailing "...". Every bars/money beat's words must
+match what the chart shows.
 WORDING RULES (the checks reject anything else):
 - A brand whose CASH figure is [none]: say "no fee on record". Never "zero", "$0", "nothing", "free", "for free".
 - Call something a record only if a FACT above calls that exact thing a record.
@@ -942,6 +948,14 @@ def run(topic, episode=None, dry=False, length=(30, 40), min_clip_height=320):
     research, report = verify_research(raw, topic, links)
     for line in report:
         say("  " + line)
+    # the one-line verdict is Gemini's summary, so it may only carry numbers that were checked
+    checked_vals = [f["value"] for f in research["figures"] if f.get("status") == "confirmed" and f.get("value")] + \
+        [v for x in research["facts"] for _, v in rs.extract_numbers(x["text"])]
+    if any(not any(rs._close(v, c) for c in checked_vals) for _, v in rs.extract_numbers(research["verdict"])) or \
+            re.search(r"said no|turned down|refused", research["verdict"], re.I) and \
+            not any(x.get("kind") == "said_no" for x in research["facts"]):
+        say(f"verdict dropped (not fully backed by checked items): {research['verdict']}")
+        research["verdict"] = ""
     work = raw.get("title_of_work") or topic
     sid = f"{epd}-{slug(work, 24)}-{slug((research['brands'] or [{}])[0].get('name', 'brand'), 14)}".strip("-")
     research["id"] = sid
