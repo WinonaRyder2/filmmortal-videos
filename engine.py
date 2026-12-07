@@ -145,11 +145,13 @@ def fit_size(text, kind, start, max_w):
 def fit_text(text, kind, start, max_w, min_size=30, **kw):
     """A text layer that fits max_w: shrinks (not below min_size), then shortens with an ellipsis."""
     size = max(min_size, fit_size(text, kind, start, max_w))
-    lay = text_layer(text, kind, size, **kw)
-    while lay.width > max_w and len(text) > 6:
+
+    def width(t_):   # the letters themselves (a glow's padding doesn't count)
+        bb = font(kind, size).getbbox(t_)
+        return bb[2] - bb[0] + kw.get("track", 0) * len(t_)
+    while width(text) > max_w and len(text) > 6:
         text = text[:-2].rstrip() + "…"
-        lay = text_layer(text, kind, size, **kw)
-    return lay
+    return text_layer(text, kind, size, **kw)
 
 
 def place(canvas, layer, cx, cy, scale=1.0, alpha=1.0, rot=0.0):
@@ -977,10 +979,20 @@ def video_height(path):
     return full_frame_crop(path)[3]
 
 
-def extract_clip(src, start, dur, crop, outdir):
-    """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop."""
+def extract_clip(src, start, dur, crop, outdir, behind_text=False):
+    """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop.
+    behind_text: the footage fills the screen, lightly blurred and dimmed, behind a card."""
     os.makedirs(outdir, exist_ok=True)
     x, y, w, h = crop
+    if behind_text:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
+                        "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=5:1,"
+                               f"eq=brightness=-0.20:saturation=1.15:contrast=1.05,fps={FPS}",
+                        "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
+        n = len([f for f in os.listdir(outdir) if f.startswith("b_")])
+        for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
+            os.link(os.path.join(outdir, f"b_{i:04d}.jpg"), os.path.join(outdir, f"f_{i:04d}.jpg"))
+        return n
     grade = "eq=contrast=1.10:saturation=1.12:gamma=0.97,unsharp=5:5:0.7"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale=1080:-2:flags=lanczos,fps={FPS}",
@@ -1441,24 +1453,34 @@ def find_moments(src, product, brand=""):
 def v_brand(c, b, t, dur):
     """A brand's own card: big brand name, the product, and what it paid (or didn't), over moving footage."""
     name = (b.get("brand_name") or "").upper()
-    if b.get("kicker"):
-        kicker(c, b["kicker"], t + 0.3, y=330)
+    if b.get("seq") or b.get("kicker"):   # "BRAND 2 OF 6" (made by code, not a claim)
+        kicker(c, b.get("seq") or b["kicker"], t + 0.3, y=330)
     p = ease_back(prog(t, 0.0, 0.32))
-    nl = fit_text(name, "display", 150, 960, min_size=70, fill=INK, glow=c.acc)
-    place(c.canvas, nl, CX, 560, scale=1 + 0.35 * (1 - p), alpha=ease_out(prog(t, 0, 0.25)))
+    # big name: one line if it fits large, otherwise two balanced lines (never cut off)
+    lines = [name]
+    if fit_size(name, "display", 150, 960) < 110 and " " in name:
+        words = name.split()
+        best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        lines = [" ".join(words[:best]), " ".join(words[best:])]
+    size = min(fit_size(ln, "display", 150, 960) for ln in lines)
+    y0 = 560 - (len(lines) - 1) * size * 0.48
+    for j, ln in enumerate(lines):
+        nl = fit_text(ln, "display", size, 960, min_size=60, fill=INK, glow=c.acc)
+        place(c.canvas, nl, CX, y0 + j * size * 0.96, scale=1 + 0.35 * (1 - p), alpha=ease_out(prog(t, 0.05 * j, 0.25)))
+    shift = (len(lines) - 1) * size * 0.48
     if b.get("product"):
         pl = fit_text(b["product"].upper(), "bold", 54, 920, min_size=34, fill=MUTE)
-        place(c.canvas, pl, CX, 680, alpha=ease_out(prog(t, 0.25, 0.3)))
+        place(c.canvas, pl, CX, 680 + shift, alpha=ease_out(prog(t, 0.25, 0.3)))
     sp = prog(t, 0.55, 0.35)
     if b.get("status") and sp > 0:
         col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
         pil = pill(b["status"], col, size=52, max_w=980)
-        place(c.canvas, pil, CX, 800, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+        place(c.canvas, pil, CX, 800 + shift, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
     if b.get("figure") and c.figures.get(b["figure"]):
         f = c.figures[b["figure"]]
         tp = prog(t, 0.8, 0.3)
         if tp > 0:
-            place(c.canvas, tag_pill(f, (40, 40, 48)), CX, 890, alpha=ease_out(tp))
+            place(c.canvas, tag_pill(f, (40, 40, 48)), CX, 890 + shift, alpha=ease_out(tp))
 
 
 VISUALS = {
@@ -1573,7 +1595,7 @@ def static_checks(story, research):
             if not findable and not os.path.exists(os.path.join(HERE, cdef["src"])):
                 errors.append(f"beat {i + 1}: clip '{b['clip']}' has nothing to find it with: give it a \"youtube\" "
                               f"link, \"search\" words or a direct \"url\"")
-            if lane and not cdef.get("official"):
+            if lane and not cdef.get("official") and b.get("visual") == "clip":
                 # third-party uploads: short, and always wrapped in commentary (a narrated beat each side)
                 beats_ = story.get("beats", [])
                 def narrated(j):
@@ -1806,7 +1828,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             for f_ in os.listdir(d_):
                 os.remove(os.path.join(d_, f_))
         b["_dir"] = d_
-        b["_n"] = extract_clip(src, start, dur, crop, d_)
+        b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
         b["_credit"] = cdef.get("credit", "")
         b["_src"] = src
         if shot:

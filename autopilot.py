@@ -1120,7 +1120,8 @@ def pick_video(work, brand, product, cands):
         s_ += 4 if official else 0
         s_ += 1 if re.search(r"1080|4k|hd", c["title"], re.I) else 0
         s_ += 1 if re.search(r"scene|clip|commercial|ad\b|chase|official", c["title"], re.I) else 0
-        if len(ww & t) == 0 and not official:
+        phrase = " ".join(_words(work))
+        if phrase not in " ".join(_words(c["title"])):   # the video must name this exact work (no "Die Hard")
             continue
         if s_ > best_s:
             best, best_s = dict(c, official=official, score=round(s_, 1)), s_
@@ -1161,6 +1162,15 @@ WORDING RULES (automatic checks reject anything else):
 - No trailing "...", no repeated sentences, no motives or claims that aren't in the facts.
 - Talk like a person on a viral short: plain, quick, a little attitude. Every brand line names its brand.
 {fix}"""
+
+
+LINEUP_PROMPT = """List the brands whose products are clearly SEEN ON SCREEN in {work} ({year}).
+Only brands visibly in the film/show itself (not brands that were replaced, lost the deal, or only advertised
+around it). The most famous / most important placements first, at most {n}.
+For each: the product as seen, the scene, and a YouTube search phrase that would find that scene.
+Return ONLY JSON: {{"brands": [{{"name": "Omega", "product": "Omega Seamaster watch", "scene": "Bond uses the
+watch's laser to escape", "search": "{work} Omega watch laser scene", "wikipedia": "Omega Seamaster",
+"handle": "@omega"}}]}}"""
 
 
 def brand_status(research, brand):
@@ -1205,7 +1215,7 @@ def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year
     for i, b in enumerate(brands, 1):
         status, kind, fid = brand_status(research, b["name"])
         card = {"visual": "brand", "brand_name": b["name"], "product": b.get("product") or "",
-                "status": status, "status_kind": kind, "kicker": f"BRAND {i} OF {n}",
+                "status": status, "status_kind": kind, "seq": f"BRAND {i} OF {n}",
                 "say": lines.get(b["name"]) or f"{b['name']}. {status.lower()}."}
         if fid:
             card["figure"] = fid
@@ -1214,8 +1224,8 @@ def build_brand_story(plan, research, brands, photos, clips, ep, sid, work, year
             card.update({"clip": b["key"], "after_shot": True})
         elif b["key"] in photos:
             card["backdrop"] = {"photo": b["key"], "dim": 0.45, "blur": 8}
-        elif any_photo:
-            card["backdrop"] = {"photo": any_photo, "dim": 0.45, "blur": 8}
+        else:
+            backdrop(card, rank=4)
         beats.append(card)
         sales = next((f for f in confirmed.values() if f["brand"] == b["name"] and f["tag"] == "SALES"), None)
         if sales and (plan.get("growth") or {}).get(sales["id"]):
@@ -1266,7 +1276,15 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
     research["id"] = sid
     research["made_by"] = "autopilot " + datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
 
-    # brand line-up: brands with checked money first, then brands named in checked facts
+    # brand line-up: the brands actually seen on screen (the moment finder later proves each one)
+    lineup_raw, _, _ = ask_json(LINEUP_PROMPT.format(work=work, year=year or "", n=max_brands + 2))
+    research_by = {(b.get("name") or "").lower(): b for b in research["brands"]}
+    for b in lineup_raw.get("brands") or []:
+        if b.get("name"):
+            research_by.setdefault(b["name"].lower(), {}).update({k: v for k, v in b.items() if v})
+    research["brands"] = [research_by[(b.get("name") or "").lower()] for b in lineup_raw.get("brands") or []
+                          if b.get("name")] or research["brands"]
+
     def mentioned(name):
         n = " ".join(_words(name))
         return sum(1 for x in research["facts"] if n and n in " ".join(_words(x["text"])))
@@ -1278,30 +1296,38 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
         seen.add(name.lower())
         has_money = any(f["brand"] == name and f["status"] == "confirmed" for f in research["figures"])
         lineup.append((has_money, mentioned(name), b))
-    lineup.sort(key=lambda x: (-x[0], -x[1]))
+    lineup.sort(key=lambda x: -x[0] * 0)   # keep the on-screen order (most famous first)
     brands = []
     for _, _, b in lineup[:max_brands]:
         brands.append({"name": b["name"], "product": b.get("product") or b["name"], "handle": b.get("handle", ""),
-                       "wikipedia": b.get("wikipedia", ""), "key": slug(b["name"], 24)})
+                       "wikipedia": b.get("wikipedia", ""), "key": slug(b["name"], 24),
+                       "scene": b.get("scene", ""), "search": b.get("search", "")})
     if not brands:
         raise SystemExit("AUTOPILOT STOPPED: the research found no brands to feature.")
     say("brands: " + ", ".join(b["name"] for b in brands))
 
     # the exact video for each brand (Muse saves these; the engine finds the moment inside)
     clips, needed = {}, []
+    by_url = {}
     for b in brands:
-        cands = youtube_candidates(f"{work} {b['product']} scene") + \
-            youtube_candidates(f"{work} {b['name']}", 6) + youtube_candidates(f"{b['name']} {work} commercial", 6)
+        cands = (youtube_candidates(b["search"]) if b.get("search") else []) + \
+            youtube_candidates(f"{work} {b['product']} scene", 8) + youtube_candidates(f"{work} {b['name']}", 6)
         pick = pick_video(work, b["name"], b["product"], cands)
         if not pick:
             say(f"no video found for {b['name']}: it gets a photo card")
             continue
-        rel = f"clips/{epd}/{b['key']}.mp4"
+        rel = by_url.get(pick["url"]) or f"clips/{epd}/{b['key']}.mp4"
+        shared = pick["url"] in by_url
+        by_url[pick["url"]] = rel
         clips[b["key"]] = {"src": rel, "youtube": pick["url"], "official": pick["official"], "brand": b["name"],
                            "scene": pick["title"], "credit": f"{pick['channel'].upper()} · YOUTUBE",
-                           "min_height": min_clip_height, "_moment": f"the {b['product']}"}
-        needed.append({"brand": b["name"], "url": pick["url"], "save_as": rel, "title": pick["title"],
-                       "channel": pick["channel"], "seconds": int(pick["duration"]), "official": pick["official"]})
+                           "min_height": min_clip_height, "_moment": f"the {b['product']}"
+                           + (f" ({b['scene']})" if b.get("scene") else "")}
+        if shared:
+            next(x for x in needed if x["save_as"] == rel)["brand"] += f" + {b['name']}"
+        else:
+            needed.append({"brand": b["name"], "url": pick["url"], "save_as": rel, "title": pick["title"],
+                           "channel": pick["channel"], "seconds": int(pick["duration"]), "official": pick["official"]})
         say(f"video for {b['name']}: {pick['title'][:70]} ({pick['channel']}, {int(pick['duration'])}s) {pick['url']}")
 
     photos = {}
