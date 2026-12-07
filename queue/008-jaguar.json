@@ -41,11 +41,11 @@
     },
     {
       "brand": "Mad Men",
-      "url": "https://www.youtube.com/watch?v=aaAvrwhNv2Q",
+      "url": "https://www.youtube.com/watch?v=y-po2PAEZ1M",
       "save_as": "clips/008/mad-men.mp4",
-      "title": "Mad Men || S5 EP12 || Lane's Jaguar.",
-      "channel": "DisEnchanted Snark ",
-      "seconds": 118,
+      "title": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "channel": "Man Talk",
+      "seconds": 267,
       "official": false
     },
     {
@@ -87,5 +87,6 @@
     ],
     "stage": "needs_clips",
     "at": "2026-12-07T09:23:16+00:00"
-  }
+  },
+  "description": null
 }
