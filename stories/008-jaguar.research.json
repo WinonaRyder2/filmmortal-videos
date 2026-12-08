@@ -605,11 +605,6 @@
       "kind": "facts"
     },
     {
-      "text": "In Memento, a Polaroid identifies Leonard's car, a Jaguar with a broken passenger-side window.",
-      "source": "https://catalog.afi.com/Catalog/moviedetails/53928",
-      "kind": "facts"
-    },
-    {
       "text": "A 2016 Jaguar XJ is a character's car in Ozark from season 3, episode 3 on.",
       "source": "https://www.imcdb.org/m5071412.html",
       "kind": "facts"
@@ -627,6 +622,26 @@
     {
       "text": "In Spectre, the assassin Mr. Hinx chases Bond in a Jaguar C-X75 and loses him during a frantic pursuit on the streets of Rome.",
       "source": "https://www.hotcars.com/times-bond-villains-drove-awesome-cars/",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, Leonard Shelby drives a 1997 Jaguar XK8 convertible.",
+      "source": "https://imcdb.org/vehicle_2280-Jaguar-XK8-X100-1997.html",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, a Polaroid identifies Leonard's car, a Jaguar with a broken passenger-side window.",
+      "source": "https://catalog.afi.com/Catalog/moviedetails/53928",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, when Leonard says his wife's insurance paid for his car and clothes, Teddy mocks him for drowning his sorrows at a Jaguar dealership.",
+      "source": "https://it.wikiquote.org/wiki/Memento",
+      "kind": "facts"
+    },
+    {
+      "text": "Memento was Christopher Nolan's second feature and his breakthrough film; his first feature was Following (1998).",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Nolan",
       "kind": "facts"
     }
   ],
@@ -819,7 +834,7 @@
       "year": 2000,
       "kind": "film",
       "brand": "Jaguar",
-      "product": "Jaguar XJ sedan",
+      "product": "Jaguar XK8 convertible",
       "key": "memento",
       "handle": ""
     },
@@ -929,11 +944,11 @@
     },
     {
       "brand": "Memento",
-      "url": "https://www.youtube.com/watch?v=UtD9CGyL8wk",
+      "url": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
       "save_as": "clips/008/memento.mp4",
-      "title": "Funny Car Scene | Memento (2000) | HD Quality",
-      "channel": "SceneCollapse",
-      "seconds": 43,
+      "title": "Memento - Jaguar Dealership",
+      "channel": "",
+      "seconds": 22,
       "official": false
     },
     {
