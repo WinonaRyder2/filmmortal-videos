@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "rendered",
   "progress": {
     "run_id": "47948151879",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47948151879",
@@ -13,10 +13,14 @@
       {
         "stage": "checked",
         "at": "2026-12-08T00:18:05+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-08T00:37:48+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-08T00:18:05+00:00"
+    "stage": "landed",
+    "at": "2026-12-08T00:37:48+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -51,7 +55,176 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/007-die-another-day.research.json",
+    "motif": {
+      "shape": "wheel",
+      "colors": [
+        [
+          30,
+          30,
+          34
+        ],
+        [
+          180,
+          184,
+          190
+        ],
+        [
+          220,
+          60,
+          60
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "money",
+        "start": 0.0,
+        "dur": 4.4,
+        "clip_lane": false
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 4.22,
+        "dur": 4.99,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "clip",
+        "start": 9.21,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 13.21,
+        "dur": 6.99,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "clip",
+        "start": 20.2,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 5,
+        "visual": "brand",
+        "start": 25.23,
+        "dur": 6.19,
+        "clip_lane": false
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 31.42,
+        "dur": 7.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 38.42,
+        "dur": 5.61,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 43.85,
+        "dur": 6.01,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "chart",
+        "start": 49.68,
+        "dur": 5.46,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "clip",
+        "start": 55.14,
+        "dur": 7.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 62.14,
+        "dur": 5.54,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 67.5,
+        "dur": 5.86,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "brand",
+        "start": 73.19,
+        "dur": 5.49,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "clip",
+        "start": 78.67,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 15,
+        "visual": "brand",
+        "start": 82.67,
+        "dur": 5.61,
+        "clip_lane": false
+      },
+      {
+        "beat": 16,
+        "visual": "bars",
+        "start": 88.1,
+        "dur": 2.09,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "endcard",
+        "start": 90.0,
+        "dur": 4.39,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 93.4,
+      "target": [
+        81,
+        127
+      ]
+    },
+    "music_share": 0.2
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47948151879",
+    "at": "2026-12-08T00:37:48+00:00"
+  },
+  "file": "007-die-another-day.mp4",
+  "aspect": "9:16",
+  "duration_sec": 93.4,
+  "pinned_comment": "Which product placement in a movie do you find the most distracting?",
+  "share_line": "",
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
       "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
@@ -63,39 +236,6 @@
       "scene 'Jinx drives a coral Ford Thund...' runs 5.3s: split it (change visuals every 2-4s)",
       "scene 'Finlandia vodka replaced Smirn...' runs 5.1s: split it (change visuals every 2-4s)",
       "scene 'The secret agent travels in th...' runs 4.8s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/007-die-another-day.research.json",
-    "at": "2026-12-08T00:18:05+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47948151879",
-    "length": {
-      "sec": 93.4,
-      "target": [
-        81,
-        127
-      ]
-    }
-  },
-  "last_render": {
-    "ok": false,
-    "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47941058327",
-    "at": "2026-12-07T23:43:32+00:00"
-  },
-  "file": "007-die-another-day.mp4",
-  "aspect": "9:16",
-  "duration_sec": 100.0,
-  "pinned_comment": "Which product placement in a movie do you find the most distracting?",
-  "share_line": "",
-  "viral_check": {
-    "pass": false,
-    "warnings": [
-      "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
-      "scene 'Bond's Aston Martin turns invi...' runs 6.2s: split it (change visuals every 2-4s)",
-      "scene 'Zao drives a green Jaguar equi...' runs 5.1s: split it (change visuals every 2-4s)",
-      "scene 'Bond wears his Omega watch, a ...' runs 4.9s: split it (change visuals every 2-4s)",
-      "scene 'Finlandia vodka replaced Smirn...' runs 4.8s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -202,48 +342,38 @@
   "found_clips": [
     {
       "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
-      "what": "Bond uses the car's ejector seat to flip it back onto its wheels after it had been overturned during the intense chase.",
-      "start": 140.0
+      "what": "The Aston Martin V12 Vanquish uses its ejector seat to flip itself back onto its wheels after sliding on its roof.",
+      "start": 139.0
     },
     {
       "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
-      "what": "The car crashes through the ice doors of the palace, shattering them as it enters the building at high speed.",
-      "start": 205.0
+      "what": "The Aston Martin V12 Vanquish drives through the corridors of the ice palace as it begins to flood.",
+      "start": 248.0
     },
     {
       "moment": "the Aston Martin V12 Vanquish (Bond drives the gadget-laden 'invisible' car during the chase across the frozen lake in Iceland)",
-      "what": "The car drifts across the frozen lake, kicking up snow and ice as it maneuvers through the chase.",
-      "start": 57.0
+      "what": "An overhead shot of the Aston Martin V12 Vanquish as it speeds across the frozen lake, pursued by a green Jaguar.",
+      "start": 70.0
     },
     {
       "moment": "the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR)",
-      "what": "Zao puts on his sunglasses and drives the green weaponized Jaguar XKR out of the ice palace to begin the chase.",
-      "start": 35.0
+      "what": "Zao activates thermal imaging while driving the green Jaguar XKR Convertible.",
+      "start": 28.0
     },
     {
       "moment": "the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field)",
-      "what": "The Omega Seamaster Professional 300M is visible on Bond's left wrist as he reaches out to touch the roof of the invisible Aston Martin V12 Vanquish.",
-      "start": 114.0
+      "what": "Bond wears and adjusts the Omega Seamaster Professional 300M watch while walking down the tunnel with Q.",
+      "start": 69.0
     },
     {
       "moment": "the Bollinger 1961 vintage champagne (Bond orders a bottle of Bollinger '61 after walking into The Peninsula Hong Kong hotel)",
-      "what": "A close-up shot of the Bollinger champagne bottle in an ice bucket on a table in the hotel room.",
+      "what": "A chilled bottle of Bollinger champagne sitting in a silver ice bucket on the table in the hotel suite",
       "start": 56.0
     },
     {
-      "moment": "the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland)",
-      "what": "Finlandia Vodka bottle on the desk in M's office",
-      "start": 0.0
-    },
-    {
-      "moment": "the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone)",
-      "what": "Jinx walking on the beach with her phone attached to her bikini.",
-      "start": 25.0
-    },
-    {
       "moment": "the British Airways Boeing 747 first class cabin (Bond flies back to London in the first-class cabin while reading a magazine, showing the BA logo)",
-      "what": "Bond reading a magazine in the British Airways Boeing 747 first class cabin",
-      "start": 19.5
+      "what": "James Bond relaxes in the British Airways first class cabin seat holding a martini and reading a magazine",
+      "start": 16.0
     }
   ],
   "clip_log": {
@@ -340,8 +470,8 @@
         "brand": "Aston Martin",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-        "in": 140.0,
-        "out": 145.0,
+        "in": 139.0,
+        "out": 144.0,
         "seconds_used": 5.0,
         "audio_confirmed": false
       },
@@ -351,9 +481,9 @@
         "brand": "Aston Martin",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-        "in": 205.0,
-        "out": 209.0,
-        "seconds_used": 4.0,
+        "in": 248.0,
+        "out": 253.0,
+        "seconds_used": 5.0,
         "audio_confirmed": false
       },
       {
@@ -362,9 +492,9 @@
         "brand": "Aston Martin",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-        "in": 57.0,
-        "out": 62.03,
-        "seconds_used": 5.03,
+        "in": 70.0,
+        "out": 74.0,
+        "seconds_used": 4.0,
         "audio_confirmed": true
       },
       {
@@ -373,8 +503,8 @@
         "brand": "Aston Martin",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
-        "in": 62.03,
-        "out": 72.03,
+        "in": 74.0,
+        "out": 84.0,
         "seconds_used": 10.0,
         "audio_confirmed": false
       },
@@ -384,9 +514,9 @@
         "brand": "Jaguar",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "clips/007/aston-martin.mp4",
-        "in": 35.0,
-        "out": 41.0,
-        "seconds_used": 6.0,
+        "in": 28.0,
+        "out": 33.03,
+        "seconds_used": 5.03,
         "audio_confirmed": true
       },
       {
@@ -395,8 +525,8 @@
         "brand": "Jaguar",
         "what": "DIE ANOTHER DAY | Frozen Lake Chase – Pierce Brosnan | James Bond",
         "source": "clips/007/aston-martin.mp4",
-        "in": 41.0,
-        "out": 51.0,
+        "in": 33.03,
+        "out": 43.03,
         "seconds_used": 10.0,
         "audio_confirmed": false
       },
@@ -406,9 +536,9 @@
         "brand": "Omega",
         "what": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
         "source": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk",
-        "in": 114.0,
-        "out": 120.03,
-        "seconds_used": 6.03,
+        "in": 69.0,
+        "out": 76.0,
+        "seconds_used": 7.0,
         "audio_confirmed": true
       },
       {
@@ -417,8 +547,8 @@
         "brand": "Omega",
         "what": "Die Another Day (2002) - Q's Gadgets scenes (1080p) FULL HD",
         "source": "https://drive.google.com/file/d/11RwWuWlZpDv3Fjj4l-QMauJSHMB7gSCb/view?usp=drivesdk",
-        "in": 120.03,
-        "out": 130.03,
+        "in": 76.0,
+        "out": 86.0,
         "seconds_used": 10.0,
         "audio_confirmed": false
       },
@@ -440,8 +570,8 @@
         "what": "Die Another Day - Hotel Scene (HD)",
         "source": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk",
         "in": 56.0,
-        "out": 61.0,
-        "seconds_used": 5.0,
+        "out": 63.0,
+        "seconds_used": 7.0,
         "audio_confirmed": true
       },
       {
@@ -450,8 +580,8 @@
         "brand": "Champagne Bollinger",
         "what": "Die Another Day - Hotel Scene (HD)",
         "source": "https://drive.google.com/file/d/1zg3wG4RUQiedy3CQ8r-_RK0E8CAY9qct/view?usp=drivesdk",
-        "in": 61.0,
-        "out": 71.0,
+        "in": 63.0,
+        "out": 73.0,
         "seconds_used": 10.0,
         "audio_confirmed": false
       },
@@ -464,60 +594,38 @@
         "in": 0.0,
         "out": 4.0,
         "seconds_used": 4.0,
-        "audio_confirmed": true
+        "audio_confirmed": false
       },
       {
         "scene": 14,
-        "clip": "finlandia",
-        "brand": "Finlandia",
-        "what": "DIE ANOTHER DAY | Bond Arrives At The Ice Palace",
-        "source": "https://drive.google.com/file/d/1HySA8k4Kxh_ZGV4A7Pbm-GFP5T6Fq-gc/view?usp=drivesdk",
-        "in": 4.0,
-        "out": 14.0,
-        "seconds_used": 10.0,
+        "clip": "sony-ericsson",
+        "brand": "Sony Ericsson",
+        "what": "DIE ANOTHER DAY | Bond meets Jinx",
+        "source": "clips/007/ford.mp4",
+        "in": 0.0,
+        "out": 4.0,
+        "seconds_used": 4.0,
         "audio_confirmed": false
       },
       {
         "scene": 15,
-        "clip": "sony-ericsson",
-        "brand": "Sony Ericsson",
-        "what": "DIE ANOTHER DAY | Bond meets Jinx",
-        "source": "clips/007/ford.mp4",
-        "in": 25.0,
-        "out": 29.03,
-        "seconds_used": 4.03,
+        "clip": "british-airways",
+        "brand": "British Airways",
+        "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
+        "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
+        "in": 16.0,
+        "out": 20.0,
+        "seconds_used": 4.0,
         "audio_confirmed": true
       },
       {
         "scene": 16,
-        "clip": "sony-ericsson",
-        "brand": "Sony Ericsson",
-        "what": "DIE ANOTHER DAY | Bond meets Jinx",
-        "source": "clips/007/ford.mp4",
-        "in": 29.03,
-        "out": 39.03,
-        "seconds_used": 10.0,
-        "audio_confirmed": false
-      },
-      {
-        "scene": 17,
         "clip": "british-airways",
         "brand": "British Airways",
         "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
         "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
-        "in": 19.5,
-        "out": 24.73,
-        "seconds_used": 5.23,
-        "audio_confirmed": true
-      },
-      {
-        "scene": 18,
-        "clip": "british-airways",
-        "brand": "British Airways",
-        "what": "Die Another Day 2002 Film James Bond Flies to London Onboard Boeing 747 British Airways Jet",
-        "source": "https://drive.google.com/file/d/1pVFDGk3uJe0VJT3vhvEOjzWUQ7yFc-d4/view?usp=drivesdk",
-        "in": 9.5,
-        "out": 19.5,
+        "in": 14.7,
+        "out": 24.7,
         "seconds_used": 10.0,
         "audio_confirmed": false
       }
@@ -533,7 +641,7 @@
     "release_tag": "ep-007-die-another-day",
     "asset": "007-die-another-day.mp4",
     "clips_asset": "007-die-another-day_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47797182875",
-    "rendered_at": "2026-12-07T10:57:18+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47948151879",
+    "rendered_at": "2026-12-08T00:37:48+00:00"
   }
 }
