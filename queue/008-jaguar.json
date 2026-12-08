@@ -110,10 +110,12 @@
       "channel": "YouTube",
       "seconds": 157,
       "official": false,
-      "file_url": "https://drive.google.com/file/d/1nZe5hunpl-plwepLVihxr5ULJAjb8uYX/view?usp=sharing"
+      "file_url": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view"
     }
   ],
   "progress": {
+    "stage": "blocked",
+    "at": "2026-12-08T21:57:51+00:00",
     "run_id": "48167669764",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764",
     "history": [
@@ -125,9 +127,7 @@
         "stage": "blocked",
         "at": "2026-12-08T21:57:51+00:00"
       }
-    ],
-    "stage": "blocked",
-    "at": "2026-12-08T21:57:51+00:00"
+    ]
   },
   "description": "",
   "hashtags": [],
@@ -140,7 +140,6 @@
     ],
     "warnings": [],
     "research": "stories/008-jaguar.research.json",
-    "at": "2026-12-08T21:57:51+00:00",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764"
   },
   "last_render": {
