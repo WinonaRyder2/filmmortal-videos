@@ -1,118 +1,7 @@
 {
   "id": "008-jaguar",
   "title": "Jaguar: 11 Screen Roles, $880K Car",
-  "status": "rendering",
-  "clips_needed": [
-    {
-      "brand": "Inspector Morse",
-      "url": "https://www.youtube.com/watch?v=uLQjTfwf7bQ",
-      "save_as": "clips/008/inspector-morse.mp4",
-      "title": "Inspector Morse - Masonic Car Mystery (check the red Jaguar is on screen)",
-      "channel": "simonxhayes",
-      "seconds": 22,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1eek3WCdUZLHOpttV5K5KeeUtP3AVYBxe/view"
-    },
-    {
-      "brand": "Austin Powers",
-      "url": "https://www.youtube.com/watch?v=SSZd65D458U",
-      "save_as": "clips/008/austin-powers.mp4",
-      "title": "Austin Powers International Man of Mystery Austin Powers Jumps to his Jaguar E Type Convertible",
-      "channel": "NA",
-      "seconds": 35,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1D7gE2oRAxMWi-xFnD0qMxDArYincnYQy/view?usp=sharing"
-    },
-    {
-      "brand": "Beautiful Stranger",
-      "url": "https://www.youtube.com/watch?v=Dsh0TfIKhoE",
-      "save_as": "clips/008/beautiful-stranger.mp4",
-      "title": "Madonna - Beautiful Stranger (Official Video) [HD]",
-      "channel": "Madonna",
-      "seconds": 276,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1daGgQR3uQOxFpNFafdrZJYu98pAOzCe0/view"
-    },
-    {
-      "brand": "Desert Rose",
-      "url": "https://www.youtube.com/watch?v=C3lWwBslWqg",
-      "save_as": "clips/008/desert-rose.mp4",
-      "title": "Sting - Desert Rose",
-      "channel": "Sting",
-      "seconds": 284,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1JGpBORVyjeBkWZjic86_ipV--d1HrC5d/view"
-    },
-    {
-      "brand": "Mad Men",
-      "url": "https://www.youtube.com/watch?v=y-po2PAEZ1M",
-      "save_as": "clips/008/mad-men.mp4",
-      "title": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
-      "channel": "Man Talk",
-      "seconds": 267,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1hUZrmquPvarEEWsKakGJQ-P8uvfaheAU/view?usp=sharing"
-    },
-    {
-      "brand": "Burning Desire",
-      "url": "https://www.youtube.com/watch?v=zx_dTSPzXlk",
-      "save_as": "clips/008/burning-desire.mp4",
-      "title": "Lana Del Rey - Burning Desire",
-      "channel": "Lana Del Rey",
-      "seconds": 227,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1ixXbYjEk2Od0AkCNP9CT_EgHkHmECJ68/view"
-    },
-    {
-      "brand": "Rendezvous",
-      "url": "https://www.youtube.com/watch?v=1gX2JJ4MKAo",
-      "save_as": "clips/008/rendezvous.mp4",
-      "title": "TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official Big Game Commercial 2014",
-      "channel": "Motoren & Mehr",
-      "seconds": 61,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1KhLxgWu3SPuqSqTH_p65-n5WB6bhtfSG/view?usp=sharing"
-    },
-    {
-      "brand": "Spectre",
-      "url": "https://www.youtube.com/watch?v=EVRGvFwgNMU",
-      "save_as": "clips/008/spectre.mp4",
-      "title": "SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond",
-      "channel": "James Bond 007",
-      "seconds": 394,
-      "official": true,
-      "file_url": "https://drive.google.com/file/d/1OADQOky1yu13FHrRmNZLkGIPfpHG0CrM/view"
-    },
-    {
-      "brand": "Memento",
-      "url": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
-      "save_as": "clips/008/memento.mp4",
-      "title": "Memento - Jaguar Dealership",
-      "seconds": 22,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1kHZLrh8_nb3PJYm4bPevka-wbTwoF57v/view?usp=sharing"
-    },
-    {
-      "brand": "Die Another Day",
-      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
-      "save_as": "clips/008/die-another-day.mp4",
-      "title": "DIE ANOTHER DAY | Frozen Lake Chase",
-      "channel": "James Bond 007",
-      "seconds": 410,
-      "official": true,
-      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
-    },
-    {
-      "brand": "Better Call Saul",
-      "url": "https://www.youtube.com/watch?v=eU786zNmj-E",
-      "save_as": "clips/008/better-call-saul.mp4",
-      "title": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
-      "channel": "YouTube",
-      "seconds": 157,
-      "official": false,
-      "file_url": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view"
-    }
-  ],
+  "status": "rendered",
   "progress": {
     "run_id": "48183775215",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
@@ -124,18 +13,225 @@
       {
         "stage": "checked",
         "at": "2026-12-08T23:24:03+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-08T23:35:40+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-08T23:24:03+00:00"
+    "stage": "landed",
+    "at": "2026-12-08T23:35:40+00:00"
   },
-  "description": "",
-  "hashtags": [],
-  "sources": [],
-  "contains_ai_voice": false,
+  "description": "Inspector Morse, Austin Powers, Sting, Lana Del Rey and James Bond: eight famous Jaguar screen roles, and what they were worth.\n\n@Jaguar #fyp #viral #foryou",
+  "hashtags": [
+    "@Jaguar",
+    "#fyp",
+    "#viral",
+    "#foryou"
+  ],
+  "sources": [
+    "http://news.bbc.co.uk/1/hi/entertainment/4485816.stm",
+    "http://web.archive.org/web/20090103010149/http://timesofindia.indiatimes.com:80/Tata_set_to_clinch_Jaguar-Land_Rover_deal_Report/articleshow/2637533.cms",
+    "http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html",
+    "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+    "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+    "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+    "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+    "https://catalog.afi.com/Catalog/moviedetails/53928",
+    "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+    "https://en.wikipedia.org/wiki/Christopher_Nolan",
+    "https://en.wikipedia.org/wiki/Howard_Hamlin",
+    "https://en.wikipedia.org/wiki/Kjell_Qvale",
+    "https://fanfare.metafilter.com/15714/Better-Call-Saul-Namaste",
+    "https://imcdb.org/vehicle_2280-Jaguar-XK8-X100-1997.html",
+    "https://it.wikiquote.org/wiki/Memento",
+    "https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre",
+    "https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/",
+    "https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+    "https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record",
+    "https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+    "https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial",
+    "https://thefilmstage.com/watch-teaser-for-ridley-scott-produced-jaguar-short-desire-with-damian-lewis-tarsems-sony-commercial/",
+    "https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal",
+    "https://tvtropes.org:443/pmwiki/pmwiki.php/Recap/BetterCallSaulS5E4Namaste",
+    "https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-1203161143/",
+    "https://wikipedia.com/wiki/Memento_(film)",
+    "https://www.aroundosceola.com/news/mecum-kissimmee-closed-again-over-200-million-sales",
+    "https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+    "https://www.bbc.co.uk/news/business-13307919",
+    "https://www.bbc.com/news/articles/cgr0pw00n7qo",
+    "https://www.bbc.com/news/business-56072019",
+    "https://www.businessinsider.com/jaguars-super-bowl-ad-explains-why-all-the-best-movie-villains-are-british-2014-1",
+    "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+    "https://www.chicagotribune.com/2003/10/03/sting-rides-again/",
+    "https://www.goodcarbadcar.net/jaguar-us-sales-figures/",
+    "https://www.hotcars.com/times-bond-villains-drove-awesome-cars/",
+    "https://www.imcdb.org/m5071412.html",
+    "https://www.jaguarwichita.com/jaguars-in-bond-films/",
+    "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+    "https://www.productioncars.com/production-numbers/jaguar_new.php",
+    "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+    "https://www.songfacts.com/facts/sting/desert-rose",
+    "https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/",
+    "https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-video-1874/",
+    "https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html",
+    "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+    "https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11",
+    "https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars",
+    "https://www.torquenews.com/3477/should-james-bond-drive-jaguar-f-type"
+  ],
+  "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/008-jaguar.research.json",
+    "motif": {
+      "shape": "wheel",
+      "colors": [
+        [
+          30,
+          30,
+          34
+        ],
+        [
+          180,
+          184,
+          190
+        ],
+        [
+          220,
+          60,
+          60
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "money",
+        "start": 0.0,
+        "dur": 5.65,
+        "clip_lane": false
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 5.47,
+        "dur": 8.75,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "clip",
+        "start": 14.22,
+        "dur": 7.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 3,
+        "visual": "clip",
+        "start": 21.26,
+        "dur": 4.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 4,
+        "visual": "clip",
+        "start": 25.29,
+        "dur": 6.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 5,
+        "visual": "clip",
+        "start": 31.32,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 35.32,
+        "dur": 10.67,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "clip",
+        "start": 45.99,
+        "dur": 4.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 8,
+        "visual": "clip",
+        "start": 50.02,
+        "dur": 6.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 9,
+        "visual": "clip",
+        "start": 56.06,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 10,
+        "visual": "clip",
+        "start": 60.06,
+        "dur": 4.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 11,
+        "visual": "clip",
+        "start": 64.09,
+        "dur": 7.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 12,
+        "visual": "clip",
+        "start": 71.09,
+        "dur": 6.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 13,
+        "visual": "chart",
+        "start": 77.09,
+        "dur": 10.0,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "endcard",
+        "start": 86.91,
+        "dur": 4.98,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 90.9,
+      "target": [
+        70,
+        130
+      ]
+    },
+    "music_share": 0.1
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
+    "at": "2026-12-08T23:35:40+00:00"
+  },
+  "file": "008-jaguar.mp4",
+  "aspect": "9:16",
+  "duration_sec": 90.9,
+  "pinned_comment": "Which of these iconic Jaguar screen moments is your absolute favorite?",
+  "share_line": "",
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "hook line > 3.5s: shorten the first sentence",
       "scene 'One movie Jaguar sold for eigh...' runs 5.1s: split it (change visuals every 2-4s)",
@@ -143,22 +239,395 @@
       "scene 'Jaguar's biggest jump came in ...' runs 9.2s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/008-jaguar.research.json",
-    "at": "2026-12-08T23:24:03+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
-    "length": {
-      "sec": 90.9,
-      "target": [
-        70,
-        130
-      ]
-    }
+    ]
   },
-  "last_render": {
-    "ok": false,
-    "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764",
-    "at": "2026-12-08T21:57:51+00:00"
+  "clip_previews": "008-jaguar_clips.jpg",
+  "asset_credits": [
+    {
+      "type": "clip",
+      "name": "inspector-morse",
+      "credit_line": "INSPECTOR MORSE · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "austin-powers",
+      "credit_line": "NA · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "beautiful-stranger",
+      "credit_line": "MADONNA · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "desert-rose",
+      "credit_line": "STING · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "mad-men",
+      "credit_line": "MAN TALK · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "burning-desire",
+      "credit_line": "LANA DEL REY · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "rendezvous",
+      "credit_line": "MOTOREN & MEHR · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "spectre",
+      "credit_line": "JAMES BOND 007 · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "memento",
+      "credit_line": "MEMENTO (2000) · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "die-another-day",
+      "credit_line": "JAMES BOND 007 · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "better-call-saul",
+      "credit_line": "YOUTUBE · YOUTUBE",
+      "url": ""
+    }
+  ],
+  "found_clips": [
+    {
+      "moment": "a classic burgundy (dark red) Jaguar Mark II saloon car, driving or parked",
+      "what": "A classic burgundy Jaguar Mark II saloon car is clearly parked in the background behind Inspector Morse and Sergeant Lewis as they discuss the case.",
+      "start": 15.0
+    },
+    {
+      "moment": "the Jaguar E-Type Roadster 'Shaguar' (Austin Powers drives his famous Union Jack-painted 1967 Jaguar E-Type Roadster through London)",
+      "what": "Austin Powers and his companion jump into the Union Jack-painted Jaguar E-Type Roadster.",
+      "start": 16.0
+    },
+    {
+      "moment": "the Jaguar E-Type Roadster 'Shaguar' (Mike Myers as Austin Powers drives the Union Jack E-Type Jaguar to a nightclub where Madonna performs)",
+      "what": "Austin Powers driving the Union Jack 'Shaguar' along a winding mountain road.",
+      "start": 31.0
+    },
+    {
+      "moment": "the Jaguar S-Type (Sting is driven through the desert in the back seat of a Jaguar S-Type before taking photos with the luxury sedan)",
+      "what": "A black Jaguar S-Type driving smoothly on a desert highway seen from a front high angle.",
+      "start": 87.0
+    },
+    {
+      "line": "drowned your sorrows in a jaguar dealership",
+      "heard": "grief you wandered into a jaguar dealership",
+      "match": 0.72,
+      "start": 12.96,
+      "dur": 10.72
+    },
+    {
+      "moment": "the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR)",
+      "what": "The green weaponized Jaguar XKR convertible drives through splashing water inside the melting ice palace.",
+      "start": 285.0
+    },
+    {
+      "moment": "the Jaguar E-Type (the Sterling Cooper Draper Pryce team pitches the Jaguar account, with the E-Type)",
+      "what": "Sterling Cooper Draper Pryce team walking through a Jaguar showroom past a red Jaguar E-Type",
+      "start": 82.0
+    },
+    {
+      "moment": "the Jaguar F-Type (Lana Del Rey sings in a glamorous ballroom interspersed with cinematic shots of a bright red Jaguar F-Type driving)",
+      "what": "a red Jaguar F-Type driving down a highway into the sunset",
+      "start": 212.0
+    },
+    {
+      "moment": "the Jaguar F-Type Coupe (Sir Ben Kingsley, Tom Hiddleston, and Mark Strong drive the Jaguar F-Type while explaining why British actors make the best Hollywood villains)",
+      "what": "White Jaguar F-Type Coupe driving along London streets alongside a double-decker bus at night",
+      "start": 33.0
+    },
+    {
+      "moment": "the Jaguar C-X75 (Villain assassin Hinx pursues James Bond in an orange Jaguar C-X75 concept hypercar during a high-speed chase through Rome)",
+      "what": "An aerial tracking shot of the orange Jaguar C-X75 hypercar chasing James Bond's Aston Martin along the Tiber river embankment.",
+      "start": 298.0
+    },
+    {
+      "moment": "the Jaguar XJ8 (Jimmy throws bowling balls over Howard Hamlin's gate onto his dark green Jaguar XJ8 at night)",
+      "what": "",
+      "start": 6.0
+    }
+  ],
+  "clip_log": {
+    "clips": [
+      {
+        "name": "inspector-morse",
+        "src": "clips/008/inspector-morse.mp4",
+        "official": false,
+        "credit": "INSPECTOR MORSE · YOUTUBE",
+        "brand": "Inspector Morse",
+        "scene": "Inspector Morse - Masonic Car Mystery",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1eek3WCdUZLHOpttV5K5KeeUtP3AVYBxe/view",
+        "download_url": "https://drive.google.com/file/d/1eek3WCdUZLHOpttV5K5KeeUtP3AVYBxe/view"
+      },
+      {
+        "name": "austin-powers",
+        "src": "clips/008/austin-powers.mp4",
+        "official": false,
+        "credit": "NA · YOUTUBE",
+        "brand": "Austin Powers",
+        "scene": "Austin Powers International Man of Mystery Austin Powers Jumps to his Jaguar E Type Convertible",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1D7gE2oRAxMWi-xFnD0qMxDArYincnYQy/view?usp=sharing",
+        "download_url": "https://drive.google.com/file/d/1D7gE2oRAxMWi-xFnD0qMxDArYincnYQy/view?usp=sharing"
+      },
+      {
+        "name": "beautiful-stranger",
+        "src": "clips/008/beautiful-stranger.mp4",
+        "official": false,
+        "credit": "MADONNA · YOUTUBE",
+        "brand": "Beautiful Stranger",
+        "scene": "Madonna - Beautiful Stranger (Official Video) [HD]",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1daGgQR3uQOxFpNFafdrZJYu98pAOzCe0/view",
+        "download_url": "https://drive.google.com/file/d/1daGgQR3uQOxFpNFafdrZJYu98pAOzCe0/view"
+      },
+      {
+        "name": "desert-rose",
+        "src": "clips/008/desert-rose.mp4",
+        "official": false,
+        "credit": "STING · YOUTUBE",
+        "brand": "Desert Rose",
+        "scene": "Sting - Desert Rose",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1JGpBORVyjeBkWZjic86_ipV--d1HrC5d/view",
+        "download_url": "https://drive.google.com/file/d/1JGpBORVyjeBkWZjic86_ipV--d1HrC5d/view"
+      },
+      {
+        "name": "memento",
+        "src": "clips/008/memento.mp4",
+        "official": false,
+        "credit": "MEMENTO (2000) · YOUTUBE",
+        "brand": "Memento",
+        "scene": "Memento - Jaguar Dealership",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1kHZLrh8_nb3PJYm4bPevka-wbTwoF57v/view?usp=sharing",
+        "download_url": "https://drive.google.com/file/d/1kHZLrh8_nb3PJYm4bPevka-wbTwoF57v/view?usp=sharing"
+      },
+      {
+        "name": "die-another-day",
+        "src": "clips/008/die-another-day.mp4",
+        "official": true,
+        "credit": "JAMES BOND 007 · YOUTUBE",
+        "brand": "Die Another Day",
+        "scene": "DIE ANOTHER DAY | Frozen Lake Chase",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
+      },
+      {
+        "name": "mad-men",
+        "src": "clips/008/mad-men.mp4",
+        "official": false,
+        "credit": "MAN TALK · YOUTUBE",
+        "brand": "Mad Men",
+        "scene": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1hUZrmquPvarEEWsKakGJQ-P8uvfaheAU/view?usp=sharing",
+        "download_url": "https://drive.google.com/file/d/1hUZrmquPvarEEWsKakGJQ-P8uvfaheAU/view?usp=sharing"
+      },
+      {
+        "name": "burning-desire",
+        "src": "clips/008/burning-desire.mp4",
+        "official": false,
+        "credit": "LANA DEL REY · YOUTUBE",
+        "brand": "Burning Desire",
+        "scene": "Lana Del Rey - Burning Desire",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1ixXbYjEk2Od0AkCNP9CT_EgHkHmECJ68/view",
+        "download_url": "https://drive.google.com/file/d/1ixXbYjEk2Od0AkCNP9CT_EgHkHmECJ68/view"
+      },
+      {
+        "name": "rendezvous",
+        "src": "clips/008/rendezvous.mp4",
+        "official": false,
+        "credit": "MOTOREN & MEHR · YOUTUBE",
+        "brand": "Rendezvous",
+        "scene": "TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official Big Game Commercial 2014",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1KhLxgWu3SPuqSqTH_p65-n5WB6bhtfSG/view?usp=sharing",
+        "download_url": "https://drive.google.com/file/d/1KhLxgWu3SPuqSqTH_p65-n5WB6bhtfSG/view?usp=sharing"
+      },
+      {
+        "name": "spectre",
+        "src": "clips/008/spectre.mp4",
+        "official": true,
+        "credit": "JAMES BOND 007 · YOUTUBE",
+        "brand": "Spectre",
+        "scene": "SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1OADQOky1yu13FHrRmNZLkGIPfpHG0CrM/view",
+        "download_url": "https://drive.google.com/file/d/1OADQOky1yu13FHrRmNZLkGIPfpHG0CrM/view"
+      },
+      {
+        "name": "better-call-saul",
+        "src": "clips/008/better-call-saul.mp4",
+        "official": false,
+        "credit": "YOUTUBE · YOUTUBE",
+        "brand": "Better Call Saul",
+        "scene": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view",
+        "download_url": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view"
+      }
+    ],
+    "shots": [
+      {
+        "scene": 3,
+        "clip": "inspector-morse",
+        "brand": "Inspector Morse",
+        "what": "Inspector Morse - Masonic Car Mystery",
+        "source": "https://drive.google.com/file/d/1eek3WCdUZLHOpttV5K5KeeUtP3AVYBxe/view",
+        "in": 15.0,
+        "out": 22.03,
+        "seconds_used": 7.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 4,
+        "clip": "austin-powers",
+        "brand": "Austin Powers",
+        "what": "Austin Powers International Man of Mystery Austin Powers Jumps to his Jaguar E Type Convertible",
+        "source": "https://drive.google.com/file/d/1D7gE2oRAxMWi-xFnD0qMxDArYincnYQy/view?usp=sharing",
+        "in": 16.0,
+        "out": 20.03,
+        "seconds_used": 4.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 5,
+        "clip": "beautiful-stranger",
+        "brand": "Beautiful Stranger",
+        "what": "Madonna - Beautiful Stranger (Official Video) [HD]",
+        "source": "https://drive.google.com/file/d/1daGgQR3uQOxFpNFafdrZJYu98pAOzCe0/view",
+        "in": 31.0,
+        "out": 37.03,
+        "seconds_used": 6.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 6,
+        "clip": "desert-rose",
+        "brand": "Desert Rose",
+        "what": "Sting - Desert Rose",
+        "source": "https://drive.google.com/file/d/1JGpBORVyjeBkWZjic86_ipV--d1HrC5d/view",
+        "in": 87.0,
+        "out": 91.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 7,
+        "clip": "memento",
+        "brand": "Memento",
+        "what": "Memento - Jaguar Dealership",
+        "source": "https://drive.google.com/file/d/1kHZLrh8_nb3PJYm4bPevka-wbTwoF57v/view?usp=sharing",
+        "in": 10.53,
+        "out": 21.2,
+        "seconds_used": 10.67,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 8,
+        "clip": "die-another-day",
+        "brand": "Die Another Day",
+        "what": "DIE ANOTHER DAY | Frozen Lake Chase",
+        "source": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk",
+        "in": 285.0,
+        "out": 289.03,
+        "seconds_used": 4.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 9,
+        "clip": "mad-men",
+        "brand": "Mad Men",
+        "what": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+        "source": "https://drive.google.com/file/d/1hUZrmquPvarEEWsKakGJQ-P8uvfaheAU/view?usp=sharing",
+        "in": 82.0,
+        "out": 88.03,
+        "seconds_used": 6.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 10,
+        "clip": "burning-desire",
+        "brand": "Burning Desire",
+        "what": "Lana Del Rey - Burning Desire",
+        "source": "https://drive.google.com/file/d/1ixXbYjEk2Od0AkCNP9CT_EgHkHmECJ68/view",
+        "in": 212.0,
+        "out": 216.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 11,
+        "clip": "rendezvous",
+        "brand": "Rendezvous",
+        "what": "TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official Big Game Commercial 2014",
+        "source": "https://drive.google.com/file/d/1KhLxgWu3SPuqSqTH_p65-n5WB6bhtfSG/view?usp=sharing",
+        "in": 33.0,
+        "out": 37.03,
+        "seconds_used": 4.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 12,
+        "clip": "spectre",
+        "brand": "Spectre",
+        "what": "SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond",
+        "source": "https://drive.google.com/file/d/1OADQOky1yu13FHrRmNZLkGIPfpHG0CrM/view",
+        "in": 298.0,
+        "out": 305.0,
+        "seconds_used": 7.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 13,
+        "clip": "better-call-saul",
+        "brand": "Better Call Saul",
+        "what": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+        "source": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view",
+        "in": 6.0,
+        "out": 12.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": true
+      }
+    ]
+  },
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "video": {
+    "release_tag": "ep-008-jaguar",
+    "asset": "008-jaguar.mp4",
+    "clips_asset": "008-jaguar_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
+    "rendered_at": "2026-12-08T23:35:40+00:00"
   }
 }
