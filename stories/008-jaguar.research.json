@@ -583,6 +583,51 @@
       "text": "The Jaguar C-X75 concept vehicles are set to feature in the movie Spectre as part of a chase scene.",
       "source": "https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
       "kind": "on_screen"
+    },
+    {
+      "text": "In Better Call Saul, Howard Hamlin drives a dark green 1998 Jaguar XJ8 with the license plate NAMAST3.",
+      "source": "https://en.wikipedia.org/wiki/Howard_Hamlin",
+      "kind": "facts"
+    },
+    {
+      "text": "In the episode Namaste, Jimmy McGill throws bowling balls over Howard's gate; two of the three hit his Jaguar, denting the hood and smashing the back windshield.",
+      "source": "https://tvtropes.org:443/pmwiki/pmwiki.php/Recap/BetterCallSaulS5E4Namaste",
+      "kind": "facts"
+    },
+    {
+      "text": "Namaste aired on March 10, 2020 as Better Call Saul season 5, episode 4.",
+      "source": "https://fanfare.metafilter.com/15714/Better-Call-Saul-Namaste",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, Leonard Shelby drives the car of Natalie's boyfriend, Jimmy Grantz, whom he killed.",
+      "source": "https://wikipedia.com/wiki/Memento_(film)",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, a Polaroid identifies Leonard's car, a Jaguar with a broken passenger-side window.",
+      "source": "https://catalog.afi.com/Catalog/moviedetails/53928",
+      "kind": "facts"
+    },
+    {
+      "text": "A 2016 Jaguar XJ is a character's car in Ozark from season 3, episode 3 on.",
+      "source": "https://www.imcdb.org/m5071412.html",
+      "kind": "facts"
+    },
+    {
+      "text": "In Die Another Day, the villain Zao drove a Jaguar XKR with a front grille machine gun, door panel missiles, a rear Gatling gun and boot mortars.",
+      "source": "https://www.torquenews.com/3477/should-james-bond-drive-jaguar-f-type",
+      "kind": "facts"
+    },
+    {
+      "text": "8 Jaguar XKRs were customized for filming Die Another Day by Jaguar's Special Vehicle Operations and the Pinewood Studios special effects team.",
+      "source": "https://www.jaguarwichita.com/jaguars-in-bond-films/",
+      "kind": "facts"
+    },
+    {
+      "text": "In Spectre, the assassin Mr. Hinx chases Bond in a Jaguar C-X75 and loses him during a frantic pursuit on the streets of Rome.",
+      "source": "https://www.hotcars.com/times-bond-villains-drove-awesome-cars/",
+      "kind": "facts"
     }
   ],
   "do_not_say": [
@@ -767,6 +812,46 @@
       "search": "Spectre Jaguar C-X75 Rome car chase",
       "handle": "",
       "checked": "The Jaguar C-X75 concept vehicles are set to feature in the movie Spectre as part of a chase scene."
+    },
+    {
+      "name": "Memento",
+      "work": "Memento (2000)",
+      "year": 2000,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar XJ sedan",
+      "key": "memento",
+      "handle": ""
+    },
+    {
+      "name": "Die Another Day",
+      "work": "Die Another Day (2002)",
+      "year": 2002,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar XKR convertible",
+      "key": "die-another-day",
+      "handle": ""
+    },
+    {
+      "name": "Better Call Saul",
+      "work": "Better Call Saul (2015)",
+      "year": 2020,
+      "kind": "tv",
+      "brand": "Jaguar",
+      "product": "Jaguar XJ8",
+      "key": "better-call-saul",
+      "handle": ""
+    },
+    {
+      "name": "Ozark",
+      "work": "Ozark (2017)",
+      "year": 2020,
+      "kind": "tv",
+      "brand": "Jaguar",
+      "product": "2016 Jaguar XJ",
+      "key": "ozark",
+      "handle": ""
     }
   ],
   "clips_needed": [
@@ -841,6 +926,34 @@
       "channel": "James Bond 007",
       "seconds": 394,
       "official": true
+    },
+    {
+      "brand": "Memento",
+      "url": "https://www.youtube.com/watch?v=UtD9CGyL8wk",
+      "save_as": "clips/008/memento.mp4",
+      "title": "Funny Car Scene | Memento (2000) | HD Quality",
+      "channel": "SceneCollapse",
+      "seconds": 43,
+      "official": false
+    },
+    {
+      "brand": "Die Another Day",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/008/die-another-day.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
+    },
+    {
+      "brand": "Better Call Saul",
+      "url": "https://www.youtube.com/watch?v=eU786zNmj-E",
+      "save_as": "clips/008/better-call-saul.mp4",
+      "title": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+      "channel": "YouTube",
+      "seconds": 157,
+      "official": false
     }
   ]
 }
