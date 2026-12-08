@@ -120,23 +120,40 @@
       {
         "stage": "started",
         "at": "2026-12-08T23:09:52+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-08T23:24:03+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-08T23:09:52+00:00"
+    "stage": "checked",
+    "at": "2026-12-08T23:24:03+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
   "contains_ai_voice": false,
   "checks": {
-    "pass": false,
-    "errors": [
-      "scene 13: Better Call Saul: the saved video never shows the Jaguar XJ8 (Jimmy throws bowling balls over Howard Hamlin's gate onto his da. Replace the Better Call Saul link on the card with a clip where it's clearly on screen."
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'One movie Jaguar sold for eigh...' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'From Inspector Morse to Better...' runs 8.0s: split it (change visuals every 2-4s)",
+      "scene 'Jaguar's biggest jump came in ...' runs 9.2s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
-    "warnings": [],
     "research": "stories/008-jaguar.research.json",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764"
+    "at": "2026-12-08T23:24:03+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
+    "length": {
+      "sec": 90.9,
+      "target": [
+        70,
+        130
+      ]
+    }
   },
   "last_render": {
     "ok": false,
