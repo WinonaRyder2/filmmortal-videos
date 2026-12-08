@@ -10,7 +10,8 @@
       "title": "Inspector Morse, The Remorseful Day, Ensanguining the Skies Scene",
       "channel": "DaedulasandOz",
       "seconds": 105,
-      "official": false
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1WMpc9JvJFPfhEbNx9_W3pKtxZWgl8sWr/view?usp=sharing"
     },
     {
       "brand": "Austin Powers",
@@ -80,7 +81,6 @@
       "url": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
       "save_as": "clips/008/memento.mp4",
       "title": "Memento - Jaguar Dealership",
-      "channel": "",
       "seconds": 22,
       "official": false
     },
@@ -105,6 +105,8 @@
     }
   ],
   "progress": {
+    "stage": "needs_clips",
+    "at": "2026-12-07T09:23:16+00:00",
     "run_id": "47780081723",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47780081723",
     "history": [
@@ -112,9 +114,10 @@
         "stage": "needs_clips",
         "at": "2026-12-07T09:23:16+00:00"
       }
-    ],
-    "stage": "needs_clips",
-    "at": "2026-12-07T09:23:16+00:00"
+    ]
   },
-  "description": null
+  "description": "",
+  "hashtags": [],
+  "sources": [],
+  "contains_ai_voice": false
 }
