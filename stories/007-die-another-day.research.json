@@ -107,31 +107,8 @@
       "value": 70000000.0,
       "display": "$70m",
       "what": "total placement fee",
-      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm"
-    },
-    {
-      "id": "aston-martin-cash",
-      "brand": "Aston Martin",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "jaguar-cash",
-      "brand": "Jaguar",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "ford-cash",
-      "brand": "Ford",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
+      "source": "http://news.bbc.co.uk/1/hi/business/2488151.stm",
+      "label": "All 20 brands"
     },
     {
       "id": "omega-cash",
@@ -144,30 +121,6 @@
     {
       "id": "finlandia-cash",
       "brand": "Finlandia",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "revlon-cash",
-      "brand": "Revlon",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "barbie-cash",
-      "brand": "Barbie",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "smirnoff-cash",
-      "brand": "Smirnoff",
       "tag": "CASH",
       "status": "none",
       "what": "Fee paid for the placement",
@@ -199,6 +152,18 @@
       "status": "none",
       "what": "Fee paid for the placement",
       "source": "no documented fee found in the research pass"
+    },
+    {
+      "id": "ford-cash",
+      "brand": "Ford",
+      "tag": "CASH",
+      "status": "disputed",
+      "value": 35000000.0,
+      "display": "$35M",
+      "what": "reported deal to replace BMW as the official Bond car",
+      "source": "https://money.cnn.com/2002/11/21/news/james_bond/index.htm",
+      "quote": "which owns the Aston Martin brand, has reportedly paid $35 million to outdrive BMW as the official Bond car",
+      "label": "Ford"
     }
   ],
   "facts": [
@@ -476,6 +441,26 @@
       "text": "The passage states that Smirnoff was replaced with Finlandia vodka in the film Die Another Day, implying its inclusion as a product placement.",
       "source": "https://en.wikipedia.org/wiki/James_Bond_fandom",
       "kind": "on_screen"
+    },
+    {
+      "text": "Ford, which owned Aston Martin, reportedly paid $35 million to replace BMW as the official Bond car.",
+      "source": "https://money.cnn.com/2002/11/21/news/james_bond/index.htm",
+      "kind": "facts"
+    },
+    {
+      "text": "Most product placement in the film worked on barter: Ford provided Aston Martins for Bond, Jaguars for Zao, Thunderbirds for Jinx, Range Rovers, spare parts and technical help.",
+      "source": "https://content.time.com/time/quotes/0,26174,386911,00.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Bond's business partners spent an estimated $120 million on tie-in advertising for the film.",
+      "source": "https://content.time.com/time/quotes/0,26174,386911,00.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Eon insisted its corporate associates paid only a nominal fee for placements.",
+      "source": "https://commanderbond.net/1644/more-than-20-products-placed-in-dad.html",
+      "kind": "facts"
     }
   ],
   "do_not_say": [
