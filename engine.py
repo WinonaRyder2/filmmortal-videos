@@ -1908,6 +1908,13 @@ def build(story_path, out_dir, preview=False, check_only=False):
             b["_found"] = {"moment": b["moment"], "what": pick.get("what", ""), "start": pick["start"]}
         if b.get("after_shot") and "start" not in b:   # footage that continues right after the brand's shot
             prev = next((x for x in reversed(beats[:k]) if x.get("clip") == b["clip"] and x.get("_lane")), None)
+            if b["clip"] in (story.get("photos") or {}):
+                # the voice line plays over a clear photo of the product: a film frame cropped to the tall screen
+                # can cut the product out (the champagne bucket sits at the edge of the shot)
+                ck = b.pop("clip")
+                b.pop("after_shot", None)
+                b["backdrop"] = {"photo": ck, "dim": 0.40, "blur": 0}
+                continue
             if prev:   # the card plays over the SAME product shot the voice is talking about, never other footage
                 b["start"], b["dur"] = round(prev["start"], 2), 10.0
                 total_ = source_len(src)
