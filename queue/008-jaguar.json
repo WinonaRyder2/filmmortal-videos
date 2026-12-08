@@ -1,6 +1,6 @@
 {
   "id": "008-jaguar",
-  "title": "Jaguar: 8 Screen Roles, $880K Car",
+  "title": "Jaguar: 12 Screen Roles, $880K Car",
   "status": "needs_clips",
   "clips_needed": [
     {
@@ -74,6 +74,34 @@
       "channel": "James Bond 007",
       "seconds": 394,
       "official": true
+    },
+    {
+      "brand": "Memento",
+      "url": "https://www.youtube.com/watch?v=UtD9CGyL8wk",
+      "save_as": "clips/008/memento.mp4",
+      "title": "Funny Car Scene | Memento (2000) | HD Quality",
+      "channel": "SceneCollapse",
+      "seconds": 43,
+      "official": false
+    },
+    {
+      "brand": "Die Another Day",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/008/die-another-day.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
+    },
+    {
+      "brand": "Better Call Saul",
+      "url": "https://www.youtube.com/watch?v=eU786zNmj-E",
+      "save_as": "clips/008/better-call-saul.mp4",
+      "title": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+      "channel": "YouTube",
+      "seconds": 157,
+      "official": false
     }
   ],
   "progress": {
