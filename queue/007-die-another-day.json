@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-08T01:00:07+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-08T01:23:41+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-08T01:00:07+00:00"
+    "stage": "checked",
+    "at": "2026-12-08T01:23:41+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -47,163 +51,28 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "research": "stories/007-die-another-day.research.json",
-    "motif": {
-      "shape": "wheel",
-      "colors": [
-        [
-          30,
-          30,
-          34
-        ],
-        [
-          180,
-          184,
-          190
-        ],
-        [
-          220,
-          60,
-          60
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "money",
-        "start": 0.0,
-        "dur": 4.4,
-        "clip_lane": false
-      },
-      {
-        "beat": 1,
-        "visual": "brand",
-        "start": 4.22,
-        "dur": 4.99,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "clip",
-        "start": 9.21,
-        "dur": 4.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 3,
-        "visual": "brand",
-        "start": 13.21,
-        "dur": 6.99,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "clip",
-        "start": 20.2,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 5,
-        "visual": "brand",
-        "start": 25.23,
-        "dur": 6.19,
-        "clip_lane": false
-      },
-      {
-        "beat": 6,
-        "visual": "clip",
-        "start": 31.42,
-        "dur": 7.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 7,
-        "visual": "brand",
-        "start": 38.42,
-        "dur": 5.61,
-        "clip_lane": false
-      },
-      {
-        "beat": 8,
-        "visual": "brand",
-        "start": 43.85,
-        "dur": 6.01,
-        "clip_lane": false
-      },
-      {
-        "beat": 9,
-        "visual": "chart",
-        "start": 49.68,
-        "dur": 5.46,
-        "clip_lane": false
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 55.14,
-        "dur": 7.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "brand",
-        "start": 62.14,
-        "dur": 5.54,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "brand",
-        "start": 67.5,
-        "dur": 5.86,
-        "clip_lane": false
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 73.19,
-        "dur": 5.49,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "clip",
-        "start": 78.67,
-        "dur": 4.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 15,
-        "visual": "brand",
-        "start": 82.67,
-        "dur": 5.61,
-        "clip_lane": false
-      },
-      {
-        "beat": 16,
-        "visual": "bars",
-        "start": 88.1,
-        "dur": 2.09,
-        "clip_lane": false
-      },
-      {
-        "beat": 17,
-        "visual": "endcard",
-        "start": 90.0,
-        "dur": 4.39,
-        "clip_lane": false
-      }
+    "errors": [],
+    "warnings": [
+      "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
+      "scene 10: no shot of Ford was found, so its card shows its product photo instead of film footage",
+      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
+      "scene 15: no shot of Finlandia was found, so its card shows its product photo instead of film footage",
+      "scene 'Bond's Aston Martin turns invi...' runs 5.6s: split it (change visuals every 2-4s)",
+      "scene 'Jinx drives a coral Ford Thund...' runs 6.7s: split it (change visuals every 2-4s)",
+      "scene 'Finlandia vodka replaced Smirn...' runs 4.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
+    "research": "stories/007-die-another-day.research.json",
+    "at": "2026-12-08T01:23:41+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47958622539",
     "length": {
-      "sec": 93.4,
+      "sec": 83.5,
       "target": [
         81,
         127
       ]
-    },
-    "music_share": 0.2
+    }
   },
   "last_render": {
     "ok": true,
