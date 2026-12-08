@@ -71,11 +71,6 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Finlandia_Classic_vodka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "credit": "PHOTO: UNDICCA (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
     },
-    "sony-ericsson": {
-      "src": "assets/007/photo-sony-ericsson.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sony_Ericsson_Xperia_X1_on_sale_20081229.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "credit": "PHOTO: ALPHA (CC BY-SA 2.0, WIKIMEDIA COMMONS)"
-    },
     "british-airways": {
       "src": "assets/007/photo-british-airways.jpg",
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/G-XWBF%28A350-1041%29EVENING-ESSO-27L-TAKEOFF.jpg/1920px-G-XWBF%28A350-1041%29EVENING-ESSO-27L-TAKEOFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -137,15 +132,6 @@
       "credit": "NA · YOUTUBE",
       "min_height": 480
     },
-    "sony-ericsson": {
-      "src": "clips/007/ford.mp4",
-      "youtube": "https://www.youtube.com/watch?v=DonM7tDGzEg",
-      "official": true,
-      "brand": "Sony Ericsson",
-      "scene": "DIE ANOTHER DAY | Bond meets Jinx",
-      "credit": "JAMES BOND 007 · YOUTUBE",
-      "min_height": 480
-    },
     "british-airways": {
       "src": "clips/007/british-airways.mp4",
       "youtube": "https://www.youtube.com/watch?v=teNrH8lrnQQ",
@@ -186,7 +172,7 @@
       "product": "Aston Martin V12 Vanquish",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 1 OF 8",
+      "seq": "BRAND 1 OF 7",
       "say": "Bond's Aston Martin turns invisible during the ice battle. Aston Martin has no fee on record.",
       "clip": "aston-martin",
       "after_shot": true
@@ -203,7 +189,7 @@
       "product": "Jaguar XKR Convertible",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 2 OF 8",
+      "seq": "BRAND 2 OF 7",
       "say": "Zao drives a green Jaguar equipped with rockets and spikes in the ice field chase.",
       "clip": "jaguar",
       "after_shot": true
@@ -220,8 +206,8 @@
       "product": "Omega Seamaster Professional 300M",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 3 OF 8",
-      "say": "Bond wears his Omega watch, a staple on his wrist since nineteen ninety-five.",
+      "seq": "BRAND 3 OF 7",
+      "say": "Bond wears his Omega watch, on his wrist since nineteen ninety-five.",
       "clip": "omega",
       "after_shot": true
     },
@@ -237,8 +223,8 @@
       "product": "2002 Ford Thunderbird",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 4 OF 8",
-      "say": "Jinx drives a coral Ford Thunderbird through the ice in this action sequence.",
+      "seq": "BRAND 4 OF 7",
+      "say": "Jinx drives a coral Ford Thunderbird, and Ford painted its special edition to match her bikini.",
       "clip": "ford",
       "after_shot": true
     },
@@ -259,8 +245,8 @@
       "product": "Bollinger 1961 vintage champagne",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 5 OF 8",
-      "say": "Bond enjoys a glass of vintage Bollinger champagne after his mission is complete.",
+      "seq": "BRAND 5 OF 7",
+      "say": "Bond's champagne in this film is Bollinger.",
       "clip": "champagne-bollinger",
       "after_shot": true
     },
@@ -276,26 +262,9 @@
       "product": "Finlandia Vodka bottle",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 6 OF 8",
+      "seq": "BRAND 6 OF 7",
       "say": "Finlandia vodka replaced Smirnoff in this film, marking a change for the secret agent.",
       "clip": "finlandia",
-      "after_shot": true
-    },
-    {
-      "visual": "clip",
-      "clip": "sony-ericsson",
-      "moment": "the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
-      "brand_name": "Sony Ericsson",
-      "product": "Sony Ericsson P800 / T68i mobile phones",
-      "status": "NO FEE ON RECORD",
-      "status_kind": "none",
-      "seq": "BRAND 7 OF 8",
-      "say": "Bond uses a Sony Ericsson mobile phone to communicate during his dangerous mission.",
-      "clip": "sony-ericsson",
       "after_shot": true
     },
     {
@@ -310,7 +279,7 @@
       "product": "British Airways Boeing 747 first class cabin",
       "status": "NO FEE ON RECORD",
       "status_kind": "none",
-      "seq": "BRAND 8 OF 8",
+      "seq": "BRAND 7 OF 7",
       "say": "The secret agent travels in the first class cabin of a British Airways jet.",
       "clip": "british-airways",
       "after_shot": true
