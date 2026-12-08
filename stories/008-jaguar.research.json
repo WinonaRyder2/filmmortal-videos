@@ -71,6 +71,127 @@
       "source": "https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial",
       "kind": "growth",
       "label": "U.S. sales increase in 2013"
+    },
+    {
+      "id": "jaguar-us-1988",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -9.56,
+      "display": "-10%",
+      "what": "Jaguar U.S. sales change in 1988 vs 1987",
+      "label": "Jaguar U.S. sales 1988",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales fell from 22,919 in 1987 to 20,727 in 1988"
+    },
+    {
+      "id": "jaguar-us-1998",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 32.21,
+      "display": "+32%",
+      "what": "Jaguar U.S. sales change in 1998 vs 1997",
+      "label": "Jaguar U.S. sales 1998",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2000",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 28.09,
+      "display": "+28%",
+      "what": "Jaguar U.S. sales change in 2000 vs 1999",
+      "label": "Jaguar U.S. sales 2000",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2001",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 6.48,
+      "display": "+6%",
+      "what": "Jaguar U.S. sales change in 2001 vs 2000",
+      "label": "Jaguar U.S. sales 2001",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2003",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -9.64,
+      "display": "-10%",
+      "what": "Jaguar U.S. sales change in 2003 vs 2002",
+      "label": "Jaguar U.S. sales 2003",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2013",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 41.14,
+      "display": "+41%",
+      "what": "Jaguar U.S. sales change in 2013 vs 2012",
+      "label": "Jaguar U.S. sales 2013",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2014",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -6.95,
+      "display": "-7%",
+      "what": "Jaguar U.S. sales change in 2014 vs 2013",
+      "label": "Jaguar U.S. sales 2014",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2015",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -8.1,
+      "display": "-8%",
+      "what": "Jaguar U.S. sales change in 2015 vs 2014",
+      "label": "Jaguar U.S. sales 2015",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2016",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 115.53,
+      "display": "+116%",
+      "what": "Jaguar U.S. sales change in 2016 vs 2015",
+      "label": "Jaguar U.S. sales 2016",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2021",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -21.28,
+      "display": "-21%",
+      "what": "Jaguar U.S. sales change in 2021 vs 2020",
+      "label": "Jaguar U.S. sales 2021",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
     }
   ],
   "facts": [
@@ -856,16 +977,6 @@
       "brand": "Jaguar",
       "product": "Jaguar XJ8",
       "key": "better-call-saul",
-      "handle": ""
-    },
-    {
-      "name": "Ozark",
-      "work": "Ozark (2017)",
-      "year": 2020,
-      "kind": "tv",
-      "brand": "Jaguar",
-      "product": "2016 Jaguar XJ",
-      "key": "ozark",
       "handle": ""
     }
   ],
