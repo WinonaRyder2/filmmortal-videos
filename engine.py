@@ -1704,7 +1704,7 @@ def static_checks(story, research):
                 if b.get("say") or b.get("speak"):
                     warnings.append(f"beat {i + 1}: narration on a clip is dropped (clips play with their own sound): "
                                     f"'{(b.get('say') or '')[:50]}'")
-                if "dur" in b and not (LANE_MIN <= float(b["dur"]) <= LANE_MAX):
+                if "dur" in b and not (LANE_MIN <= float(b["dur"]) <= min(15.0, float(b.get("max_dur", LANE_MAX)))):
                     errors.append(f"beat {i + 1}: a shot must be {LANE_MIN:.0f}-{LANE_MAX:.0f}s, this one is {b['dur']}s")
                 if "start" in b and "dur" in b:
                     key = cdef["src"]
@@ -1879,6 +1879,15 @@ def build(story_path, out_dir, preview=False, check_only=False):
     for k, b in enumerate(beats):
         if not b.get("clip"):
             continue
+        if lane and b.get("visual") != "clip" and (b.get("say") or b.get("speak")):
+            # house rule: the voice never plays over film footage. Real clips play alone, with their own sound;
+            # the narrated card goes over the product photo, or the plain background when there is none.
+            ck = b.pop("clip")
+            for key_ in ("after_shot", "moment", "moment_rank", "optional", "start", "dur"):
+                b.pop(key_, None)
+            if "backdrop" not in b and ck in (story.get("photos") or {}):
+                b["backdrop"] = {"photo": ck, "dim": 0.40, "blur": 0}
+            continue
         cdef = story["clips"][b["clip"]]
         src = fetch_source(cdef)
         crop = cdef.get("crop")   # no crop given -> the picture minus any black bars (worked out below)
@@ -1955,9 +1964,10 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 extra = LANE_MIN - dur
                 start = max(0.0, start - min(0.3, extra * 0.15))   # mostly after the line: start on it
                 dur = LANE_MIN
-            if dur > LANE_MAX:
-                report["warnings"].append(f"scene {k + 1}: shot cut to {LANE_MAX:.0f}s (was {dur:.1f}s)")
-                dur = LANE_MAX
+            cap_ = min(15.0, float(b.get("max_dur", LANE_MAX)))   # a whole exchange of dialogue may run longer
+            if dur > cap_:
+                report["warnings"].append(f"scene {k + 1}: shot cut to {cap_:.0f}s (was {dur:.1f}s)")
+                dur = cap_
             if start + dur > total_len:   # never freeze or loop: the source decides the end
                 start = max(0.0, total_len - dur)
             for (j, a0, a1) in shots.get(cdef["src"], []):
