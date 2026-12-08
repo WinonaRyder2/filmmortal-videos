@@ -72,11 +72,11 @@
   "clips": {
     "inspector-morse": {
       "src": "clips/008/inspector-morse.mp4",
-      "youtube": "https://www.youtube.com/watch?v=DcYuXkwyM5w",
+      "youtube": "https://www.youtube.com/watch?v=uLQjTfwf7bQ",
       "official": false,
       "brand": "Inspector Morse",
-      "scene": "Inspector Morse, The Remorseful Day, Ensanguining the Skies Scene",
-      "credit": "DAEDULASANDOZ · YOUTUBE",
+      "scene": "Inspector Morse - Masonic Car Mystery",
+      "credit": "INSPECTOR MORSE · YOUTUBE",
       "min_height": 480
     },
     "austin-powers": {
@@ -186,7 +186,7 @@
     {
       "visual": "clip",
       "clip": "inspector-morse",
-      "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
+      "moment": "a classic burgundy (dark red) Jaguar Mark II saloon car, driving or parked",
       "optional": true,
       "brand_name": "Inspector Morse",
       "product": "Jaguar Mark II · 1987",
