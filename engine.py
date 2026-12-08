@@ -1930,7 +1930,17 @@ def build(story_path, out_dir, preview=False, check_only=False):
                                           f" instead of film footage")
                 continue
         if b.get("find") and "start" not in b:
-            st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
+            try:
+                st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"),
+                                               pad_before=float(b.get("find_pad_before", 0.25)),
+                                               pad_after=float(b.get("find_pad_after", 0.4)))
+            except SystemExit as e:
+                fb = b.get("find_fallback")
+                if not fb:
+                    raise
+                # the scene file is the right scene; play its set window instead of stopping the render
+                st, du, heard, r = float(fb.get("start", 0)), float(fb.get("dur", 8)), "", 0.0
+                report.setdefault("warnings", []).append(f"{b.get('clip')}: {e}; played {st:.0f}s-{st+du:.0f}s of the scene instead")
             b["start"], b["dur"] = st, b.get("dur", du)
             b["_found"] = {"line": b["find"], "heard": heard, "match": round(r, 2), "start": st, "dur": du}
         start, dur = float(b.get("start", 0.0)), float(b.get("dur", 4.0))

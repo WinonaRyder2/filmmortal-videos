@@ -27,9 +27,12 @@
     "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
     "https://catalog.afi.com/Catalog/moviedetails/53928",
     "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+    "https://en.wikipedia.org/wiki/Christopher_Nolan",
     "https://en.wikipedia.org/wiki/Howard_Hamlin",
     "https://en.wikipedia.org/wiki/Kjell_Qvale",
     "https://fanfare.metafilter.com/15714/Better-Call-Saul-Namaste",
+    "https://imcdb.org/vehicle_2280-Jaguar-XK8-X100-1997.html",
+    "https://it.wikiquote.org/wiki/Memento",
     "https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre",
     "https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/",
     "https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
@@ -96,11 +99,6 @@
     },
     "memento": {
       "src": "assets/008/photo-memento.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/1996_Jaguar_XJ6_3.2_Front.jpg/1920px-1996_Jaguar_XJ6_3.2_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: VAUXFORD (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    },
-    "die-another-day": {
-      "src": "assets/008/photo-die-another-day.jpg",
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Jaguar_XKR_Coupe.jpg/1920px-Jaguar_XKR_Coupe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "credit": "PHOTO: JAYPHIL (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
     },
@@ -185,11 +183,11 @@
     },
     "memento": {
       "src": "clips/008/memento.mp4",
-      "youtube": "https://www.youtube.com/watch?v=UtD9CGyL8wk",
+      "youtube": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
       "official": false,
       "brand": "Memento",
-      "scene": "Funny Car Scene | Memento (2000) | HD Quality",
-      "credit": "SCENECOLLAPSE · YOUTUBE",
+      "scene": "Memento - Jaguar Dealership",
+      "credit": "MEMENTO (2000) · YOUTUBE",
       "min_height": 480
     },
     "die-another-day": {
@@ -310,20 +308,28 @@
     {
       "visual": "clip",
       "clip": "memento",
-      "moment": "the Jaguar sedan (Leonard and Teddy at Leonard's Jaguar: 'My car.' 'This is your car.')",
-      "optional": true
+      "find": "drowned your sorrows in a jaguar dealership",
+      "find_pad_before": 3.2,
+      "find_pad_after": 0.8,
+      "find_fallback": {
+        "start": 0,
+        "dur": 12
+      }
     },
     {
       "visual": "brand",
       "brand_name": "Memento",
-      "product": "Jaguar XJ sedan · 2000",
+      "product": "Jaguar XK8 convertible · 2000",
       "status": "JIMMY'S JAGUAR",
       "status_kind": "fact",
       "seq": "5 OF 12",
       "also_name": "Jaguar",
-      "say": "In Memento, Leonard drives a dead man's Jaguar, and needs a Polaroid to know it's his.",
-      "clip": "memento",
-      "after_shot": true
+      "say": "In Memento, Christopher Nolan's breakout film, Leonard says insurance money bought his Jaguar. It's really a dead man's car.",
+      "backdrop": {
+        "photo": "memento",
+        "dim": 0.4,
+        "blur": 0
+      }
     },
     {
       "visual": "clip",
