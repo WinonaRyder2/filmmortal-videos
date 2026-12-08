@@ -106,6 +106,11 @@
       "src": "assets/008/photo-ozark.jpg",
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jaguar_XJ_3.0_Kompressor_AWD_Premium_Luxury_%28X351%29_%E2%80%93_Frontansicht%2C_17._Mai_2013%2C_M%C3%BCnster.jpg/1920px-Jaguar_XJ_3.0_Kompressor_AWD_Premium_Luxury_%28X351%29_%E2%80%93_Frontansicht%2C_17._Mai_2013%2C_M%C3%BCnster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "credit": "PHOTO: M 93 (CC BY-SA 3.0 DE, WIKIMEDIA COMMONS)"
+    },
+    "austin-powers": {
+      "src": "assets/008/photo-austin-powers.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Jaguar_E-Type_Serie_1-_P5201062.jpg/1920px-Jaguar_E-Type_Serie_1-_P5201062.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "PHOTO: ERMELL (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
     }
   },
   "clips": {
@@ -309,17 +314,18 @@
       "visual": "clip",
       "clip": "memento",
       "find": "drowned your sorrows in a jaguar dealership",
-      "find_pad_before": 3.2,
-      "find_pad_after": 0.8,
+      "find_pad_before": 5.0,
+      "find_pad_after": 3.0,
       "find_fallback": {
         "start": 0,
-        "dur": 12
-      }
+        "dur": 14
+      },
+      "max_dur": 14
     },
     {
       "visual": "brand",
       "brand_name": "Memento",
-      "product": "Jaguar XK8 convertible · 2000",
+      "product": "Jaguar XK8 · 1997",
       "status": "JIMMY'S JAGUAR",
       "status_kind": "fact",
       "seq": "5 OF 12",
