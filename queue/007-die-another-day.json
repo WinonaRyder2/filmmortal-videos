@@ -1,7 +1,7 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendering",
+  "status": "rendered",
   "progress": {
     "run_id": "47971460222",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47971460222",
@@ -13,10 +13,14 @@
       {
         "stage": "checked",
         "at": "2026-12-08T02:49:31+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-08T03:03:27+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-08T02:49:31+00:00"
+    "stage": "landed",
+    "at": "2026-12-08T03:03:27+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -30,12 +34,14 @@
     "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
     "http://web.archive.org/web/20030622044611/http://www.theonionavclub.com:80/reviews/cinema/cinema_d/dieanotherday01.html",
     "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+    "https://content.time.com/time/quotes/0,26174,386911,00.html",
     "https://en.wikipedia.org/wiki/Die_Another_Day",
     "https://en.wikipedia.org/wiki/Ford_Thunderbird_%28eleventh_generation%29",
     "https://en.wikipedia.org/wiki/James_Bond_fandom",
     "https://en.wikipedia.org/wiki/Omega_SA",
     "https://filmstories.co.uk/news/die-another-days-jinx-and-the-lost-james-bond-spin-off-franchise/",
     "https://kentfilmoffice.co.uk/filmed-in-kent/2002/02/die-another-day-2002/",
+    "https://money.cnn.com/2002/11/21/news/james_bond/index.htm",
     "https://preview.reelviews.net/movies/d/die_another.html",
     "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
     "https://variety.com/2002/film/awards/die-another-day-1200544820/",
@@ -51,33 +57,158 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "errors": [],
-    "warnings": [
-      "scene 8: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
-      "scene 13: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
-      "scene 'Ford reportedly paid thirty-fi...' runs 8.8s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
     "research": "stories/007-die-another-day.research.json",
-    "at": "2026-12-08T02:49:31+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47971460222",
+    "motif": {
+      "shape": "wheel",
+      "colors": [
+        [
+          30,
+          30,
+          34
+        ],
+        [
+          180,
+          184,
+          190
+        ],
+        [
+          220,
+          60,
+          60
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "money",
+        "start": 0.0,
+        "dur": 3.78,
+        "clip_lane": false
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 3.6,
+        "dur": 5.0,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "clip",
+        "start": 8.6,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 12.6,
+        "dur": 4.31,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "clip",
+        "start": 16.91,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 5,
+        "visual": "brand",
+        "start": 21.94,
+        "dur": 5.44,
+        "clip_lane": false
+      },
+      {
+        "beat": 6,
+        "visual": "brand",
+        "start": 27.2,
+        "dur": 4.59,
+        "clip_lane": false
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 31.61,
+        "dur": 9.51,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "chart",
+        "start": 40.94,
+        "dur": 4.96,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "clip",
+        "start": 45.9,
+        "dur": 7.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 10,
+        "visual": "brand",
+        "start": 52.9,
+        "dur": 3.05,
+        "clip_lane": false
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 55.77,
+        "dur": 5.18,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "clip",
+        "start": 60.94,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 13,
+        "visual": "brand",
+        "start": 64.94,
+        "dur": 4.73,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "bars",
+        "start": 69.49,
+        "dur": 4.55,
+        "clip_lane": false
+      },
+      {
+        "beat": 15,
+        "visual": "endcard",
+        "start": 73.85,
+        "dur": 5.18,
+        "clip_lane": false
+      }
+    ],
     "length": {
       "sec": 78.0,
       "target": [
         74,
         115
       ]
-    }
+    },
+    "music_share": 0.34
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47966051656",
-    "at": "2026-12-08T02:24:39+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47971460222",
+    "at": "2026-12-08T03:03:27+00:00"
   },
   "file": "007-die-another-day.mp4",
   "aspect": "9:16",
-  "duration_sec": 78.3,
+  "duration_sec": 78.0,
   "pinned_comment": "Which product placement in a movie do you find the most distracting?",
   "share_line": "",
   "viral_check": {
@@ -85,9 +216,7 @@
     "warnings": [
       "scene 8: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
       "scene 13: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
-      "scene 'Bond's Aston Martin turns invi...' runs 6.0s: split it (change visuals every 2-4s)",
-      "scene 'Zao drives a green Jaguar equi...' runs 4.9s: split it (change visuals every 2-4s)",
-      "scene 'Jinx drives a coral Ford Thund...' runs 6.8s: split it (change visuals every 2-4s)",
+      "scene 'Ford reportedly paid thirty-fi...' runs 8.8s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -368,7 +497,7 @@
     "release_tag": "ep-007-die-another-day",
     "asset": "007-die-another-day.mp4",
     "clips_asset": "007-die-another-day_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47966051656",
-    "rendered_at": "2026-12-08T02:24:39+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47971460222",
+    "rendered_at": "2026-12-08T03:03:27+00:00"
   }
 }
