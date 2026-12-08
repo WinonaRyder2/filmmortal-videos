@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-08T01:52:30+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-08T02:10:37+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-08T01:52:30+00:00"
+    "stage": "checked",
+    "at": "2026-12-08T02:10:37+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -47,156 +51,26 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "research": "stories/007-die-another-day.research.json",
-    "motif": {
-      "shape": "wheel",
-      "colors": [
-        [
-          30,
-          30,
-          34
-        ],
-        [
-          180,
-          184,
-          190
-        ],
-        [
-          220,
-          60,
-          60
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "money",
-        "start": 0.0,
-        "dur": 3.63,
-        "clip_lane": false
-      },
-      {
-        "beat": 1,
-        "visual": "brand",
-        "start": 3.45,
-        "dur": 5.06,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "clip",
-        "start": 8.52,
-        "dur": 4.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 3,
-        "visual": "brand",
-        "start": 12.52,
-        "dur": 6.42,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "clip",
-        "start": 18.93,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 5,
-        "visual": "brand",
-        "start": 23.97,
-        "dur": 5.57,
-        "clip_lane": false
-      },
-      {
-        "beat": 6,
-        "visual": "clip",
-        "start": 29.54,
-        "dur": 7.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 7,
-        "visual": "brand",
-        "start": 36.54,
-        "dur": 4.63,
-        "clip_lane": false
-      },
-      {
-        "beat": 8,
-        "visual": "brand",
-        "start": 40.98,
-        "dur": 7.46,
-        "clip_lane": false
-      },
-      {
-        "beat": 9,
-        "visual": "chart",
-        "start": 48.26,
-        "dur": 5.1,
-        "clip_lane": false
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 53.36,
-        "dur": 7.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "brand",
-        "start": 60.36,
-        "dur": 3.46,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "brand",
-        "start": 63.64,
-        "dur": 5.57,
-        "clip_lane": false
-      },
-      {
-        "beat": 13,
-        "visual": "clip",
-        "start": 69.21,
-        "dur": 4.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 14,
-        "visual": "brand",
-        "start": 73.21,
-        "dur": 4.83,
-        "clip_lane": false
-      },
-      {
-        "beat": 15,
-        "visual": "bars",
-        "start": 77.86,
-        "dur": 2.15,
-        "clip_lane": false
-      },
-      {
-        "beat": 16,
-        "visual": "endcard",
-        "start": 79.83,
-        "dur": 4.69,
-        "clip_lane": false
-      }
+    "errors": [],
+    "warnings": [
+      "scene 8: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
+      "scene 13: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
+      "scene 'Bond's Aston Martin turns invi...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Zao drives a green Jaguar equi...' runs 4.9s: split it (change visuals every 2-4s)",
+      "scene 'Jinx drives a coral Ford Thund...' runs 6.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
+    "research": "stories/007-die-another-day.research.json",
+    "at": "2026-12-08T02:10:37+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47966051656",
     "length": {
-      "sec": 83.5,
+      "sec": 78.3,
       "target": [
-        81,
-        127
+        74,
+        115
       ]
-    },
-    "music_share": 0.23
+    }
   },
   "last_render": {
     "ok": true,
