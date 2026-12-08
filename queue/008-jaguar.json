@@ -1,7 +1,7 @@
 {
   "id": "008-jaguar",
   "title": "Jaguar: 11 Screen Roles, $880K Car",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Inspector Morse",
@@ -120,13 +120,35 @@
       {
         "stage": "started",
         "at": "2026-12-08T07:57:15+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-08T08:36:54+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-08T07:57:15+00:00"
+    "stage": "blocked",
+    "at": "2026-12-08T08:36:54+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
-  "contains_ai_voice": false
+  "contains_ai_voice": false,
+  "checks": {
+    "pass": false,
+    "errors": [
+      "scene 13: the shot from clips/008/better-call-saul.mp4 is silent at 152.2-156.2s. Clips must play with their own sound."
+    ],
+    "warnings": [
+      "scene 3: the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series) not seen in inspector-morse.mp4; shot dropped"
+    ],
+    "research": "stories/008-jaguar.research.json",
+    "at": "2026-12-08T08:36:54+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538"
+  },
+  "last_render": {
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538",
+    "at": "2026-12-08T08:36:54+00:00"
+  }
 }
