@@ -22,12 +22,14 @@
     "http://news.bbc.co.uk/cbbcnews/hi/tv_film/newsid_2505000/2505093.stm",
     "http://web.archive.org/web/20030622044611/http://www.theonionavclub.com:80/reviews/cinema/cinema_d/dieanotherday01.html",
     "http://web.archive.org/web/20230712142922/https://www.travelociraptor.com/die-another-day-iceland-frozen-lake-scene/",
+    "https://content.time.com/time/quotes/0,26174,386911,00.html",
     "https://en.wikipedia.org/wiki/Die_Another_Day",
     "https://en.wikipedia.org/wiki/Ford_Thunderbird_%28eleventh_generation%29",
     "https://en.wikipedia.org/wiki/James_Bond_fandom",
     "https://en.wikipedia.org/wiki/Omega_SA",
     "https://filmstories.co.uk/news/die-another-days-jinx-and-the-lost-james-bond-spin-off-franchise/",
     "https://kentfilmoffice.co.uk/filmed-in-kent/2002/02/die-another-day-2002/",
+    "https://money.cnn.com/2002/11/21/news/james_bond/index.htm",
     "https://preview.reelviews.net/movies/d/die_another.html",
     "https://thunderbirdspecialties.com/2003-thunderbird-james-bond-007-special-edition/",
     "https://variety.com/2002/film/awards/die-another-day-1200544820/",
@@ -170,10 +172,10 @@
       "visual": "brand",
       "brand_name": "Aston Martin",
       "product": "Aston Martin V12 Vanquish",
-      "status": "NO FEE ON RECORD",
-      "status_kind": "none",
+      "status": "PART OF FORD'S DEAL",
+      "status_kind": "fact",
       "seq": "BRAND 1 OF 7",
-      "say": "Bond's Aston Martin turns invisible during the ice battle. Aston Martin has no fee on record.",
+      "say": "Bond's Aston Martin turns invisible during the ice battle.",
       "clip": "aston-martin",
       "after_shot": true
     },
@@ -187,8 +189,8 @@
       "visual": "brand",
       "brand_name": "Jaguar",
       "product": "Jaguar XKR Convertible",
-      "status": "NO FEE ON RECORD",
-      "status_kind": "none",
+      "status": "PART OF FORD'S DEAL",
+      "status_kind": "fact",
       "seq": "BRAND 2 OF 7",
       "say": "Zao drives a green Jaguar equipped with rockets and spikes in the ice field chase.",
       "clip": "jaguar",
@@ -215,12 +217,13 @@
       "visual": "brand",
       "brand_name": "Ford",
       "product": "2002 Ford Thunderbird",
-      "status": "NO FEE ON RECORD",
-      "status_kind": "none",
+      "status": "REPORTEDLY $35M",
+      "status_kind": "disputed",
       "seq": "BRAND 4 OF 7",
-      "say": "Jinx drives a coral Ford Thunderbird, and Ford painted its special edition to match her bikini.",
+      "say": "Ford reportedly paid thirty-five million dollars to replace BMW, and supplied the Aston Martins, Jaguars and Jinx's Thunderbird.",
       "clip": "ford",
-      "after_shot": true
+      "after_shot": true,
+      "figure": "ford-cash"
     },
     {
       "visual": "chart",
@@ -284,7 +287,7 @@
       "tags": [
         "CASH"
       ],
-      "say": "So who actually paid?"
+      "say": "Most brands paid in cars, gear and ad campaigns, not cash."
     },
     {
       "visual": "endcard",
