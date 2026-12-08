@@ -1870,10 +1870,23 @@ def build(story_path, out_dir, preview=False, check_only=False):
     pins = clipfind.load_pins(HERE, ep_dir(story))
     clip_recs = {}
     # links Muse pasted on the episode's admin card (Google Drive, Dropbox, any direct link)
+    qpath = os.path.join(HERE, "queue", f"{story['id']}.json")
     try:
-        qfile = json.load(open(os.path.join(HERE, "queue", f"{story['id']}.json")))
-    except (FileNotFoundError, ValueError):
+        qfile = json.load(open(qpath))
+    except FileNotFoundError:
         qfile = {}
+    except ValueError:
+        # a half-finished git merge can leave the card file unreadable: use the last committed copy instead
+        # of silently forgetting every pasted link
+        try:
+            raw = subprocess.run(["git", "show", f"HEAD:queue/{story['id']}.json"], cwd=HERE,
+                                 capture_output=True, text=True, check=True).stdout
+            qfile = json.loads(raw)
+            report["warnings"].append("the episode card file was mid-merge; used its last saved copy for the clip links")
+        except Exception:
+            report["errors"].append("the episode card file (queue) is unreadable, so the pasted clip links couldn't be "
+                                    "read. This is an engine problem, not the clips.")
+            qfile = {}
     for need in qfile.get("clips_needed") or []:
         if need.get("file_url"):
             for cdef in story.get("clips", {}).values():
@@ -1936,9 +1949,37 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 continue
             taken = [(a0, a1) for (_, a0, a1) in shots.get(cdef["src"], [])]
             rank = int(b.get("moment_rank", 1)) - 1
+            total_v = source_len(src) or 0
+            # only sightings that are inside the saved video (it may have been trimmed since the AI watched it)
+            ms = [m for m in ms if not total_v or m["start"] + LANE_MIN <= total_v]
             free = [m for m in ms if all(m["end"] <= a0 or m["start"] >= a1 for a0, a1 in taken)]
-            pick = (free or ms or [None])[min(rank, max(0, len(free or ms) - 1))] if (free or ms) else None
+            cands = free or ms
+            if shot and cands:
+                # a real clip must play with its own sound: skip sightings where the video is silent
+                order = cands[min(rank, len(cands) - 1):] + cands[:min(rank, len(cands) - 1)]
+                def _loud(m):
+                    d0 = max(LANE_MIN, min(LANE_MAX, m["end"] - m["start"]))
+                    if total_v:
+                        d0 = min(d0, total_v - m["start"])
+                    try:
+                        a_ = clip_audio(src, m["start"], d0)
+                        return float(np.sqrt(np.mean(a_ ** 2))) >= 1e-3
+                    except Exception:
+                        return True
+                loud = [m for m in order if _loud(m)]
+                if order and not loud:
+                    report["warnings"].append(f"scene {k + 1}: every sighting in {os.path.basename(src)} is silent")
+                pick = (loud or order)[0]
+            else:
+                pick = cands[min(rank, len(cands) - 1)] if cands else None
             if not pick:
+                if story.get("clips_only") and b.get("brand_name"):
+                    # in a clips-only episode the clip IS the role: dropping it would leave counts like
+                    # "1 OF 11" wrong, so stop and say which link to replace
+                    report["errors"].append(
+                        f"scene {k + 1}: {b['brand_name']}: the saved video never shows {b['moment'][:80]}. "
+                        f"Replace the {b['brand_name']} link on the card with a clip where it's clearly on screen.")
+                    continue
                 if b.get("optional"):   # the brand keeps its card; only this shot is dropped
                     report["warnings"].append(f"scene {k + 1}: {b['moment']} not seen in {os.path.basename(src)}; "
                                               f"shot dropped")

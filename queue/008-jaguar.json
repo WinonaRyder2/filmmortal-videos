@@ -1,15 +1,15 @@
 {
   "id": "008-jaguar",
   "title": "Jaguar: 11 Screen Roles, $880K Car",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Inspector Morse",
-      "url": "https://www.youtube.com/watch?v=DcYuXkwyM5w",
+      "url": "https://www.youtube.com/watch?v=uLQjTfwf7bQ",
       "save_as": "clips/008/inspector-morse.mp4",
-      "title": "Inspector Morse, The Remorseful Day, Ensanguining the Skies Scene",
-      "channel": "DaedulasandOz",
-      "seconds": 105,
+      "title": "Inspector Morse - Masonic Car Mystery (check the red Jaguar is on screen)",
+      "channel": "simonxhayes",
+      "seconds": 22,
       "official": false,
       "file_url": "https://drive.google.com/file/d/1WMpc9JvJFPfhEbNx9_W3pKtxZWgl8sWr/view?usp=sharing"
     },
@@ -115,7 +115,7 @@
   ],
   "progress": {
     "stage": "blocked",
-    "at": "2026-12-08T08:36:54+00:00",
+    "at": "2026-12-08T21:19:55+00:00",
     "run_id": "48014876538",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538",
     "history": [
@@ -126,6 +126,10 @@
       {
         "stage": "blocked",
         "at": "2026-12-08T08:36:54+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-08T21:19:55+00:00"
       }
     ]
   },
@@ -136,18 +140,16 @@
   "checks": {
     "pass": false,
     "errors": [
-      "scene 13: the shot from clips/008/better-call-saul.mp4 is silent at 152.2-156.2s. Clips must play with their own sound."
+      "Inspector Morse: the saved video (The Remorseful Day, beer-garden scene) never shows Morse's Jaguar. Replace the Inspector Morse link with a clip where the red Jaguar Mk II is clearly on screen, then press Try render again."
     ],
-    "warnings": [
-      "scene 3: the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series) not seen in inspector-morse.mp4; shot dropped"
-    ],
+    "warnings": [],
     "research": "stories/008-jaguar.research.json",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48147655478"
   },
   "last_render": {
     "ok": false,
     "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538",
-    "at": "2026-12-08T08:36:54+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48147655478",
+    "at": "2026-12-08T21:19:55+00:00"
   }
 }
