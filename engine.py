@@ -1015,8 +1015,8 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False):
     x, y, w, h = crop
     if behind_text:
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
-                        "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=5:1,"
-                               f"eq=brightness=-0.20:saturation=1.15:contrast=1.05,fps={FPS}",
+                        "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=2:1,"
+                               f"eq=brightness=-0.14:saturation=1.15:contrast=1.05,fps={FPS}",
                         "-pix_fmt", "yuvj420p", "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
         n = len([f for f in os.listdir(outdir) if f.startswith("b_")])
         for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
@@ -1426,8 +1426,11 @@ def find_moments(src, product, brand=""):
         memo = json.load(open(memo_path))
     except (OSError, ValueError):
         memo = {}
-    if h in memo:
-        return memo[h]
+    # second key that survives a re-download / re-encode of the same video (the length, not the byte size)
+    h2 = "d" + hashlib.sha1(f"{round(source_len(src))}|{os.path.basename(src)}|{product}|{brand}".encode()).hexdigest()[:15]
+    for kk in (h, h2):
+        if kk in memo:
+            return memo[kk]
     if not key:
         return None
     total = source_len(src)
@@ -1520,7 +1523,7 @@ def find_moments(src, product, brand=""):
     if not out and tried_empty == 0:
         return None          # no model could answer (busy / out of free quota): unknown, not "not there"
     if out or tried_empty >= 2:   # found, or two models agree it isn't there: remember the answer
-        memo[h] = out
+        memo[h] = memo[h2] = out
         try:
             json.dump(memo, open(memo_path, "w"), indent=1)
         except OSError:
@@ -1905,11 +1908,20 @@ def build(story_path, out_dir, preview=False, check_only=False):
             b["_found"] = {"moment": b["moment"], "what": pick.get("what", ""), "start": pick["start"]}
         if b.get("after_shot") and "start" not in b:   # footage that continues right after the brand's shot
             prev = next((x for x in reversed(beats[:k]) if x.get("clip") == b["clip"] and x.get("_lane")), None)
-            if prev:
-                b["start"], b["dur"] = round(prev["start"] + prev.get("_cdur", prev["dur"]), 2), 10.0
+            if prev:   # the card plays over the SAME product shot the voice is talking about, never other footage
+                b["start"], b["dur"] = round(prev["start"], 2), 10.0
                 total_ = source_len(src)
-                if total_ and b["start"] + 3.0 > total_:   # the video ends right after the shot: use what leads up to it
-                    b["start"] = round(max(0.0, prev["start"] - b["dur"]), 2)
+                if total_ and b["start"] + b["dur"] > total_:
+                    b["start"] = round(max(0.0, total_ - b["dur"] - 0.1), 2)
+            else:      # no product shot was found: no film footage at all (it could show anything)
+                ck = b.pop("clip")
+                b.pop("after_shot", None)
+                if ck in (story.get("photos") or {}):
+                    b["backdrop"] = {"photo": ck, "dim": 0.45, "blur": 4}
+                report["warnings"].append(f"scene {k + 1}: no shot of {b.get('brand_name', ck)} was found, so its "
+                                          f"card shows {'its product photo' if 'backdrop' in b else 'the plain background'}"
+                                          f" instead of film footage")
+                continue
         if b.get("find") and "start" not in b:
             st, du, heard, r = locate_line(src, b["find"], b.get("find_model", "small"))
             b["start"], b["dur"] = st, b.get("dur", du)

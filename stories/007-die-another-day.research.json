@@ -193,14 +193,6 @@
       "source": "no documented fee found in the research pass"
     },
     {
-      "id": "sony-ericsson-cash",
-      "brand": "Sony Ericsson",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
       "id": "british-airways-cash",
       "brand": "British Airways",
       "tag": "CASH",
@@ -591,15 +583,6 @@
       "scene": "Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland",
       "search": "Die Another Day ice palace bar scene",
       "checked": "The passage states that Smirnoff was replaced with Finlandia vodka in the film Die Another Day, implying its inclusion as a product placement."
-    },
-    {
-      "name": "Sony Ericsson",
-      "product": "Sony Ericsson P800 / T68i mobile phones",
-      "handle": "@sonyxperia",
-      "wikipedia": "Sony Ericsson",
-      "key": "sony-ericsson",
-      "scene": "Jinx uses the camera and communication features on her Sony Ericsson phone",
-      "search": "Die Another Day Sony Ericsson phone scene"
     },
     {
       "name": "British Airways",
