@@ -195,12 +195,6 @@
       "after_shot": true
     },
     {
-      "visual": "clip",
-      "clip": "omega",
-      "moment": "the Omega Seamaster Professional 300M (Bond receives the watch modified with an explosive detonator and laser from Q and uses it in the field)",
-      "optional": true
-    },
-    {
       "visual": "brand",
       "brand_name": "Omega",
       "product": "Omega Seamaster Professional 300M",
@@ -306,7 +300,7 @@
   "made_by": "autopilot v5",
   "topic": "Die Another Day (2002)",
   "target_sec": [
-    81,
-    127
+    74,
+    115
   ]
 }
