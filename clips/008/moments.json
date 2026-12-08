@@ -334,5 +334,35 @@
    "what": "a bowling ball lands on the hood of a dark green Jaguar XJ8",
    "score": 8.0
   }
- ]
+ ],
+ "587c90763f463435": [
+  {
+   "start": 15.0,
+   "end": 22.0,
+   "what": "A classic burgundy Jaguar Mark II saloon car is clearly parked in the background behind Inspector Morse and Sergeant Lewis as they discuss the case.",
+   "score": 8
+  },
+  {
+   "start": 4.0,
+   "end": 8.0,
+   "what": "Inspector Morse and Sergeant Lewis stand at the crime scene entry with the red Jaguar Mark II saloon car visible parked in the background.",
+   "score": 7
+  }
+ ],
+ "db463fb3e988933d": [
+  {
+   "start": 15.0,
+   "end": 22.0,
+   "what": "A classic burgundy Jaguar Mark II saloon car is clearly parked in the background behind Inspector Morse and Sergeant Lewis as they discuss the case.",
+   "score": 8
+  },
+  {
+   "start": 4.0,
+   "end": 8.0,
+   "what": "Inspector Morse and Sergeant Lewis stand at the crime scene entry with the red Jaguar Mark II saloon car visible parked in the background.",
+   "score": 7
+  }
+ ],
+ "126b579a6f17c768": [],
+ "da66392738d2b14a": []
 }
