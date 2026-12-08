@@ -1,26 +1,18 @@
 {
   "id": "007-die-another-day",
   "title": "Die Another Day: $70 Million in Brands",
-  "status": "rendered",
+  "status": "rendering",
   "progress": {
-    "run_id": "47958622539",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47958622539",
+    "run_id": "47966051656",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47966051656",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-08T01:00:07+00:00"
-      },
-      {
-        "stage": "checked",
-        "at": "2026-12-08T01:23:41+00:00"
-      },
-      {
-        "stage": "landed",
-        "at": "2026-12-08T01:44:48+00:00"
+        "at": "2026-12-08T01:52:30+00:00"
       }
     ],
-    "stage": "landed",
-    "at": "2026-12-08T01:44:48+00:00"
+    "stage": "started",
+    "at": "2026-12-08T01:52:30+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
