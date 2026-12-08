@@ -1,7 +1,7 @@
 {
   "id": "008-jaguar",
   "title": "Jaguar: 11 Screen Roles, $880K Car",
-  "status": "blocked",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "Inspector Morse",
@@ -114,6 +114,8 @@
     }
   ],
   "progress": {
+    "stage": "blocked",
+    "at": "2026-12-08T08:36:54+00:00",
     "run_id": "48014876538",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538",
     "history": [
@@ -125,9 +127,7 @@
         "stage": "blocked",
         "at": "2026-12-08T08:36:54+00:00"
       }
-    ],
-    "stage": "blocked",
-    "at": "2026-12-08T08:36:54+00:00"
+    ]
   },
   "description": "",
   "hashtags": [],
@@ -142,7 +142,6 @@
       "scene 3: the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series) not seen in inspector-morse.mp4; shot dropped"
     ],
     "research": "stories/008-jaguar.research.json",
-    "at": "2026-12-08T08:36:54+00:00",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48014876538"
   },
   "last_render": {
