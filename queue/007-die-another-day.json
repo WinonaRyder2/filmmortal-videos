@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-07T23:51:00+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-08T00:18:05+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-07T23:51:00+00:00"
+    "stage": "checked",
+    "at": "2026-12-08T00:18:05+00:00"
   },
   "description": "Twenty companies paid seventy million dollars to appear in this film. Marketing pros nicknamed it Buy Another Day because of the high volume of placements.\n\n@astonmartin #fyp #viral #foryou",
   "hashtags": [
@@ -46,19 +50,32 @@
   ],
   "contains_ai_voice": true,
   "checks": {
-    "pass": false,
-    "errors": [
-      "scene 5: Google's free AI was busy or out of today's free quota while looking for the Jaguar XKR Convertible (Zao pursues Bond across the froz in aston-martin.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific).",
-      "scene 7: Google's free AI was busy or out of today's free quota while looking for the Omega Seamaster Professional 300M (Bond receives the wat in omega.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific).",
-      "scene 16: Google's free AI was busy or out of today's free quota while looking for the Sony Ericsson P800 / T68i mobile phones (Jinx uses the c in ford.mp4. Nothing is wrong with the video: press \"Try render again\" later (the free quota resets at midnight Pacific)."
-    ],
+    "pass": true,
+    "errors": [],
     "warnings": [
       "scene 9: the 2002 Ford Thunderbird (Jinx arrives in Havana driving a coral-pink Ford Thunderbird) not seen in ford.mp4; shot dropped",
-      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped"
+      "scene 14: the Finlandia Vodka bottle (Vodka bottles clearly displayed and served to Bond and Frost at the ice palace bar in Iceland) not seen in finlandia.mp4; shot dropped",
+      "scene 16: the Sony Ericsson P800 / T68i mobile phones (Jinx uses the camera and communication features on her Sony Ericsson phone) not seen in ford.mp4; shot dropped",
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'Bond's Aston Martin turns invi...' runs 6.2s: split it (change visuals every 2-4s)",
+      "scene 'Zao drives a green Jaguar equi...' runs 5.4s: split it (change visuals every 2-4s)",
+      "scene 'Bond wears his Omega watch, a ...' runs 4.8s: split it (change visuals every 2-4s)",
+      "scene 'Jinx drives a coral Ford Thund...' runs 5.3s: split it (change visuals every 2-4s)",
+      "scene 'Finlandia vodka replaced Smirn...' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'The secret agent travels in th...' runs 4.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
     "research": "stories/007-die-another-day.research.json",
-    "at": "2026-12-07T23:43:32+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47941058327"
+    "at": "2026-12-08T00:18:05+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/47948151879",
+    "length": {
+      "sec": 93.4,
+      "target": [
+        81,
+        127
+      ]
+    }
   },
   "last_render": {
     "ok": false,
