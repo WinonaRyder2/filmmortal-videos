@@ -53,5 +53,46 @@
    "what": "Exterior shot of the British Airways Boeing 747 flying, displaying the airline's logo and livery",
    "score": 7
   }
- ]
+ ],
+ "94f12bc8833d4ed8": [
+  {
+   "start": 28.0,
+   "end": 33.0,
+   "what": "Zao activates thermal imaging while driving the green Jaguar XKR Convertible.",
+   "score": 8
+  },
+  {
+   "start": 35.0,
+   "end": 41.0,
+   "what": "Zao puts on goggles and drives the green Jaguar XKR Convertible equipped with a gatling gun.",
+   "score": 9
+  },
+  {
+   "start": 284.0,
+   "end": 289.0,
+   "what": "The green Jaguar XKR Convertible drifts through the winding ice palace tunnels.",
+   "score": 8
+  },
+  {
+   "start": 305.0,
+   "end": 309.0,
+   "what": "The green Jaguar XKR Convertible speeds down the ice corridor ready to strike.",
+   "score": 8
+  }
+ ],
+ "aaad13a538ed292d": [
+  {
+   "start": 69.0,
+   "end": 76.0,
+   "what": "Bond wears and adjusts the Omega Seamaster Professional 300M watch while walking down the tunnel with Q.",
+   "score": 8.0
+  },
+  {
+   "start": 95.0,
+   "end": 103.0,
+   "what": "Bond looks down at the Omega Seamaster Professional 300M watch on his wrist as Q demonstrates the invisible car.",
+   "score": 7.0
+  }
+ ],
+ "acd04915c20a13ca": []
 }
