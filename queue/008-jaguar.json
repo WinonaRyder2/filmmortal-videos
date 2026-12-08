@@ -1,7 +1,7 @@
 {
   "id": "008-jaguar",
   "title": "Jaguar: 11 Screen Roles, $880K Car",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Inspector Morse",
@@ -120,10 +120,14 @@
       {
         "stage": "started",
         "at": "2026-12-08T21:40:24+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-08T21:57:51+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-08T21:40:24+00:00"
+    "stage": "blocked",
+    "at": "2026-12-08T21:57:51+00:00"
   },
   "description": "",
   "hashtags": [],
@@ -132,16 +136,17 @@
   "checks": {
     "pass": false,
     "errors": [
-      "Inspector Morse: the saved video (The Remorseful Day, beer-garden scene) never shows Morse's Jaguar. Replace the Inspector Morse link with a clip where the red Jaguar Mk II is clearly on screen, then press Try render again."
+      "scene 13: Better Call Saul: the saved video never shows the Jaguar XJ8 (Jimmy throws bowling balls over Howard Hamlin's gate onto his da. Replace the Better Call Saul link on the card with a clip where it's clearly on screen."
     ],
     "warnings": [],
     "research": "stories/008-jaguar.research.json",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48147655478"
+    "at": "2026-12-08T21:57:51+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764"
   },
   "last_render": {
     "ok": false,
     "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48147655478",
-    "at": "2026-12-08T21:19:55+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764",
+    "at": "2026-12-08T21:57:51+00:00"
   }
 }
