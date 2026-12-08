@@ -114,20 +114,16 @@
     }
   ],
   "progress": {
-    "stage": "blocked",
-    "at": "2026-12-08T21:57:51+00:00",
-    "run_id": "48167669764",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48167669764",
+    "run_id": "48183775215",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48183775215",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-08T21:40:24+00:00"
-      },
-      {
-        "stage": "blocked",
-        "at": "2026-12-08T21:57:51+00:00"
+        "at": "2026-12-08T23:09:52+00:00"
       }
-    ]
+    ],
+    "stage": "started",
+    "at": "2026-12-08T23:09:52+00:00"
   },
   "description": "",
   "hashtags": [],
