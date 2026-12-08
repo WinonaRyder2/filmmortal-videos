@@ -387,6 +387,8 @@ def fact_gate(story, research):
         vis = b.get("visual")
         if vis == "money":
             fid = b.get("figure")
+            if (not fid or fid not in figs) and story.get("clips_only") and b.get("big"):
+                continue   # a plain big number: its digits are still checked against the research like any text
             if not fid or fid not in figs:
                 errors.append(f"beat {i + 1} money card needs \"figure\": <research figure id> (so the tag prints)")
                 continue
@@ -446,6 +448,8 @@ def visual_gate(story):
             continue
         if b.get("clip_slot"):
             continue   # becomes a clip when the file is present; checked again after assets load
+        if story.get("clips_only") and vis in ("money", "brand", "statement", "counter"):
+            continue   # clips-only episodes: real footage plays alone; the narrator speaks over animated numbers
         errors.append(f"beat {i + 1} ('{vis}') has no real visual: use a clip, photo, document or chart, "
                       f"or give it a \"backdrop\" photo")
     return errors

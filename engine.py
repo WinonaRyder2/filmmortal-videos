@@ -1090,8 +1090,39 @@ def clip_panel(c, b, t, dur, cy=962, pw=1000):
     return cy - ph / 2, cy + ph / 2
 
 
+def clip_stats(c, b, t, top, bottom):
+    """A real clip with its facts on screen (no narrator): which role, the product, what Jaguar paid,
+    and the brand's sales the year after. Every number comes from the research file."""
+    if b.get("seq"):
+        kicker(c, b["seq"], t + 0.3, y=318)
+    name = (b.get("brand_name") or "").upper()
+    if name:
+        nl = fit_text(name, "display", 118, 960, min_size=60, fill=INK, glow=c.acc)
+        place(c.canvas, nl, CX, 420, scale=1 + 0.25 * (1 - ease_back(prog(t, 0.0, 0.32))),
+              alpha=ease_out(prog(t, 0.0, 0.25)))
+    if b.get("product"):
+        pl = fit_text(b["product"].upper(), "bold", 46, 940, min_size=30, fill=MUTE)
+        place(c.canvas, pl, CX, 522, alpha=ease_out(prog(t, 0.2, 0.3)))
+    sp = prog(t, 0.5, 0.35)
+    if b.get("status") and sp > 0:
+        col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
+        pil = pill(b["status"], col, size=42, max_w=980)
+        place(c.canvas, pil, CX, top - 70, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+    f = c.figures.get(b.get("growth")) if b.get("growth") else None
+    gp = prog(t, 1.1, 0.35)
+    if f and gp > 0:
+        v = float(f.get("value") or 0)
+        txt = f"{(f.get('label') or '').upper()}: {'+' if v > 0 else ''}{round(v):d}%"
+        col = (90, 214, 140) if v > 0 else (236, 96, 96)
+        pil = pill(txt, col, size=42, max_w=980)
+        place(c.canvas, pil, CX, bottom + 62, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
+
+
 def v_clip(c, b, t, dur):
-    top, _ = clip_panel(c, b, t, dur)
+    top, bottom = clip_panel(c, b, t, dur)
+    if b.get("brand_name") or b.get("growth"):
+        clip_stats(c, b, t, top, bottom)
+        return
     lines = b.get("headline", [])
     if b.get("kicker"):
         kicker(c, b["kicker"], t + 0.6, y=215)
@@ -1695,7 +1726,10 @@ def static_checks(story, research):
                 beats_ = story.get("beats", [])
                 def narrated(j):
                     return 0 <= j < len(beats_) and beats_[j].get("visual") != "clip" and bool(beats_[j].get("say"))
-                if not (narrated(i - 1) and narrated(i + 1)):
+                annotated = bool(b.get("brand_name") and (b.get("status") or b.get("growth")))
+                if b.get("growth") and not (research and any(f.get("id") == b["growth"] for f in research.get("figures", []))):
+                    errors.append(f"beat {i + 1}: growth figure '{b['growth']}' is not in the research file")
+                if not annotated and not (narrated(i - 1) and narrated(i + 1)):
                     (errors if rs.requires_research(story) else warnings).append(
                         f"beat {i + 1}: '{b['clip']}' isn't an official upload, so it needs narration right before "
                         f"and right after it (commentary around every third-party clip). Mark \"official\": true "

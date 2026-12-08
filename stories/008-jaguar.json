@@ -9,7 +9,7 @@
   "voice": "am_michael",
   "speed": 1.05,
   "clip_lane": true,
-  "title": "Jaguar: 12 Screen Roles, $880K Car",
+  "title": "Jaguar: 11 Screen Roles, $880K Car",
   "share_line": "",
   "description": "Inspector Morse, Austin Powers, Sting, Lana Del Rey and James Bond: eight famous Jaguar screen roles, and what they were worth.",
   "pinned_comment": "Which of these iconic Jaguar screen moments is your absolute favorite?",
@@ -52,10 +52,12 @@
     "https://www.businessinsider.com/jaguars-super-bowl-ad-explains-why-all-the-best-movie-villains-are-british-2014-1",
     "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
     "https://www.chicagotribune.com/2003/10/03/sting-rides-again/",
+    "https://www.goodcarbadcar.net/jaguar-us-sales-figures/",
     "https://www.hotcars.com/times-bond-villains-drove-awesome-cars/",
     "https://www.imcdb.org/m5071412.html",
     "https://www.jaguarwichita.com/jaguars-in-bond-films/",
     "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+    "https://www.productioncars.com/production-numbers/jaguar_new.php",
     "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
     "https://www.songfacts.com/facts/sting/desert-rose",
     "https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/",
@@ -66,53 +68,7 @@
     "https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars",
     "https://www.torquenews.com/3477/should-james-bond-drive-jaguar-f-type"
   ],
-  "photos": {
-    "inspector-morse": {
-      "src": "assets/008/photo-inspector-morse.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Jaguar_Mk_2_3.4_%281964%29_-_14938353694.jpg/1920px-Jaguar_Mk_2_3.4_%281964%29_-_14938353694.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: SG2012 (CC BY 2.0, WIKIMEDIA COMMONS)"
-    },
-    "desert-rose": {
-      "src": "assets/008/photo-desert-rose.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/1966-Jaguar-S-type.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "credit": "PHOTO: USER JOLOX ON EN.WIKIPEDIA (CC BY-SA 3.0, WIKIMEDIA COMMONS)"
-    },
-    "mad-men": {
-      "src": "assets/008/photo-mad-men.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg/1920px-Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: DEFACTO (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    },
-    "burning-desire": {
-      "src": "assets/008/photo-burning-desire.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg/1920px-2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: VAUXFORD (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    },
-    "rendezvous": {
-      "src": "assets/008/photo-rendezvous.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2020_Jaguar_F-Type_coupe_IMG_5392.jpg/1920px-2020_Jaguar_F-Type_coupe_IMG_5392.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: ALEXANDER MIGL (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    },
-    "spectre": {
-      "src": "assets/008/photo-spectre.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Silver_jaguar_c-x75.jpg/1920px-Silver_jaguar_c-x75.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: SBASTIENRONDET  (FLICKR USER) (CC BY 2.0, WIKIMEDIA COMMONS)"
-    },
-    "memento": {
-      "src": "assets/008/photo-memento.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Jaguar_XKR_Coupe.jpg/1920px-Jaguar_XKR_Coupe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: JAYPHIL (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    },
-    "ozark": {
-      "src": "assets/008/photo-ozark.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jaguar_XJ_3.0_Kompressor_AWD_Premium_Luxury_%28X351%29_%E2%80%93_Frontansicht%2C_17._Mai_2013%2C_M%C3%BCnster.jpg/1920px-Jaguar_XJ_3.0_Kompressor_AWD_Premium_Luxury_%28X351%29_%E2%80%93_Frontansicht%2C_17._Mai_2013%2C_M%C3%BCnster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: M 93 (CC BY-SA 3.0 DE, WIKIMEDIA COMMONS)"
-    },
-    "austin-powers": {
-      "src": "assets/008/photo-austin-powers.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Jaguar_E-Type_Serie_1-_P5201062.jpg/1920px-Jaguar_E-Type_Serie_1-_P5201062.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": "PHOTO: ERMELL (CC BY-SA 4.0, WIKIMEDIA COMMONS)"
-    }
-  },
+  "photos": {},
   "clips": {
     "inspector-morse": {
       "src": "clips/008/inspector-morse.mp4",
@@ -216,99 +172,64 @@
   },
   "beats": [
     {
-      "visual": "brand",
-      "brand_name": "Jaguar",
-      "product": "ON SCREEN",
-      "say": "One movie Jaguar sold for eight hundred eighty thousand dollars.",
-      "clip": "inspector-morse",
-      "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
-      "moment_rank": 2
+      "visual": "money",
+      "big": "$880K",
+      "sub": "ONE MOVIE JAGUAR'S PRICE",
+      "say": "One movie Jaguar sold for eight hundred eighty thousand dollars."
     },
     {
       "visual": "brand",
       "brand_name": "Jaguar",
-      "product": "12 SCREEN ROLES",
-      "say": "From Inspector Morse to Better Call Saul, Jaguar keeps landing the role.",
-      "clip": "inspector-morse",
-      "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
-      "moment_rank": 3
-    },
-    {
-      "visual": "chart",
-      "figure": "jaguar-sales-5",
-      "say": "In twenty thirteen, the year of Burning Desire, Jaguar's U.S. sales jumped forty-one percent."
+      "product": "11 SCREEN ROLES",
+      "say": "From Inspector Morse to Better Call Saul, Jaguar keeps landing the role. Here's what it paid, and what sales did next."
     },
     {
       "visual": "clip",
       "clip": "inspector-morse",
       "moment": "the Jaguar Mark II (Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Inspector Morse",
       "product": "Jaguar Mark II · 1987",
-      "status": "ALL 33 EPISODES",
+      "status": "NO FEE ON RECORD",
       "status_kind": "fact",
-      "seq": "1 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Inspector Morse, his burgundy Jaguar is in all thirty-three episodes. It later sold for over one hundred thousand pounds.",
-      "clip": "inspector-morse",
-      "after_shot": true
+      "growth": "jaguar-us-1988",
+      "seq": "1 OF 11"
     },
     {
       "visual": "clip",
       "clip": "austin-powers",
       "moment": "the Jaguar E-Type Roadster 'Shaguar' (Austin Powers drives his famous Union Jack-painted 1967 Jaguar E-Type Roadster through London)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Austin Powers",
-      "product": "Jaguar E-Type Roadster 'Shaguar' · 1997",
-      "status": "SOLD FOR $880,000",
+      "product": "Jaguar E-Type 'Shaguar' · 1997",
+      "status": "NO FEE ON RECORD",
       "status_kind": "fact",
-      "seq": "2 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Austin Powers, the Union Jack Jaguar, the Shaguar, later sold for eight hundred eighty thousand dollars.",
-      "clip": "austin-powers",
-      "after_shot": true
+      "growth": "jaguar-us-1998",
+      "seq": "2 OF 11"
     },
     {
       "visual": "clip",
       "clip": "beautiful-stranger",
       "moment": "the Jaguar E-Type Roadster 'Shaguar' (Mike Myers as Austin Powers drives the Union Jack E-Type Jaguar to a nightclub where Madonna performs)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Beautiful Stranger",
-      "product": "Jaguar E-Type Roadster 'Shaguar' · 1999",
-      "status": "THE SAME SHAGUAR",
+      "product": "Same Shaguar · Madonna · 1999",
+      "status": "NO FEE ON RECORD",
       "status_kind": "fact",
-      "seq": "3 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Beautiful Stranger, Mike Myers drives that same Union Jack sports car through a music video.",
-      "clip": "beautiful-stranger",
-      "after_shot": true
+      "growth": "jaguar-us-2000",
+      "seq": "3 OF 11"
     },
     {
       "visual": "clip",
       "clip": "desert-rose",
       "moment": "the Jaguar S-Type (Sting is driven through the desert in the back seat of a Jaguar S-Type before taking photos with the luxury sedan)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Desert Rose",
-      "product": "Jaguar S-Type · 1999",
-      "status": "$8M OF AIRTIME",
-      "status_kind": "fact",
-      "seq": "4 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Desert Rose, Sting rides in an S-Type. Jaguar's eight million dollars of airtime gave him his biggest U.S. hit in six years.",
-      "clip": "desert-rose",
-      "after_shot": true
+      "product": "Jaguar S-Type · Sting · 1999",
+      "status": "JAGUAR BOUGHT $8M OF AIRTIME",
+      "status_kind": "promo",
+      "growth": "jaguar-us-2000",
+      "seq": "4 OF 11"
     },
     {
       "visual": "clip",
@@ -320,145 +241,90 @@
         "start": 0,
         "dur": 14
       },
-      "max_dur": 14
-    },
-    {
-      "visual": "brand",
+      "max_dur": 14,
       "brand_name": "Memento",
-      "product": "Jaguar XK8 · 1997",
-      "status": "JIMMY'S JAGUAR",
+      "product": "Jaguar XK8 · 2000",
+      "status": "NO FEE ON RECORD",
       "status_kind": "fact",
-      "seq": "5 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Memento, Christopher Nolan's breakout film, Leonard says insurance money bought his Jaguar. It's really a dead man's car.",
-      "backdrop": {
-        "photo": "memento",
-        "dim": 0.4,
-        "blur": 0
-      }
+      "growth": "jaguar-us-2001",
+      "seq": "5 OF 11"
     },
     {
       "visual": "clip",
       "clip": "die-another-day",
       "moment": "the Jaguar XKR Convertible (Zao pursues Bond across the frozen lake in a green weaponized Jaguar XKR)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Die Another Day",
       "product": "Jaguar XKR convertible · 2002",
-      "status": "8 BUILT FOR FILMING",
+      "status": "PART OF FORD'S DEAL",
       "status_kind": "fact",
-      "seq": "6 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Die Another Day, Zao's green Jaguar packs missiles and a Gatling gun. Jaguar's special team built eight of them.",
-      "clip": "die-another-day",
-      "after_shot": true
+      "growth": "jaguar-us-2003",
+      "seq": "6 OF 11"
     },
     {
       "visual": "clip",
       "clip": "mad-men",
       "moment": "the Jaguar E-Type (the Sterling Cooper Draper Pryce team pitches the Jaguar account, with the E-Type)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Mad Men",
       "product": "Jaguar E-Type · 2012",
       "status": "NEVER PAID A FEE",
       "status_kind": "fact",
-      "seq": "7 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Mad Men, Jaguar never paid for placement, yet got more web traffic than the show's real advertisers.",
-      "clip": "mad-men",
-      "after_shot": true
+      "growth": "jaguar-us-2013",
+      "seq": "7 OF 11"
     },
     {
       "visual": "clip",
       "clip": "burning-desire",
       "moment": "the Jaguar F-Type (Lana Del Rey sings in a glamorous ballroom interspersed with cinematic shots of a bright red Jaguar F-Type driving)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Burning Desire",
-      "product": "Jaguar F-Type · 2013",
-      "status": "THE FACE OF JAGUAR",
-      "status_kind": "fact",
-      "seq": "8 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Burning Desire, Lana Del Rey drives a red F-Type. She signed on as the face of Jaguar.",
-      "clip": "burning-desire",
-      "after_shot": true
+      "product": "Jaguar F-Type · Lana Del Rey · 2013",
+      "status": "JAGUAR'S OWN PROMO FILM",
+      "status_kind": "promo",
+      "growth": "jaguar-us-2014",
+      "seq": "8 OF 11"
     },
     {
       "visual": "clip",
       "clip": "rendezvous",
       "moment": "the Jaguar F-Type Coupe (Sir Ben Kingsley, Tom Hiddleston, and Mark Strong drive the Jaguar F-Type while explaining why British actors make the best Hollywood villains)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Rendezvous",
       "product": "Jaguar F-Type Coupe · 2014",
-      "status": "8.5 MILLION VIEWS",
-      "status_kind": "fact",
-      "seq": "9 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Rendezvous, British villains take over the screen in a Super Bowl commercial pulling millions of views.",
-      "clip": "rendezvous",
-      "after_shot": true
+      "status": "JAGUAR'S FIRST SUPER BOWL AD",
+      "status_kind": "promo",
+      "growth": "jaguar-us-2015",
+      "seq": "9 OF 11"
     },
     {
       "visual": "clip",
       "clip": "spectre",
       "moment": "the Jaguar C-X75 (Villain assassin Hinx pursues James Bond in an orange Jaguar C-X75 concept hypercar during a high-speed chase through Rome)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Spectre",
       "product": "Jaguar C-X75 · 2015",
-      "status": "ROME CAR CHASE",
+      "status": "JLR BOND PARTNERSHIP",
       "status_kind": "fact",
-      "seq": "10 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Spectre, the assassin Mr. Hinx chases Bond through Rome in a Jaguar C-X75.",
-      "clip": "spectre",
-      "after_shot": true
+      "growth": "jaguar-us-2016",
+      "seq": "10 OF 11"
     },
     {
       "visual": "clip",
       "clip": "better-call-saul",
       "moment": "the Jaguar XJ8 (Jimmy throws bowling balls over Howard Hamlin's gate onto his dark green Jaguar XJ8 at night)",
-      "optional": true
-    },
-    {
-      "visual": "brand",
+      "optional": true,
       "brand_name": "Better Call Saul",
       "product": "Jaguar XJ8 · 2020",
-      "status": "PLATE: NAMAST3",
+      "status": "NO FEE ON RECORD",
       "status_kind": "fact",
-      "seq": "11 OF 12",
-      "also_name": "Jaguar",
-      "say": "In Better Call Saul, Jimmy lobs bowling balls at Howard's Jaguar. Its plate reads Namaste.",
-      "clip": "better-call-saul",
-      "after_shot": true
+      "growth": "jaguar-us-2021",
+      "seq": "11 OF 11"
     },
     {
-      "visual": "brand",
-      "brand_name": "Ozark",
-      "product": "2016 Jaguar XJ · 2020",
-      "status": "SEASON THREE",
-      "status_kind": "fact",
-      "seq": "12 OF 12",
-      "also_name": "Jaguar",
-      "say": "Even Ozark has one: a Jaguar XJ rolls through season three.",
-      "backdrop": {
-        "photo": "ozark",
-        "dim": 0.4,
-        "blur": 0
-      }
+      "visual": "chart",
+      "figure": "jaguar-sales-5",
+      "say": "Jaguar's biggest jump came in twenty thirteen, the year after Mad Men's Jaguar story: U.S. sales up forty-one percent."
     },
     {
       "visual": "endcard",
@@ -474,7 +340,8 @@
   "made_by": "autopilot v5 (brand episode)",
   "topic": "Jaguar (the car brand) across movies, TV shows and music videos",
   "target_sec": [
-    107,
-    167
-  ]
+    70,
+    130
+  ],
+  "clips_only": true
 }
