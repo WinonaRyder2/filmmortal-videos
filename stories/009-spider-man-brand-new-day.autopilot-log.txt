@@ -1,0 +1,173 @@
+autopilot: episode 009: Spider-Man: Brand New Day
+  Spider-Man: Brand New Day: 318 references, 318 with links, 672 outside links
+wikipedia: Spider-Man: Brand New Day: 304 relevant paragraphs
+  Spider-Man: 250 references, 93 with links, 203 outside links
+wikipedia: Spider-Man: 55 relevant paragraphs
+  Marvel Comics: 176 references, 136 with links, 257 outside links
+wikipedia: Marvel Comics: 85 relevant paragraphs
+  Marvel Cinematic Universe: 503 references, 497 with links, 1016 outside links
+wikipedia: Marvel Cinematic Universe: 134 relevant paragraphs
+  Spider-Man: Homecoming: 311 references, 306 with links, 616 outside links
+wikipedia: Spider-Man: Homecoming: 91 relevant paragraphs
+sources: 22 of 22 cited pages opened (live or Internet Archive copy)
+read https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/: 0 figures, 2 facts
+read https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-jon-bernthal-: 0 figures, 2 facts
+read https://deadline.com/gallery/spider-man-brand-new-day-cast-characters-mutants-avengers/: 0 figures, 0 facts
+read https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-123: 0 figures, 5 facts
+read https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-the: 0 figures, 5 facts
+read https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-ba: 0 figures, 3 facts
+read https://variety.com/2025/film/news/spider-man-4-brand-new-day-cinemacon-tom-holland-123634: 3 figures, 2 facts
+read https://deadline.com/2025/05/spider-man-brand-new-day-casts-liza-colon-zayas-1236389841/: 0 figures, 0 facts
+read https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-so: 1 figures, 6 facts
+read https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-: 2 figures, 3 facts
+read https://deadline.com/2026/08/spider-man-brand-new-day-production-designer-interview-123704: 0 figures, 1 facts
+read https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-set-photos-1236477: 0 figures, 0 facts
+read https://variety.com/2026/artisans/news/spider-man-brand-new-day-fight-scene-jean-grey-phoe: 0 figures, 1 facts
+read https://www.bbc.co.uk/newsround/articles/c3v01x2z2p0o: 0 figures, 1 facts
+read https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locat: 0 figures, 6 facts
+read https://variety.com/2025/film/news/spider-man-brand-new-day-footage-tom-holland-tank-12364: 0 figures, 2 facts
+read https://variety.com/2026/film/global/tom-holland-zendaya-wedding-venue-beaverbrook-1236829: 0 figures, 1 facts
+read https://variety.com/2025/film/news/tramell-tillman-spider-man-brand-new-day-1236493296/: 0 figures, 2 facts
+read https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/: 0 figures, 3 facts
+read https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-bat: 2 figures, 3 facts
+read https://deadline.com/2025/12/spider-man-brand-new-day-wraps-filming-1236654246/: 0 figures, 2 facts
+read https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-: 0 figures, 4 facts
+read https://en.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Spider-Man: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Marvel_Comics: 0 figures, 0 facts
+read https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe: 0 figures, 2 facts
+read https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming: 0 figures, 4 facts
+  left out (the sentence isn't about paying for or promoting a placement): Spider-Man VALUE $880 million - box office gross
+  left out (the sentence isn't about paying for or promoting a placement): Spider-Man VALUE $1.13 billion - box office gross
+  left out (the sentence isn't about paying for or promoting a placement): Spider-Man VALUE $1.9 billion - box office gross
+  left out (the sentence isn't about paying for or promoting a placement): No Way Home VALUE $1.9bn - box-office gross
+  left out (sentence doesn't name Spider-Man: Brand New Day): $360 million VALUE
+  left out (sentence doesn't name Spider-Man: Brand New Day): $932 million VALUE
+  left out (sentence doesn't name Spider-Man: Brand New Day): $360 million VALUE
+  left out (sentence doesn't name Spider-Man: Brand New Day): $941 million VALUE
+  checked on the page: Samsung Galaxy devices are featured in the film Spider-Man: Brand New  <- https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/
+  checked on the page: Samsung is launching a real-time interactive experience tied to a Spid <- https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/
+  checked on the page: Jon Bernthal has joined Tom Holland in Spider-Man: Brand New Day, play <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-jon-bernthal-1236296073/
+  checked on the page: Destin Daniel Cretton is directing Spider-Man: Brand New Day, which wi <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-jon-bernthal-1236296073/
+  checked on the page: Production on Spider-Man: Brand New Day was paused for a week after st <- https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/
+  checked on the page: Marvin Jones III was cast as the villain Tombstone in Spider-Man: Bran <- https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/
+  checked on the page: Production on Brand New Day resumes September 29, with a theatrical re <- https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/
+  checked on the page: Spider-Man: No Way Home grossed over $1.9 billion upon its release in  <- https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/
+  checked on the page: Spider-Man: Far from Home brought in over a billion in 2019 and Spider <- https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/
+  checked on the page: Spider-Man: Brand New Day is getting a theatrical rerelease in Decembe <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/
+  checked on the page: The rerelease features 10 minutes of new footage, including a scene wi <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/
+  checked on the page: Spider-Man: Brand New Day stands as the highest-grossing title ever at <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/
+  checked on the page: The movie ranks No. 3 on the all-time worldwide chart with $2.5 billio <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/
+  checked on the page: Avengers: Endgame had a rerelease that grossed $26 million. <- https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/
+  checked on the page: Tom Holland and Zendaya worked together in four Spider-Man movies, inc <- https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/
+  checked on the page: Tom Holland and Zendaya successfully advocated for rewriting and resho <- https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/
+  checked on the page: Director Destin Daniel Cretton sent the crew home so the scene could b <- https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/
+  checked on the page: Spider-Man 4 is officially titled Spider-Man: Brand New Day and will b <- https://variety.com/2025/film/news/spider-man-4-brand-new-day-cinemacon-tom-holland-1236349305/
+  checked on the page: Spider-Man: Brand New Day is scheduled to swing into theaters on July  <- https://variety.com/2025/film/news/spider-man-4-brand-new-day-cinemacon-tom-holland-1236349305/
+  checked on the page: Spider-Man: Brand New Day is in pre-production at the UK's Pinewood St <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: The fourth instalment in the Spider-Man franchise will begin shooting  <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: Destin Daniel Cretton is directing the feature with Amy Pascal produci <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: Tom Holland returns to star as Spider-Man with Zendaya and Jacob Batal <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: Brand New Day marks the second Spider-Man film to shoot in the UK, fol <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: Sony has pencilled July 31, 2026, as the release date for Spider-Man:  <- https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article
+  checked on the page: Spider-Man: Brand New Day achieved the biggest North American debut of <- https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/
+  checked on the page: The film features Jean Grey, played by Sadie Sink, as a young telepath <- https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/
+  checked on the page: Director Destin Daniel Cretton previously worked with Sadie Sink when  <- https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/
+  checked on the page: Production designer Charles Wood noted that the bodega set featured a  <- https://deadline.com/2026/08/spider-man-brand-new-day-production-designer-interview-1237040773/
+  checked on the page: The scene was shot on location at Dorchester Prison in Dorset, England <- https://variety.com/2026/artisans/news/spider-man-brand-new-day-fight-scene-jean-grey-phoenix-1236830062/
+  checked on the page: The signage for Chaakoo Bombay Cafe on St Vincent Street in Glasgow wa <- https://www.bbc.co.uk/newsround/articles/c3v01x2z2p0o
+  checked on the page: Tom Holland teased that Spider-Man: Brand New Day is going to lean int <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Spider-Man: Brand New Day will shoot in real locations starting in Gla <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Spider-Man: Homecoming grossed $880 million in 2017. <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Spider-Man: Far From Home earned $1.13 billion in 2019. <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Spider-Man: No Way Home made $1.9 billion globally in 2021. <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Spider-Man: Brand New Day is set to open in theaters on July 31, 2026, <- https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/
+  checked on the page: Sony Pictures released an official behind-the-scenes vignette for Spid <- https://variety.com/2025/film/news/spider-man-brand-new-day-footage-tom-holland-tank-1236486147/
+  checked on the page: Tom Holland performs a stunt on top of a tank and a handle snaps off u <- https://variety.com/2025/film/news/spider-man-brand-new-day-footage-tom-holland-tank-1236486147/
+  checked on the page: Tom Holland and Zendaya were spotted shooting scenes from Spider-Man:  <- https://variety.com/2026/film/global/tom-holland-zendaya-wedding-venue-beaverbrook-1236829874/
+  checked on the page: The fourth film in the Holland-led Spidey franchise is set to release  <- https://variety.com/2025/film/news/tramell-tillman-spider-man-brand-new-day-1236493296/
+  checked on the page: Shang-Chi and the Legend of the Ten Rings filmmaker Destin Daniel Cret <- https://variety.com/2025/film/news/tramell-tillman-spider-man-brand-new-day-1236493296/
+  checked on the page: Production on Spider-Man: Brand New Day is paused for a week after Tom <- https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/
+  checked on the page: Filming is set to resume on September 29. <- https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/
+  checked on the page: The weeklong pause will not impact the movie's July 31, 2026 theatrica <- https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/
+  checked on the page: Spider-Man: Brand New Day surpassed Avengers: Endgame for the biggest  <- https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/
+  checked on the page: Frank Miller, comic book titan behind Batman: Dark Knight Returns, Sin <- https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/
+  checked on the page: The Hunger Games hit $500M globally. <- https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/
+  checked on the page: Spider-Man: Brand New Day officially wrapped production after Tom Holl <- https://deadline.com/2025/12/spider-man-brand-new-day-wraps-filming-1236654246/
+  checked on the page: Production briefly paused for a week after Tom Holland suffered a mild <- https://deadline.com/2025/12/spider-man-brand-new-day-wraps-filming-1236654246/
+  checked on the page: CJ 4DPlex is launching a new premium large format initiative called Sh <- https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/
+  checked on the page: Spider-Man: Brand New Day marks the first time CJ 4DPlex collaborated  <- https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/
+  checked on the page: ScreenX has 140 locations in multiplexes across the United States and  <- https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/
+  checked on the page: Spider-Man: Brand New Day opens on July 31 and won't be playing in Ima <- https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/
+  checked on the page: Sadie Sink is introduced as a new version of Jean Grey in Spider-Man:  <- https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe
+  checked on the page: As of the Phase Six film Spider-Man: Brand New Day (2026), the MCU's p <- https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe
+  checked on the page: Sony partnered with ESPN CreativeWorks to create cross-promotional tel <- https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming
+  checked on the page: A Homecoming-inspired cafe opened in the Roppongi Hills complex in Tok <- https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming
+  checked on the page: Sony released a mobile app allowing users to access Peter's phone and  <- https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming
+  checked on the page: Sony and Dave & Buster's announced an arcade game based on the film, p <- https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming
+brands: Samsung, Chaakoo Bombay Cafe, CJ 4DPlex, ESPN CreativeWorks, Dave & Buster's
+  Samsung Galaxy: 134 references, 134 with links, 231 outside links
+  Samsung: 260 references, 260 with links, 412 outside links
+  Spider-Man: Brand New Day: 318 references, 318 with links, 672 outside links
+  Samsung Galaxy Z Fold 8: 151 references, 148 with links, 269 outside links
+Samsung: 579 more sources about the work
+Chaakoo Bombay Cafe: 0 more sources about the work
+  ScreenX: 33 references, 33 with links, 36 outside links
+  Spider-Man: Brand New Day: 318 references, 318 with links, 672 outside links
+  List of ScreenX formatted films: 64 references, 63 with links, 65 outside links
+CJ 4DPlex: 569 more sources about the work
+  ESPN: 105 references, 103 with links, 161 outside links
+  Marvel Studios: 268 references, 263 with links, 536 outside links
+  Spider-Man: Homecoming: 311 references, 306 with links, 616 outside links
+ESPN CreativeWorks: 664 more sources about the work
+  Dave & Buster's: 41 references, 40 with links, 52 outside links
+  arcade game: 71 references, 55 with links, 53 outside links
+  Spider-Man: Homecoming: 311 references, 306 with links, 616 outside links
+  Shang-Chi and the Legend of the Ten Rings: 240 references, 239 with links, 479 outside links
+  Marketing of Avengers: Doomsday: 208 references, 207 with links, 451 outside links
+Dave & Buster's: 671 more sources about the work
+read https://deadline.com/2026/08/spider-man-brand-new-day-amy-pascal-interview-1237016593/: 2 figures, 1 facts
+read https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spide: 0 figures, 3 facts
+read https://variety.com/2026/film/global/tom-holland-spider-man-4-filmed-new-scenes-more-humor: 0 figures, 1 facts
+read https://ew.com/spider-man-brand-new-day-script-pages-opening-scene-exclusive-11960491: 0 figures, 1 facts
+read https://web.archive.org/web/20260429125209/https://ew.com/spider-man-brand-new-day-script-: 0 figures, 1 facts
+read https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-120: 0 figures, 4 facts
+read https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-123681756: 1 figures, 3 facts
+read https://web.archive.org/web/20260721223153/https://variety.com/2026/film/news/avengers-doo: 0 figures, 1 facts
+read https://www.rollingstone.com/tv-movies/tv-movie-features/spider-man-brand-new-day-intervie: 0 figures, 1 facts
+  left out (the sentence isn't about paying for or promoting a placement): Spider-Man: Brand New Day VALUE $360M - domestic opening
+  left out (the sentence isn't about paying for or promoting a placement): Spider-Man: Brand New Day VALUE $360M - domestic opening
+  left out (the sentence isn't about paying for or promoting a placement): Sony VALUE 719 million - trailer views
+  checked on the page: Spider-Man: Brand New Day achieved a $360M domestic opening, making it <- https://deadline.com/2026/08/spider-man-brand-new-day-amy-pascal-interview-1237016593/
+  checked on the page: Spider-Man: Brand-New Day has become the highest-grossing movie ever a <- https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/
+  checked on the page: Spider-Man: Brand-New Day stands at No. 3 on the all-time worldwide ch <- https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/
+  checked on the page: A theatrical rerelease featuring new footage is in the works from Sony <- https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/
+  checked on the page: Tom Holland discussed Spider-Man: Brand New Day while doing an intervi <- https://variety.com/2026/film/global/tom-holland-spider-man-4-filmed-new-scenes-more-humor-villain-1236711205/
+  checked on the page: Inside Peter Parker's room in Spider-Man: Brand New Day are Ned’s LEGO <- http://web.archive.org/web/20260430063746/https://ew.com/spider-man-brand-new-day-script-pages-opening-scene-exclusive-11960491
+  checked on the page: Inside Peter Parker's room are Ned's LEGO Emperor figurine and a coffe <- https://web.archive.org/web/20260429125209/https://ew.com/spider-man-brand-new-day-script-pages-opening-scene-exclusive-11960491
+  checked on the page: Sony Pictures controlled the rights to Spider-Man since 1999. <- https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/
+  checked on the page: Marvel Studios will not pay Sony Pictures for the rights to put Spider <- https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/
+  checked on the page: Andrew Garfield is no longer playing Spider-Man. <- https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/
+  checked on the page: The Amazing Spider-Man 3 has been cancelled. <- https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/
+  checked on the page: Spider-Man: Brand New Day is a Sony Marvel adventure. <- https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/
+  checked on the page: Spider-Man: Brand New Day achieved 719 million views for its trailer l <- https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/
+  checked on the page: Avengers: Doomsday arrives in theaters a few months after Spider-Man:  <- https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/
+  checked on the page: Sony’s Marvel adventure Spider-Man: Brand New Day achieved 719 million <- https://web.archive.org/web/20260721223153/https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/
+  checked on the page: Short Term 12 was a $700,000 project. <- https://www.rollingstone.com/tv-movies/tv-movie-features/spider-man-brand-new-day-interview-director-tom-holland-1235595446/
+brand pass: read 9 more sources; figures now: 
+  Samsung: 260 references, 260 with links, 412 outside links
+checked: Samsung is in the film <- https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/
+checked: Chaakoo Bombay Cafe is in the film <- https://www.bbc.co.uk/newsround/articles/c3v01x2z2p0o
+  ScreenX: 33 references, 33 with links, 36 outside links
+checked: CJ 4DPlex is in the film <- https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/
+  arcade game: 71 references, 55 with links, 53 outside links
+  Dave & Buster's: 41 references, 40 with links, 52 outside links
+dropped Dave & Buster's: source says it isn't in the film (Sony and Dave & Buster's also announced an arcade game based on the film, playable exclusi)
+video for Samsung: Samsung x Spider-Man: Brand New Day Commercial (2026) (ZHENG WEN, 113s) https://www.youtube.com/watch?v=kFaZXQYQD98
+video for Chaakoo Bombay Cafe: Spider-Man: Brand New Day (2026) 4K - Peter & Ned's Secret Handshake ( (Movieclips, 76s) https://www.youtube.com/watch?v=QDSvYSTpxlY
+video for CJ 4DPlex: Shot for SCREENX | Spider-Man: Brand New Day (SCREENX, 31s) https://www.youtube.com/watch?v=PRfYu0cQleU
+video for ESPN CreativeWorks: SPIDER-MAN: BRAND NEW DAY - Super Fan Messi (Sony Pictures Entertainment, 40s) https://www.youtube.com/watch?v=cDvJZBwDAmc
+script attempt 1 blocked: beat 2: "its brand deals kept quiet" isn't supported by the checked research (None of the checked facts state that Spider-Man: Brand New Day's brand deals were kept quiet.). Remove it or say only what the facts say.
+script attempt 2 blocked: "with no fee on record" reads badly. Make it its own short sentence: "No fee on record." (or leave it out: the card shows it)
+gemini-3.8-flash: answered in 99s
+script passes the checks (attempt 3); about 61s

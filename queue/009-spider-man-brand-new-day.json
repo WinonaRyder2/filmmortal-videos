@@ -1,0 +1,55 @@
+{
+  "id": "009-spider-man-brand-new-day",
+  "title": "Spider-Man: Brand New Day Brand Deals",
+  "status": "needs_clips",
+  "clips_needed": [
+    {
+      "brand": "Samsung",
+      "url": "https://www.youtube.com/watch?v=kFaZXQYQD98",
+      "save_as": "clips/009/samsung.mp4",
+      "title": "Samsung x Spider-Man: Brand New Day Commercial (2026)",
+      "channel": "ZHENG WEN",
+      "seconds": 113,
+      "official": false
+    },
+    {
+      "brand": "Chaakoo Bombay Cafe",
+      "url": "https://www.youtube.com/watch?v=QDSvYSTpxlY",
+      "save_as": "clips/009/chaakoo-bombay-cafe.mp4",
+      "title": "Spider-Man: Brand New Day (2026) 4K - Peter & Ned's Secret Handshake (9/9) | Movieclips",
+      "channel": "Movieclips",
+      "seconds": 76,
+      "official": true
+    },
+    {
+      "brand": "CJ 4DPlex",
+      "url": "https://www.youtube.com/watch?v=PRfYu0cQleU",
+      "save_as": "clips/009/cj-4dplex.mp4",
+      "title": "Shot for SCREENX | Spider-Man: Brand New Day",
+      "channel": "SCREENX",
+      "seconds": 31,
+      "official": false
+    },
+    {
+      "brand": "ESPN CreativeWorks",
+      "url": "https://www.youtube.com/watch?v=cDvJZBwDAmc",
+      "save_as": "clips/009/espn-creativeworks.mp4",
+      "title": "SPIDER-MAN: BRAND NEW DAY - Super Fan Messi",
+      "channel": "Sony Pictures Entertainment",
+      "seconds": 40,
+      "official": true
+    }
+  ],
+  "progress": {
+    "run_id": "48239277777",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48239277777",
+    "history": [
+      {
+        "stage": "needs_clips",
+        "at": "2026-12-09T06:01:53+00:00"
+      }
+    ],
+    "stage": "needs_clips",
+    "at": "2026-12-09T06:01:53+00:00"
+  }
+}
