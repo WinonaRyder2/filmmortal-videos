@@ -47,11 +47,12 @@ import os
 import re
 import unicodedata
 
-TAGS = ("CASH", "PROMO", "VALUE", "SALES", "STUDIO")
+TAGS = ("CASH", "PROMO", "VALUE", "SALES", "STUDIO", "VIEWS")
 HEDGE = re.compile(r"\b(reportedly|reported|is said to|was said to|said to have|estimated|rumou?red|allegedly|claimed)\b", re.I)
 REPORTED_LABEL = "REPORTED, NOT CONFIRMED"
 TAG_LABEL = {"CASH": "FEE PAID", "PROMO": "BRAND'S OWN AD SPEND", "VALUE": "ANALYST ESTIMATE",
-             "SALES": "AS REPORTED", "STUDIO": "STUDIO'S OWN AD SPEND"}
+             "SALES": "AS REPORTED", "STUDIO": "STUDIO'S OWN AD SPEND",
+             "VIEWS": "VIEWS IN 24 HOURS"}
 
 # visuals that carry real footage / a real image / real data
 REAL_VISUALS = {"clip", "photo", "document", "product", "bars", "chart"}
