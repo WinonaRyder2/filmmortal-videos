@@ -1,0 +1,163 @@
+{
+  "episode": "009-spider-man-brand-new-day",
+  "clips": [
+    {
+      "name": "samsung",
+      "src": "clips/009/samsung.mp4",
+      "official": true,
+      "credit": "SAMSUNG US · YOUTUBE",
+      "brand": "Samsung",
+      "scene": "A brand new shape for a Brand New Day | Samsung",
+      "via": "direct link",
+      "seconds_in_source": 112.1,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view",
+      "download_url": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view"
+    },
+    {
+      "name": "little-caesars",
+      "src": "clips/009/little-caesars.mp4",
+      "official": true,
+      "credit": "LITTLE CAESARS PIZZA · YOUTUBE",
+      "brand": "Little Caesars",
+      "scene": "Eat Like Spider-Man",
+      "via": "direct link",
+      "seconds_in_source": 15.0,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1P94NQAl9eXSFrj8jnu6dq90CROVAwGXq/view",
+      "download_url": "https://drive.google.com/file/d/1P94NQAl9eXSFrj8jnu6dq90CROVAwGXq/view"
+    },
+    {
+      "name": "bmw",
+      "src": "clips/009/bmw.mp4",
+      "official": true,
+      "credit": "BMW · YOUTUBE",
+      "brand": "BMW",
+      "scene": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+      "via": "direct link",
+      "seconds_in_source": 66.8,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1cwsMGMZVMdziuV_Rx7AqVUdiJ57urpbw/view",
+      "download_url": "https://drive.google.com/file/d/1cwsMGMZVMdziuV_Rx7AqVUdiJ57urpbw/view"
+    },
+    {
+      "name": "liquid-iv",
+      "src": "clips/009/liquid-iv.mp4",
+      "official": true,
+      "credit": "LIQUID I.V. · YOUTUBE",
+      "brand": "Liquid I.V.",
+      "scene": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "via": "direct link",
+      "seconds_in_source": 30.1,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1NxwJCKhd4Fgll8cd5uOPaZSVwxFUkWvR/view",
+      "download_url": "https://drive.google.com/file/d/1NxwJCKhd4Fgll8cd5uOPaZSVwxFUkWvR/view"
+    },
+    {
+      "name": "takis",
+      "src": "clips/009/takis.mp4",
+      "official": true,
+      "credit": "TAKIS · YOUTUBE",
+      "brand": "Takis",
+      "scene": "Takis x Spider-Man: Brand New Day. Shop Now",
+      "via": "direct link",
+      "seconds_in_source": 15.0,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1rZe6-mOJno0VAZeDfkdE0S4bg6_Qxhod/view",
+      "download_url": "https://drive.google.com/file/d/1rZe6-mOJno0VAZeDfkdE0S4bg6_Qxhod/view"
+    },
+    {
+      "name": "mcdonalds",
+      "src": "clips/009/mcdonalds.mp4",
+      "official": true,
+      "credit": "MCDONALD'S CANADA · YOUTUBE",
+      "brand": "McDonald's",
+      "scene": "Step into Spider Man's world and swing into a heroic Happy Meal® adventure!",
+      "via": "direct link",
+      "seconds_in_source": 15.0,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1jjGVIGEdSAcIz6W1VNbyLHg4Fl1d9aF_/view",
+      "download_url": "https://drive.google.com/file/d/1jjGVIGEdSAcIz6W1VNbyLHg4Fl1d9aF_/view"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 4,
+      "clip": "samsung",
+      "brand": "Samsung",
+      "what": "A brand new shape for a Brand New Day | Samsung",
+      "source": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view",
+      "in": 63.0,
+      "out": 67.03,
+      "seconds_used": 4.03,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 5,
+      "clip": "little-caesars",
+      "brand": "Little Caesars",
+      "what": "Eat Like Spider-Man",
+      "source": "https://drive.google.com/file/d/1P94NQAl9eXSFrj8jnu6dq90CROVAwGXq/view",
+      "in": 10.0,
+      "out": 15.0,
+      "seconds_used": 5.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 6,
+      "clip": "bmw",
+      "brand": "BMW",
+      "what": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+      "source": "https://drive.google.com/file/d/1cwsMGMZVMdziuV_Rx7AqVUdiJ57urpbw/view",
+      "in": 52.0,
+      "out": 56.0,
+      "seconds_used": 4.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 7,
+      "clip": "liquid-iv",
+      "brand": "Liquid I.V.",
+      "what": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "source": "https://drive.google.com/file/d/1NxwJCKhd4Fgll8cd5uOPaZSVwxFUkWvR/view",
+      "in": 21.0,
+      "out": 27.03,
+      "seconds_used": 6.03,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 8,
+      "clip": "takis",
+      "brand": "Takis",
+      "what": "Takis x Spider-Man: Brand New Day. Shop Now",
+      "source": "https://drive.google.com/file/d/1rZe6-mOJno0VAZeDfkdE0S4bg6_Qxhod/view",
+      "in": 7.0,
+      "out": 12.0,
+      "seconds_used": 5.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 9,
+      "clip": "mcdonalds",
+      "brand": "McDonald's",
+      "what": "Step into Spider Man's world and swing into a heroic Happy Meal® adventure!",
+      "source": "https://drive.google.com/file/d/1jjGVIGEdSAcIz6W1VNbyLHg4Fl1d9aF_/view",
+      "in": 6.0,
+      "out": 11.0,
+      "seconds_used": 5.0,
+      "audio_confirmed": true
+    }
+  ]
+}
