@@ -259,8 +259,13 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
         log(f"clip '{name}': {via} -> {r.get('page') or r.get('download_url')}")
         return r
 
-    # 2. pinned copy from an earlier render (same file, no searching)
+    # 2. pinned copy from an earlier render (same file, no searching), unless a different link has been
+    #    pasted on the card since: a newly pasted link always wins over what the last render used
     p = pins.get(name)
+    card_url = cdef.get("url") or ""
+    if p and card_url and not YOUTUBE.search(card_url) and _same_link(card_url, p.get("download_url", "")) is False:
+        log(f"clip '{name}': a new link was pasted on the card; not reusing the earlier render's file")
+        p = None
     if p and p.get("download_url") and not YOUTUBE.search(p["download_url"]):
         try:
             got = take(p, "pinned (" + p.get("via", "earlier render") + ")", check_lines=False)
@@ -357,6 +362,21 @@ def resolve(here, name, cdef, lines, pins, verify, log=print):
     if not (url or vid or cdef.get("search")):
         tried.append("no \"youtube\", \"search\" or \"url\" given to look for it")
     raise NotFound(tried)
+
+
+def _drive_id(u):
+    m = re.search(r"/d/([A-Za-z0-9_-]{10,})|[?&]id=([A-Za-z0-9_-]{10,})", u or "")
+    return (m.group(1) or m.group(2)) if m else None
+
+
+def _same_link(a, b):
+    """True/False when both links can be compared (Google Drive file ids, or the same URL); None if unknown."""
+    if not a or not b:
+        return None
+    ia, ib = _drive_id(a), _drive_id(b)
+    if ia and ib:
+        return ia == ib
+    return a.split("?")[0].rstrip("/") == b.split("?")[0].rstrip("/")
 
 
 def load_pins(here, ep):
