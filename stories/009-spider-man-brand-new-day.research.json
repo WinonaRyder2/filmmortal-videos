@@ -38,606 +38,203 @@
   ],
   "figures": [
     {
-      "id": "samsung-cash",
-      "brand": "Samsung",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
+      "id": "promo-309",
+      "brand": "165 brand partners",
+      "label": "165 brand partners",
+      "tag": "PROMO",
+      "status": "confirmed",
+      "value": 309000000.0,
+      "display": "$309M",
+      "what": "worldwide media value of the promotional partner campaign",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html"
     },
     {
-      "id": "amazon-cash",
-      "brand": "Amazon",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "chaakoo-bombay-cafe-cash",
-      "brand": "Chaakoo Bombay Cafe",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "star-wars-cash",
-      "brand": "Star Wars",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "chanel-cash",
-      "brand": "Chanel",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "cj-4dplex-cash",
-      "brand": "CJ 4DPlex",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "espn-creativeworks-cash",
-      "brand": "ESPN CreativeWorks",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
-    },
-    {
-      "id": "dave-buster-s-cash",
-      "brand": "Dave & Buster's",
-      "tag": "CASH",
-      "status": "none",
-      "what": "Fee paid for the placement",
-      "source": "no documented fee found in the research pass"
+      "id": "sony-tv",
+      "brand": "Sony",
+      "label": "Sony's national TV ads",
+      "tag": "STUDIO",
+      "status": "confirmed",
+      "value": 3600000.0,
+      "display": "$3.6M",
+      "what": "Sony's national TV ad spend for the film",
+      "source": "https://www.inc.com/amy-zwagerman/spider-man-sony-marketing-playbook/91398885"
     }
   ],
   "facts": [
     {
-      "text": "Samsung Galaxy devices are featured in the film Spider-Man: Brand New Day, used by characters including Ned Leeds and Spider-Man.",
-      "source": "https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/",
+      "text": "Spider-Man: Brand New Day's promotional partner campaign reached $309 million in worldwide media value across 165 brands, an all-time Hollywood record, beating the $288 million record set by Spider-Man: Far From Home in 2019.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Samsung is launching a real-time interactive experience tied to a Spidey Tracker developed with Galaxy phones.",
-      "source": "https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/",
+      "text": "Liquid I.V., Samsung, Takis and poppi were first-time Sony partners on the Spider-Man: Brand New Day campaign.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Jon Bernthal has joined Tom Holland in Spider-Man: Brand New Day, playing the Punisher.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-jon-bernthal-1236296073/",
+      "text": "Little Caesars is the U.S. fast-food partner; its Webberoni pizza comes in a Spider-Man-inspired box, and used boxes sell for about $100 on eBay.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Destin Daniel Cretton is directing Spider-Man: Brand New Day, which will shoot in England and has a July 31, 2026, release date.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-jon-bernthal-1236296073/",
+      "text": "McDonald's is the international fast-food partner, with a Happy Meal promotion of 12 mini-backpack keychains across 80 international markets.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Production on Spider-Man: Brand New Day was paused for a week after star Tom Holland suffered a concussion on set.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/",
+      "text": "Liquid I.V. aimed its campaign at under-35 moviegoers, who were 85% of Spider-Man: No Way Home's opening weekend audience.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Marvin Jones III was cast as the villain Tombstone in Spider-Man: Brand New Day.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/",
+      "text": "Takis ran its first global feature promotion, across 57 countries, for Spider-Man: Brand New Day.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Production on Brand New Day resumes September 29, with a theatrical release date of July 31, 2026.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/",
+      "text": "BMW is a global partner featuring the iX3 and the 5 Series Sedan in the story of Spider-Man: Brand New Day.",
+      "source": "https://www.yahoo.com/entertainment/movies/articles/spider-man-brand-day-309-230200457.html",
       "kind": "facts"
     },
     {
-      "text": "Spider-Man: No Way Home grossed over $1.9 billion upon its release in December 2021.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/",
+      "text": "In earlier Spider-Man films Peter Parker used Sony Xperia phones; in Spider-Man: Brand New Day he uses a Samsung Galaxy Z Flip.",
+      "source": "https://www.androidauthority.com/spider-man-galaxy-product-placement-3694591/",
       "kind": "facts"
     },
     {
-      "text": "Spider-Man: Far from Home brought in over a billion in 2019 and Spider-Man: Homecoming grossed over $880 million in 2017.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-casts-marvin-jones-iii-tombstone-1236553455/",
+      "text": "Samsung signed a deal with Sony and Marvel Studios for Spider-Man: Brand New Day, tied to the Galaxy Z Fold 8 and Z Flip 8 launch.",
+      "source": "https://www.phonearena.com/news/the-new-spider-man-film-felt-like-a-z-fold-8-commercial_id182376",
       "kind": "facts"
     },
     {
-      "text": "Spider-Man: Brand New Day is getting a theatrical rerelease in December with an extended cut titled Spider-Man: [Brand New] Brand New Day.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/",
+      "text": "Samsung launched the Galaxy Z Flip 8, Galaxy Z Fold 8 and Galaxy Z Fold 8 Ultra on July 22, 2026.",
+      "source": "https://bgr.com/2232416/what-phone-spider-man-using-samsung-galaxy-z-fold/",
       "kind": "facts"
     },
     {
-      "text": "The rerelease features 10 minutes of new footage, including a scene with Rosario Dawson playing the Night Nurse.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/",
+      "text": "BMW showed Spider-Man: Brand New Day ads on the dashboard screens of newer BMWs through Aug. 10; some owners had paid up to $160,000 for their cars.",
+      "source": "https://www.hollywoodreporter.com/movies/movie-news/bmw-spider-man-brand-new-day-ads-1236665172/",
       "kind": "facts"
     },
     {
-      "text": "Spider-Man: Brand New Day stands as the highest-grossing title ever at the domestic box office with $959 million.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/",
+      "text": "Sony spent $3.6 million on national TV advertising for Spider-Man: Brand New Day, against a genre norm of $20 million to $25 million.",
+      "source": "https://www.inc.com/amy-zwagerman/spider-man-sony-marketing-playbook/91398885",
       "kind": "facts"
     },
     {
-      "text": "The movie ranks No. 3 on the all-time worldwide chart with $2.5 billion.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/",
+      "text": "Spider-Man: Brand New Day opened to $360 million in North America, the biggest domestic opening weekend ever, passing Avengers: Endgame's $357 million.",
+      "source": "https://www.thewrap.com/creative-content/movies/spider-man-brand-new-day-opening-weekend-box-office-record/",
       "kind": "facts"
     },
     {
-      "text": "Avengers: Endgame had a rerelease that grossed $26 million.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/spider-man-brand-new-day-rerelease-theaters-rosario-dawson-1236756620/",
+      "text": "Only a handful of the 165 partner brands appear on screen in Spider-Man: Brand New Day, including Samsung, Little Caesars, BMW, Liquid I.V. and ASUS ROG.",
+      "source": "https://www.forbes.com/sites/legalentertainment/2026/08/01/spider-man-brand-new-day-slings-record-brand-deals-the-brands-on-screen-tell-the-real-story/",
       "kind": "facts"
-    },
-    {
-      "text": "Tom Holland and Zendaya worked together in four Spider-Man movies, including Spider-Man: Brand New Day.",
-      "source": "https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland and Zendaya successfully advocated for rewriting and reshooting a scene on the set of Spider-Man: Brand New Day that they felt was not working.",
-      "source": "https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/",
-      "kind": "facts"
-    },
-    {
-      "text": "Director Destin Daniel Cretton sent the crew home so the scene could be rewritten and reshot the next day.",
-      "source": "https://variety.com/2026/film/news/zendaya-tom-holland-spider-man-brand-new-day-rewrite-bad-scene-1236765076/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man 4 is officially titled Spider-Man: Brand New Day and will begin filming in the summer.",
-      "source": "https://variety.com/2025/film/news/spider-man-4-brand-new-day-cinemacon-tom-holland-1236349305/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day is scheduled to swing into theaters on July 31, 2026.",
-      "source": "https://variety.com/2025/film/news/spider-man-4-brand-new-day-cinemacon-tom-holland-1236349305/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day is in pre-production at the UK's Pinewood Studios for Sony and Marvel.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "The fourth instalment in the Spider-Man franchise will begin shooting in August with location shooting reportedly taking place in Glasgow.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "Destin Daniel Cretton is directing the feature with Amy Pascal producing alongside Marvel president Kevin Feig.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland returns to star as Spider-Man with Zendaya and Jacob Batalon expected to return as well, and Sadie Sink and Liza Colon-Zayas reportedly cast.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "Brand New Day marks the second Spider-Man film to shoot in the UK, following Far From Home in 2019.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony has pencilled July 31, 2026, as the release date for Spider-Man: Brand New Day.",
-      "source": "https://www.screendaily.com/news/spider-man-brand-new-day-gearing-up-to-shoot-in-uk-for-sony-marvel/5206111.article",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day achieved the biggest North American debut of all time, surpassing Avengers: Endgame with $360 million domestically.",
-      "source": "https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/",
-      "kind": "facts"
-    },
-    {
-      "text": "The film features Jean Grey, played by Sadie Sink, as a young telepath serving as a villain mirroring Peter Parker's trauma.",
-      "source": "https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/",
-      "kind": "facts"
-    },
-    {
-      "text": "Director Destin Daniel Cretton previously worked with Sadie Sink when she was about 14 years old on the film The Glass Castle.",
-      "source": "https://deadline.com/2026/08/spider-man-brand-new-day-director-explains-ending-sadie-sink-1237016256/",
-      "kind": "facts"
-    },
-    {
-      "text": "Production designer Charles Wood noted that the bodega set featured a bit of product placement.",
-      "source": "https://deadline.com/2026/08/spider-man-brand-new-day-production-designer-interview-1237040773/",
-      "kind": "facts"
-    },
-    {
-      "text": "The scene was shot on location at Dorchester Prison in Dorset, England.",
-      "source": "https://variety.com/2026/artisans/news/spider-man-brand-new-day-fight-scene-jean-grey-phoenix-1236830062/",
-      "kind": "facts"
-    },
-    {
-      "text": "The signage for Chaakoo Bombay Cafe on St Vincent Street in Glasgow was left in the film.",
-      "source": "https://www.bbc.co.uk/newsround/articles/c3v01x2z2p0o",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland teased that Spider-Man: Brand New Day is going to lean into an old school filmmaking style.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day will shoot in real locations starting in Glasgow.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Homecoming grossed $880 million in 2017.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Far From Home earned $1.13 billion in 2019.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: No Way Home made $1.9 billion globally in 2021.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day is set to open in theaters on July 31, 2026, from Disney and Marvel Studios.",
-      "source": "https://variety.com/2025/film/news/tom-holland-spider-man-brand-new-day-filming-real-locations-1236459474/",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony Pictures released an official behind-the-scenes vignette for Spider-Man: Brand New Day giving fans a look at the first day of production.",
-      "source": "https://variety.com/2025/film/news/spider-man-brand-new-day-footage-tom-holland-tank-1236486147/",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland performs a stunt on top of a tank and a handle snaps off under his strength.",
-      "source": "https://variety.com/2025/film/news/spider-man-brand-new-day-footage-tom-holland-tank-1236486147/",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland and Zendaya were spotted shooting scenes from Spider-Man: Brand New Day at Brookwood Cemetery exactly a year ago.",
-      "source": "https://variety.com/2026/film/global/tom-holland-zendaya-wedding-venue-beaverbrook-1236829874/",
-      "kind": "facts"
-    },
-    {
-      "text": "The fourth film in the Holland-led Spidey franchise is set to release in theaters on July 31, 2026.",
-      "source": "https://variety.com/2025/film/news/tramell-tillman-spider-man-brand-new-day-1236493296/",
-      "kind": "facts"
-    },
-    {
-      "text": "Shang-Chi and the Legend of the Ten Rings filmmaker Destin Daniel Cretton will direct Spider-Man: Brand New Day.",
-      "source": "https://variety.com/2025/film/news/tramell-tillman-spider-man-brand-new-day-1236493296/",
-      "kind": "facts"
-    },
-    {
-      "text": "Production on Spider-Man: Brand New Day is paused for a week after Tom Holland suffered a mild concussion on a London set.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/",
-      "kind": "facts"
-    },
-    {
-      "text": "Filming is set to resume on September 29.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/",
-      "kind": "facts"
-    },
-    {
-      "text": "The weeklong pause will not impact the movie's July 31, 2026 theatrical release date.",
-      "source": "https://deadline.com/2025/09/spider-man-brand-new-day-pause-tom-holland-return-1236552600/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day surpassed Avengers: Endgame for the biggest domestic opening weekend of all time at $360 million.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/",
-      "kind": "facts"
-    },
-    {
-      "text": "Frank Miller, comic book titan behind Batman: Dark Knight Returns, Sin City and 300, died at 69.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/",
-      "kind": "facts"
-    },
-    {
-      "text": "The Hunger Games hit $500M globally.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-features/spider-man-brand-new-day-jacob-batalon-ending-handshake-1236664173/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day officially wrapped production after Tom Holland began filming in August.",
-      "source": "https://deadline.com/2025/12/spider-man-brand-new-day-wraps-filming-1236654246/",
-      "kind": "facts"
-    },
-    {
-      "text": "Production briefly paused for a week after Tom Holland suffered a mild concussion from a stunt on the Pinewood UK set.",
-      "source": "https://deadline.com/2025/12/spider-man-brand-new-day-wraps-filming-1236654246/",
-      "kind": "facts"
-    },
-    {
-      "text": "CJ 4DPlex is launching a new premium large format initiative called Shot for ScreenX in time for the release of Spider-Man: Brand New Day.",
-      "source": "https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day marks the first time CJ 4DPlex collaborated with filmmakers from production through distribution to curate imagery and aspects designed specifically for ScreenX.",
-      "source": "https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/",
-      "kind": "facts"
-    },
-    {
-      "text": "ScreenX has 140 locations in multiplexes across the United States and Canada.",
-      "source": "https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day opens on July 31 and won't be playing in Imax.",
-      "source": "https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/",
-      "kind": "facts"
-    },
-    {
-      "text": "Sadie Sink is introduced as a new version of Jean Grey in Spider-Man: Brand New Day (2026).",
-      "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe",
-      "kind": "facts"
-    },
-    {
-      "text": "As of the Phase Six film Spider-Man: Brand New Day (2026), the MCU's present day is 2028.",
-      "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony partnered with ESPN CreativeWorks to create cross-promotional television ads for Homecoming and the 2017 NBA Finals, which were filmed by Watts.",
-      "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming",
-      "kind": "facts"
-    },
-    {
-      "text": "A Homecoming-inspired cafe opened in the Roppongi Hills complex in Tokyo, offering arachnid-themed foods and drinks.",
-      "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony released a mobile app allowing users to access Peter's phone and use an AR Suit Explorer.",
-      "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony and Dave & Buster's announced an arcade game based on the film, playable exclusively at Dave & Buster's locations.",
-      "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day achieved a $360M domestic opening, making it the biggest opening ever at the domestic box office.",
-      "source": "https://deadline.com/2026/08/spider-man-brand-new-day-amy-pascal-interview-1237016593/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand-New Day has become the highest-grossing movie ever at the domestic box office with more than $950 million.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand-New Day stands at No. 3 on the all-time worldwide chart with $2.49 billion.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/",
-      "kind": "facts"
-    },
-    {
-      "text": "A theatrical rerelease featuring new footage is in the works from Sony Pictures.",
-      "source": "https://www.hollywoodreporter.com/movies/movie-news/florence-pugh-thanks-tom-holland-spider-man-brand-new-day-1236717379/",
-      "kind": "facts"
-    },
-    {
-      "text": "Tom Holland discussed Spider-Man: Brand New Day while doing an interview with GQ for his campaign with fitness brand Vuori.",
-      "source": "https://variety.com/2026/film/global/tom-holland-spider-man-4-filmed-new-scenes-more-humor-villain-1236711205/",
-      "kind": "facts"
-    },
-    {
-      "text": "Inside Peter Parker's room in Spider-Man: Brand New Day are Ned’s LEGO Emperor figurine and a coffee cup from MJ.",
-      "source": "http://web.archive.org/web/20260430063746/https://ew.com/spider-man-brand-new-day-script-pages-opening-scene-exclusive-11960491",
-      "kind": "facts"
-    },
-    {
-      "text": "Inside Peter Parker's room are Ned's LEGO Emperor figurine and a coffee cup from MJ.",
-      "source": "https://web.archive.org/web/20260429125209/https://ew.com/spider-man-brand-new-day-script-pages-opening-scene-exclusive-11960491",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony Pictures controlled the rights to Spider-Man since 1999.",
-      "source": "https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/",
-      "kind": "facts"
-    },
-    {
-      "text": "Marvel Studios will not pay Sony Pictures for the rights to put Spider-Man in its films.",
-      "source": "https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/",
-      "kind": "facts"
-    },
-    {
-      "text": "Andrew Garfield is no longer playing Spider-Man.",
-      "source": "https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/",
-      "kind": "facts"
-    },
-    {
-      "text": "The Amazing Spider-Man 3 has been cancelled.",
-      "source": "https://variety.com/2015/film/news/details-spider-man-appear-in-sony-and-marvel-movies-1201429039/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day is a Sony Marvel adventure.",
-      "source": "https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man: Brand New Day achieved 719 million views for its trailer launch.",
-      "source": "https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/",
-      "kind": "facts"
-    },
-    {
-      "text": "Avengers: Doomsday arrives in theaters a few months after Spider-Man: Brand New Day.",
-      "source": "https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/",
-      "kind": "facts"
-    },
-    {
-      "text": "Sony’s Marvel adventure Spider-Man: Brand New Day achieved 719 million views for a trailer launch.",
-      "source": "https://web.archive.org/web/20260721223153/https://variety.com/2026/film/news/avengers-doomsday-trailer-views-disney-record-1236817568/",
-      "kind": "facts"
-    },
-    {
-      "text": "Short Term 12 was a $700,000 project.",
-      "source": "https://www.rollingstone.com/tv-movies/tv-movie-features/spider-man-brand-new-day-interview-director-tom-holland-1235595446/",
-      "kind": "facts"
-    },
-    {
-      "text": "Spider-Man uses a Galaxy Z Flip, and character Ned Leeds uses a Galaxy Z Fold and a Galaxy Watch.",
-      "source": "https://variety.com/2026/tv/news/samsung-galaxy-spider-man-brand-new-day-1236782164/",
-      "kind": "on_screen"
-    },
-    {
-      "text": "The signage for Chaakoo Bombay Cafe was left in the film.",
-      "source": "https://www.bbc.co.uk/newsround/articles/c3v01x2z2p0o",
-      "kind": "on_screen"
-    },
-    {
-      "text": "Footage shot for ScreenX will be experienced on screen in the wings of the chosen scenes of the film.",
-      "source": "https://variety.com/2026/film/news/screen-x-premium-large-format-spider-man-brand-new-day-1236781390/",
-      "kind": "on_screen"
     }
   ],
   "do_not_say": [
     "Samsung paid a specific dollar amount for placement",
-    "Tom Holland owns Samsung stock"
+    "Tom Holland owns Samsung stock",
+    "Chaakoo Bombay Cafe as a deal (its sign was simply left in a location shot)",
+    "ESPN CreativeWorks (that partnership was for Homecoming, 2017)",
+    "Dave & Buster's (Homecoming, 2017)"
   ],
   "could_not_verify": [
-    {
-      "claim": "Spider-Man: $880 million (value)",
-      "number": "$880 million",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "Spider-Man: $1.13 billion (value)",
-      "number": "$1.13 billion",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "Spider-Man: $1.9 billion (value)",
-      "number": "$1.9 billion",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "No Way Home: $1.9bn (value)",
-      "number": "$1.9bn",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $360 million (value)",
-      "number": "$360 million",
-      "tried": "the source sentence doesn't name this brand"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $932 million (value)",
-      "number": "$932 million",
-      "tried": "the source sentence doesn't name this brand"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $360 million (value)",
-      "number": "$360 million",
-      "tried": "the source sentence doesn't name this brand"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $941 million (value)",
-      "number": "$941 million",
-      "tried": "the source sentence doesn't name this brand"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $360M (value)",
-      "number": "$360M",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "Spider-Man: Brand New Day: $360M (value)",
-      "number": "$360M",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    },
-    {
-      "claim": "Sony: 719 million (value)",
-      "number": "719 million",
-      "tried": "the sentence isn't about paying for or promoting a placement"
-    }
+    "Any brand's placement fee: none of the 165 partners' fees has been made public."
   ],
   "id": "009-spider-man-brand-new-day",
   "made_by": "autopilot 2026-12-09T05:55Z",
   "brands_lineup": [
     {
       "name": "Samsung",
-      "product": "Galaxy devices",
-      "handle": "@SamsungMobile",
-      "wikipedia": "Samsung Galaxy",
+      "product": "Galaxy Z Flip 8",
       "key": "samsung",
-      "scene": "",
-      "search": "",
-      "checked": "Spider-Man uses a Galaxy Z Flip, and character Ned Leeds uses a Galaxy Z Fold and a Galaxy Watch."
+      "kind": "ad"
     },
     {
-      "name": "Chaakoo Bombay Cafe",
-      "product": "restaurant signage",
-      "handle": "@chaakoobombay",
-      "wikipedia": "Chaakoo Bombay Cafe",
-      "key": "chaakoo-bombay-cafe",
-      "scene": "",
-      "search": "",
-      "checked": "The signage for Chaakoo Bombay Cafe was left in the film."
+      "name": "Little Caesars",
+      "product": "Webberoni pizza · U.S. food partner",
+      "key": "little-caesars",
+      "kind": "ad"
     },
     {
-      "name": "CJ 4DPlex",
-      "product": "ScreenX",
-      "handle": "@CJ4DPlex",
-      "wikipedia": "CJ 4DPlex",
-      "key": "cj-4dplex",
-      "scene": "",
-      "search": "",
-      "checked": "Footage shot for ScreenX will be experienced on screen in the wings of the chosen scenes of the film."
+      "name": "BMW",
+      "product": "iX3 · 5 Series",
+      "key": "bmw",
+      "kind": "ad"
     },
     {
-      "name": "ESPN CreativeWorks",
-      "product": "cross-promotional television ads",
-      "handle": "@espn",
-      "wikipedia": "ESPN",
-      "key": "espn-creativeworks",
-      "scene": "",
-      "search": ""
+      "name": "Liquid I.V.",
+      "product": "Hydration Multiplier",
+      "key": "liquid-iv",
+      "kind": "ad"
+    },
+    {
+      "name": "Takis",
+      "product": "Spider-Man bags",
+      "key": "takis",
+      "kind": "ad"
+    },
+    {
+      "name": "McDonald's",
+      "product": "Spider-Man Happy Meal",
+      "key": "mcdonalds",
+      "kind": "ad"
     }
   ],
   "clips_needed": [
     {
       "brand": "Samsung",
-      "url": "https://www.youtube.com/watch?v=kFaZXQYQD98",
+      "url": "https://www.youtube.com/watch?v=fUE_T6qaroI",
       "save_as": "clips/009/samsung.mp4",
-      "title": "Samsung x Spider-Man: Brand New Day Commercial (2026)",
-      "channel": "ZHENG WEN",
+      "title": "A brand new shape for a Brand New Day | Samsung",
+      "channel": "Samsung US",
       "seconds": 113,
-      "official": false
-    },
-    {
-      "brand": "Chaakoo Bombay Cafe",
-      "url": "https://www.youtube.com/watch?v=QDSvYSTpxlY",
-      "save_as": "clips/009/chaakoo-bombay-cafe.mp4",
-      "title": "Spider-Man: Brand New Day (2026) 4K - Peter & Ned's Secret Handshake (9/9) | Movieclips",
-      "channel": "Movieclips",
-      "seconds": 76,
       "official": true
     },
     {
-      "brand": "CJ 4DPlex",
-      "url": "https://www.youtube.com/watch?v=PRfYu0cQleU",
-      "save_as": "clips/009/cj-4dplex.mp4",
-      "title": "Shot for SCREENX | Spider-Man: Brand New Day",
-      "channel": "SCREENX",
-      "seconds": 31,
-      "official": false
+      "brand": "Little Caesars",
+      "url": "https://www.youtube.com/watch?v=ZqNeuVjWcD4",
+      "save_as": "clips/009/little-caesars.mp4",
+      "title": "Eat Like Spider-Man",
+      "channel": "Little Caesars Pizza",
+      "seconds": 16,
+      "official": true
     },
     {
-      "brand": "ESPN CreativeWorks",
-      "url": "https://www.youtube.com/watch?v=cDvJZBwDAmc",
-      "save_as": "clips/009/espn-creativeworks.mp4",
-      "title": "SPIDER-MAN: BRAND NEW DAY - Super Fan Messi",
-      "channel": "Sony Pictures Entertainment",
-      "seconds": 40,
+      "brand": "BMW",
+      "url": "https://www.youtube.com/watch?v=4sGyJn2xEKI",
+      "save_as": "clips/009/bmw.mp4",
+      "title": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+      "channel": "BMW",
+      "seconds": 67,
+      "official": true
+    },
+    {
+      "brand": "Liquid I.V.",
+      "url": "https://www.youtube.com/watch?v=eHKmVZJJa9E",
+      "save_as": "clips/009/liquid-iv.mp4",
+      "title": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "channel": "Liquid I.V.",
+      "seconds": 31,
+      "official": true
+    },
+    {
+      "brand": "Takis",
+      "url": "https://www.youtube.com/watch?v=8d1ktK7Hmf4",
+      "save_as": "clips/009/takis.mp4",
+      "title": "Takis x Spider-Man: Brand New Day. Shop Now",
+      "channel": "Takis",
+      "seconds": 16,
+      "official": true
+    },
+    {
+      "brand": "McDonald's",
+      "url": "https://www.youtube.com/watch?v=_zF05Q8FGRA",
+      "save_as": "clips/009/mcdonalds.mp4",
+      "title": "Step into Spider Man's world and swing into a heroic Happy Meal® adventure!",
+      "channel": "McDonald's Canada",
+      "seconds": 15,
       "official": true
     }
   ]
