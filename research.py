@@ -47,11 +47,11 @@ import os
 import re
 import unicodedata
 
-TAGS = ("CASH", "PROMO", "VALUE", "SALES")
+TAGS = ("CASH", "PROMO", "VALUE", "SALES", "STUDIO")
 HEDGE = re.compile(r"\b(reportedly|reported|is said to|was said to|said to have|estimated|rumou?red|allegedly|claimed)\b", re.I)
 REPORTED_LABEL = "REPORTED, NOT CONFIRMED"
 TAG_LABEL = {"CASH": "FEE PAID", "PROMO": "BRAND'S OWN AD SPEND", "VALUE": "ANALYST ESTIMATE",
-             "SALES": "AS REPORTED"}
+             "SALES": "AS REPORTED", "STUDIO": "STUDIO'S OWN AD SPEND"}
 
 # visuals that carry real footage / a real image / real data
 REAL_VISUALS = {"clip", "photo", "document", "product", "bars", "chart"}
@@ -59,7 +59,7 @@ REAL_VISUALS = {"clip", "photo", "document", "product", "bars", "chart"}
 # beat fields that are spoken or shown on screen (numbers in these must be researched)
 GATED_FIELDS = ("say", "speak", "caption_text", "big", "headline", "sub", "label", "caption",
                 "stamp", "lost", "won", "chip", "from", "to", "kicker", "line1", "line1b", "line2",
-                "note", "status")
+                "note", "status", "stat")
 # story fields that get published (caption / description)
 GATED_STORY_FIELDS = ("title", "description", "share_line")  # pinned comment / next chip only name episodes
 
