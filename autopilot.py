@@ -1982,7 +1982,10 @@ def run_brands(topic, episode=None, max_brands=8, min_clip_height=480):
         rel = by_url.get(pick["url"]) or f"clips/{epd}/{b['key']}.mp4"
         shared = pick["url"] in by_url
         by_url[pick["url"]] = rel
-        clips[b["key"]] = {"src": rel, "youtube": pick["url"], "official": pick["official"], "brand": b["name"],
+        # music videos and songs: their own audio must stay short (engine SONG_MAX), or YouTube blocks the episode
+        is_song = bool(re.search(r"music|song|single|album", b.get("kind") or "", re.I)
+                       or re.search(r"official (music )?video|lyric video|official audio|\(audio\)", pick["title"] or "", re.I))
+        clips[b["key"]] = {"src": rel, "youtube": pick["url"], "official": pick["official"], "brand": b["name"], "song": is_song,
                            "scene": pick["title"], "credit": f"{pick['channel'].upper()} · YOUTUBE",
                            "min_height": min_clip_height, "_moment": f"the {b['product']}"
                            + (f" ({b['scene']})" if b.get("scene") else "")}
