@@ -223,23 +223,85 @@
     {
       "visual": "clip",
       "clip": "desert-rose",
-      "moment": "the Jaguar S-Type (Sting is driven through the desert in the back seat of a Jaguar S-Type before taking photos with the luxury sedan)",
-      "optional": true,
       "brand_name": "Desert Rose",
       "product": "Jaguar S-Type · Sting · 1999",
       "status": "JAGUAR SPENT $18.5M ON THE ADS",
       "status_kind": "promo",
       "growth": "jaguar-us-2000",
-      "seq": "4 OF 11"
+      "seq": "4 OF 11",
+      "cuts": [
+        [
+          12.26,
+          13.6
+        ],
+        [
+          4.42,
+          5.71
+        ],
+        [
+          2.25,
+          4.42
+        ],
+        [
+          15.97,
+          17.31
+        ],
+        [
+          41.21,
+          44.88
+        ],
+        [
+          17.31,
+          18.73
+        ],
+        [
+          31.91,
+          33.24
+        ],
+        [
+          60.23,
+          61.77
+        ],
+        [
+          270.1,
+          272.27
+        ],
+        [
+          47.88,
+          49.22
+        ],
+        [
+          77.29,
+          79.91
+        ],
+        [
+          86.04,
+          89.59
+        ],
+        [
+          97.85,
+          100.35
+        ],
+        [
+          274.4,
+          277.11
+        ],
+        [
+          96.93,
+          97.85
+        ]
+      ],
+      "cuts_audio_from": 0.0,
+      "max_dur": 30
     },
     {
       "visual": "clip",
       "clip": "memento",
-      "find": "drowned your sorrows in a jaguar dealership",
-      "find_pad_before": 5.0,
-      "find_pad_after": 3.0,
+      "find": "I like your car. Where'd you get it?",
+      "find_pad_before": 3.0,
+      "find_pad_after": 7.5,
       "find_fallback": {
-        "start": 0,
+        "start": 26,
         "dur": 14
       },
       "max_dur": 14,
@@ -265,14 +327,20 @@
     {
       "visual": "clip",
       "clip": "mad-men",
-      "moment": "the Jaguar E-Type (the Sterling Cooper Draper Pryce team pitches the Jaguar account, with the E-Type)",
-      "optional": true,
       "brand_name": "Mad Men",
       "product": "Jaguar E-Type · 2012",
       "status": "NEVER PAID A FEE",
       "status_kind": "fact",
       "growth": "jaguar-us-2013",
-      "seq": "7 OF 11"
+      "seq": "7 OF 11",
+      "find": "The car does nothing for me",
+      "find_pad_before": 4.0,
+      "find_pad_after": 5.0,
+      "max_dur": 14,
+      "find_fallback": {
+        "start": 0,
+        "dur": 14
+      }
     },
     {
       "visual": "clip",
