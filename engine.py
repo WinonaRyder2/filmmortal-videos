@@ -1108,8 +1108,12 @@ def clip_stats(c, b, t, top, bottom):
         col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
         pil = pill(b["status"], col, size=42, max_w=980)
         place(c.canvas, pil, CX, top - 70, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
-    f = c.figures.get(b.get("growth")) if b.get("growth") else None
     gp = prog(t, 1.1, 0.35)
+    if b.get("stat") and gp > 0:   # one sourced number about the brand's deal (checked like any on-screen text)
+        pil = pill(b["stat"].upper(), (255, 214, 102), size=40, max_w=980)
+        place(c.canvas, pil, CX, bottom + 62, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
+        return
+    f = c.figures.get(b.get("growth")) if b.get("growth") else None
     if f and gp > 0:
         v = float(f.get("value") or 0)
         txt = f"{(f.get('label') or '').upper()}: {'+' if v > 0 else ''}{round(v):d}%"
@@ -1120,7 +1124,7 @@ def clip_stats(c, b, t, top, bottom):
 
 def v_clip(c, b, t, dur):
     top, bottom = clip_panel(c, b, t, dur)
-    if b.get("brand_name") or b.get("growth"):
+    if b.get("brand_name") or b.get("growth") or b.get("stat"):
         clip_stats(c, b, t, top, bottom)
         return
     lines = b.get("headline", [])
@@ -1726,7 +1730,7 @@ def static_checks(story, research):
                 beats_ = story.get("beats", [])
                 def narrated(j):
                     return 0 <= j < len(beats_) and beats_[j].get("visual") != "clip" and bool(beats_[j].get("say"))
-                annotated = bool(b.get("brand_name") and (b.get("status") or b.get("growth")))
+                annotated = bool(b.get("brand_name") and (b.get("status") or b.get("growth") or b.get("stat")))
                 cd_ = story.get("clips", {}).get(b.get("clip"), {})
                 if cd_.get("song"):
                     if b.get("cuts") and float(b.get("song_secs", SONG_MONTAGE)) > SONG_MONTAGE:
