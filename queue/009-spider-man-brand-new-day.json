@@ -71,13 +71,37 @@
       {
         "stage": "started",
         "at": "2026-12-09T07:20:08+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-09T07:32:43+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-09T07:20:08+00:00"
+    "stage": "checked",
+    "at": "2026-12-09T07:32:43+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
-  "contains_ai_voice": false
+  "contains_ai_voice": false,
+  "checks": {
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'Because 165 brands put three h...' runs 5.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/009-spider-man-brand-new-day.research.json",
+    "at": "2026-12-09T07:32:43+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48250993688",
+    "length": {
+      "sec": 59.4,
+      "target": [
+        55,
+        95
+      ]
+    }
+  }
 }
