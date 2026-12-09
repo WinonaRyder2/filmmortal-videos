@@ -9,10 +9,14 @@
       {
         "stage": "started",
         "at": "2026-12-09T04:54:12+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-09T05:15:29+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-09T04:54:12+00:00"
+    "stage": "checked",
+    "at": "2026-12-09T05:15:29+00:00"
   },
   "description": "Inspector Morse, Austin Powers, Sting, Lana Del Rey and James Bond: eight famous Jaguar screen roles, and what they were worth.\n\n@Jaguar #fyp #viral #foryou",
   "hashtags": [
@@ -77,8 +81,23 @@
   "checks": {
     "pass": true,
     "errors": [],
-    "warnings": [],
-    "research": "stories/008-jaguar.research.json"
+    "warnings": [
+      "hook line > 3.5s: shorten the first sentence",
+      "scene 'From Inspector Morse to Better...' runs 8.7s: split it (change visuals every 2-4s)",
+      "scene 'Jaguar's biggest jump came in ...' runs 8.6s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/008-jaguar.research.json",
+    "at": "2026-12-09T05:15:29+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48231843351",
+    "length": {
+      "sec": 124.0,
+      "target": [
+        70,
+        130
+      ]
+    }
   },
   "last_render": {
     "ok": true,

@@ -392,5 +392,33 @@
    "what": "",
    "score": 7
   }
+ ],
+ "d8c9207795728a47": [
+  {
+   "start": 9.0,
+   "end": 13.5,
+   "what": "Austin Powers driving his Union Jack-painted Jaguar E-Type Roadster 'Shaguar' in front of a brightly lit casino",
+   "score": 9.5
+  },
+  {
+   "start": 4.0,
+   "end": 8.5,
+   "what": "Austin Powers driving the Jaguar E-Type Roadster 'Shaguar' down the Las Vegas strip at night",
+   "score": 8.5
+  }
+ ],
+ "de2863c781d8a4ff": [
+  {
+   "start": 9.0,
+   "end": 13.5,
+   "what": "Austin Powers driving his Union Jack-painted Jaguar E-Type Roadster 'Shaguar' in front of a brightly lit casino",
+   "score": 9.5
+  },
+  {
+   "start": 4.0,
+   "end": 8.5,
+   "what": "Austin Powers driving the Jaguar E-Type Roadster 'Shaguar' down the Las Vegas strip at night",
+   "score": 8.5
+  }
  ]
 }
