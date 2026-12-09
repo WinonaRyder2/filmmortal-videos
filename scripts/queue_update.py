@@ -138,7 +138,7 @@ def main():
         "rendered_at": now(),
     }
     q["last_render"] = {"ok": True, "run_url": run_url, "at": now()}
-    q.pop("clips_needed", None)
+    # keep the clip list and pasted links: they're needed to swap a clip and render again
     stage(q, "landed", run_url)
     save(qpath, q)
 
