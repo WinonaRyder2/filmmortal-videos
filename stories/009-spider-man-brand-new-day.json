@@ -144,7 +144,7 @@
       "product": "Hydration Multiplier",
       "status": "FIRST-TIME SONY PARTNER",
       "status_kind": "promo",
-      "stat": "TARGET: UNDER-35s, 85% OF THE LAST OPENING",
+      "stat": "AIMED AT UNDER-35s: 85% OF NO WAY HOME'S OPENING CROWD",
       "seq": "4 OF 6"
     },
     {
@@ -208,5 +208,10 @@
     55,
     95
   ],
-  "clips_only": true
+  "clips_only": true,
+  "hook": {
+    "clip": "samsung",
+    "big": "$309M",
+    "sub": "IN BRAND DEALS · 165 PARTNERS"
+  }
 }
