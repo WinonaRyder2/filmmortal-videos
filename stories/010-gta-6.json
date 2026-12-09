@@ -1,0 +1,190 @@
+{
+  "id": "010-gta-6",
+  "episode": 10,
+  "series": "THE BRAND THAT SAID NO",
+  "look": "violet",
+  "loop": true,
+  "tts": "natural",
+  "narrator": "Charon",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "clip_lane": true,
+  "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
+  "share_line": "",
+  "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.",
+  "pinned_comment": "Should Rockstar have sold ad space in Vice City? Yes or no.",
+  "brand_handle": "@RockstarGames",
+  "hashtags": [
+    "@RockstarGames"
+  ],
+  "made_by": "claude (manual research)",
+  "topic": "GTA 6",
+  "target_sec": [
+    55,
+    95
+  ],
+  "clips_only": true,
+  "beats": [
+    {
+      "visual": "money",
+      "big": "$3.79B",
+      "sub": "GTA VI · DAY ONE",
+      "say": "GTA 6 made $3.79 billion in one day."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "No real brands",
+      "product": "NO PRODUCT PLACEMENT",
+      "say": "And not one real brand is in it."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Rockstar said no",
+      "product": "\"ALL THE BRANDS ARE MADE UP\"",
+      "say": "Brands wanted in. Take-Two's boss: all the brands are made up."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "So who cashed in?",
+      "product": "THE SONGS, THE CONSOLE, THE CITY",
+      "say": "So who cashed in?"
+    },
+    {
+      "visual": "clip",
+      "clip": "tom-petty",
+      "moment": "Lucia and Jason in Vice City: beaches, nightlife and the Leonida coast",
+      "brand_name": "Tom Petty",
+      "product": "Love Is a Long Road · Trailer 1",
+      "status": "IN TRAILER 1",
+      "status_kind": "promo",
+      "stat": "SPOTIFY STREAMS: +36,979%",
+      "seq": "1 OF 4"
+    },
+    {
+      "visual": "clip",
+      "clip": "pointer-sisters",
+      "moment": "Jason and Lucia together in Vice City",
+      "brand_name": "The Pointer Sisters",
+      "product": "Hot Together · Trailer 2",
+      "status": "IN TRAILER 2",
+      "status_kind": "promo",
+      "stat": "SPOTIFY STREAMS: +182,000%",
+      "seq": "2 OF 4"
+    },
+    {
+      "visual": "clip",
+      "clip": "playstation",
+      "moment": "the PlayStation or PS5 logo with GTA VI footage",
+      "brand_name": "PlayStation",
+      "product": "GTA VI marketing partner",
+      "status": "MARKETING DEAL",
+      "status_kind": "promo",
+      "stat": "PRICE: KEPT PRIVATE",
+      "seq": "3 OF 4"
+    },
+    {
+      "visual": "clip",
+      "clip": "miami-heat",
+      "moment": "the Vice City basketball court, jerseys or arena",
+      "brand_name": "Miami Heat",
+      "product": "A Night in Vice City · Nov 18",
+      "status": "REAL TEAM, FAKE CITY",
+      "status_kind": "promo",
+      "stat": "REAL BURGER SHOT MEAL: $37+",
+      "seq": "4 OF 4"
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "SALES"
+      ],
+      "title": "DAY ONE SALES",
+      "say": "Day one was about 4.7 times what its predecessor made."
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "VIEWS"
+      ],
+      "title": "VIEWS IN 24 HOURS",
+      "say": "Its second trailer pulled 475 million views in a day."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "The brand that said no",
+      "product": "BIGGEST ENTERTAINMENT LAUNCH EVER",
+      "say": "Rockstar can afford to say no to brands. Can you?"
+    },
+    {
+      "visual": "endcard",
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "url": "filmmortal.com",
+      "next": "FOLLOW FOR THE NEXT DEAL",
+      "say": "Filmmortal dot com. Don't be the brand that said no.",
+      "speak": "Film mortal dot com. Don't be the brand that said no."
+    }
+  ],
+  "clips": {
+    "tom-petty": {
+      "src": "clips/010/tom-petty.mp4",
+      "youtube": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+      "official": true,
+      "brand": "Tom Petty",
+      "scene": "Grand Theft Auto VI Trailer 1",
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "min_height": 480,
+      "song": true
+    },
+    "pointer-sisters": {
+      "src": "clips/010/pointer-sisters.mp4",
+      "youtube": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+      "official": true,
+      "brand": "The Pointer Sisters",
+      "scene": "Grand Theft Auto VI Trailer 2",
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "min_height": 480,
+      "song": true
+    },
+    "playstation": {
+      "src": "clips/010/playstation.mp4",
+      "youtube": "https://www.youtube.com/watch?v=8L0CzL2V72c",
+      "official": true,
+      "brand": "PlayStation",
+      "scene": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "credit": "PLAYSTATION · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "miami-heat": {
+      "src": "clips/010/miami-heat.mp4",
+      "youtube": "https://www.youtube.com/watch?v=pLse9VCTwC0",
+      "official": true,
+      "brand": "Miami Heat",
+      "scene": "A Night In Vice City | GTA VI x Miami Heat",
+      "credit": "MIAMI HEAT · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    }
+  },
+  "photos": {},
+  "sources": [
+    "https://abcnews.com/GMA/Culture/grand-theft-auto-vi-breaks-1st-day-sales-record/story?id=138328412",
+    "https://beebom.com/gta-6-irl-burger-shot-cluckin-bell-joints-in-miami/",
+    "https://cyberockk.com/2026/05/gta-6-has-a-playstation-marketing-deal-confirms-take-two-ceo-will-launch-on-console-first-pc-later/",
+    "https://gta.media/gta-6-brands/",
+    "https://leonidainteractive.com/news/gta-6-playstation-marketing-deal-167-million-claim/",
+    "https://pcgamer.com/spotify-registers-ridiculous-increase-in-tom-petty-streams-as-gta-6-trailer-drives-everyone-dad-rock-mad",
+    "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records",
+    "https://www.creativeboom.com/insight/why-gta-6-is-the-years-biggest-campaign-for-a-brand-that-refuses-to-sell-ad-space/",
+    "https://www.hollywoodreporter.com/business/business-news/gta-6-trailer-2-views-record-1236210396/",
+    "https://www.nbcnews.com/tech/video-games/grand-theft-auto-v-tops-800-million-first-day-f4B11187483",
+    "https://www.nme.com/news/gaming-news/grand-theft-auto-6-brands-product-placement-parody-3943526",
+    "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+    "https://www.thegamer.com/gta-6-no-real-ads-angry-agencies/",
+    "https://zap-hosting.com/en/blog/gta-6-sales-numbers-launch-records"
+  ]
+}

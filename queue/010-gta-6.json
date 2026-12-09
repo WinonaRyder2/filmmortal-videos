@@ -1,0 +1,53 @@
+{
+  "id": "010-gta-6",
+  "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
+  "status": "needs_clips",
+  "clips_needed": [
+    {
+      "brand": "Tom Petty",
+      "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+      "save_as": "clips/010/tom-petty.mp4",
+      "title": "Grand Theft Auto VI Trailer 1",
+      "channel": "Rockstar Games",
+      "seconds": 91,
+      "official": true
+    },
+    {
+      "brand": "The Pointer Sisters",
+      "url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+      "save_as": "clips/010/pointer-sisters.mp4",
+      "title": "Grand Theft Auto VI Trailer 2",
+      "channel": "Rockstar Games",
+      "seconds": 167,
+      "official": true
+    },
+    {
+      "brand": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=8L0CzL2V72c",
+      "save_as": "clips/010/playstation.mp4",
+      "title": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "channel": "PlayStation",
+      "seconds": 49,
+      "official": true
+    },
+    {
+      "brand": "Miami Heat",
+      "url": "https://www.youtube.com/watch?v=pLse9VCTwC0",
+      "save_as": "clips/010/miami-heat.mp4",
+      "title": "A Night In Vice City | GTA VI x Miami Heat",
+      "channel": "Miami HEAT",
+      "seconds": 88,
+      "official": true
+    }
+  ],
+  "progress": {
+    "stage": "needs_clips",
+    "at": "2026-12-09T07:10:29+00:00",
+    "history": [
+      {
+        "stage": "needs_clips",
+        "at": "2026-12-09T07:10:29+00:00"
+      }
+    ]
+  }
+}

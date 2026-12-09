@@ -1,0 +1,215 @@
+{
+  "topic": "GTA 6",
+  "subject": "GTA 6",
+  "title_of_work": "Grand Theft Auto VI",
+  "year": 2026,
+  "id": "010-gta-6",
+  "made_by": "claude",
+  "verdict": "No real brands: Take-Two refuses product placement. Money flowed to songs (streams), Sony (marketing deal, price private), Miami (Heat takeover).",
+  "brands": [
+    "Tom Petty",
+    "The Pointer Sisters",
+    "PlayStation",
+    "Miami Heat"
+  ],
+  "figures": [
+    {
+      "id": "gta6-day1",
+      "brand": "GTA VI",
+      "label": "GTA VI · 2026",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 3790000000.0,
+      "display": "$3.79B",
+      "what": "GTA VI day one retail sales",
+      "source": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records"
+    },
+    {
+      "id": "gta5-day1",
+      "brand": "GTA V",
+      "label": "GTA V · 2013",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 800000000.0,
+      "display": "$800M",
+      "what": "GTA V first-day sales",
+      "source": "https://www.nbcnews.com/tech/video-games/grand-theft-auto-v-tops-800-million-first-day-f4B11187483"
+    },
+    {
+      "id": "t2-views",
+      "brand": "Trailer 2",
+      "label": "Trailer 2 · all platforms",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 475000000.0,
+      "display": "475M",
+      "what": "views in 24 hours, all platforms",
+      "source": "https://www.hollywoodreporter.com/business/business-news/gta-6-trailer-2-views-record-1236210396/"
+    },
+    {
+      "id": "t1-views",
+      "brand": "Trailer 1",
+      "label": "Trailer 1 · YouTube",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 90421491.0,
+      "display": "90.4M",
+      "what": "YouTube views in 24 hours",
+      "source": "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records"
+    },
+    {
+      "id": "mrbeast",
+      "brand": "MrBeast",
+      "label": "MrBeast's old record · YouTube",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 59400000.0,
+      "display": "59.4M",
+      "what": "YouTube views in 24 hours",
+      "source": "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Grand Theft Auto VI day one retail sales reached $3.79 billion, a new record for entertainment across any medium and the biggest entertainment launch in history.",
+      "source": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+      "kind": "facts"
+    },
+    {
+      "text": "Ahead of its release, GTA 6 sold 32.5 million units, a record across all platforms.",
+      "source": "https://abcnews.com/GMA/Culture/grand-theft-auto-vi-breaks-1st-day-sales-record/story?id=138328412",
+      "kind": "facts"
+    },
+    {
+      "text": "Grand Theft Auto V's first-day sales topped $800 million worldwide in 2013.",
+      "source": "https://www.nbcnews.com/tech/video-games/grand-theft-auto-v-tops-800-million-first-day-f4B11187483",
+      "kind": "facts"
+    },
+    {
+      "text": "GTA 6's first day comes to about 4.7 times GTA V's estimated first-day retail sales.",
+      "source": "https://zap-hosting.com/en/blog/gta-6-sales-numbers-launch-records",
+      "kind": "facts"
+    },
+    {
+      "text": "Take-Two CEO Strauss Zelnick said GTA 6 won't include product placement or brand collabs, because all the brands are made up.",
+      "source": "https://www.nme.com/news/gaming-news/grand-theft-auto-6-brands-product-placement-parody-3943526",
+      "kind": "facts"
+    },
+    {
+      "text": "Companies want to put their products in GTA 6's Leonida, but Rockstar won't let them, frustrating ad agency bosses.",
+      "source": "https://www.thegamer.com/gta-6-no-real-ads-angry-agencies/",
+      "kind": "facts"
+    },
+    {
+      "text": "Rockstar won't take a penny for product placement in GTA 6.",
+      "source": "https://www.creativeboom.com/insight/why-gta-6-is-the-years-biggest-campaign-for-a-brand-that-refuses-to-sell-ad-space/",
+      "kind": "facts"
+    },
+    {
+      "text": "Spotify streams of Tom Petty's Love Is a Long Road rose 36,979% after GTA 6 Trailer 1.",
+      "source": "https://pcgamer.com/spotify-registers-ridiculous-increase-in-tom-petty-streams-as-gta-6-trailer-drives-everyone-dad-rock-mad",
+      "kind": "facts"
+    },
+    {
+      "text": "GTA 6 Trailer 1 drew 90,421,491 YouTube views in 24 hours, beating MrBeast's record of 59.4 million.",
+      "source": "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records",
+      "kind": "facts"
+    },
+    {
+      "text": "GTA 6 Trailer 2 drew 475 million views across platforms in 24 hours, and Spotify streams of The Pointer Sisters' Hot Together rose 182,000%.",
+      "source": "https://www.hollywoodreporter.com/business/business-news/gta-6-trailer-2-views-record-1236210396/",
+      "kind": "facts"
+    },
+    {
+      "text": "Take-Two CEO Strauss Zelnick confirmed GTA 6 has an official marketing partnership with Sony's PlayStation.",
+      "source": "https://cyberockk.com/2026/05/gta-6-has-a-playstation-marketing-deal-confirms-take-two-ceo-will-launch-on-console-first-pc-later/",
+      "kind": "facts"
+    },
+    {
+      "text": "Sony and Take-Two shared details of the GTA 6 PlayStation campaign, while its price has stayed private.",
+      "source": "https://leonidainteractive.com/news/gta-6-playstation-marketing-deal-167-million-claim/",
+      "kind": "facts"
+    },
+    {
+      "text": "The Miami Heat held a Vice City takeover night on November 18 with redesigned uniforms and a Vice City court, and real Burger Shot and Cluckin' Bell stands opened in the Kaseya Center.",
+      "source": "https://beebom.com/gta-6-irl-burger-shot-cluckin-bell-joints-in-miami/",
+      "kind": "facts"
+    },
+    {
+      "text": "A real Burger Shot meal of a burger, fries and a drink cost one fan more than $37.",
+      "source": "https://gta.media/gta-6-brands/",
+      "kind": "facts"
+    }
+  ],
+  "do_not_say": [
+    "Sony paid $167 million (single unverified claim)",
+    "any product placement fee (there is none: no real brands are in the game)"
+  ],
+  "could_not_verify": [
+    "The price of Sony's PlayStation marketing deal (kept private; a $167M claim is unconfirmed)."
+  ],
+  "brands_lineup": [
+    {
+      "name": "Tom Petty",
+      "product": "Love Is a Long Road · Trailer 1",
+      "key": "tom-petty",
+      "kind": "music"
+    },
+    {
+      "name": "The Pointer Sisters",
+      "product": "Hot Together · Trailer 2",
+      "key": "pointer-sisters",
+      "kind": "music"
+    },
+    {
+      "name": "PlayStation",
+      "product": "GTA VI marketing partner",
+      "key": "playstation",
+      "kind": "partner"
+    },
+    {
+      "name": "Miami Heat",
+      "product": "A Night in Vice City · Nov 18",
+      "key": "miami-heat",
+      "kind": "partner"
+    }
+  ],
+  "clips_needed": [
+    {
+      "brand": "Tom Petty",
+      "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+      "save_as": "clips/010/tom-petty.mp4",
+      "title": "Grand Theft Auto VI Trailer 1",
+      "channel": "Rockstar Games",
+      "seconds": 91,
+      "official": true
+    },
+    {
+      "brand": "The Pointer Sisters",
+      "url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+      "save_as": "clips/010/pointer-sisters.mp4",
+      "title": "Grand Theft Auto VI Trailer 2",
+      "channel": "Rockstar Games",
+      "seconds": 167,
+      "official": true
+    },
+    {
+      "brand": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=8L0CzL2V72c",
+      "save_as": "clips/010/playstation.mp4",
+      "title": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "channel": "PlayStation",
+      "seconds": 49,
+      "official": true
+    },
+    {
+      "brand": "Miami Heat",
+      "url": "https://www.youtube.com/watch?v=pLse9VCTwC0",
+      "save_as": "clips/010/miami-heat.mp4",
+      "title": "A Night In Vice City | GTA VI x Miami Heat",
+      "channel": "Miami HEAT",
+      "seconds": 88,
+      "official": true
+    }
+  ]
+}
