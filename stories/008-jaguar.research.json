@@ -54,10 +54,10 @@
       "brand": "Jaguar",
       "tag": "PROMO",
       "status": "confirmed",
-      "value": 8000000.0,
-      "display": "$8 million",
-      "what": "commercial time",
-      "source": "https://www.songfacts.com/facts/sting/desert-rose",
+      "value": 18500000.0,
+      "display": "$18.5 million",
+      "what": "Jaguar's investment in commercials built around the Desert Rose video",
+      "source": "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
       "label": "commercial time"
     },
     {
@@ -90,48 +90,52 @@
       "brand": "Jaguar",
       "tag": "SALES",
       "status": "confirmed",
-      "value": 32.21,
-      "display": "+32%",
+      "value": 15.38,
+      "display": "+15%",
       "what": "Jaguar U.S. sales change in 1998 vs 1997",
       "label": "Jaguar U.S. sales 1998",
       "kind": "growth",
-      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 19,503 in 1997 to 22,503 in 1998"
     },
     {
       "id": "jaguar-us-2000",
       "brand": "Jaguar",
       "tag": "SALES",
       "status": "confirmed",
-      "value": 28.09,
-      "display": "+28%",
+      "value": 24.8,
+      "display": "+25%",
       "what": "Jaguar U.S. sales change in 2000 vs 1999",
       "label": "Jaguar U.S. sales 2000",
       "kind": "growth",
-      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 35,039 in 1999 to 43,728 in 2000"
     },
     {
       "id": "jaguar-us-2001",
       "brand": "Jaguar",
       "tag": "SALES",
       "status": "confirmed",
-      "value": 6.48,
-      "display": "+6%",
+      "value": 1.84,
+      "display": "+2%",
       "what": "Jaguar U.S. sales change in 2001 vs 2000",
       "label": "Jaguar U.S. sales 2001",
       "kind": "growth",
-      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 43,728 in 2000 to 44,532 in 2001"
     },
     {
       "id": "jaguar-us-2003",
       "brand": "Jaguar",
       "tag": "SALES",
       "status": "confirmed",
-      "value": -9.64,
-      "display": "-10%",
+      "value": -10.7,
+      "display": "-11%",
       "what": "Jaguar U.S. sales change in 2003 vs 2002",
       "label": "Jaguar U.S. sales 2003",
       "kind": "growth",
-      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales fell from 61,204 in 2002 to 54,655 in 2003"
     },
     {
       "id": "jaguar-us-2013",
@@ -213,11 +217,6 @@
     {
       "text": "In May 2002, the car underwent a nut and bolt restoration costing over £100,000.",
       "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
-      "kind": "facts"
-    },
-    {
-      "text": "The 'Shaguar' used in all three 'Austin Powers' films sold for $880k at Mecum Auctions in its first public sale Saturday.",
-      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
       "kind": "facts"
     },
     {
@@ -422,11 +421,6 @@
     },
     {
       "text": "The average sale price for a car from the group was £44,000 ($55,000) in 2019.",
-      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
-      "kind": "facts"
-    },
-    {
-      "text": "By early 2023, the average sale price for a JLR car was £71,000 ($89,000).",
       "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
       "kind": "facts"
     },
@@ -763,6 +757,21 @@
     {
       "text": "Memento was Christopher Nolan's second feature and his breakthrough film; his first feature was Following (1998).",
       "source": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar invested $18.5 million in commercials built around Sting's Desert Rose video.",
+      "source": "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
+      "kind": "facts"
+    },
+    {
+      "text": "The 'Shaguar' used in all three 'Austin Powers' films sold for $880k at Mecum Auctions in its first public sale Saturday.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "By early 2023, the average sale price for a JLR car was £71,000 ($89,000).",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
       "kind": "facts"
     }
   ],
