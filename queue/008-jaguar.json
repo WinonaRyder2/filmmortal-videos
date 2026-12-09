@@ -3,24 +3,16 @@
   "title": "Jaguar: 11 Screen Roles, $880K Car",
   "status": "rendering",
   "progress": {
-    "stage": "landed",
-    "at": "2026-12-09T04:12:04+00:00",
-    "run_id": "48222276172",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48222276172",
+    "run_id": "48231843351",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48231843351",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-09T03:38:32+00:00"
-      },
-      {
-        "stage": "checked",
-        "at": "2026-12-09T03:55:48+00:00"
-      },
-      {
-        "stage": "landed",
-        "at": "2026-12-09T04:12:04+00:00"
+        "at": "2026-12-09T04:54:12+00:00"
       }
-    ]
+    ],
+    "stage": "started",
+    "at": "2026-12-09T04:54:12+00:00"
   },
   "description": "Inspector Morse, Austin Powers, Sting, Lana Del Rey and James Bond: eight famous Jaguar screen roles, and what they were worth.\n\n@Jaguar #fyp #viral #foryou",
   "hashtags": [
