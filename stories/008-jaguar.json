@@ -396,5 +396,10 @@
     70,
     130
   ],
-  "clips_only": true
+  "clips_only": true,
+  "hook": {
+    "clip": "austin-powers",
+    "big": "$880K",
+    "sub": "WHAT THIS JAGUAR SOLD FOR"
+  }
 }

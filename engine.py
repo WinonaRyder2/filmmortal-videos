@@ -215,8 +215,7 @@ def tts_beats(beats, voice, speed):
 # ---------------------------------------------------------------- natural voice (Gemini TTS, free tier)
 GEMINI_TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts",
                      "gemini-3.8-flash-lite-tts"]
-VOICE_STYLE = ("Read this as a confident, warm documentary narrator on a viral short: natural human pace, "
-               "a little energy, clear brand names, a short pause between paragraphs. Read only the text:")
+VOICE_STYLE = ("Say in a confident, warm documentary voice, natural pace, a short pause between paragraphs:")
 
 
 def gemini_tts(text, voice="Charon", style=VOICE_STYLE):
@@ -308,14 +307,24 @@ def natural_voice_beats(beats, voice):
                 return None
             out[i] = _trim(_resample(p, 24000), SR)
         return out
-    cuts = [0.0]
-    for k in range(len(texts) - 1):
-        cuts.append((last[k] + first[k + 1]) / 2)   # middle of the pause between paragraphs
-    cuts.append(len(audio) / SR)
     out = [None] * len(beats)
+    end_all = len(audio) / SR
     for k, i in enumerate(idx):
-        seg = audio[int(cuts[k] * SR):int(cuts[k + 1] * SR)]
+        # each paragraph is cut tightly around its OWN words (never "everything up to the next one"):
+        # anything the voice adds that isn't in the script, such as reading its style instructions
+        # aloud, is left out instead of playing over whatever comes next
+        lo = max(0.0, first[k] - 0.12) if k else max(0.0, first[k] - 0.05)
+        hi = min(end_all, last[k] + 0.35)
+        if k + 1 < len(texts):
+            hi = min(hi, (last[k] + first[k + 1]) / 2 if first[k + 1] > last[k] else hi)
+        if k:
+            lo = max(lo, (last[k - 1] + first[k]) / 2 if first[k] > last[k - 1] else lo)
+        seg = audio[int(lo * SR):int(hi * SR)]
         out[i] = _trim(seg, SR) if len(seg) > SR * 0.2 else seg
+    extra = [w for j, (w, a_, b2) in enumerate(heard)
+             if not any(first[k] - 0.2 <= a_ <= last[k] + 0.2 for k in range(len(texts)))]
+    if len(extra) > 3:
+        print(f"voice: dropped {len(extra)} words that aren't in the script: {' '.join(extra[:12])}...", flush=True)
     return out
 
 
@@ -1111,7 +1120,7 @@ def clip_stats(c, b, t, top, bottom):
     gp = prog(t, 1.1, 0.35)
     if b.get("stat") and gp > 0:   # one sourced number about the brand's deal (checked like any on-screen text)
         pil = pill(b["stat"].upper(), (255, 214, 102), size=40, max_w=980)
-        place(c.canvas, pil, CX, bottom + 62, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
+        place(c.canvas, pil, CX, bottom + 28 + pil.size[1] // 2, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
         return
     f = c.figures.get(b.get("growth")) if b.get("growth") else None
     if f and gp > 0:
@@ -1124,6 +1133,15 @@ def clip_stats(c, b, t, top, bottom):
 
 def v_clip(c, b, t, dur):
     top, bottom = clip_panel(c, b, t, dur)
+    if b.get("cold_open"):   # the hook: the clip in motion, the headline number punched in on top
+        txt = b.get("big", "")
+        p_ = prog(t, 0.05, 0.28)
+        big = text_layer(txt, "display", fit_size(txt, "display", 230, 960), c.acc, c.acc)
+        place(c.canvas, big, CX, top - 175, scale=1.35 - 0.35 * ease_back(p_), alpha=ease_out(p_ * 1.6))
+        if b.get("sub"):
+            sl = fit_text(b["sub"].upper(), "bold", 50, 960, min_size=30, fill=INK)
+            place(c.canvas, sl, CX, bottom + 70, alpha=ease_out(prog(t, 0.35, 0.3)))
+        return
     if b.get("brand_name") or b.get("growth") or b.get("stat"):
         clip_stats(c, b, t, top, bottom)
         return
@@ -1243,16 +1261,36 @@ def v_product(c, b, t, dur):
 
 @lru_cache(None)
 def pill(text, col, fg=(12, 10, 8), size=46, max_w=980):
-    size = min(size, max(30, fit_size(text, "bold", size, max_w - 64)))   # long text shrinks to fit
-    f = font("bold", size)
-    while len(text) > 8 and f.getbbox(text)[2] - f.getbbox(text)[0] > max_w - 64:   # then shortens
-        text = text[:-4].rstrip() + "…"
-    bb = f.getbbox(text)
-    w, h = bb[2] - bb[0] + 64, int(size * 1.75)
+    """A rounded label. Long text shrinks to fit, then wraps onto two lines; it is never cut off."""
+    def width(t, f_):
+        bb_ = f_.getbbox(t)
+        return bb_[2] - bb_[0]
+    size1 = min(size, fit_size(text, "bold", size, max_w - 64))
+    lines = [text]
+    if size1 < 32 and " " in text:   # too small on one line: two balanced lines read better
+        words = text.split()
+        best = None
+        for i in range(1, len(words)):
+            a_, b_ = " ".join(words[:i]), " ".join(words[i:])
+            f_ = font("bold", size)
+            m = max(width(a_, f_), width(b_, f_))
+            if best is None or m < best[0]:
+                best = (m, [a_, b_])
+        lines = best[1]
+        size1 = min(size, min(fit_size(l, "bold", size, max_w - 64) for l in lines))
+    size1 = max(18, size1)
+    f = font("bold", size1)
+    lh = int(size1 * 1.15)
+    w = max(width(l, f) for l in lines) + 64
+    h = int(size1 * 0.75) + lh * len(lines)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=col + (255,))
-    d.text((32 - bb[0], (h - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=fg)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], min(h // 2, int(size1 * 0.9)), fill=col + (255,))
+    y = (h - lh * len(lines)) / 2
+    for l in lines:
+        bb = f.getbbox(l)
+        d.text(((w - (bb[2] - bb[0])) / 2 - bb[0], y + (lh - (bb[3] - bb[1])) / 2 - bb[1]), l, font=f, fill=fg)
+        y += lh
     return img
 
 
@@ -1730,7 +1768,7 @@ def static_checks(story, research):
                 beats_ = story.get("beats", [])
                 def narrated(j):
                     return 0 <= j < len(beats_) and beats_[j].get("visual") != "clip" and bool(beats_[j].get("say"))
-                annotated = bool(b.get("brand_name") and (b.get("status") or b.get("growth") or b.get("stat")))
+                annotated = bool(b.get("cold_open") or (b.get("brand_name") and (b.get("status") or b.get("growth") or b.get("stat"))))
                 cd_ = story.get("clips", {}).get(b.get("clip"), {})
                 if cd_.get("song"):
                     if b.get("cuts") and float(b.get("song_secs", SONG_MONTAGE)) > SONG_MONTAGE:
@@ -1871,8 +1909,41 @@ def layout_issues(ctx, timeline):
 
 
 # ---------------------------------------------------------------- main
+def add_cold_open(story):
+    """Rule for every clips-only episode: the first 3 seconds are the strongest moment of the strongest
+    clip, in full motion with its own sound, with the headline number on screen. Never a narrated or
+    static card first. The story may name the clip / number in "hook"; otherwise the first clip and
+    the first big number are used."""
+    beats = story.get("beats") or []
+    if not story.get("clips_only") or story.get("no_cold_open") or not beats or beats[0].get("cold_open"):
+        return
+    clips_ = [b for b in beats if b.get("visual") == "clip" and b.get("clip")]
+    if not clips_:
+        return
+    hk = story.get("hook") or {}
+    src_b = next((b for b in clips_ if b["clip"] == hk.get("clip")), clips_[0])
+    money = next((b for b in beats if b.get("visual") == "money" and b.get("big")), None) or {}
+    big = hk.get("big") or money.get("big")
+    if not big:
+        return
+    cold = {"visual": "clip", "clip": src_b["clip"], "cold_open": True, "big": big,
+            "sub": hk.get("sub", money.get("sub", ""))}
+    for key in ("moment", "find", "find_pad_before", "find_pad_after", "find_fallback", "cuts",
+                "cuts_audio_from", "song_secs", "moment_rank"):
+        if key in src_b:
+            cold[key] = json.loads(json.dumps(src_b[key]))
+    if hk.get("moment"):
+        cold["moment"] = hk["moment"]
+        cold.pop("find", None)
+    beats.insert(0, cold)
+
+
+COLD_OPEN_SEC = 3.0
+
+
 def build(story_path, out_dir, preview=False, check_only=False):
     story = json.load(open(story_path))
+    add_cold_open(story)
     research = rs.load_research(story_path, story)
     hard = rs.requires_research(story)
     look = LOOKS[story.get("look", "amber")]
@@ -2108,12 +2179,21 @@ def build(story_path, out_dir, preview=False, check_only=False):
             cap_ = min(30.0 if b.get("cuts") else 15.0, float(b.get("max_dur", LANE_MAX)))   # dialogue or a montage may run longer
             if cdef.get("song") and not b.get("cuts"):
                 cap_ = min(cap_, SONG_MAX)   # a song's own audio stays short (see SONG_MAX)
+            if b.get("cold_open"):
+                cap_ = COLD_OPEN_SEC
+            if cdef.get("song"):   # the cold open's seconds of a song count toward that song's limit
+                used_ = sum(d_ for (src_, d_) in story.get("_song_used", []) if src_ == cdef["src"])
+                cap_ = min(cap_, max(LANE_MIN if not used_ else 2.0, SONG_MAX - used_))
             if dur > cap_:
                 report["warnings"].append(f"scene {k + 1}: shot cut to {cap_:.0f}s (was {dur:.1f}s)")
                 dur = cap_
             if start + dur > total_len:   # never freeze or loop: the source decides the end
                 start = max(0.0, total_len - dur)
+            if cdef.get("song"):
+                story.setdefault("_song_used", []).append((cdef["src"], dur))
             for (j, a0, a1) in shots.get(cdef["src"], []):
+                if b.get("cold_open") or (beats[j - 1].get("cold_open") if 0 < j <= len(beats) else False):
+                    continue   # the cold open is a teaser of a moment the episode shows again
                 if start < a1 - 0.05 and a0 < start + dur - 0.05:
                     report["errors"].append(f"scene {k + 1} reuses footage from scene {j} "
                                             f"({os.path.basename(cdef['src'])} {a0:.1f}-{a1:.1f}s). Each shot is used once.")
@@ -2154,7 +2234,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
         b["_src"] = src
         if shot:
             b["_cdur"] = b["_n"] / FPS     # the beat lasts exactly as long as the shot: no loop, stretch or freeze
-            if b["_cdur"] < LANE_MIN - 0.1:
+            if b["_cdur"] < (COLD_OPEN_SEC if b.get("cold_open") else LANE_MIN) - 0.1:
                 report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
             b["_audio"] = clip_audio(src, start, b["_cdur"])
             if float(np.sqrt(np.mean(b["_audio"] ** 2))) < 1e-3:
@@ -2300,6 +2380,17 @@ def build(story_path, out_dir, preview=False, check_only=False):
     v_rms = float(np.sqrt(np.mean(voice[act] ** 2))) if act.any() else 0.2
     lane_track = np.zeros(len(voice))
     lane_mask = np.zeros(len(voice), bool)
+    # house rule: during a clip the narrator is fully muted (the clip plays with its own sound)
+    clip_mask = np.zeros(len(voice))
+    for seg in timeline:
+        if seg["b"].get("_lane"):
+            clip_mask[int(seg["start"] * SR):int((seg["start"] + seg["dur"]) * SR)] = 1.0
+    ramp = int(0.04 * SR)
+    clip_mask = np.convolve(clip_mask, np.ones(ramp) / ramp, mode="same")
+    voice_overlap = float(np.sum(np.abs(voice) * clip_mask > 0.02)) / SR
+    if voice_overlap > 0.25:
+        report["warnings"].append(f"narration ran {voice_overlap:.1f}s into clips; muted there")
+    voice = voice * (1.0 - np.clip(clip_mask, 0, 1))
     for seg in timeline:
         a = seg["b"].get("_audio")
         if a is None:
