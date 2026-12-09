@@ -1,7 +1,7 @@
 {
   "id": "009-spider-man-brand-new-day",
   "title": "Why Sony's Spider-Man Uses a Samsung: $309M in Brand Deals",
-  "status": "rendering",
+  "status": "error",
   "clips_needed": [
     {
       "brand": "Samsung",
@@ -75,10 +75,14 @@
       {
         "stage": "checked",
         "at": "2026-12-09T16:09:16+00:00"
+      },
+      {
+        "stage": "error",
+        "at": "2026-12-09T16:21:04+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-09T16:09:16+00:00"
+    "stage": "error",
+    "at": "2026-12-09T16:21:04+00:00"
   },
   "description": "Sony owns Spider-Man, so why is Peter Parker on a Samsung? Spider-Man: Brand New Day carried $309M in brand media from 165 partners, a Hollywood record. Samsung, Little Caesars, BMW, Liquid I.V., Takis and McDonald's, and what each deal looked like.\n\n@SamsungMobile #fyp #viral #foryou",
   "hashtags": [
@@ -357,8 +361,8 @@
     "rendered_at": "2026-12-09T07:51:12+00:00"
   },
   "last_render": {
-    "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48250993688",
-    "at": "2026-12-09T07:51:12+00:00"
+    "ok": false,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48344155054",
+    "at": "2026-12-09T16:21:04+00:00"
   }
 }
