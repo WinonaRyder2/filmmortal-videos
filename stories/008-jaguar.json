@@ -28,6 +28,7 @@
     "https://catalog.afi.com/Catalog/moviedetails/53928",
     "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
     "https://en.wikipedia.org/wiki/Christopher_Nolan",
+    "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
     "https://en.wikipedia.org/wiki/Howard_Hamlin",
     "https://en.wikipedia.org/wiki/Kjell_Qvale",
     "https://fanfare.metafilter.com/15714/Better-Call-Saul-Namaste",
@@ -226,7 +227,7 @@
       "optional": true,
       "brand_name": "Desert Rose",
       "product": "Jaguar S-Type · Sting · 1999",
-      "status": "JAGUAR BOUGHT $8M OF AIRTIME",
+      "status": "JAGUAR SPENT $18.5M ON THE ADS",
       "status_kind": "promo",
       "growth": "jaguar-us-2000",
       "seq": "4 OF 11"
@@ -323,8 +324,8 @@
     },
     {
       "visual": "chart",
-      "figure": "jaguar-sales-5",
-      "say": "Jaguar's biggest jump came in twenty thirteen, the year after Mad Men's Jaguar story: U.S. sales up forty-one percent."
+      "figure": "jaguar-us-2016",
+      "say": "Jaguar's biggest jump came in twenty sixteen, the year after Spectre: U.S. sales up one hundred sixteen percent."
     },
     {
       "visual": "endcard",
