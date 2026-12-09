@@ -1727,6 +1727,14 @@ def static_checks(story, research):
                 def narrated(j):
                     return 0 <= j < len(beats_) and beats_[j].get("visual") != "clip" and bool(beats_[j].get("say"))
                 annotated = bool(b.get("brand_name") and (b.get("status") or b.get("growth")))
+                cd_ = story.get("clips", {}).get(b.get("clip"), {})
+                if cd_.get("song"):
+                    if b.get("cuts") and float(b.get("song_secs", SONG_MONTAGE)) > SONG_MONTAGE:
+                        errors.append(f"beat {i + 1}: a song may play its own audio for at most {SONG_MONTAGE:.0f}s "
+                                      f"in a montage (longer gets the video blocked on YouTube)")
+                    if not b.get("cuts") and "dur" in b and float(b["dur"]) > SONG_MAX:
+                        errors.append(f"beat {i + 1}: a song may play its own audio for at most {SONG_MAX:.0f}s "
+                                      f"(longer gets the video blocked on YouTube)")
                 if b.get("growth") and not (research and any(f.get("id") == b["growth"] for f in research.get("figures", []))):
                     errors.append(f"beat {i + 1}: growth figure '{b['growth']}' is not in the research file")
                 if not annotated and not (narrated(i - 1) and narrated(i + 1)):
@@ -1772,7 +1780,15 @@ def fail(out_dir, story, report, title):
     raise SystemExit("\n".join(lines))
 
 
-def build_montage(src, cuts, audio_from, out):
+# A commercial song (music video, single, ad song) plays with its own audio for at most this long per
+# episode. Longer and YouTube's music claims can BLOCK the video worldwide (UMG blocked EP008 for 32s of
+# "Desert Rose"); a few seconds only draws a revenue claim. Longer montages of a song's video run under
+# the episode's own music after the first SONG_MONTAGE seconds.
+SONG_MAX = 8.0
+SONG_MONTAGE = 6.0
+
+
+def build_montage(src, cuts, audio_from, out, song_secs=None):
     """Join several [start, end] stretches of src into one video whose sound is ONE continuous stretch of
     src's own audio (starting at audio_from), so music plays straight through while the picture cuts.
     Each stretch is cut on its own (seeking, so memory stays small), then joined."""
@@ -1792,9 +1808,15 @@ def build_montage(src, cuts, audio_from, out):
         f.write("".join(f"file '{n}'\n" for n in names))
     vid = os.path.join(tmp, "video.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vid, "-ss", f"{audio_from:.3f}", "-i", src,
-                    "-t", f"{total:.3f}", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-shortest", out], check=True)
+    af = []
+    if song_secs is not None and song_secs < total:
+        fo = 0.6
+        af = ["-af", f"afade=t=out:st={max(0.0, song_secs - fo):.3f}:d={fo},apad=whole_dur={total:.3f}",
+              "-t", f"{total:.3f}"]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vid, "-ss", f"{audio_from:.3f}",
+                    "-t", f"{(song_secs if song_secs is not None and song_secs < total else total):.3f}", "-i", src,
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", *af, "-c:a", "aac", "-b:a", "192k",
+                    out], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
     return out, total
 
@@ -1968,9 +1990,12 @@ def build(story_path, out_dir, preview=False, check_only=False):
             # a montage of several shots from one source (e.g. every angle of the car in a music video), cut to
             # one continuous stretch of the source's own sound so the song never jumps
             try:
+                song_s = min(SONG_MONTAGE, float(b.get("song_secs", SONG_MONTAGE))) if cdef.get("song") else None
                 src, total_c = build_montage(src, b["cuts"], float(b.get("cuts_audio_from", b["cuts"][0][0])),
-                                             os.path.join(work, f"montage_{k:02d}.mp4"))
+                                             os.path.join(work, f"montage_{k:02d}.mp4"), song_secs=song_s)
                 b["start"], b["dur"] = 0.0, total_c
+                if song_s is not None and song_s < total_c:
+                    b["_music_from"] = song_s   # the episode's own music takes over from here
             except subprocess.CalledProcessError:
                 report["errors"].append(f"scene {k + 1}: couldn't build the montage from {os.path.basename(src)}")
                 continue
@@ -2077,6 +2102,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 start = max(0.0, start - min(0.3, extra * 0.15))   # mostly after the line: start on it
                 dur = LANE_MIN
             cap_ = min(30.0 if b.get("cuts") else 15.0, float(b.get("max_dur", LANE_MAX)))   # dialogue or a montage may run longer
+            if cdef.get("song") and not b.get("cuts"):
+                cap_ = min(cap_, SONG_MAX)   # a song's own audio stays short (see SONG_MAX)
             if dur > cap_:
                 report["warnings"].append(f"scene {k + 1}: shot cut to {cap_:.0f}s (was {dur:.1f}s)")
                 dur = cap_
@@ -2277,7 +2304,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
         c_rms = float(np.sqrt(np.mean(a[c_act] ** 2))) if c_act.any() else 0.0
         g = clamp(v_rms / c_rms * 0.95, 0.3, 6.0) if c_rms > 1e-4 else 1.0   # match the narrator's loudness
         add(lane_track, a, seg["start"], g)
-        s0, e0 = int(seg["start"] * SR), int((seg["start"] + seg["dur"]) * SR)
+        mf = seg["b"].get("_music_from")
+        s0, e0 = int(seg["start"] * SR), int((seg["start"] + (max(0.5, mf - 0.6) if mf else seg["dur"])) * SR)
         lane_mask[max(0, s0):e0] = True
     music = synth_score(total + 1)
     music = np.pad(music, (0, max(0, len(voice) - len(music))))[: len(voice)]
@@ -2301,6 +2329,15 @@ def build(story_path, out_dir, preview=False, check_only=False):
     end_seg = timeline[-1]
     if not loop:
         env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.26
+    for seg in timeline:   # a song montage's tail runs under the episode's own music, no voice
+        mf = seg["b"].get("_music_from")
+        if mf:
+            a0_, a1_ = int((seg["start"] + mf - 0.6) * SR), int((seg["start"] + seg["dur"]) * SR)
+            # the score breathes between phrases; with nothing else playing, layer it with itself half a
+            # phrase later so the montage never drops to dead air
+            shifted = np.roll(music, -int(3.25 * SR))
+            music[a0_:a1_] = 0.62 * music[a0_:a1_] + 0.62 * shifted[a0_:a1_]
+            env[a0_:a1_] = 0.26
     env = np.convolve(env, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     env[lane_mask] = 0.0
     report["music_share"] = round(float(np.mean(env[: int(total * SR)] > 0.01)), 2)
