@@ -10,7 +10,8 @@
       "title": "A brand new shape for a Brand New Day | Samsung",
       "channel": "Samsung US",
       "seconds": 113,
-      "official": true
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view"
     },
     {
       "brand": "Little Caesars",
@@ -59,6 +60,8 @@
     }
   ],
   "progress": {
+    "stage": "needs_clips",
+    "at": "2026-12-09T06:01:53+00:00",
     "run_id": "48239277777",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48239277777",
     "history": [
@@ -66,8 +69,10 @@
         "stage": "needs_clips",
         "at": "2026-12-09T06:01:53+00:00"
       }
-    ],
-    "stage": "needs_clips",
-    "at": "2026-12-09T06:01:53+00:00"
-  }
+    ]
+  },
+  "description": "",
+  "hashtags": [],
+  "sources": [],
+  "contains_ai_voice": false
 }
