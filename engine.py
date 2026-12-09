@@ -1738,7 +1738,7 @@ def static_checks(story, research):
                 if b.get("say") or b.get("speak"):
                     warnings.append(f"beat {i + 1}: narration on a clip is dropped (clips play with their own sound): "
                                     f"'{(b.get('say') or '')[:50]}'")
-                if "dur" in b and not (LANE_MIN <= float(b["dur"]) <= min(15.0, float(b.get("max_dur", LANE_MAX)))):
+                if "dur" in b and not (LANE_MIN <= float(b["dur"]) <= min(30.0 if b.get("cuts") else 15.0, float(b.get("max_dur", LANE_MAX)))):
                     errors.append(f"beat {i + 1}: a shot must be {LANE_MIN:.0f}-{LANE_MAX:.0f}s, this one is {b['dur']}s")
                 if "start" in b and "dur" in b:
                     key = cdef["src"]
@@ -1770,6 +1770,33 @@ def fail(out_dir, story, report, title):
     write_checks(out_dir, story, report)
     lines = [f"RENDER BLOCKED ({title}):"] + [f"  - {e}" for e in report["errors"]]
     raise SystemExit("\n".join(lines))
+
+
+def build_montage(src, cuts, audio_from, out):
+    """Join several [start, end] stretches of src into one video whose sound is ONE continuous stretch of
+    src's own audio (starting at audio_from), so music plays straight through while the picture cuts.
+    Each stretch is cut on its own (seeking, so memory stays small), then joined."""
+    cuts = [(float(a), float(b_)) for a, b_ in cuts if float(b_) > float(a)]
+    total = round(sum(b_ - a for a, b_ in cuts), 3)
+    tmp = out + ".parts"
+    os.makedirs(tmp, exist_ok=True)
+    names = []
+    for i, (a, b_) in enumerate(cuts):
+        part = os.path.join(tmp, f"p{i:02d}.mp4")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-i", src, "-t", f"{b_ - a:.3f}",
+                        "-an", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", part],
+                       check=True)
+        names.append(part)
+    lst = os.path.join(tmp, "list.txt")
+    with open(lst, "w") as f:
+        f.write("".join(f"file '{n}'\n" for n in names))
+    vid = os.path.join(tmp, "video.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vid, "-ss", f"{audio_from:.3f}", "-i", src,
+                    "-t", f"{total:.3f}", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-shortest", out], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return out, total
 
 
 def clip_audio(src, start, dur):
@@ -1937,6 +1964,16 @@ def build(story_path, out_dir, preview=False, check_only=False):
             continue
         cdef = story["clips"][b["clip"]]
         src = fetch_source(cdef)
+        if b.get("cuts"):
+            # a montage of several shots from one source (e.g. every angle of the car in a music video), cut to
+            # one continuous stretch of the source's own sound so the song never jumps
+            try:
+                src, total_c = build_montage(src, b["cuts"], float(b.get("cuts_audio_from", b["cuts"][0][0])),
+                                             os.path.join(work, f"montage_{k:02d}.mp4"))
+                b["start"], b["dur"] = 0.0, total_c
+            except subprocess.CalledProcessError:
+                report["errors"].append(f"scene {k + 1}: couldn't build the montage from {os.path.basename(src)}")
+                continue
         crop = cdef.get("crop")   # no crop given -> the picture minus any black bars (worked out below)
         shot = lane and b.get("visual") == "clip"   # a real shot with its own sound (other beats: footage behind text)
         if b.get("moment") and "start" not in b:      # the AI watches the saved video and picks the product shot
@@ -2039,7 +2076,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 extra = LANE_MIN - dur
                 start = max(0.0, start - min(0.3, extra * 0.15))   # mostly after the line: start on it
                 dur = LANE_MIN
-            cap_ = min(15.0, float(b.get("max_dur", LANE_MAX)))   # a whole exchange of dialogue may run longer
+            cap_ = min(30.0 if b.get("cuts") else 15.0, float(b.get("max_dur", LANE_MAX)))   # dialogue or a montage may run longer
             if dur > cap_:
                 report["warnings"].append(f"scene {k + 1}: shot cut to {cap_:.0f}s (was {dur:.1f}s)")
                 dur = cap_
