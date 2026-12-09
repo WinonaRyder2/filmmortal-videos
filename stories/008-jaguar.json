@@ -96,7 +96,8 @@
       "brand": "Beautiful Stranger",
       "scene": "Madonna - Beautiful Stranger (Official Video) [HD]",
       "credit": "MADONNA · YOUTUBE",
-      "min_height": 480
+      "min_height": 480,
+      "song": true
     },
     "desert-rose": {
       "src": "clips/008/desert-rose.mp4",
@@ -105,7 +106,8 @@
       "brand": "Desert Rose",
       "scene": "Sting - Desert Rose",
       "credit": "STING · YOUTUBE",
-      "min_height": 480
+      "min_height": 480,
+      "song": true
     },
     "mad-men": {
       "src": "clips/008/mad-men.mp4",
@@ -123,7 +125,8 @@
       "brand": "Burning Desire",
       "scene": "Lana Del Rey - Burning Desire",
       "credit": "LANA DEL REY · YOUTUBE",
-      "min_height": 480
+      "min_height": 480,
+      "song": true
     },
     "rendezvous": {
       "src": "clips/008/rendezvous.mp4",
@@ -247,24 +250,12 @@
           17.31
         ],
         [
-          41.21,
-          44.88
-        ],
-        [
           17.31,
           18.73
         ],
         [
           31.91,
           33.24
-        ],
-        [
-          60.23,
-          61.77
-        ],
-        [
-          270.1,
-          272.27
         ],
         [
           47.88,
@@ -279,20 +270,13 @@
           89.59
         ],
         [
-          97.85,
-          100.35
-        ],
-        [
-          274.4,
-          277.11
-        ],
-        [
           96.93,
           97.85
         ]
       ],
       "cuts_audio_from": 0.0,
-      "max_dur": 30
+      "max_dur": 18,
+      "song_secs": 6
     },
     {
       "visual": "clip",
