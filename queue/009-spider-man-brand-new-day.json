@@ -65,24 +65,16 @@
     }
   ],
   "progress": {
-    "stage": "error",
-    "at": "2026-12-10T01:46:44+00:00",
-    "run_id": "48448872243",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48448872243",
+    "run_id": "48463829283",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48463829283",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-10T01:30:55+00:00"
-      },
-      {
-        "stage": "checked",
-        "at": "2026-12-10T01:35:01+00:00"
-      },
-      {
-        "stage": "error",
-        "at": "2026-12-10T01:46:44+00:00"
+        "at": "2026-12-10T03:23:14+00:00"
       }
-    ]
+    ],
+    "stage": "started",
+    "at": "2026-12-10T03:23:14+00:00"
   },
   "description": "Sony owns Spider-Man, so why is Peter Parker on a Samsung? Spider-Man: Brand New Day carried $309M in brand media from 165 partners, a Hollywood record. Samsung, Little Caesars, BMW, Liquid I.V., Takis and McDonald's, and what each deal looked like.\n\n@SamsungMobile #fyp #viral #foryou",
   "hashtags": [
