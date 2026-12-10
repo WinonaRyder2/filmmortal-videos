@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write   # upload the mp4 to the episode's release + write queue/<id>.json
+  actions: write    # clean up this workflow's own old artifacts
 
 concurrency:
   group: render-${{ inputs.story || inputs.topic }}
@@ -169,14 +170,19 @@ jobs:
             python3 engine.py "$STORY" --out out/
           fi
 
-      # Slim artifact: just the mp4, posting JSON and preview images (scratch
-      # frames live in .work/ and never ship).
-      - name: Upload rendered episode
-        if: steps.auto.outputs.needs_clips != '1'
+      # Full renders are NOT uploaded as Actions artifacts: the finished video goes straight to the
+      # episode's GitHub Release (next step), which doesn't count against the account's Actions storage.
+      # Every render used to leave a full copy behind as an artifact; they filled the account's 0.5 GB
+      # and then the quota error killed finished renders. Only preview stills (small) are uploaded, kept
+      # one day, and that upload can never fail the run.
+      - name: Upload preview stills
+        if: inputs.preview != '' && steps.auto.outputs.needs_clips != '1'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-${{ steps.sid.outputs.id }}
+          name: preview-${{ steps.sid.outputs.id }}
           path: out/
+          retention-days: 1
 
       # The admin plays the video inline from this (private) release asset.
       - name: Publish mp4 to the episode release
@@ -213,3 +219,17 @@ jobs:
           python3 scripts/queue_update.py error "$STORY" "$RUN_URL"
           bash scripts/commit_queue.sh "Queue: render failed for $STORY (run ${{ github.run_id }})"
           bash scripts/ping_status.sh "${{ steps.sid.outputs.id }}"
+
+      # Housekeeping: delete this repo's Actions artifacts older than a day, so storage can never
+      # silently fill up again. Never fails the run.
+      - name: Clean up old artifacts
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '1 day ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.created_at < \"$cutoff\") | .id" | while read -r id; do
+              gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "deleted artifact $id"
+            done
