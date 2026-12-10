@@ -1,7 +1,7 @@
 {
   "id": "009-spider-man-brand-new-day",
   "title": "Why Sony's Spider-Man Uses a Samsung: $309M in Brand Deals",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "Samsung",
@@ -75,10 +75,14 @@
       {
         "stage": "checked",
         "at": "2026-12-10T03:55:56+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-10T04:05:20+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-10T03:55:56+00:00"
+    "stage": "landed",
+    "at": "2026-12-10T04:05:20+00:00"
   },
   "description": "Sony owns Spider-Man, so why is Peter Parker on a Samsung? Spider-Man: Brand New Day carried $309M in brand media from 165 partners, a Hollywood record. Samsung, Little Caesars, BMW, Liquid I.V., Takis and McDonald's, and what each deal looked like.\n\n@SamsungMobile #fyp #viral #foryou",
   "hashtags": [
@@ -100,36 +104,146 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "errors": [],
-    "warnings": [
-      "scene 1: shot cut to 3s (was 4.0s)",
-      "scene 'Because 165 brands put three h...' runs 6.2s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
     "research": "stories/009-spider-man-brand-new-day.research.json",
-    "at": "2026-12-10T03:55:56+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48467574650",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 3.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 3.03,
+        "dur": 4.86,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "money",
+        "start": 7.71,
+        "dur": 6.91,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 14.44,
+        "dur": 3.44,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "clip",
+        "start": 17.88,
+        "dur": 7.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 5,
+        "visual": "clip",
+        "start": 24.91,
+        "dur": 5.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 29.91,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "clip",
+        "start": 33.91,
+        "dur": 6.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 8,
+        "visual": "clip",
+        "start": 39.94,
+        "dur": 5.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 9,
+        "visual": "clip",
+        "start": 44.94,
+        "dur": 5.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 10,
+        "visual": "bars",
+        "start": 49.94,
+        "dur": 4.74,
+        "clip_lane": false
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 54.5,
+        "dur": 2.4,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "money",
+        "start": 56.73,
+        "dur": 5.5,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "endcard",
+        "start": 62.05,
+        "dur": 5.1,
+        "clip_lane": false
+      }
+    ],
     "length": {
       "sec": 66.1,
       "target": [
         55,
         95
       ]
-    }
+    },
+    "music_share": 0.14
   },
   "file": "009-spider-man-brand-new-day.mp4",
   "aspect": "9:16",
-  "duration_sec": 73.4,
+  "duration_sec": 66.1,
   "pinned_comment": "Which Spider-Man tie-in did you actually buy?",
   "share_line": "",
   "viral_check": {
     "pass": false,
     "warnings": [
-      "hook line > 3.5s: shorten the first sentence",
-      "scene 'Because 165 brands put three h...' runs 6.8s: split it (change visuals every 2-4s)",
-      "scene 'Sony's own TV ads? Just $3.6 m...' runs 4.8s: split it (change visuals every 2-4s)",
-      "scene 'The payoff? A record $360 mill...' runs 16.6s: split it (change visuals every 2-4s)",
+      "scene 1: shot cut to 3s (was 4.0s)",
+      "scene 'Because 165 brands put three h...' runs 6.2s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -177,32 +291,37 @@
     {
       "moment": "Spider-Man or Peter Parker with the Samsung Galaxy Z Flip foldable phone",
       "what": "Spider-Man holds the Samsung Galaxy Z Flip foldable phone, scrolling through a social media feed featuring his friend Ned.",
-      "start": 63
+      "start": 63.0
+    },
+    {
+      "moment": "Spider-Man or Peter Parker with the Samsung Galaxy Z Flip foldable phone",
+      "what": "Spider-Man catches the newly assembled Samsung Galaxy Z Flip and examines its sleek, foldable design in his workshop.",
+      "start": 78.0
     },
     {
       "moment": "Spider-Man with Little Caesars pizza or the Spider-Man pizza box",
       "what": "A hand pulls a slice of the Webberoni pizza, showcasing the toppings and cheese.",
-      "start": 10
+      "start": 10.0
     },
     {
       "moment": "Spider-Man with the BMW iX3 car",
       "what": "Interior shot of the BMW iX3 showing the father and son reacting excitedly after Spider-Man leaps off the car",
-      "start": 52
+      "start": 52.0
     },
     {
       "moment": "the Liquid I.V. packet or Ned Leeds with Liquid I.V.",
       "what": "Ned Leeds pours the Liquid I.V. packet into his water bottle, takes a long, refreshing drink, and smiles with satisfaction as he feels hydrated.",
-      "start": 21
+      "start": 21.0
     },
     {
       "moment": "the Spider-Man Takis bag",
       "what": "The girl reaches for the Takis bag hanging from a spider web, grabs it, and takes a bite.",
-      "start": 7
+      "start": 7.0
     },
     {
       "moment": "the McDonald's Spider-Man Happy Meal",
       "what": "A young girl orders and catches a McDonald's Spider-Man Happy Meal box using a web slinger.",
-      "start": 6
+      "start": 6.0
     }
   ],
   "clip_log": {
@@ -276,69 +395,80 @@
     ],
     "shots": [
       {
-        "scene": 4,
+        "scene": 1,
         "clip": "samsung",
         "brand": "Samsung",
         "what": "A brand new shape for a Brand New Day | Samsung",
         "source": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view",
-        "in": 63,
-        "out": 67.03,
-        "seconds_used": 4.03,
+        "in": 63.0,
+        "out": 66.03,
+        "seconds_used": 3.03,
         "audio_confirmed": true
       },
       {
         "scene": 5,
-        "clip": "little-caesars",
-        "brand": "Little Caesars",
-        "what": "Eat Like Spider-Man",
-        "source": "https://drive.google.com/file/d/1P94NQAl9eXSFrj8jnu6dq90CROVAwGXq/view",
-        "in": 10,
-        "out": 15,
-        "seconds_used": 5,
+        "clip": "samsung",
+        "brand": "Samsung",
+        "what": "A brand new shape for a Brand New Day | Samsung",
+        "source": "https://drive.google.com/file/d/13VDox0textK1dZxAQOJ4VqBcSN4W6Y9n/view",
+        "in": 78.0,
+        "out": 85.03,
+        "seconds_used": 7.03,
         "audio_confirmed": true
       },
       {
         "scene": 6,
-        "clip": "bmw",
-        "brand": "BMW",
-        "what": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
-        "source": "https://drive.google.com/file/d/1cwsMGMZVMdziuV_Rx7AqVUdiJ57urpbw/view",
-        "in": 52,
-        "out": 56,
-        "seconds_used": 4,
+        "clip": "little-caesars",
+        "brand": "Little Caesars",
+        "what": "Eat Like Spider-Man",
+        "source": "https://drive.google.com/file/d/1P94NQAl9eXSFrj8jnu6dq90CROVAwGXq/view",
+        "in": 10.0,
+        "out": 15.0,
+        "seconds_used": 5.0,
         "audio_confirmed": true
       },
       {
         "scene": 7,
+        "clip": "bmw",
+        "brand": "BMW",
+        "what": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+        "source": "https://drive.google.com/file/d/1cwsMGMZVMdziuV_Rx7AqVUdiJ57urpbw/view",
+        "in": 52.0,
+        "out": 56.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 8,
         "clip": "liquid-iv",
         "brand": "Liquid I.V.",
         "what": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
         "source": "https://drive.google.com/file/d/1NxwJCKhd4Fgll8cd5uOPaZSVwxFUkWvR/view",
-        "in": 21,
+        "in": 21.0,
         "out": 27.03,
         "seconds_used": 6.03,
         "audio_confirmed": true
       },
       {
-        "scene": 8,
+        "scene": 9,
         "clip": "takis",
         "brand": "Takis",
         "what": "Takis x Spider-Man: Brand New Day. Shop Now",
         "source": "https://drive.google.com/file/d/1rZe6-mOJno0VAZeDfkdE0S4bg6_Qxhod/view",
-        "in": 7,
-        "out": 12,
-        "seconds_used": 5,
+        "in": 7.0,
+        "out": 12.0,
+        "seconds_used": 5.0,
         "audio_confirmed": true
       },
       {
-        "scene": 9,
+        "scene": 10,
         "clip": "mcdonalds",
         "brand": "McDonald's",
         "what": "Step into Spider Man's world and swing into a heroic Happy Meal® adventure!",
         "source": "https://drive.google.com/file/d/1jjGVIGEdSAcIz6W1VNbyLHg4Fl1d9aF_/view",
-        "in": 6,
-        "out": 11,
-        "seconds_used": 5,
+        "in": 6.0,
+        "out": 11.0,
+        "seconds_used": 5.0,
         "audio_confirmed": true
       }
     ]
@@ -353,12 +483,12 @@
     "release_tag": "ep-009-spider-man-brand-new-day",
     "asset": "009-spider-man-brand-new-day.mp4",
     "clips_asset": "009-spider-man-brand-new-day_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48250993688",
-    "rendered_at": "2026-12-09T07:51:12+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48467574650",
+    "rendered_at": "2026-12-10T04:05:20+00:00"
   },
   "last_render": {
-    "ok": false,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48463829283",
-    "at": "2026-12-10T03:47:54+00:00"
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48467574650",
+    "at": "2026-12-10T04:05:20+00:00"
   }
 }
