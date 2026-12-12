@@ -45,14 +45,16 @@
     }
   ],
   "progress": {
-    "stage": "needs_clips",
-    "at": "2026-12-09T07:10:29+00:00",
+    "run_id": "48943016384",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48943016384",
     "history": [
       {
-        "stage": "needs_clips",
-        "at": "2026-12-09T07:10:29+00:00"
+        "stage": "started",
+        "at": "2026-12-12T06:43:39+00:00"
       }
-    ]
+    ],
+    "stage": "started",
+    "at": "2026-12-12T06:43:39+00:00"
   },
   "description": "",
   "hashtags": [],
