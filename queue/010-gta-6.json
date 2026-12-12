@@ -10,7 +10,8 @@
       "title": "Grand Theft Auto VI Trailer 1",
       "channel": "Rockstar Games",
       "seconds": 91,
-      "official": true
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view"
     },
     {
       "brand": "The Pointer Sisters",
@@ -49,5 +50,9 @@
         "at": "2026-12-09T07:10:29+00:00"
       }
     ]
-  }
+  },
+  "description": "",
+  "hashtags": [],
+  "sources": [],
+  "contains_ai_voice": false
 }
