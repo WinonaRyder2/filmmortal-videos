@@ -1,7 +1,7 @@
 {
   "id": "010-gta-6",
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Tom Petty",
@@ -51,13 +51,35 @@
       {
         "stage": "started",
         "at": "2026-12-12T06:43:39+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-12T07:15:28+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-12T06:43:39+00:00"
+    "stage": "blocked",
+    "at": "2026-12-12T07:15:28+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
-  "contains_ai_voice": false
+  "contains_ai_voice": false,
+  "checks": {
+    "pass": false,
+    "errors": [
+      "scene 9: Miami Heat: the saved video never shows the Vice City basketball court, jerseys or arena. Replace the Miami Heat link on the card with a clip where it's clearly on screen."
+    ],
+    "warnings": [
+      "scene 1: shot cut to 3s (was 4.0s)"
+    ],
+    "research": "stories/010-gta-6.research.json",
+    "at": "2026-12-12T07:15:28+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48943016384"
+  },
+  "last_render": {
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48943016384",
+    "at": "2026-12-12T07:15:28+00:00"
+  }
 }
