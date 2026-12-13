@@ -251,9 +251,9 @@ def gemini_tts(text, voice="Charon", style=VOICE_STYLE):
                 print(f"voice: {model} ({voice}), {len(pcm) / 24000:.1f}s", flush=True)
                 return pcm
             except urllib.error.HTTPError as e:
-                last = f"{model}: HTTP {e.code} {e.read()[:160]!r}"
-                if e.code == 429 and attempt < 2:
-                    time.sleep(30 * (attempt + 1))
+                last = f"{model}: HTTP {e.code} {e.read()[:900]!r}"
+                if e.code == 429 and attempt < 1 and b"per_day" not in last.encode() and b"PerDay" not in last.encode():
+                    time.sleep(20)   # a per-minute limit: wait once; a daily limit: try the next model straight away
                     continue
                 break
             except Exception as e:  # noqa: BLE001
@@ -324,6 +324,8 @@ def natural_voice_beats(beats, voice):
     # a paragraph the speech model couldn't match word for word (numbers, names) gets its edges from its
     # neighbours, so one odd word doesn't throw away the whole flowing take
     miss = [k for k in range(len(texts)) if k not in first]
+    print(f"voice: one take {len(audio) / SR:.1f}s, followed {sm.ratio():.0%} of the script, "
+          f"{len(miss)} of {len(texts)} lines unmatched", flush=True)
     if sm.ratio() >= 0.45 and len(miss) <= max(1, len(texts) // 5):
         for k in miss:
             a0 = last.get(k - 1, 0.0) + 0.25
