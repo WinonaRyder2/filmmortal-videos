@@ -1110,7 +1110,7 @@ def clip_stats(c, b, t, top, bottom):
         place(c.canvas, nl, CX, 420, scale=1 + 0.25 * (1 - ease_back(prog(t, 0.0, 0.32))),
               alpha=ease_out(prog(t, 0.0, 0.25)))
     if b.get("product"):
-        pl = fit_text(b["product"].upper(), "bold", 46, 940, min_size=30, fill=MUTE)
+        pl = fit_text(b["product"].upper(), "bold", 46, 940, min_size=30, fill=(228, 228, 236), glow=(0, 0, 0))   # dark halo: readable over bright footage
         place(c.canvas, pl, CX, 522, alpha=ease_out(prog(t, 0.2, 0.3)))
     sp = prog(t, 0.5, 0.35)
     if b.get("status") and sp > 0:
@@ -1142,6 +1142,13 @@ def v_clip(c, b, t, dur):
             sl = fit_text(b["sub"].upper(), "bold", 50, 960, min_size=30, fill=INK)
             place(c.canvas, sl, CX, bottom + 70, alpha=ease_out(prog(t, 0.35, 0.3)))
         return
+    if b.get("_cut_labels"):
+        st_, lab_ = b["_cut_labels"][0]
+        for s0_, l0_ in b["_cut_labels"]:
+            if t + 1e-6 >= s0_:
+                st_, lab_ = s0_, l0_
+        b = {**b, **lab_}
+        t = (t - st_) * 1.8   # quicker reveal: each shot is on screen for only a couple of seconds
     if b.get("brand_name") or b.get("growth") or b.get("stat"):
         clip_stats(c, b, t, top, bottom)
         return
@@ -1834,15 +1841,19 @@ def build_montage(src, cuts, audio_from, out, song_secs=None):
     """Join several [start, end] stretches of src into one video whose sound is ONE continuous stretch of
     src's own audio (starting at audio_from), so music plays straight through while the picture cuts.
     Each stretch is cut on its own (seeking, so memory stays small), then joined."""
-    cuts = [(float(a), float(b_)) for a, b_ in cuts if float(b_) > float(a)]
-    total = round(sum(b_ - a for a, b_ in cuts), 3)
+    holds = [float((c_[2] if len(c_) > 2 and isinstance(c_[2], dict) else {}).get("hold", 0)) for c_ in cuts]
+    pairs = [(float(c_[0]), float(c_[1]), h_) for c_, h_ in zip(cuts, holds) if float(c_[1]) > float(c_[0])]
+    cuts = [(a, b_) for a, b_, _ in pairs]
+    holds = [h_ for _, _, h_ in pairs]
+    total = round(sum(b_ - a + h_ for (a, b_), h_ in zip(cuts, holds)), 3)
     tmp = out + ".parts"
     os.makedirs(tmp, exist_ok=True)
     names = []
     for i, (a, b_) in enumerate(cuts):
         part = os.path.join(tmp, f"p{i:02d}.mp4")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-i", src, "-t", f"{b_ - a:.3f}",
-                        "-an", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", part],
+        hold_ = f",tpad=stop_mode=clone:stop_duration={holds[i]:.3f}" if holds[i] > 0 else ""
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b_ - a:.3f}", "-i", src,
+                        "-an", "-vf", f"fps=30{hold_},format=yuv420p", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", part],
                        check=True)
         names.append(part)
     lst = os.path.join(tmp, "list.txt")
@@ -1851,6 +1862,12 @@ def build_montage(src, cuts, audio_from, out, song_secs=None):
     vid = os.path.join(tmp, "video.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
     af = []
+    if song_secs is not None and song_secs <= 0.05:   # no song at all here: silent track, the score plays under it
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", vid, "-f", "lavfi", "-t", f"{total:.3f}",
+                        "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "128k", "-shortest", out], check=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+        return out, total
     if song_secs is not None and song_secs < total:
         fo = 0.6
         af = ["-af", f"afade=t=out:st={max(0.0, song_secs - fo):.3f}:d={fo},apad=whole_dur={total:.3f}",
@@ -1929,7 +1946,7 @@ def add_cold_open(story):
     cold = {"visual": "clip", "clip": src_b["clip"], "cold_open": True, "big": big,
             "sub": hk.get("sub", money.get("sub", ""))}
     for key in ("moment", "find", "find_pad_before", "find_pad_after", "find_fallback", "cuts",
-                "cuts_audio_from", "song_secs", "moment_rank"):
+                "cuts_audio_from", "song_secs", "moment_rank", "start"):
         if key in src_b:
             cold[key] = json.loads(json.dumps(src_b[key]))
     if hk.get("moment"):
@@ -2069,6 +2086,13 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 src, total_c = build_montage(src, b["cuts"], float(b.get("cuts_audio_from", b["cuts"][0][0])),
                                              os.path.join(work, f"montage_{k:02d}.mp4"), song_secs=song_s)
                 b["start"], b["dur"] = 0.0, total_c
+                labs_, at_ = [], 0.0
+                for c_ in b["cuts"]:
+                    meta_ = c_[2] if len(c_) > 2 and isinstance(c_[2], dict) else {}
+                    labs_.append((round(at_, 3), {k_: v_ for k_, v_ in meta_.items() if k_ != "hold"}))
+                    at_ += float(c_[1]) - float(c_[0]) + float(meta_.get("hold", 0))
+                if any(l_ for _, l_ in labs_):
+                    b["_cut_labels"] = labs_   # each shot of the montage names its own brand
                 if song_s is not None and song_s < total_c:
                     b["_music_from"] = song_s   # the episode's own music takes over from here
             except subprocess.CalledProcessError:
@@ -2181,7 +2205,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 cap_ = min(cap_, SONG_MAX)   # a song's own audio stays short (see SONG_MAX)
             if b.get("cold_open"):
                 cap_ = COLD_OPEN_SEC
-            if cdef.get("song"):   # the cold open's seconds of a song count toward that song's limit
+            if cdef.get("song") and not b.get("cuts"):   # the cold open's seconds of a song count toward that song's limit
                 used_ = sum(d_ for (src_, d_) in story.get("_song_used", []) if src_ == cdef["src"])
                 cap_ = min(cap_, max(LANE_MIN if not used_ else 2.0, SONG_MAX - used_))
             if dur > cap_:
@@ -2189,8 +2213,9 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 dur = cap_
             if start + dur > total_len:   # never freeze or loop: the source decides the end
                 start = max(0.0, total_len - dur)
-            if cdef.get("song"):
-                story.setdefault("_song_used", []).append((cdef["src"], dur))
+            if cdef.get("song"):   # a montage only uses its song_secs of the song; the score plays the rest
+                story.setdefault("_song_used", []).append(
+                    (cdef["src"], min(dur, float(b.get("song_secs", SONG_MONTAGE))) if b.get("cuts") else dur))
             for (j, a0, a1) in shots.get(cdef["src"], []):
                 if b.get("cold_open") or (beats[j - 1].get("cold_open") if 0 < j <= len(beats) else False):
                     continue   # the cold open is a teaser of a moment the episode shows again
@@ -2237,7 +2262,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
             if b["_cdur"] < (COLD_OPEN_SEC if b.get("cold_open") else LANE_MIN) - 0.1:
                 report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
             b["_audio"] = clip_audio(src, start, b["_cdur"])
-            if float(np.sqrt(np.mean(b["_audio"] ** 2))) < 1e-3:
+            score_only_ = b.get("cuts") and b.get("_music_from") is not None and b["_music_from"] <= 0.05
+            if not score_only_ and float(np.sqrt(np.mean(b["_audio"] ** 2))) < 1e-3:
                 report["errors"].append(f"scene {k + 1}: the shot from {cdef['src']} is silent at "
                                         f"{start:.1f}-{start + b['_cdur']:.1f}s. Clips must play with their own sound.")
         picks = []
@@ -2400,7 +2426,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
         g = clamp(v_rms / c_rms * 0.95, 0.3, 6.0) if c_rms > 1e-4 else 1.0   # match the narrator's loudness
         add(lane_track, a, seg["start"], g)
         mf = seg["b"].get("_music_from")
-        s0, e0 = int(seg["start"] * SR), int((seg["start"] + (max(0.5, mf - 0.6) if mf else seg["dur"])) * SR)
+        own_ = seg["dur"] if mf is None else (0.0 if mf <= 0.05 else max(0.5, mf - 0.6))   # 0: a score-only montage
+        s0, e0 = int(seg["start"] * SR), int((seg["start"] + own_) * SR)
         lane_mask[max(0, s0):e0] = True
     music = synth_score(total + 1)
     music = np.pad(music, (0, max(0, len(voice) - len(music))))[: len(voice)]
@@ -2426,8 +2453,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
         env[int((end_seg["vstart"] + end_seg["vdur"] + 0.2) * SR):] = 0.26
     for seg in timeline:   # a song montage's tail runs under the episode's own music, no voice
         mf = seg["b"].get("_music_from")
-        if mf:
-            a0_, a1_ = int((seg["start"] + mf - 0.6) * SR), int((seg["start"] + seg["dur"]) * SR)
+        if mf is not None:
+            a0_, a1_ = int((seg["start"] + max(0.0, mf - 0.6)) * SR), int((seg["start"] + seg["dur"]) * SR)
             # the score breathes between phrases; with nothing else playing, layer it with itself half a
             # phrase later so the montage never drops to dead air
             shifted = np.roll(music, -int(3.25 * SR))
