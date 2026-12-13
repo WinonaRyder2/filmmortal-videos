@@ -1113,14 +1113,24 @@ def clip_stats(c, b, t, top, bottom):
         pl = fit_text(b["product"].upper(), "bold", 46, 940, min_size=30, fill=(228, 228, 236), glow=(0, 0, 0))   # dark halo: readable over bright footage
         place(c.canvas, pl, CX, 522, alpha=ease_out(prog(t, 0.2, 0.3)))
     sp = prog(t, 0.5, 0.35)
+    below_ = bottom + 28   # next free line under the clip
     if b.get("status") and sp > 0:
         col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
         pil = pill(b["status"], col, size=42, max_w=980)
-        place(c.canvas, pil, CX, top - 70, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+        h_ = pil.size[1]
+        if top - 70 - h_ / 2 >= 560:   # room between the product line and the clip
+            place(c.canvas, pil, CX, top - 70, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+        else:                          # a tall clip: the pill goes under it instead of over the product line
+            place(c.canvas, pil, CX, below_ + h_ // 2, scale=0.8 + 0.2 * ease_back(sp), alpha=ease_out(sp * 1.4))
+            below_ += h_ + 16
+    elif b.get("status"):
+        pil = pill(b["status"], c.acc, size=42, max_w=980)
+        if top - 70 - pil.size[1] / 2 < 560:
+            below_ += pil.size[1] + 16
     gp = prog(t, 1.1, 0.35)
     if b.get("stat") and gp > 0:   # one sourced number about the brand's deal (checked like any on-screen text)
         pil = pill(b["stat"].upper(), (255, 214, 102), size=40, max_w=980)
-        place(c.canvas, pil, CX, bottom + 28 + pil.size[1] // 2, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
+        place(c.canvas, pil, CX, below_ + pil.size[1] // 2, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
         return
     f = c.figures.get(b.get("growth")) if b.get("growth") else None
     if f and gp > 0:
@@ -1128,7 +1138,7 @@ def clip_stats(c, b, t, top, bottom):
         txt = f"{(f.get('label') or '').upper()}: {'+' if v > 0 else ''}{round(v):d}%"
         col = (90, 214, 140) if v > 0 else (236, 96, 96)
         pil = pill(txt, col, size=42, max_w=980)
-        place(c.canvas, pil, CX, bottom + 62, scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
+        place(c.canvas, pil, CX, max(bottom + 62, below_ + pil.size[1] // 2), scale=0.8 + 0.2 * ease_back(gp), alpha=ease_out(gp * 1.4))
 
 
 def v_clip(c, b, t, dur):
@@ -1469,7 +1479,7 @@ def v_bars(c, b, t, dur):
         val = rs.figure_display(f)
         vl = text_layer(val, "display", fit_size(val, "display", 64, 260), c.acc)   # no glow: exact width
         room = (990 + 24 - vl.width) - (x0 - 24) - 36          # the name never runs into the amount
-        nl = fit_text(name, "display", 64, room, min_size=46, fill=INK)
+        nl = fit_text(name, "display", 64, room, min_size=32, fill=INK)   # shrink rather than cut a name short
         place(c.canvas, nl, x0 - 24 + nl.width / 2, y - 30 + nl.height / 2, alpha=ease_out(prog(t, 0.3 + i * 0.28, 0.3)))
         bw_ = max(16, bar_max * abs(float(f["value"])) / vmax) * rp
         by = y + 62
