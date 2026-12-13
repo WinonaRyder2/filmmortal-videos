@@ -60,8 +60,8 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-v1
 
-      - name: Cache recorded narration (a re-render reuses lines already recorded, saving the daily voice quota)
-        uses: actions/cache@v4
+      - name: Restore recorded narration (a re-render reuses lines already recorded, saving the daily voice quota)
+        uses: actions/cache/restore@v4
         with:
           path: .work/tts
           key: tts-${{ github.run_id }}
@@ -229,6 +229,14 @@ jobs:
 
       # Housekeeping: delete this repo's Actions artifacts older than a day, so storage can never
       # silently fill up again. Never fails the run.
+      - name: Save recorded narration (even when a check fails)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .work/tts
+          key: tts-${{ github.run_id }}
+
       - name: Clean up old artifacts
         if: always()
         continue-on-error: true
