@@ -2,15 +2,19 @@
   "episode": "010-gta-6",
   "clips": [
     {
-      "name": "pointer-sisters",
-      "src": "clips/010/pointer-sisters.mp4",
+      "name": "playstation",
+      "src": "clips/010/playstation.mp4",
       "official": true,
-      "credit": "ROCKSTAR GAMES · YOUTUBE",
-      "brand": "The Pointer Sisters",
-      "scene": "Grand Theft Auto VI Trailer 2",
+      "credit": "PLAYSTATION · YOUTUBE",
+      "brand": "PlayStation",
+      "scene": "Grand Theft Auto VI - Features Trailer | PS5 Games",
       "via": "direct link",
-      "page": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
-      "download_url": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view"
+      "seconds_in_source": 49.0,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
+      "download_url": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view"
     },
     {
       "name": "tom-petty",
@@ -20,19 +24,27 @@
       "brand": "Tom Petty",
       "scene": "Grand Theft Auto VI Trailer 1",
       "via": "direct link",
+      "seconds_in_source": 87.3,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
       "download_url": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view"
     },
     {
-      "name": "playstation",
-      "src": "clips/010/playstation.mp4",
+      "name": "pointer-sisters",
+      "src": "clips/010/pointer-sisters.mp4",
       "official": true,
-      "credit": "PLAYSTATION · YOUTUBE",
-      "brand": "PlayStation",
-      "scene": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "brand": "The Pointer Sisters",
+      "scene": "Grand Theft Auto VI Trailer 2",
       "via": "direct link",
-      "page": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
-      "download_url": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view"
+      "seconds_in_source": 163.5,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+      "download_url": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view"
     },
     {
       "name": "miami-heat",
@@ -42,6 +54,10 @@
       "brand": "Miami Heat",
       "scene": "A Night In Vice City | GTA VI x Miami Heat",
       "via": "direct link",
+      "seconds_in_source": 87.4,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view",
       "download_url": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view"
     }
@@ -49,17 +65,17 @@
   "shots": [
     {
       "scene": 1,
-      "clip": "pointer-sisters",
-      "brand": "The Pointer Sisters",
-      "what": "Grand Theft Auto VI Trailer 2",
-      "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
-      "in": 76.5,
-      "out": 79.5,
-      "seconds_used": 3.0,
+      "clip": "playstation",
+      "brand": "PlayStation",
+      "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "source": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
+      "in": 7.5,
+      "out": 12.5,
+      "seconds_used": 5.0,
       "audio_confirmed": true
     },
     {
-      "scene": 6,
+      "scene": 10,
       "clip": "tom-petty",
       "brand": "Tom Petty",
       "what": "Grand Theft Auto VI Trailer 1",
@@ -70,7 +86,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 8,
+      "scene": 16,
       "clip": "tom-petty",
       "brand": "Tom Petty",
       "what": "Grand Theft Auto VI Trailer 1",
@@ -81,36 +97,36 @@
       "audio_confirmed": true
     },
     {
-      "scene": 9,
+      "scene": 17,
       "clip": "pointer-sisters",
       "brand": "The Pointer Sisters",
       "what": "Grand Theft Auto VI Trailer 2",
       "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
       "in": 76.5,
-      "out": 81.5,
-      "seconds_used": 5.0,
+      "out": 82.5,
+      "seconds_used": 6.0,
       "audio_confirmed": true
     },
     {
-      "scene": 10,
+      "scene": 18,
       "clip": "playstation",
       "brand": "PlayStation",
       "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
       "source": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
-      "in": 43.4,
-      "out": 48.9,
-      "seconds_used": 5.5,
+      "in": 40.99,
+      "out": 48.99,
+      "seconds_used": 8.0,
       "audio_confirmed": true
     },
     {
-      "scene": 11,
+      "scene": 19,
       "clip": "miami-heat",
       "brand": "Miami Heat",
       "what": "A Night In Vice City | GTA VI x Miami Heat",
       "source": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view",
       "in": 75.0,
-      "out": 80.03,
-      "seconds_used": 5.03,
+      "out": 83.03,
+      "seconds_used": 8.03,
       "audio_confirmed": true
     }
   ]

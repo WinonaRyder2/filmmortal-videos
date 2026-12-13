@@ -1,7 +1,7 @@
 {
   "id": "010-gta-6",
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Tom Petty",
@@ -51,10 +51,14 @@
       {
         "stage": "started",
         "at": "2026-12-13T07:55:15+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-13T08:42:03+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-13T07:55:15+00:00"
+    "stage": "blocked",
+    "at": "2026-12-13T08:42:03+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
@@ -84,148 +88,35 @@
   ],
   "contains_ai_voice": true,
   "checks": {
-    "pass": true,
-    "research": "stories/010-gta-6.research.json",
-    "motif": {
-      "shape": "reel",
-      "colors": [
-        [
-          200,
-          200,
-          210
-        ],
-        [
-          70,
-          70,
-          80
-        ],
-        [
-          255,
-          192,
-          77
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "clip",
-        "start": 0.0,
-        "dur": 3.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 1,
-        "visual": "money",
-        "start": 3.0,
-        "dur": 6.48,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "brand",
-        "start": 9.3,
-        "dur": 3.32,
-        "clip_lane": false
-      },
-      {
-        "beat": 3,
-        "visual": "brand",
-        "start": 12.44,
-        "dur": 5.57,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "brand",
-        "start": 17.83,
-        "dur": 4.63,
-        "clip_lane": false
-      },
-      {
-        "beat": 5,
-        "visual": "clip",
-        "start": 22.46,
-        "dur": 8.17,
-        "clip_lane": true
-      },
-      {
-        "beat": 6,
-        "visual": "brand",
-        "start": 30.63,
-        "dur": 1.84,
-        "clip_lane": false
-      },
-      {
-        "beat": 7,
-        "visual": "clip",
-        "start": 32.47,
-        "dur": 6.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 8,
-        "visual": "clip",
-        "start": 38.47,
-        "dur": 5.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 9,
-        "visual": "clip",
-        "start": 43.47,
-        "dur": 5.5,
-        "clip_lane": true
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 48.97,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "bars",
-        "start": 54.0,
-        "dur": 5.12,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "bars",
-        "start": 58.94,
-        "dur": 2.31,
-        "clip_lane": false
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 61.07,
-        "dur": 4.4,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "endcard",
-        "start": 65.29,
-        "dur": 4.88,
-        "clip_lane": false
-      }
+    "pass": false,
+    "errors": [
+      "length 186.5s is outside the episode's 105-130s target: cut beats or shorten lines"
     ],
-    "length": {
-      "sec": 69.2,
-      "target": [
-        55,
-        95
-      ]
-    },
-    "music_share": 0.28
+    "warnings": [
+      "scene 'GTA 6 made $3.79 billion in on...' runs 6.3s: split it (change visuals every 2-4s)",
+      "scene 'The biggest entertainment laun...' runs 7.0s: split it (change visuals every 2-4s)",
+      "scene 'That's more than Avengers: End...' runs 7.5s: split it (change visuals every 2-4s)",
+      "scene '32.5 million copies sold befor...' runs 7.3s: split it (change visuals every 2-4s)",
+      "scene 'And not one real brand paid to...' runs 6.3s: split it (change visuals every 2-4s)",
+      "scene 'Ad agencies were furious....' runs 11.2s: split it (change visuals every 2-4s)",
+      "scene 'Brands wanted in. Take-Two's b...' runs 5.8s: split it (change visuals every 2-4s)",
+      "scene 'Then the fake beer became real...' runs 9.4s: split it (change visuals every 2-4s)",
+      "scene 'Three-can sets resell for up t...' runs 17.5s: split it (change visuals every 2-4s)",
+      "scene 'In four days: 39 million PS5 p...' runs 16.6s: split it (change visuals every 2-4s)",
+      "scene 'Its second trailer pulled 475 ...' runs 4.8s: split it (change visuals every 2-4s)",
+      "scene 'Rockstar can afford to say no ...' runs 6.6s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/010-gta-6.research.json",
+    "at": "2026-12-13T08:42:03+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49084217719"
   },
   "last_render": {
-    "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49078329829",
-    "at": "2026-12-13T07:26:28+00:00"
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49084217719",
+    "at": "2026-12-13T08:42:03+00:00"
   },
   "file": "010-gta-6.mp4",
   "aspect": "9:16",
