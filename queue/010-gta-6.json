@@ -1,7 +1,7 @@
 {
   "id": "010-gta-6",
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
-  "status": "blocked",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "Tom Petty",
@@ -45,20 +45,16 @@
     }
   ],
   "progress": {
-    "run_id": "48943016384",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48943016384",
+    "run_id": "49071713701",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49071713701",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-12T06:43:39+00:00"
-      },
-      {
-        "stage": "blocked",
-        "at": "2026-12-12T07:15:28+00:00"
+        "at": "2026-12-13T05:28:30+00:00"
       }
     ],
-    "stage": "blocked",
-    "at": "2026-12-12T07:15:28+00:00"
+    "stage": "started",
+    "at": "2026-12-13T05:28:30+00:00"
   },
   "description": "",
   "hashtags": [],
