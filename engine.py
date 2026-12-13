@@ -270,6 +270,28 @@ def _resample(a, sr_from, sr_to=None):
     return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
 
 
+def _tight_take(audio, text):
+    """Keep only the stretch of a recording where the script's own words are spoken. The natural
+    voice sometimes adds long silences or extra speech after a short line; that is cut away."""
+    import difflib
+    try:
+        heard = hear_words(audio, prompt=text)
+    except Exception:  # noqa: BLE001
+        return _trim(audio, SR)
+    want = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in text.split()]
+    want = [w for w in want if w]
+    hw = [re.sub(r"[^a-z0-9]", "", w.lower()) for w, _, _ in heard]
+    blocks = [b for b in difflib.SequenceMatcher(None, want, hw, autojunk=False).get_matching_blocks() if b.size]
+    if not blocks:
+        return _trim(audio, SR)
+    st = heard[blocks[0].b][1]
+    en = heard[blocks[-1].b + blocks[-1].size - 1][2]
+    seg = audio[int(max(0.0, st - 0.08) * SR):int(min(len(audio) / SR, en + 0.3) * SR)]
+    if len(audio) - len(seg) > SR:
+        print(f"voice: cut {(len(audio) - len(seg)) / SR:.1f}s of extra sound from a {len(audio) / SR:.1f}s take", flush=True)
+    return _trim(seg, SR) if len(seg) > SR * 0.2 else seg
+
+
 def natural_voice_beats(beats, voice):
     """The whole narration read in ONE take (so it flows like a person reading it), then cut
     back into one clip per beat at the pauses between paragraphs, using word timings."""
@@ -299,13 +321,22 @@ def natural_voice_beats(beats, voice):
             st, en = heard[b_ + j][1], heard[b_ + j][2]
             first.setdefault(k, st)
             last[k] = en
-    if len(first) < len(texts) or sm.ratio() < 0.6:   # couldn't follow the take: one take per beat instead
+    # a paragraph the speech model couldn't match word for word (numbers, names) gets its edges from its
+    # neighbours, so one odd word doesn't throw away the whole flowing take
+    miss = [k for k in range(len(texts)) if k not in first]
+    if sm.ratio() >= 0.45 and len(miss) <= max(1, len(texts) // 5):
+        for k in miss:
+            a0 = last.get(k - 1, 0.0) + 0.25
+            b0 = first.get(k + 1, len(audio) / SR) - 0.25
+            if b0 - a0 > 0.4:
+                first[k], last[k] = a0, b0
+    if len(first) < len(texts) or sm.ratio() < 0.45:   # couldn't follow the take: one take per beat instead
         out = [None] * len(beats)
         for i, t in zip(idx, texts):
             p = gemini_tts(t, voice=voice)
             if p is None:
                 return None
-            out[i] = _trim(_resample(p, 24000), SR)
+            out[i] = _tight_take(_resample(p, 24000), t)
         return out
     out = [None] * len(beats)
     end_all = len(audio) / SR
