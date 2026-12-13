@@ -2515,7 +2515,8 @@ def build(story_path, out_dir, preview=False, check_only=False):
             text = b.get("caption_text", b["say"])
             wt = align_words(cl, text, seg["vstart"]) if not preview else word_times(text, seg["vstart"], seg["vdur"])
             cap_chunks += caption_chunks(wt)
-        elif b.get("_lane") and b.get("_audio") is not None and b.get("subtitles", True) and not preview:
+        elif (b.get("_lane") and b.get("_audio") is not None and b.get("subtitles", True) and not preview
+              and not (story.get("clips") or {}).get(b.get("clip"), {}).get("song")):   # never put song lyrics on screen
             try:
                 heard = hear_words(b["_audio"], confident=True)
             except Exception as e:  # noqa: BLE001
