@@ -1,7 +1,7 @@
 {
   "id": "010-gta-6",
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
-  "status": "rendered",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "Tom Petty",
@@ -45,24 +45,16 @@
     }
   ],
   "progress": {
-    "run_id": "49071713701",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49071713701",
+    "run_id": "49074781842",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49074781842",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-13T05:28:30+00:00"
-      },
-      {
-        "stage": "checked",
-        "at": "2026-12-13T05:47:15+00:00"
-      },
-      {
-        "stage": "landed",
-        "at": "2026-12-13T05:57:47+00:00"
+        "at": "2026-12-13T06:05:14+00:00"
       }
     ],
-    "stage": "landed",
-    "at": "2026-12-13T05:57:47+00:00"
+    "stage": "started",
+    "at": "2026-12-13T06:05:14+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
