@@ -20,8 +20,8 @@
   "made_by": "claude (manual research)",
   "topic": "GTA 6",
   "target_sec": [
-    55,
-    95
+    105,
+    130
   ],
   "clips_only": true,
   "beats": [
@@ -33,9 +33,40 @@
     },
     {
       "visual": "brand",
+      "brand_name": "#1 ever",
+      "product": "BIGGEST ENTERTAINMENT LAUNCH IN HISTORY",
+      "say": "The biggest entertainment launch in history. Any movie, any album, any game."
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "SALES"
+      ],
+      "brands": [
+        "GTA VI",
+        "Avengers: Endgame"
+      ],
+      "title": "ONE DAY VS. A WHOLE MOVIE RUN",
+      "say": "That's more than Avengers: Endgame made in its entire run: $2.94 billion."
+    },
+    {
+      "visual": "money",
+      "big": "32.5M",
+      "sub": "COPIES SOLD BEFORE LAUNCH",
+      "say": "32.5 million copies sold before it even came out."
+    },
+    {
+      "visual": "brand",
       "brand_name": "No real brands",
       "product": "NO PRODUCT PLACEMENT",
-      "say": "And not one real brand is in it."
+      "say": "And not one real brand paid to be in it."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Ad agencies",
+      "product": "WANTED IN. GOT TOLD NO.",
+      "say": "Ad agencies were furious."
     },
     {
       "visual": "brand",
@@ -64,7 +95,12 @@
             "brand_name": "Weazel News",
             "product": "PARODY OF FOX NEWS",
             "status": "FAKE BRAND",
-            "status_kind": "promo"
+            "status_kind": "promo",
+            "zoom": [
+              0.0,
+              0.26,
+              0.78
+            ]
           }
         ],
         [
@@ -75,7 +111,12 @@
             "brand_name": "Mega Noticias",
             "product": "PARODY OF TELEMUNDO",
             "status": "FAKE BRAND",
-            "status_kind": "promo"
+            "status_kind": "promo",
+            "zoom": [
+              0.3,
+              0.3,
+              0.7
+            ]
           }
         ],
         [
@@ -86,7 +127,12 @@
             "brand_name": "Pißwasser",
             "product": "PARODY OF BUDWEISER",
             "status": "FAKE BRAND",
-            "status_kind": "promo"
+            "status_kind": "promo",
+            "zoom": [
+              0.02,
+              0.18,
+              0.35
+            ]
           }
         ],
         [
@@ -97,7 +143,12 @@
             "brand_name": "eCola",
             "product": "PARODY OF COCA-COLA",
             "status": "FAKE BRAND",
-            "status_kind": "promo"
+            "status_kind": "promo",
+            "zoom": [
+              0.0,
+              0.0,
+              0.6
+            ]
           }
         ],
         [
@@ -108,10 +159,39 @@
             "brand_name": "Logger Light",
             "product": "FAKE BEER, REAL PRICE TAG",
             "status": "FAKE BRAND",
-            "status_kind": "promo"
+            "status_kind": "promo",
+            "zoom": [
+              0.55,
+              0.55,
+              0.45
+            ]
           }
         ]
       ]
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Chacey's",
+      "product": "A FAKE ARBY'S",
+      "say": "One fake chain, Chacey's, mocks Arby's."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Arby's loved it",
+      "product": "PRAISED ROCKSTAR ON X · FOR FREE",
+      "say": "Arby's loved it, and praised Rockstar on X. For free."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Fake beer, real cans",
+      "product": "14 BEER LABELS FILED",
+      "say": "Then the fake beer became real. 14 beer labels, filed."
+    },
+    {
+      "visual": "money",
+      "big": "$200",
+      "sub": "3 CANS OF FAKE BEER, RESOLD",
+      "say": "Three-can sets resell for up to $200."
     },
     {
       "visual": "brand",
@@ -156,7 +236,7 @@
       "seq": "3 OF 4",
       "picked": "skydive over Vice City into the GTA VI x PS5 end card and PlayStation logo",
       "start": 43.4,
-      "dur": 5.5
+      "dur": 8.0
     },
     {
       "visual": "clip",
@@ -168,13 +248,29 @@
       "stat": "REAL BURGER SHOT MEAL: $37+",
       "seq": "4 OF 4",
       "start": 75.0,
-      "dur": 5.0
+      "dur": 8.0
+    },
+    {
+      "visual": "money",
+      "big": "39M",
+      "sub": "PS5 PLAYERS IN 4 DAYS",
+      "say": "In four days: 39 million PS5 players."
+    },
+    {
+      "visual": "money",
+      "big": "683M",
+      "sub": "HOURS IN VICE CITY",
+      "say": "683 million hours in Vice City."
     },
     {
       "visual": "bars",
       "mode": "paid",
       "tags": [
         "SALES"
+      ],
+      "brands": [
+        "GTA VI",
+        "GTA V"
       ],
       "title": "DAY ONE SALES",
       "say": "Day one was about 4.7 times what its predecessor made."
@@ -265,11 +361,30 @@
     "https://zap-hosting.com/en/blog/gta-6-sales-numbers-launch-records",
     "https://thedieline.com/grand-theft-auto-vi-fake-brands-real-packaging/",
     "https://beatcopgame.com/gta-6-brands-every-real-life-brand-parody-weve-spotted/",
-    "https://www.ggrecon.com/articles/gta-6-biggest-playstation-launch-39-million/"
+    "https://www.ggrecon.com/articles/gta-6-biggest-playstation-launch-39-million/",
+    "https://www.pcgamer.com/games/grand-theft-auto/grand-theft-auto-6-earned-usd3-79-billion-on-launch-day/",
+    "https://gameluster.com/?p=173935",
+    "https://egamers.io/?p=129177"
   ],
   "hook": {
-    "clip": "pointer-sisters",
+    "clip": "playstation",
+    "start": 7.5,
+    "secs": 5,
     "big": "$3.79B",
-    "sub": "IN ONE DAY · NO REAL BRANDS"
+    "sub": "IN 24 HOURS",
+    "steps": [
+      {
+        "big": "$3.79B",
+        "sub": "IN 24 HOURS"
+      },
+      {
+        "big": "32.5M",
+        "sub": "COPIES BEFORE LAUNCH"
+      },
+      {
+        "big": "#1",
+        "sub": "BIGGEST LAUNCH IN HISTORY"
+      }
+    ]
   }
 }
