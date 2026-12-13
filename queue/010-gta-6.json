@@ -51,10 +51,14 @@
       {
         "stage": "started",
         "at": "2026-12-13T09:43:25+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-13T10:16:19+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-13T09:43:25+00:00"
+    "stage": "checked",
+    "at": "2026-12-13T10:16:19+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
@@ -84,29 +88,26 @@
   ],
   "contains_ai_voice": true,
   "checks": {
-    "pass": false,
-    "errors": [
-      "length 186.5s is outside the episode's 105-130s target: cut beats or shorten lines"
-    ],
+    "pass": true,
+    "errors": [],
     "warnings": [
-      "scene 'GTA 6 made $3.79 billion in on...' runs 6.3s: split it (change visuals every 2-4s)",
-      "scene 'The biggest entertainment laun...' runs 7.0s: split it (change visuals every 2-4s)",
-      "scene 'That's more than Avengers: End...' runs 7.5s: split it (change visuals every 2-4s)",
-      "scene '32.5 million copies sold befor...' runs 7.3s: split it (change visuals every 2-4s)",
-      "scene 'And not one real brand paid to...' runs 6.3s: split it (change visuals every 2-4s)",
-      "scene 'Ad agencies were furious....' runs 11.2s: split it (change visuals every 2-4s)",
-      "scene 'Brands wanted in. Take-Two's b...' runs 5.8s: split it (change visuals every 2-4s)",
-      "scene 'Then the fake beer became real...' runs 9.4s: split it (change visuals every 2-4s)",
-      "scene 'Three-can sets resell for up t...' runs 17.5s: split it (change visuals every 2-4s)",
-      "scene 'In four days: 39 million PS5 p...' runs 16.6s: split it (change visuals every 2-4s)",
-      "scene 'Its second trailer pulled 475 ...' runs 4.8s: split it (change visuals every 2-4s)",
-      "scene 'Rockstar can afford to say no ...' runs 6.6s: split it (change visuals every 2-4s)",
+      "scene 'GTA 6 made $3.79 billion in on...' runs 5.8s: split it (change visuals every 2-4s)",
+      "scene 'The biggest entertainment laun...' runs 5.8s: split it (change visuals every 2-4s)",
+      "scene 'That's more than Avengers: End...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Then the fake beer became real...' runs 4.9s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ],
     "research": "stories/010-gta-6.research.json",
-    "at": "2026-12-13T08:42:03+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49084217719"
+    "at": "2026-12-13T10:16:19+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49094125196",
+    "length": {
+      "sec": 123.2,
+      "target": [
+        105,
+        130
+      ]
+    }
   },
   "last_render": {
     "ok": false,
