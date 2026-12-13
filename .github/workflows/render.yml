@@ -60,6 +60,13 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-v1
 
+      - name: Cache recorded narration (a re-render reuses lines already recorded, saving the daily voice quota)
+        uses: actions/cache@v4
+        with:
+          path: .work/tts
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+
       - name: Download Kokoro model files
         if: steps.models.outputs.cache-hit != 'true'
         run: |
