@@ -301,6 +301,11 @@ def story_texts(story):
             if isinstance(v, list):
                 v = " ".join(str(x) for x in v)
             out.append((f"beat {i + 1} {k}", str(v)))
+        for j, c_ in enumerate(b.get("cuts") or []):   # a montage's per-shot labels are on screen too
+            meta_ = c_[2] if isinstance(c_, list) and len(c_) > 2 and isinstance(c_[2], dict) else {}
+            for k in GATED_FIELDS + ("product", "brand_name"):
+                if meta_.get(k):
+                    out.append((f"beat {i + 1} shot {j + 1} {k}", str(meta_[k])))
     return out
 
 
