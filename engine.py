@@ -1145,6 +1145,12 @@ def v_clip(c, b, t, dur):
     top, bottom = clip_panel(c, b, t, dur)
     if b.get("cold_open"):   # the hook: the clip in motion, the headline number punched in on top
         txt = b.get("big", "")
+        steps_ = b.get("steps") or []
+        if steps_:   # numbers one after another, each punched in on its own beat
+            per_ = float(b.get("secs", 3.0)) / len(steps_)
+            i_ = min(len(steps_) - 1, int(t / per_))
+            b = {**b, **steps_[i_]}
+            txt, t = b.get("big", ""), t - i_ * per_
         p_ = prog(t, 0.05, 0.28)
         big = text_layer(txt, "display", fit_size(txt, "display", 230, 960), c.acc, c.acc)
         place(c.canvas, big, CX, top - 175, scale=1.35 - 0.35 * ease_back(p_), alpha=ease_out(p_ * 1.6))
@@ -1851,7 +1857,12 @@ def build_montage(src, cuts, audio_from, out, song_secs=None):
     """Join several [start, end] stretches of src into one video whose sound is ONE continuous stretch of
     src's own audio (starting at audio_from), so music plays straight through while the picture cuts.
     Each stretch is cut on its own (seeking, so memory stays small), then joined."""
-    holds = [float((c_[2] if len(c_) > 2 and isinstance(c_[2], dict) else {}).get("hold", 0)) for c_ in cuts]
+    metas = [(c_[2] if len(c_) > 2 and isinstance(c_[2], dict) else {}) for c_ in cuts]
+    zooms = [m_.get("zoom") for m_, c_ in zip(metas, cuts) if float(c_[1]) > float(c_[0])]
+    sw_, sh_ = [int(x) for x in subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src],
+        capture_output=True, text=True).stdout.strip().split(",")[:2]]
+    holds = [float(m_.get("hold", 0)) for m_ in metas]
     pairs = [(float(c_[0]), float(c_[1]), h_) for c_, h_ in zip(cuts, holds) if float(c_[1]) > float(c_[0])]
     cuts = [(a, b_) for a, b_, _ in pairs]
     holds = [h_ for _, _, h_ in pairs]
@@ -1862,6 +1873,10 @@ def build_montage(src, cuts, audio_from, out, song_secs=None):
     for i, (a, b_) in enumerate(cuts):
         part = os.path.join(tmp, f"p{i:02d}.mp4")
         hold_ = f",tpad=stop_mode=clone:stop_duration={holds[i]:.3f}" if holds[i] > 0 else ""
+        if zooms[i]:   # [x, y, w] as fractions of the frame: punch in so the logo fills the picture
+            zx, zy, zw = [float(v) for v in zooms[i]]
+            hold_ = (f",crop=trunc(iw*{zw}/2)*2:trunc(ih*{zw}/2)*2:trunc(iw*{zx}):trunc(ih*{zy}),"
+                     f"scale={sw_}:{sh_}:flags=lanczos") + hold_
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b_ - a:.3f}", "-i", src,
                         "-an", "-vf", f"fps=30{hold_},format=yuv420p", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", part],
                        check=True)
@@ -1954,7 +1969,9 @@ def add_cold_open(story):
     if not big:
         return
     cold = {"visual": "clip", "clip": src_b["clip"], "cold_open": True, "big": big,
-            "sub": hk.get("sub", money.get("sub", ""))}
+            "sub": hk.get("sub", money.get("sub", "")),
+            "secs": max(2.0, min(6.0, float(hk.get("secs", COLD_OPEN_SEC)))),
+            "steps": hk.get("steps") or []}   # several headline numbers, one after another
     for key in ("moment", "find", "find_pad_before", "find_pad_after", "find_fallback", "cuts",
                 "cuts_audio_from", "song_secs", "moment_rank", "start"):
         if key in src_b:
@@ -1962,6 +1979,11 @@ def add_cold_open(story):
     if hk.get("moment"):
         cold["moment"] = hk["moment"]
         cold.pop("find", None)
+    if "start" in hk:   # the hook may show its own moment of the clip
+        cold["start"] = float(hk["start"])
+        cold["dur"] = cold["secs"]
+        for k_ in ("moment", "find", "cuts"):
+            cold.pop(k_, None)
     beats.insert(0, cold)
 
 
@@ -2214,7 +2236,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
             if cdef.get("song") and not b.get("cuts"):
                 cap_ = min(cap_, SONG_MAX)   # a song's own audio stays short (see SONG_MAX)
             if b.get("cold_open"):
-                cap_ = COLD_OPEN_SEC
+                cap_ = float(b.get("secs", COLD_OPEN_SEC))
             if cdef.get("song") and not b.get("cuts"):   # the cold open's seconds of a song count toward that song's limit
                 used_ = sum(d_ for (src_, d_) in story.get("_song_used", []) if src_ == cdef["src"])
                 cap_ = min(cap_, max(LANE_MIN if not used_ else 2.0, SONG_MAX - used_))
@@ -2269,7 +2291,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
         b["_src"] = src
         if shot:
             b["_cdur"] = b["_n"] / FPS     # the beat lasts exactly as long as the shot: no loop, stretch or freeze
-            if b["_cdur"] < (COLD_OPEN_SEC if b.get("cold_open") else LANE_MIN) - 0.1:
+            if b["_cdur"] < (float(b.get("secs", COLD_OPEN_SEC)) if b.get("cold_open") else LANE_MIN) - 0.1:
                 report["errors"].append(f"scene {k + 1}: only {b['_cdur']:.1f}s of footage (needs {LANE_MIN:.0f}-{LANE_MAX:.0f}s)")
             b["_audio"] = clip_audio(src, start, b["_cdur"])
             score_only_ = b.get("cuts") and b.get("_music_from") is not None and b["_music_from"] <= 0.05
