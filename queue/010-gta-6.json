@@ -51,10 +51,14 @@
       {
         "stage": "started",
         "at": "2026-12-13T06:47:12+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-13T07:12:30+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-13T06:47:12+00:00"
+    "stage": "checked",
+    "at": "2026-12-13T07:12:30+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
@@ -85,142 +89,25 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "research": "stories/010-gta-6.research.json",
-    "motif": {
-      "shape": "reel",
-      "colors": [
-        [
-          200,
-          200,
-          210
-        ],
-        [
-          70,
-          70,
-          80
-        ],
-        [
-          255,
-          192,
-          77
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "clip",
-        "start": 0.0,
-        "dur": 3.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 1,
-        "visual": "money",
-        "start": 3.0,
-        "dur": 6.83,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "brand",
-        "start": 9.65,
-        "dur": 3.22,
-        "clip_lane": false
-      },
-      {
-        "beat": 3,
-        "visual": "brand",
-        "start": 12.69,
-        "dur": 5.65,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "brand",
-        "start": 18.16,
-        "dur": 4.78,
-        "clip_lane": false
-      },
-      {
-        "beat": 5,
-        "visual": "clip",
-        "start": 22.94,
-        "dur": 8.17,
-        "clip_lane": true
-      },
-      {
-        "beat": 6,
-        "visual": "brand",
-        "start": 31.11,
-        "dur": 1.97,
-        "clip_lane": false
-      },
-      {
-        "beat": 7,
-        "visual": "clip",
-        "start": 33.08,
-        "dur": 6.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 8,
-        "visual": "clip",
-        "start": 39.08,
-        "dur": 5.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 9,
-        "visual": "clip",
-        "start": 44.08,
-        "dur": 5.5,
-        "clip_lane": true
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 49.58,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "bars",
-        "start": 54.61,
-        "dur": 5.14,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "bars",
-        "start": 59.57,
-        "dur": 5.6,
-        "clip_lane": false
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 64.99,
-        "dur": 4.7,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "endcard",
-        "start": 69.51,
-        "dur": 5.17,
-        "clip_lane": false
-      }
+    "errors": [],
+    "warnings": [
+      "scene 1: shot cut to 3s (was 4.0s)",
+      "scene 9: shot cut to 5s (was 6.0s)",
+      "scene 'GTA 6 made $3.79 billion in on...' runs 5.7s: split it (change visuals every 2-4s)",
+      "scene 'Brands wanted in. Take-Two's b...' runs 4.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
+    "research": "stories/010-gta-6.research.json",
+    "at": "2026-12-13T07:12:30+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49078329829",
     "length": {
-      "sec": 73.7,
+      "sec": 69.2,
       "target": [
         55,
         95
       ]
-    },
-    "music_share": 0.31
+    }
   },
   "last_render": {
     "ok": true,
