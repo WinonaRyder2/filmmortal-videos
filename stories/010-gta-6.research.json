@@ -67,6 +67,17 @@
       "display": "59.4M",
       "what": "YouTube views in 24 hours",
       "source": "https://pushsquare.com/news/2023/12/gta-6-trailer-pulls-90-million-views-in-24-hours-sets-new-world-records"
+    },
+    {
+      "id": "endgame-lifetime",
+      "brand": "Avengers: Endgame",
+      "label": "Endgame · whole run",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 2940000000.0,
+      "display": "$2.94B",
+      "what": "Avengers: Endgame lifetime worldwide box office",
+      "source": "https://gameluster.com/?p=173935"
     }
   ],
   "facts": [
@@ -152,6 +163,26 @@
     },
     {
       "text": "Trailer 1 shows eCola store banners and bottles, a Pißwasser price sign at $14.99 and Logger beer; Logger is one of Rockstar's fake beer brands.",
+      "source": "https://thedieline.com/grand-theft-auto-vi-fake-brands-real-packaging/",
+      "kind": "facts"
+    },
+    {
+      "text": "GTA 6's $3.79 billion day one exceeds Avengers: Endgame's $2.94 billion lifetime box office; GTA V held the previous record with $800 million on day one in 2013.",
+      "source": "https://gameluster.com/?p=173935",
+      "kind": "facts"
+    },
+    {
+      "text": "Sony said PS5 players logged 683 million hours in GTA 6 in its first four days, with more than 39 million players.",
+      "source": "https://www.ggrecon.com/articles/gta-6-biggest-playstation-launch-39-million/",
+      "kind": "facts"
+    },
+    {
+      "text": "Chacey's, GTA 6's fake fast-food chain, parodies Arby's; Arby's replied to the parody ad on X and praised Rockstar Games.",
+      "source": "https://egamers.io/?p=129177",
+      "kind": "facts"
+    },
+    {
+      "text": "GTA 6's fake beers became real: 14 TTB labels were filed, and three-can sets resell for $150 to $200 on eBay.",
       "source": "https://thedieline.com/grand-theft-auto-vi-fake-brands-real-packaging/",
       "kind": "facts"
     }
