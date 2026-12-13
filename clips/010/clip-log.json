@@ -1,0 +1,133 @@
+{
+  "episode": "010-gta-6",
+  "clips": [
+    {
+      "name": "pointer-sisters",
+      "src": "clips/010/pointer-sisters.mp4",
+      "official": true,
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "brand": "The Pointer Sisters",
+      "scene": "Grand Theft Auto VI Trailer 2",
+      "via": "direct link",
+      "seconds_in_source": 163.5,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+      "download_url": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view"
+    },
+    {
+      "name": "tom-petty",
+      "src": "clips/010/tom-petty.mp4",
+      "official": true,
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "brand": "Tom Petty",
+      "scene": "Grand Theft Auto VI Trailer 1",
+      "via": "direct link",
+      "seconds_in_source": 87.3,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
+      "download_url": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view"
+    },
+    {
+      "name": "playstation",
+      "src": "clips/010/playstation.mp4",
+      "official": true,
+      "credit": "PLAYSTATION · YOUTUBE",
+      "brand": "PlayStation",
+      "scene": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "via": "direct link",
+      "seconds_in_source": 49.0,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
+      "download_url": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view"
+    },
+    {
+      "name": "miami-heat",
+      "src": "clips/010/miami-heat.mp4",
+      "official": true,
+      "credit": "MIAMI HEAT · YOUTUBE",
+      "brand": "Miami Heat",
+      "scene": "A Night In Vice City | GTA VI x Miami Heat",
+      "via": "direct link",
+      "seconds_in_source": 87.4,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view",
+      "download_url": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 1,
+      "clip": "pointer-sisters",
+      "brand": "The Pointer Sisters",
+      "what": "Grand Theft Auto VI Trailer 2",
+      "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+      "in": 76.5,
+      "out": 79.5,
+      "seconds_used": 3.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 6,
+      "clip": "tom-petty",
+      "brand": "Tom Petty",
+      "what": "Grand Theft Auto VI Trailer 1",
+      "source": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
+      "in": 0.0,
+      "out": 8.47,
+      "seconds_used": 8.47,
+      "audio_confirmed": false
+    },
+    {
+      "scene": 8,
+      "clip": "tom-petty",
+      "brand": "Tom Petty",
+      "what": "Grand Theft Auto VI Trailer 1",
+      "source": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
+      "in": 19.0,
+      "out": 25.0,
+      "seconds_used": 6.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 9,
+      "clip": "pointer-sisters",
+      "brand": "The Pointer Sisters",
+      "what": "Grand Theft Auto VI Trailer 2",
+      "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+      "in": 76.5,
+      "out": 81.5,
+      "seconds_used": 5.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 10,
+      "clip": "playstation",
+      "brand": "PlayStation",
+      "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
+      "source": "https://drive.google.com/file/d/1vK4jRXSJPKIwEuxrR8DQopl2RvkSXQNC/view",
+      "in": 43.4,
+      "out": 48.9,
+      "seconds_used": 5.5,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 11,
+      "clip": "miami-heat",
+      "brand": "Miami Heat",
+      "what": "A Night In Vice City | GTA VI x Miami Heat",
+      "source": "https://drive.google.com/file/d/1Sdq1wDowG192mh6s2GlXslOjBYWQheHd/view",
+      "in": 75.0,
+      "out": 80.03,
+      "seconds_used": 5.03,
+      "audio_confirmed": true
+    }
+  ]
+}

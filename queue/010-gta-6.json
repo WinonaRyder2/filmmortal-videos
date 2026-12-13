@@ -51,26 +51,41 @@
       {
         "stage": "started",
         "at": "2026-12-13T05:28:30+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-13T05:47:15+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-13T05:28:30+00:00"
+    "stage": "checked",
+    "at": "2026-12-13T05:47:15+00:00"
   },
   "description": "",
   "hashtags": [],
   "sources": [],
   "contains_ai_voice": false,
   "checks": {
-    "pass": false,
-    "errors": [
-      "scene 9: Miami Heat: the saved video never shows the Vice City basketball court, jerseys or arena. Replace the Miami Heat link on the card with a clip where it's clearly on screen."
-    ],
+    "pass": true,
+    "errors": [],
     "warnings": [
-      "scene 1: shot cut to 3s (was 4.0s)"
+      "scene 1: shot cut to 3s (was 4.0s)",
+      "scene 9: shot cut to 5s (was 6.0s)",
+      "scene 'GTA 6 made $3.79 billion in on...' runs 5.6s: split it (change visuals every 2-4s)",
+      "scene 'Brands wanted in. Take-Two's b...' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'Its second trailer pulled 475 ...' runs 5.4s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
     "research": "stories/010-gta-6.research.json",
-    "at": "2026-12-12T07:15:28+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/48943016384"
+    "at": "2026-12-13T05:47:15+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49071713701",
+    "length": {
+      "sec": 72.8,
+      "target": [
+        55,
+        95
+      ]
+    }
   },
   "last_render": {
     "ok": false,
