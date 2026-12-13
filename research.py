@@ -293,6 +293,11 @@ def story_texts(story):
     for k in GATED_STORY_FIELDS:
         if story.get(k):
             out.append((k, str(story[k])))
+    hk = story.get("hook") or {}   # the cold open's numbers are on screen too
+    for j, st_ in enumerate([hk] + list(hk.get("steps") or [])):
+        for k in ("big", "sub"):
+            if st_.get(k):
+                out.append((f"hook {j} {k}", str(st_[k])))
     for i, b in enumerate(story.get("beats", [])):
         for k in GATED_FIELDS:
             v = b.get(k)
