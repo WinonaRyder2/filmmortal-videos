@@ -11,7 +11,7 @@
   "clip_lane": true,
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
   "share_line": "",
-  "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.",
+  "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.",
   "pinned_comment": "Should Rockstar have sold ad space in Vice City? Yes or no.",
   "brand_handle": "@RockstarGames",
   "hashtags": [
@@ -45,6 +45,76 @@
     },
     {
       "visual": "brand",
+      "brand_name": "Look closer",
+      "product": "EVERY LOGO IN VICE CITY IS FAKE",
+      "say": "Look closer. Every logo in Vice City is fake."
+    },
+    {
+      "visual": "clip",
+      "clip": "tom-petty",
+      "song_secs": 0,
+      "max_dur": 10,
+      "seq": "PARODY BRANDS",
+      "cuts": [
+        [
+          60.9,
+          61.75,
+          {
+            "hold": 0.9,
+            "brand_name": "Weazel News",
+            "product": "PARODY OF FOX NEWS",
+            "status": "FAKE BRAND",
+            "status_kind": "promo"
+          }
+        ],
+        [
+          61.95,
+          62.85,
+          {
+            "hold": 0.9,
+            "brand_name": "Mega Noticias",
+            "product": "PARODY OF TELEMUNDO",
+            "status": "FAKE BRAND",
+            "status_kind": "promo"
+          }
+        ],
+        [
+          65.95,
+          66.5,
+          {
+            "hold": 0.9,
+            "brand_name": "Pißwasser",
+            "product": "PARODY OF BUDWEISER",
+            "status": "FAKE BRAND",
+            "status_kind": "promo"
+          }
+        ],
+        [
+          66.5,
+          67.45,
+          {
+            "hold": 0.9,
+            "brand_name": "eCola",
+            "product": "PARODY OF COCA-COLA",
+            "status": "FAKE BRAND",
+            "status_kind": "promo"
+          }
+        ],
+        [
+          74.0,
+          74.65,
+          {
+            "hold": 1.0,
+            "brand_name": "Logger Light",
+            "product": "FAKE BEER, REAL PRICE TAG",
+            "status": "FAKE BRAND",
+            "status_kind": "promo"
+          }
+        ]
+      ]
+    },
+    {
+      "visual": "brand",
       "brand_name": "So who cashed in?",
       "product": "THE SONGS, THE CONSOLE, THE CITY",
       "say": "So who cashed in?"
@@ -52,46 +122,53 @@
     {
       "visual": "clip",
       "clip": "tom-petty",
-      "moment": "Lucia and Jason in Vice City: beaches, nightlife and the Leonida coast",
       "brand_name": "Tom Petty",
       "product": "Love Is a Long Road · Trailer 1",
       "status": "IN TRAILER 1",
       "status_kind": "promo",
       "stat": "SPOTIFY STREAMS: +36,979%",
-      "seq": "1 OF 4"
+      "seq": "1 OF 4",
+      "start": 19.0,
+      "dur": 6.0,
+      "picked": "flamingos, the beach crowd and a boat in Vice City, as Love Is a Long Road plays"
     },
     {
       "visual": "clip",
       "clip": "pointer-sisters",
-      "moment": "Jason and Lucia together in Vice City",
       "brand_name": "The Pointer Sisters",
       "product": "Hot Together · Trailer 2",
       "status": "IN TRAILER 2",
       "status_kind": "promo",
       "stat": "SPOTIFY STREAMS: +182,000%",
-      "seq": "2 OF 4"
+      "seq": "2 OF 4",
+      "start": 76.5,
+      "dur": 6.0,
+      "picked": "Lucia and Jason clinking fake Pindayho beers at a bar, then the dock at sunset"
     },
     {
       "visual": "clip",
       "clip": "playstation",
-      "moment": "the PlayStation or PS5 logo with GTA VI footage",
       "brand_name": "PlayStation",
       "product": "GTA VI marketing partner",
-      "status": "MARKETING DEAL",
+      "status": "MARKETING DEAL · PRICE NEVER DISCLOSED",
       "status_kind": "promo",
-      "stat": "PRICE: KEPT PRIVATE",
-      "seq": "3 OF 4"
+      "stat": "39M PS5 PLAYERS IN 4 DAYS",
+      "seq": "3 OF 4",
+      "picked": "skydive over Vice City into the GTA VI x PS5 end card and PlayStation logo",
+      "start": 43.4,
+      "dur": 5.5
     },
     {
       "visual": "clip",
       "clip": "miami-heat",
-      "moment": "the Vice City basketball court, jerseys or arena",
       "brand_name": "Miami Heat",
       "product": "A Night in Vice City · Nov 18",
       "status": "REAL TEAM, FAKE CITY",
       "status_kind": "promo",
       "stat": "REAL BURGER SHOT MEAL: $37+",
-      "seq": "4 OF 4"
+      "seq": "4 OF 4",
+      "start": 75.0,
+      "dur": 5.0
     },
     {
       "visual": "bars",
@@ -185,7 +262,10 @@
     "https://www.nme.com/news/gaming-news/grand-theft-auto-6-brands-product-placement-parody-3943526",
     "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
     "https://www.thegamer.com/gta-6-no-real-ads-angry-agencies/",
-    "https://zap-hosting.com/en/blog/gta-6-sales-numbers-launch-records"
+    "https://zap-hosting.com/en/blog/gta-6-sales-numbers-launch-records",
+    "https://thedieline.com/grand-theft-auto-vi-fake-brands-real-packaging/",
+    "https://beatcopgame.com/gta-6-brands-every-real-life-brand-parody-weve-spotted/",
+    "https://www.ggrecon.com/articles/gta-6-biggest-playstation-launch-39-million/"
   ],
   "hook": {
     "clip": "pointer-sisters",
