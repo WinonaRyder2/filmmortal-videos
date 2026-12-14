@@ -97,7 +97,10 @@
     "https://www.comicbasics.com/?p=199433",
     "https://www.comicbasics.com/?p=185792",
     "https://www.boxofficepro.com/?p=46736",
-    "https://fictionhorizon.com/?p=401954"
+    "https://fictionhorizon.com/?p=401954",
+    "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-event-disappoints-after-trailer-no-show-and-bizarre-autographed-doctor-doom-coffee-gifts/",
+    "https://fictionhorizon.com/avengers-doomsday-takes-fans-inside-the-new-avengers-tower-with-a-get-ready-with-me-workday-promo/",
+    "https://www.comicbasics.com/avengers-doomsday-presales-are-reportedly-rewriting-the-box-office-playbook/"
   ],
   "hook": {
     "clip": "trailer-final",
@@ -168,6 +171,18 @@
     },
     {
       "visual": "brand",
+      "brand_name": "Dom Latveria",
+      "product": "DOCTOR DOOM'S COFFEE SHOP · LONDON",
+      "say": "In London, the Russo brothers teased a big surprise."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "No trailer",
+      "product": "JUST SIGNED BAGS OF DOOM COFFEE",
+      "say": "Fans expected a trailer. They got signed bags of Doom coffee."
+    },
+    {
+      "visual": "brand",
       "brand_name": "Then came the wave",
       "product": "12 BRAND TIE-INS AND COUNTING",
       "say": "Then came the wave. At least 12 brand tie-ins."
@@ -220,6 +235,24 @@
       "say": "Dave and Buster's became Doom and Buster's."
     },
     {
+      "visual": "brand",
+      "brand_name": "Jack in the Box",
+      "product": "DOOMSDAY DIPPING BOX · 8 MAGNETS",
+      "say": "Jack in the Box made a Doomsday dipping box with eight magnets."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Secret",
+      "product": "GET READY WITH ME · AVENGERS TOWER",
+      "say": "Secret deodorant shot an ad inside Avengers Tower."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "NBL Australia",
+      "product": "ALL 10 CLUBS IN MARVEL JERSEYS",
+      "say": "Even Australian basketball put all 10 teams in Marvel jerseys."
+    },
+    {
       "visual": "money",
       "big": "$115",
       "sub": "PANDORA'S DOCTOR DOOM CHARM",
@@ -230,6 +263,12 @@
       "big": "1,800",
       "sub": "FREE MOVIE TICKETS FROM SMIRNOFF",
       "say": "Smirnoff is giving away 1,800 movie tickets."
+    },
+    {
+      "visual": "money",
+      "big": "$40M",
+      "sub": "IN PRESALES, 100 DAYS OUT",
+      "say": "It passed $40 million in presales 100 days out. Spider-Man needed until 40 days."
     },
     {
       "visual": "bars",
