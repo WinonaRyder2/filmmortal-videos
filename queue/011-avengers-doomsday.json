@@ -1,7 +1,7 @@
 {
   "id": "011-avengers-doomsday",
   "title": "Avengers: Doomsday Hasn't Opened Yet. The Brands Already Cashed In.",
-  "status": "rendering",
+  "status": "blocked",
   "clips_needed": [
     {
       "brand": "Marvel Studios",
@@ -99,9 +99,36 @@
       {
         "stage": "started",
         "at": "2026-12-14T08:30:54+00:00"
+      },
+      {
+        "stage": "blocked",
+        "at": "2026-12-14T08:54:47+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-14T08:30:54+00:00"
+    "stage": "blocked",
+    "at": "2026-12-14T08:54:47+00:00"
+  },
+  "checks": {
+    "pass": false,
+    "errors": [
+      "length 145.8s is outside the episode's 105-145s target: cut beats or shorten lines"
+    ],
+    "warnings": [
+      "scene 'Avengers: Doomsday sold over $...' runs 6.9s: split it (change visuals every 2-4s)",
+      "scene 'Its final trailer pulled 563 m...' runs 7.0s: split it (change visuals every 2-4s)",
+      "scene 'KFC's biggest global deal ever...' runs 5.8s: split it (change visuals every 2-4s)",
+      "scene 'It passed $40 million in presa...' runs 6.7s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/011-avengers-doomsday.research.json",
+    "at": "2026-12-14T08:54:47+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49244652882"
+  },
+  "last_render": {
+    "ok": false,
+    "blocked": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49244652882",
+    "at": "2026-12-14T08:54:47+00:00"
   }
 }
