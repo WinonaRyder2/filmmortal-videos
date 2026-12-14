@@ -1,0 +1,222 @@
+{
+  "topic": "Avengers: Doomsday",
+  "subject": "Avengers: Doomsday",
+  "title_of_work": "Avengers: Doomsday",
+  "year": 2026,
+  "id": "011-avengers-doomsday",
+  "made_by": "claude (manual research)",
+  "verdict": "Marketing wave before release: RDJ's own coffee brand, KFC in ~100 countries, Dunkin', Jeep, Cheetos, D&B, Pandora, Smirnoff. No fees disclosed.",
+  "brands": [
+    "happy coffee",
+    "KFC",
+    "Dunkin'",
+    "Jeep"
+  ],
+  "figures": [
+    {
+      "id": "doomsday-final-trailer",
+      "brand": "Avengers: Doomsday",
+      "label": "Final trailer",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 563000000.0,
+      "display": "563M",
+      "what": "Final trailer",
+      "source": "https://www.khaleejtimes.com/avengers-doomsday-most-viewed-movie-trailers-all-time"
+    },
+    {
+      "id": "doomsday-teaser",
+      "brand": "Avengers: Doomsday",
+      "label": "First trailer",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 503000000.0,
+      "display": "503M",
+      "what": "First trailer",
+      "source": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-trailer-scores-503-million-views-in-24-hours-beating-gta-6-but-falling-short-of-spider-man-brand-new-day/"
+    },
+    {
+      "id": "bnd-trailer",
+      "brand": "Spider-Man: Brand New Day",
+      "label": "Spider-Man: BND",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 718600000.0,
+      "display": "718.6M",
+      "what": "Spider-Man: BND",
+      "source": "https://www.khaleejtimes.com/avengers-doomsday-most-viewed-movie-trailers-all-time"
+    },
+    {
+      "id": "gta6-t2",
+      "brand": "GTA VI",
+      "label": "GTA VI trailer 2",
+      "tag": "VIEWS",
+      "status": "confirmed",
+      "value": 475000000.0,
+      "display": "475M",
+      "what": "GTA VI trailer 2",
+      "source": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-trailer-scores-503-million-views-in-24-hours-beating-gta-6-but-falling-short-of-spider-man-brand-new-day/"
+    },
+    {
+      "id": "bnd-open",
+      "brand": "Spider-Man: Brand New Day",
+      "label": "Spider-Man: BND · record",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 360000000.0,
+      "display": "$360M",
+      "what": "Spider-Man: BND · record",
+      "source": "https://fictionhorizon.com/?p=401954"
+    },
+    {
+      "id": "endgame-open",
+      "brand": "Avengers: Endgame",
+      "label": "Endgame · 2019",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 357100000.0,
+      "display": "$357.1M",
+      "what": "Endgame · 2019",
+      "source": "https://fictionhorizon.com/?p=401954"
+    },
+    {
+      "id": "doomsday-track",
+      "brand": "Avengers: Doomsday",
+      "label": "Doomsday · tracking",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 400000000.0,
+      "display": "$370–400M",
+      "what": "Doomsday · tracking",
+      "source": "https://www.boxofficepro.com/?p=46736"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Avengers: Doomsday crossed $200 million in global presales 22 days before its December 18 release.",
+      "source": "https://www.comicbasics.com/?p=204935",
+      "kind": "facts"
+    },
+    {
+      "text": "The final trailer for Avengers: Doomsday drew 563 million views in its first 24 hours; only Spider-Man: Brand New Day's 718.6 million is higher. The first trailer drew 503 million, beating GTA 6 trailer 2's 475 million.",
+      "source": "https://www.khaleejtimes.com/avengers-doomsday-most-viewed-movie-trailers-all-time",
+      "kind": "facts"
+    },
+    {
+      "text": "happy, the coffee brand co-founded by Robert Downey Jr., who plays Doctor Doom, launched eight Avengers: Doomsday collectible can designs.",
+      "source": "https://bleedingcool.com/pop-culture/robert-downey-jr-brings-the-happy-coffee-to-avengers-doomsday/",
+      "kind": "facts"
+    },
+    {
+      "text": "ContentGrip lists 12 Avengers: Doomsday brand tie-ins including KFC, Dunkin', Jeep, Dave & Buster's (Doom & Buster's), Smirnoff (1,800 Fandango movie tickets), Pandora (a $115 Doctor Doom mask charm) and happy coffee. Dunkin' has six themed drinks and four restaurant takeovers. Jeep's film is the final chapter of a yearlong Marvel partnership.",
+      "source": "https://www.contentgrip.com/avengers-doomsday-brand-collaborations/",
+      "kind": "facts"
+    },
+    {
+      "text": "KFC's Doctor Doom menu (Doom Burger, Doom Bucket) runs in about 100 countries, KFC's largest global partnership, but not in the U.S., India or China.",
+      "source": "https://www.contentgrip.com/kfc-doctor-doom-global-menu/",
+      "kind": "facts"
+    },
+    {
+      "text": "Doctor Doom became a salted toffee Cheeto in an Avengers: Doomsday snack tie-in.",
+      "source": "https://www.comicbasics.com/?p=185792",
+      "kind": "facts"
+    },
+    {
+      "text": "Avengers: Doomsday tracks for a $370M to $400M domestic opening; Spider-Man: Brand New Day holds the record at $360 million and Avengers: Endgame opened to $357.1 million.",
+      "source": "https://www.boxofficepro.com/?p=46736",
+      "kind": "facts"
+    },
+    {
+      "text": "Spider-Man: Brand New Day holds the domestic opening record at $360 million, followed by Avengers: Endgame at $357.1 million.",
+      "source": "https://fictionhorizon.com/?p=401954",
+      "kind": "facts"
+    }
+  ],
+  "do_not_say": [
+    "any fee a brand paid Marvel (none disclosed)",
+    "that Pandora's charm is an official tie-in"
+  ],
+  "could_not_verify": [
+    "What any brand paid Marvel or Disney (no figures disclosed).",
+    "Total promotional value of the Doomsday campaign."
+  ],
+  "brands_lineup": [
+    {
+      "name": "happy coffee",
+      "key": "happy",
+      "kind": "brand"
+    },
+    {
+      "name": "KFC",
+      "key": "kfc",
+      "kind": "brand"
+    },
+    {
+      "name": "Dunkin'",
+      "key": "dunkin",
+      "kind": "brand"
+    },
+    {
+      "name": "Jeep",
+      "key": "jeep",
+      "kind": "brand"
+    }
+  ],
+  "clips_needed": [
+    {
+      "brand": "Marvel Studios",
+      "url": "https://www.youtube.com/watch?v=Wb8Tq_HD4E8",
+      "save_as": "clips/011/trailer-final.mp4",
+      "title": "Avengers: Doomsday | Final Trailer",
+      "channel": "Marvel Entertainment",
+      "seconds": 196,
+      "official": true
+    },
+    {
+      "brand": "Marvel Studios",
+      "url": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+      "save_as": "clips/011/trailer-1.mp4",
+      "title": "Avengers: Doomsday | Official Trailer",
+      "channel": "Marvel Entertainment",
+      "seconds": 146,
+      "official": true
+    },
+    {
+      "brand": "happy coffee",
+      "url": "https://www.youtube.com/watch?v=sbA8ofr-iug",
+      "save_as": "clips/011/happy.mp4",
+      "title": "Happy | Marvel Studios' Avengers: Doomsday",
+      "channel": "happy®",
+      "seconds": 16,
+      "official": true
+    },
+    {
+      "brand": "KFC",
+      "url": "https://www.youtube.com/watch?v=ff6ZvCfHJrM",
+      "save_as": "clips/011/kfc.mp4",
+      "title": "KFC & Doctor Doom",
+      "channel": "KFC UKI",
+      "seconds": 61,
+      "official": true
+    },
+    {
+      "brand": "Dunkin'",
+      "url": "https://www.youtube.com/watch?v=zgPaM45JcBI",
+      "save_as": "clips/011/dunkin.mp4",
+      "title": "Avengers: Doomsday - Munchkins Incursion Dunkin' Commercial",
+      "channel": "Dunkin'",
+      "seconds": 31,
+      "official": true
+    },
+    {
+      "brand": "Jeep",
+      "url": "https://www.youtube.com/watch?v=uZjSPSuYY7c",
+      "save_as": "clips/011/jeep.mp4",
+      "title": "Avengers: Doomsday: A Jeep 4x4 For Any Universe",
+      "channel": "Jeep",
+      "seconds": 51,
+      "official": true
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "011-avengers-doomsday",
+  "episode": 11,
+  "series": "THE BRAND THAT SAID NO",
+  "look": "violet",
+  "loop": true,
+  "tts": "natural",
+  "narrator": "Charon",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "clip_lane": true,
+  "title": "Avengers: Doomsday Hasn't Opened Yet. The Brands Already Cashed In.",
+  "share_line": "",
+  "description": "Avengers: Doomsday sold $200M+ in tickets before opening and its final trailer hit 563M views in a day. Robert Downey Jr.'s Doctor Doom is on his own happy coffee cans, KFC's Doom menu runs in about 100 countries, plus Dunkin', Jeep, Cheetos, Dave & Buster's, Pandora and Smirnoff.",
+  "pinned_comment": "Would you buy Doctor Doom's coffee? Yes or no.",
+  "brand_handle": "@Avengers",
+  "hashtags": [
+    "@Avengers"
+  ],
+  "made_by": "claude (manual research)",
+  "topic": "Avengers: Doomsday",
+  "target_sec": [
+    105,
+    145
+  ],
+  "clips_only": true,
+  "clips": {
+    "trailer-final": {
+      "src": "clips/011/trailer-final.mp4",
+      "youtube": "https://www.youtube.com/watch?v=Wb8Tq_HD4E8",
+      "official": true,
+      "brand": "Marvel Studios",
+      "scene": "Avengers: Doomsday | Final Trailer",
+      "credit": "MARVEL · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "trailer-1": {
+      "src": "clips/011/trailer-1.mp4",
+      "youtube": "https://www.youtube.com/watch?v=irVNGjRFZGk",
+      "official": true,
+      "brand": "Marvel Studios",
+      "scene": "Avengers: Doomsday | Official Trailer",
+      "credit": "MARVEL · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "happy": {
+      "src": "clips/011/happy.mp4",
+      "youtube": "https://www.youtube.com/watch?v=sbA8ofr-iug",
+      "official": true,
+      "brand": "happy coffee",
+      "scene": "Happy | Marvel Studios' Avengers: Doomsday",
+      "credit": "HAPPY · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "kfc": {
+      "src": "clips/011/kfc.mp4",
+      "youtube": "https://www.youtube.com/watch?v=ff6ZvCfHJrM",
+      "official": true,
+      "brand": "KFC",
+      "scene": "KFC & Doctor Doom",
+      "credit": "KFC · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "dunkin": {
+      "src": "clips/011/dunkin.mp4",
+      "youtube": "https://www.youtube.com/watch?v=zgPaM45JcBI",
+      "official": true,
+      "brand": "Dunkin'",
+      "scene": "Avengers: Doomsday - Munchkins Incursion Dunkin' Commercial",
+      "credit": "DUNKIN' · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    },
+    "jeep": {
+      "src": "clips/011/jeep.mp4",
+      "youtube": "https://www.youtube.com/watch?v=uZjSPSuYY7c",
+      "official": true,
+      "brand": "Jeep",
+      "scene": "Avengers: Doomsday: A Jeep 4x4 For Any Universe",
+      "credit": "JEEP · YOUTUBE",
+      "min_height": 480,
+      "song": false
+    }
+  },
+  "photos": {},
+  "sources": [
+    "https://www.comicbasics.com/?p=204935",
+    "https://www.khaleejtimes.com/avengers-doomsday-most-viewed-movie-trailers-all-time",
+    "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-trailer-scores-503-million-views-in-24-hours-beating-gta-6-but-falling-short-of-spider-man-brand-new-day/",
+    "https://www.contentgrip.com/avengers-doomsday-brand-collaborations/",
+    "https://www.contentgrip.com/kfc-doctor-doom-global-menu/",
+    "https://bleedingcool.com/pop-culture/robert-downey-jr-brings-the-happy-coffee-to-avengers-doomsday/",
+    "https://www.comicbasics.com/?p=199433",
+    "https://www.comicbasics.com/?p=185792",
+    "https://www.boxofficepro.com/?p=46736",
+    "https://fictionhorizon.com/?p=401954"
+  ],
+  "hook": {
+    "clip": "trailer-final",
+    "start": 0.0,
+    "secs": 5,
+    "big": "563M",
+    "sub": "TRAILER VIEWS IN 24 HOURS",
+    "steps": [
+      {
+        "big": "563M",
+        "sub": "TRAILER VIEWS IN 24 HOURS"
+      },
+      {
+        "big": "$200M",
+        "sub": "TICKETS SOLD BEFORE OPENING"
+      },
+      {
+        "big": "12",
+        "sub": "BRAND TIE-INS"
+      }
+    ]
+  },
+  "voice_over_footage": true,
+  "big_clips": true,
+  "beats": [
+    {
+      "visual": "money",
+      "big": "$200M",
+      "sub": "TICKETS SOLD BEFORE OPENING",
+      "say": "Avengers: Doomsday sold over $200 million in tickets, 22 days before opening."
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "VIEWS"
+      ],
+      "title": "TRAILER VIEWS IN 24 HOURS",
+      "say": "Its final trailer pulled 563 million views in a day. Only Spider-Man did better."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Doctor Doom",
+      "product": "PLAYED BY ROBERT DOWNEY JR.",
+      "say": "The villain? Doctor Doom. Played by Robert Downey Jr."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "His own coffee",
+      "product": "HAPPY · CO-FOUNDED BY DOWNEY",
+      "say": "So Marvel put Doom on Downey's own coffee brand."
+    },
+    {
+      "visual": "clip",
+      "clip": "happy",
+      "brand_name": "happy coffee",
+      "product": "Doomsday collector cans",
+      "status": "ROBERT DOWNEY JR.'S BRAND",
+      "status_kind": "promo",
+      "stat": "8 COLLECTIBLE CAN DESIGNS",
+      "seq": "1 OF 4"
+    },
+    {
+      "visual": "brand",
+      "brand_name": "The actor is the ad",
+      "product": "HIS VILLAIN, ON HIS CANS",
+      "say": "The man playing the villain, on the cans, in the ad."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Then came the wave",
+      "product": "12 BRAND TIE-INS AND COUNTING",
+      "say": "Then came the wave. At least 12 brand tie-ins."
+    },
+    {
+      "visual": "clip",
+      "clip": "kfc",
+      "brand_name": "KFC",
+      "product": "Doom Burger · Doom Bucket",
+      "status": "KFC'S LARGEST GLOBAL PARTNERSHIP",
+      "status_kind": "promo",
+      "stat": "ABOUT 100 COUNTRIES",
+      "seq": "2 OF 4"
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Except America",
+      "product": "NO DOOM MENU IN THE U.S., INDIA OR CHINA",
+      "say": "KFC's biggest global deal ever. About 100 countries. Just not the U.S."
+    },
+    {
+      "visual": "clip",
+      "clip": "dunkin",
+      "brand_name": "Dunkin'",
+      "product": "Gambit · Channing Tatum",
+      "status": "DOOMSDAY TIE-IN",
+      "status_kind": "promo",
+      "stat": "6 DRINKS · 4 CITY TAKEOVERS",
+      "seq": "3 OF 4"
+    },
+    {
+      "visual": "clip",
+      "clip": "jeep",
+      "brand_name": "Jeep",
+      "product": "A Jeep 4x4 for any universe",
+      "status": "YEARLONG MARVEL PARTNER",
+      "status_kind": "promo",
+      "seq": "4 OF 4"
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Doom, the Cheeto",
+      "product": "SALTED TOFFEE FLAVOR",
+      "say": "Doctor Doom even became a salted toffee Cheeto."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Doom & Buster's",
+      "product": "DAVE & BUSTER'S ARCADE TAKEOVER",
+      "say": "Dave and Buster's became Doom and Buster's."
+    },
+    {
+      "visual": "money",
+      "big": "$115",
+      "sub": "PANDORA'S DOCTOR DOOM CHARM",
+      "say": "Pandora made a $115 Doom mask charm."
+    },
+    {
+      "visual": "money",
+      "big": "1,800",
+      "sub": "FREE MOVIE TICKETS FROM SMIRNOFF",
+      "say": "Smirnoff is giving away 1,800 movie tickets."
+    },
+    {
+      "visual": "bars",
+      "mode": "paid",
+      "tags": [
+        "SALES"
+      ],
+      "title": "OPENING WEEKEND, U.S.",
+      "say": "And tracking says its opening could beat Spider-Man's record."
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Doomsday is Friday",
+      "product": "THE BRANDS GOT THERE FIRST",
+      "say": "Doomsday opens Friday. The brands got there first."
+    },
+    {
+      "visual": "endcard",
+      "next": "FOLLOW FOR THE NEXT DEAL"
+    }
+  ]
+}
