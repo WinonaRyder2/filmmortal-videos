@@ -95,6 +95,23 @@ def prog(t, t0, dur):
 
 
 # ---------------------------------------------------------------- text layers
+TEAL = (9, 66, 72)       # Filmmortal dark teal: the plate behind every line of text
+VIOLET = (123, 97, 255)  # Filmmortal violet
+
+
+def plate(layer, fill=TEAL, alpha=232, padx=30, pady=14, edge=VIOLET):
+    """Text on a solid rounded dark-teal plate with a violet edge: readable over any footage."""
+    bb = layer.getbbox() or (0, 0, layer.width, layer.height)
+    tight = layer.crop(bb)
+    w, h = tight.width + padx * 2, tight.height + pady * 2
+    img = Image.new("RGBA", (w + 6, h + 6), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([3, 3, w + 2, h + 2], radius=min(22, h // 2), fill=fill + (alpha,),
+                        outline=edge + (255,) if edge else None, width=3 if edge else 0)
+    img.alpha_composite(tight, (3 + padx, 3 + pady))
+    return img
+
+
 @lru_cache(None)
 def text_layer(text, kind, size, fill, glow=None, stroke=0, stroke_fill=(0, 0, 0), track=0):
     f = font(kind, size)
@@ -794,11 +811,11 @@ def v_money(c, b, t, dur):
     fig = c.figures.get(b.get("figure")) if b.get("figure") else None
     text = rs.figure_display(fig) if fig else b["big"]
     p = prog(t, 0.05, 0.45)
-    big = text_layer(text, "display", fit_size(text, "display", 470, 880), c.acc, c.acc)
+    big = text_layer(text, "display", fit_size(text, "display", 470, 880), c.acc, c.acc, 7, TEAL)
     place(c.canvas, big, CX, MID - 120, scale=1 + 0.3 * (1 - ease_back(p)), alpha=ease_out(p * 1.4))
     sp = ease_out(prog(t, 0.6, 0.4))
     subt = b.get("sub") or (fig or {}).get("what", "").upper()
-    sub = text_layer(subt, "bold", fit_size(subt, "bold", 60, 880), INK)
+    sub = plate(text_layer(subt, "bold", fit_size(subt, "bold", 60, 860), INK))
     place(c.canvas, sub, CX, MID + 230, alpha=sp)
     if fig:
         place(c.canvas, tag_pill(fig, c.acc), CX, MID + 330, alpha=ease_out(prog(t, 0.8, 0.35)))
@@ -1158,7 +1175,7 @@ def clip_stats(c, b, t, top, bottom):
         place(c.canvas, nl, CX, 420, scale=1 + 0.25 * (1 - ease_back(prog(t, 0.0, 0.32))),
               alpha=ease_out(prog(t, 0.0, 0.25)))
     if b.get("product"):
-        pl = fit_text(b["product"].upper(), "bold", 46, 940, min_size=30, fill=(228, 228, 236), glow=(0, 0, 0))   # dark halo: readable over bright footage
+        pl = plate(fit_text(b["product"].upper(), "bold", 46, 900, min_size=30, fill=INK))   # teal plate: readable over any footage
         place(c.canvas, pl, CX, 522, alpha=ease_out(prog(t, 0.2, 0.3)))
     sp = prog(t, 0.5, 0.35)
     below_ = bottom + 28   # next free line under the clip
@@ -1701,15 +1718,15 @@ def v_brand(c, b, t, dur):
         words = name.split()
         best = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
         lines = [" ".join(words[:best]), " ".join(words[best:])]
-    size = min(fit_size(ln, "display", 150, 960) for ln in lines)
+    size = min(fit_size(ln, "display", 150, 920) for ln in lines)
     y0 = 560 - (len(lines) - 1) * size * 0.48
     for j, ln in enumerate(lines):
-        nl = fit_text(ln, "display", size, 960, min_size=60, fill=INK, glow=c.acc)
+        nl = fit_text(ln, "display", size, 920, min_size=60, fill=INK, glow=c.acc, stroke=6, stroke_fill=TEAL)
         place(c.canvas, nl, CX, y0 + j * size * 0.96, scale=1 + 0.35 * (1 - p), alpha=ease_out(prog(t, 0.05 * j, 0.25)))
     shift = (len(lines) - 1) * size * 0.48
     if b.get("product"):
-        pl = fit_text(b["product"].upper(), "bold", 54, 920, min_size=34, fill=MUTE)
-        place(c.canvas, pl, CX, 680 + shift, alpha=ease_out(prog(t, 0.25, 0.3)))
+        pl = plate(fit_text(b["product"].upper(), "bold", 54, 900, min_size=34, fill=INK))
+        place(c.canvas, pl, CX, 690 + shift, alpha=ease_out(prog(t, 0.25, 0.3)))
     sp = prog(t, 0.55, 0.35)
     if b.get("status") and sp > 0:
         col = c.acc if b.get("status_kind") in ("paid", "promo") else (235, 235, 240)
@@ -1763,6 +1780,10 @@ def draw_caption(canvas, chunk, t, acc):
     widths = [f.getbbox(w, stroke_width=8)[2] - f.getbbox(w, stroke_width=8)[0] for w in disp]
     total = sum(widths) + space * (len(disp) - 1)
     scale = min(1.0, 900 / total)
+    bar = Image.new("RGBA", (int(total * scale) + 60, int(fsz * 1.45)), (0, 0, 0, 0))
+    ImageDraw.Draw(bar).rounded_rectangle([0, 0, bar.width - 1, bar.height - 1], radius=24, fill=TEAL + (215,),
+                                          outline=VIOLET + (255,), width=3)
+    place(canvas, bar, CX, y + 4)
     x = CX - total * scale / 2
     for (w, t0, t1), dw, wd in zip(chunk, disp, widths):
         active = t0 <= t < t1 + 0.02
