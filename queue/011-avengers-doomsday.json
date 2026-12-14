@@ -1,7 +1,7 @@
 {
   "id": "011-avengers-doomsday",
   "title": "Avengers: Doomsday Hasn't Opened Yet. The Brands Already Cashed In.",
-  "status": "needs_clips",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "Marvel Studios",
@@ -91,5 +91,17 @@
     "facebook_reels",
     "instagram_reels",
     "tiktok"
-  ]
+  ],
+  "progress": {
+    "run_id": "49244652882",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49244652882",
+    "history": [
+      {
+        "stage": "started",
+        "at": "2026-12-14T08:30:54+00:00"
+      }
+    ],
+    "stage": "started",
+    "at": "2026-12-14T08:30:54+00:00"
+  }
 }
