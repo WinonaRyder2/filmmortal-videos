@@ -51,10 +51,14 @@
       {
         "stage": "started",
         "at": "2026-12-14T01:36:05+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-14T01:58:35+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-14T01:36:05+00:00"
+    "stage": "checked",
+    "at": "2026-12-14T01:58:35+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
@@ -88,240 +92,24 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "research": "stories/010-gta-6.research.json",
-    "motif": {
-      "shape": "reel",
-      "colors": [
-        [
-          200,
-          200,
-          210
-        ],
-        [
-          70,
-          70,
-          80
-        ],
-        [
-          255,
-          192,
-          77
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "clip",
-        "start": 0.0,
-        "dur": 5.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 1,
-        "visual": "money",
-        "start": 5.0,
-        "dur": 5.62,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "brand",
-        "start": 10.44,
-        "dur": 5.9,
-        "clip_lane": false
-      },
-      {
-        "beat": 3,
-        "visual": "bars",
-        "start": 16.15,
-        "dur": 6.54,
-        "clip_lane": false
-      },
-      {
-        "beat": 4,
-        "visual": "money",
-        "start": 22.52,
-        "dur": 3.37,
-        "clip_lane": false
-      },
-      {
-        "beat": 5,
-        "visual": "brand",
-        "start": 25.71,
-        "dur": 3.27,
-        "clip_lane": false
-      },
-      {
-        "beat": 6,
-        "visual": "brand",
-        "start": 28.8,
-        "dur": 2.63,
-        "clip_lane": false
-      },
-      {
-        "beat": 7,
-        "visual": "brand",
-        "start": 31.25,
-        "dur": 4.54,
-        "clip_lane": false
-      },
-      {
-        "beat": 8,
-        "visual": "brand",
-        "start": 35.61,
-        "dur": 4.1,
-        "clip_lane": false
-      },
-      {
-        "beat": 9,
-        "visual": "brand",
-        "start": 39.53,
-        "dur": 2.57,
-        "clip_lane": false
-      },
-      {
-        "beat": 10,
-        "visual": "brand",
-        "start": 41.92,
-        "dur": 2.87,
-        "clip_lane": false
-      },
-      {
-        "beat": 11,
-        "visual": "brand",
-        "start": 44.61,
-        "dur": 1.39,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "brand",
-        "start": 45.82,
-        "dur": 1.8,
-        "clip_lane": false
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 47.43,
-        "dur": 2.66,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "brand",
-        "start": 49.91,
-        "dur": 3.11,
-        "clip_lane": false
-      },
-      {
-        "beat": 15,
-        "visual": "brand",
-        "start": 52.84,
-        "dur": 4.03,
-        "clip_lane": false
-      },
-      {
-        "beat": 16,
-        "visual": "brand",
-        "start": 56.69,
-        "dur": 4.98,
-        "clip_lane": false
-      },
-      {
-        "beat": 17,
-        "visual": "money",
-        "start": 61.48,
-        "dur": 2.98,
-        "clip_lane": false
-      },
-      {
-        "beat": 18,
-        "visual": "brand",
-        "start": 64.28,
-        "dur": 1.61,
-        "clip_lane": false
-      },
-      {
-        "beat": 19,
-        "visual": "clip",
-        "start": 65.89,
-        "dur": 6.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 20,
-        "visual": "clip",
-        "start": 71.89,
-        "dur": 5.5,
-        "clip_lane": true
-      },
-      {
-        "beat": 21,
-        "visual": "clip",
-        "start": 77.39,
-        "dur": 5.5,
-        "clip_lane": true
-      },
-      {
-        "beat": 22,
-        "visual": "clip",
-        "start": 82.89,
-        "dur": 4.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 23,
-        "visual": "money",
-        "start": 86.93,
-        "dur": 3.83,
-        "clip_lane": false
-      },
-      {
-        "beat": 24,
-        "visual": "money",
-        "start": 90.57,
-        "dur": 3.17,
-        "clip_lane": false
-      },
-      {
-        "beat": 25,
-        "visual": "bars",
-        "start": 93.56,
-        "dur": 4.05,
-        "clip_lane": false
-      },
-      {
-        "beat": 26,
-        "visual": "bars",
-        "start": 97.44,
-        "dur": 5.2,
-        "clip_lane": false
-      },
-      {
-        "beat": 27,
-        "visual": "brand",
-        "start": 102.46,
-        "dur": 3.68,
-        "clip_lane": false
-      },
-      {
-        "beat": 28,
-        "visual": "endcard",
-        "start": 105.96,
-        "dur": 4.03,
-        "clip_lane": false
-      }
+    "errors": [],
+    "warnings": [
+      "scene 'GTA 6 made $3.79 billion in on...' runs 4.8s: split it (change visuals every 2-4s)",
+      "scene 'The biggest entertainment laun...' runs 5.2s: split it (change visuals every 2-4s)",
+      "scene 'That's more than Avengers: End...' runs 6.0s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
+    "research": "stories/010-gta-6.research.json",
+    "at": "2026-12-14T01:58:35+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49192676510",
     "length": {
-      "sec": 109.0,
+      "sec": 115.0,
       "target": [
         105,
         145
       ]
-    },
-    "music_share": 0.33
+    }
   },
   "last_render": {
     "ok": true,
