@@ -104,7 +104,7 @@
   ],
   "hook": {
     "clip": "trailer-final",
-    "start": 0.0,
+    "start": 133.0,
     "secs": 5,
     "big": "563M",
     "sub": "TRAILER VIEWS IN 24 HOURS",
@@ -130,7 +130,10 @@
       "visual": "money",
       "big": "$200M",
       "sub": "TICKETS SOLD BEFORE OPENING",
-      "say": "Avengers: Doomsday sold over $200 million in tickets, 22 days before opening."
+      "say": "Avengers: Doomsday sold over $200 million in tickets, 22 days before opening.",
+      "clip": "trailer-final",
+      "start": 103.0,
+      "dur": 8.0
     },
     {
       "visual": "bars",
@@ -139,19 +142,40 @@
         "VIEWS"
       ],
       "title": "TRAILER VIEWS IN 24 HOURS",
-      "say": "Its final trailer pulled 563 million views in a day. Only Spider-Man did better."
+      "say": "Its final trailer pulled 563 million views in a day. Only Spider-Man did better.",
+      "clip": "trailer-final",
+      "start": 137.0,
+      "dur": 7.5
     },
     {
       "visual": "brand",
       "brand_name": "Doctor Doom",
       "product": "PLAYED BY ROBERT DOWNEY JR.",
-      "say": "The villain? Doctor Doom. Played by Robert Downey Jr."
+      "say": "The villain? Doctor Doom. Played by Robert Downey Jr.",
+      "clip": "trailer-final",
+      "start": 84.0,
+      "dur": 5.5
+    },
+    {
+      "visual": "clip",
+      "clip": "trailer-final",
+      "start": 95.0,
+      "dur": 8.0,
+      "brand_name": "Avengers: Doomsday",
+      "product": "Final trailer · Thor vs. Doctor Doom",
+      "status": "563M VIEWS IN 24 HOURS",
+      "status_kind": "promo",
+      "subtitles": false
     },
     {
       "visual": "brand",
       "brand_name": "His own coffee",
       "product": "HAPPY · CO-FOUNDED BY DOWNEY",
-      "say": "So Marvel put Doom on Downey's own coffee brand."
+      "say": "So Marvel put Doom on Downey's own coffee brand.",
+      "clip": "happy",
+      "start": 1.8,
+      "dur": 4.0,
+      "sharp": true
     },
     {
       "visual": "clip",
@@ -161,31 +185,46 @@
       "status": "ROBERT DOWNEY JR.'S BRAND",
       "status_kind": "promo",
       "stat": "8 COLLECTIBLE CAN DESIGNS",
-      "seq": "1 OF 4"
+      "seq": "1 OF 4",
+      "start": 6,
+      "dur": 8,
+      "subtitles": false
     },
     {
       "visual": "brand",
       "brand_name": "The actor is the ad",
       "product": "HIS VILLAIN, ON HIS CANS",
-      "say": "The man playing the villain, on the cans, in the ad."
+      "say": "The man playing the villain, on the cans, in the ad.",
+      "clip": "trailer-final",
+      "start": 97.6,
+      "dur": 4.2
     },
     {
       "visual": "brand",
       "brand_name": "Dom Latveria",
       "product": "DOCTOR DOOM'S COFFEE SHOP · LONDON",
-      "say": "In London, the Russo brothers teased a big surprise."
+      "say": "In London, the Russo brothers teased a big surprise.",
+      "clip": "trailer-1",
+      "start": 8.0,
+      "dur": 4.4
     },
     {
       "visual": "brand",
       "brand_name": "No trailer",
       "product": "JUST SIGNED BAGS OF DOOM COFFEE",
-      "say": "Fans expected a trailer. They got signed bags of Doom coffee."
+      "say": "Fans expected a trailer. They got signed bags of Doom coffee.",
+      "clip": "trailer-final",
+      "start": 164.5,
+      "dur": 5.3
     },
     {
       "visual": "brand",
       "brand_name": "Then came the wave",
       "product": "12 BRAND TIE-INS AND COUNTING",
-      "say": "Then came the wave. At least 12 brand tie-ins."
+      "say": "Then came the wave. At least 12 brand tie-ins.",
+      "clip": "trailer-final",
+      "start": 143.0,
+      "dur": 4.7
     },
     {
       "visual": "clip",
@@ -195,13 +234,19 @@
       "status": "KFC'S LARGEST GLOBAL PARTNERSHIP",
       "status_kind": "promo",
       "stat": "ABOUT 100 COUNTRIES",
-      "seq": "2 OF 4"
+      "seq": "2 OF 4",
+      "start": 50,
+      "dur": 8,
+      "subtitles": false
     },
     {
       "visual": "brand",
       "brand_name": "Except America",
       "product": "NO DOOM MENU IN THE U.S., INDIA OR CHINA",
-      "say": "KFC's biggest global deal ever. About 100 countries. Just not the U.S."
+      "say": "KFC's biggest global deal ever. About 100 countries. Just not the U.S.",
+      "clip": "kfc",
+      "start": 11.0,
+      "dur": 7.6
     },
     {
       "visual": "clip",
@@ -211,7 +256,10 @@
       "status": "DOOMSDAY TIE-IN",
       "status_kind": "promo",
       "stat": "6 DRINKS · 4 CITY TAKEOVERS",
-      "seq": "3 OF 4"
+      "seq": "3 OF 4",
+      "start": 21.5,
+      "dur": 8,
+      "subtitles": false
     },
     {
       "visual": "clip",
@@ -220,55 +268,82 @@
       "product": "A Jeep 4x4 for any universe",
       "status": "YEARLONG MARVEL PARTNER",
       "status_kind": "promo",
-      "seq": "4 OF 4"
+      "seq": "4 OF 4",
+      "start": 37,
+      "dur": 8,
+      "subtitles": false
     },
     {
       "visual": "brand",
       "brand_name": "Doom, the Cheeto",
       "product": "SALTED TOFFEE FLAVOR",
-      "say": "Doctor Doom even became a salted toffee Cheeto."
+      "say": "Doctor Doom even became a salted toffee Cheeto.",
+      "clip": "trailer-final",
+      "start": 135.5,
+      "dur": 4.5
     },
     {
       "visual": "brand",
       "brand_name": "Doom & Buster's",
       "product": "DAVE & BUSTER'S ARCADE TAKEOVER",
-      "say": "Dave and Buster's became Doom and Buster's."
+      "say": "Dave and Buster's became Doom and Buster's.",
+      "clip": "trailer-1",
+      "start": 55.5,
+      "dur": 3.8
     },
     {
       "visual": "brand",
       "brand_name": "Jack in the Box",
       "product": "DOOMSDAY DIPPING BOX · 8 MAGNETS",
-      "say": "Jack in the Box made a Doomsday dipping box with eight magnets."
+      "say": "Jack in the Box made a Doomsday dipping box with eight magnets.",
+      "clip": "trailer-1",
+      "start": 65.0,
+      "dur": 4.9
     },
     {
       "visual": "brand",
       "brand_name": "Secret",
       "product": "GET READY WITH ME · AVENGERS TOWER",
-      "say": "Secret deodorant shot an ad inside Avengers Tower."
+      "say": "Secret deodorant shot an ad inside Avengers Tower.",
+      "clip": "trailer-final",
+      "start": 171.0,
+      "dur": 4.8
     },
     {
       "visual": "brand",
       "brand_name": "NBL Australia",
       "product": "ALL 10 CLUBS IN MARVEL JERSEYS",
-      "say": "Even Australian basketball put all 10 teams in Marvel jerseys."
+      "say": "Even Australian basketball put all 10 teams in Marvel jerseys.",
+      "clip": "trailer-1",
+      "start": 45.0,
+      "dur": 5.7
     },
     {
       "visual": "money",
       "big": "$115",
       "sub": "PANDORA'S DOCTOR DOOM CHARM",
-      "say": "Pandora made a $115 Doom mask charm."
+      "say": "Pandora made a $115 Doom mask charm.",
+      "clip": "trailer-1",
+      "start": 95.5,
+      "dur": 2.5
     },
     {
       "visual": "money",
       "big": "1,800",
       "sub": "FREE MOVIE TICKETS FROM SMIRNOFF",
-      "say": "Smirnoff is giving away 1,800 movie tickets."
+      "say": "Smirnoff is giving away 1,800 movie tickets.",
+      "clip": "trailer-final",
+      "start": 151.0,
+      "dur": 5.2
     },
     {
       "visual": "money",
       "big": "$40M",
       "sub": "IN PRESALES, 100 DAYS OUT",
-      "say": "It passed $40 million in presales 100 days out. Spider-Man needed until 40 days."
+      "say": "It passed $40 million in presales 100 days out. Spider-Man needed until 40 days.",
+      "clip": "trailer-final",
+      "start": 155.5,
+      "dur": 6.0
     },
     {
       "visual": "bars",
@@ -277,17 +352,29 @@
         "SALES"
       ],
       "title": "OPENING WEEKEND, U.S.",
-      "say": "And tracking says its opening could beat Spider-Man's record."
+      "say": "And tracking says its opening could beat Spider-Man's record.",
+      "clip": "trailer-1",
+      "start": 93.5,
+      "dur": 4.6
     },
     {
       "visual": "brand",
       "brand_name": "Doomsday is Friday",
       "product": "THE BRANDS GOT THERE FIRST",
-      "say": "Doomsday opens Friday. The brands got there first."
+      "say": "Doomsday opens Friday. The brands got there first.",
+      "clip": "trailer-final",
+      "start": 178.0,
+      "dur": 4.0
     },
     {
       "visual": "endcard",
-      "next": "FOLLOW FOR THE NEXT DEAL"
+      "line1": "DON'T BE THE BRAND",
+      "line1b": "THAT SAID NO.",
+      "line2": "Brands + filmmakers meet here",
+      "url": "filmmortal.com",
+      "next": "FOLLOW FOR THE NEXT DEAL",
+      "say": "Filmmortal dot com. Don't be the brand that said no.",
+      "speak": "Film mortal dot com. Don't be the brand that said no."
     }
   ]
 }

@@ -1083,7 +1083,7 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False, focus=None, s
             pre_ = f"crop={w}:{h}:{x}:{y},pad={w}:{h + 2 * rh}:0:{rh}:black,crop={rw}:{rh}:{x0}:{y0 + rh}"
             x, y, w, h = 0, 0, 0, 0
         look_ = ("eq=brightness=-0.04:saturation=1.12:contrast=1.08,unsharp=5:5:0.6" if sharp
-                 else "boxblur=2:1,eq=brightness=-0.14:saturation=1.15:contrast=1.05")
+                 else "boxblur=1:1,eq=brightness=-0.06:saturation=1.18:contrast=1.06")   # text sits on plates now: keep the footage bright
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                         "-vf", (pre_ if focus else f"crop={w}:{h}:{x}:{y}") + ",scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
                                f"crop=1080:1920,{look_},fps={FPS}",
@@ -1217,10 +1217,10 @@ def v_clip(c, b, t, dur):
             b = {**b, **steps_[i_]}
             txt, t = b.get("big", ""), t - i_ * per_
         p_ = prog(t, 0.05, 0.28)
-        big = text_layer(txt, "display", fit_size(txt, "display", 230, 960), c.acc, c.acc)
+        big = text_layer(txt, "display", fit_size(txt, "display", 230, 940), c.acc, c.acc, 7, TEAL)
         place(c.canvas, big, CX, top - 175, scale=1.35 - 0.35 * ease_back(p_), alpha=ease_out(p_ * 1.6))
         if b.get("sub"):
-            sl = fit_text(b["sub"].upper(), "bold", 50, 960, min_size=30, fill=INK)
+            sl = plate(fit_text(b["sub"].upper(), "bold", 50, 900, min_size=30, fill=INK))
             place(c.canvas, sl, CX, bottom + 70, alpha=ease_out(prog(t, 0.35, 0.3)))
         return
     if b.get("_cut_labels"):
@@ -2032,7 +2032,9 @@ def add_cold_open(story):
     if not clips_:
         return
     hk = story.get("hook") or {}
-    src_b = next((b for b in clips_ if b["clip"] == hk.get("clip")), clips_[0])
+    src_b = next((b for b in clips_ if b["clip"] == hk.get("clip")), None)
+    if src_b is None:   # the hook may use a clip that otherwise only runs behind narration
+        src_b = {"clip": hk["clip"]} if hk.get("clip") in (story.get("clips") or {}) else clips_[0]
     money = next((b for b in beats if b.get("visual") == "money" and b.get("big")), None) or {}
     big = hk.get("big") or money.get("big")
     if not big:
