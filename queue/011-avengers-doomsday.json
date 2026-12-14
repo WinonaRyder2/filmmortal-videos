@@ -1,7 +1,7 @@
 {
   "id": "011-avengers-doomsday",
   "title": "Avengers: Doomsday Hasn't Opened Yet. The Brands Already Cashed In.",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "Marvel Studios",
@@ -81,7 +81,10 @@
     "https://www.comicbasics.com/?p=199433",
     "https://www.comicbasics.com/?p=185792",
     "https://www.boxofficepro.com/?p=46736",
-    "https://fictionhorizon.com/?p=401954"
+    "https://fictionhorizon.com/?p=401954",
+    "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-event-disappoints-after-trailer-no-show-and-bizarre-autographed-doctor-doom-coffee-gifts/",
+    "https://fictionhorizon.com/avengers-doomsday-takes-fans-inside-the-new-avengers-tower-with-a-get-ready-with-me-workday-promo/",
+    "https://www.comicbasics.com/avengers-doomsday-presales-are-reportedly-rewriting-the-box-office-playbook/"
   ],
   "contains_ai_voice": true,
   "pinned_comment": "Would you buy Doctor Doom's coffee? Yes or no.",
@@ -103,14 +106,241 @@
       {
         "stage": "checked",
         "at": "2026-12-14T09:11:15+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-14T09:32:40+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-14T09:11:15+00:00"
+    "stage": "landed",
+    "at": "2026-12-14T09:32:40+00:00"
   },
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/011-avengers-doomsday.research.json",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "money",
+        "start": 5.0,
+        "dur": 7.65,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "bars",
+        "start": 12.47,
+        "dur": 7.73,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 20.02,
+        "dur": 5.16,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "clip",
+        "start": 25.19,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 5,
+        "visual": "brand",
+        "start": 33.22,
+        "dur": 4.45,
+        "clip_lane": false
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 37.67,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 45.67,
+        "dur": 4.84,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 50.33,
+        "dur": 4.34,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "brand",
+        "start": 54.5,
+        "dur": 5.02,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "brand",
+        "start": 59.33,
+        "dur": 4.6,
+        "clip_lane": false
+      },
+      {
+        "beat": 11,
+        "visual": "clip",
+        "start": 63.93,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 71.93,
+        "dur": 6.61,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "clip",
+        "start": 78.55,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 14,
+        "visual": "clip",
+        "start": 86.58,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 15,
+        "visual": "brand",
+        "start": 94.61,
+        "dur": 4.37,
+        "clip_lane": false
+      },
+      {
+        "beat": 16,
+        "visual": "brand",
+        "start": 98.8,
+        "dur": 3.44,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 102.06,
+        "dur": 5.48,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "brand",
+        "start": 107.36,
+        "dur": 4.55,
+        "clip_lane": false
+      },
+      {
+        "beat": 19,
+        "visual": "brand",
+        "start": 111.73,
+        "dur": 5.33,
+        "clip_lane": false
+      },
+      {
+        "beat": 20,
+        "visual": "money",
+        "start": 116.88,
+        "dur": 4.71,
+        "clip_lane": false
+      },
+      {
+        "beat": 21,
+        "visual": "money",
+        "start": 121.42,
+        "dur": 3.76,
+        "clip_lane": false
+      },
+      {
+        "beat": 22,
+        "visual": "money",
+        "start": 124.99,
+        "dur": 7.46,
+        "clip_lane": false
+      },
+      {
+        "beat": 23,
+        "visual": "bars",
+        "start": 132.28,
+        "dur": 4.19,
+        "clip_lane": false
+      },
+      {
+        "beat": 24,
+        "visual": "brand",
+        "start": 136.29,
+        "dur": 4.6,
+        "clip_lane": false
+      },
+      {
+        "beat": 25,
+        "visual": "endcard",
+        "start": 140.71,
+        "dur": 4.44,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 144.1,
+      "target": [
+        120,
+        180
+      ]
+    },
+    "music_share": 0.25
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49248879673",
+    "at": "2026-12-14T09:32:40+00:00"
+  },
+  "file": "011-avengers-doomsday.mp4",
+  "aspect": "9:16",
+  "duration_sec": 144.1,
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "scene 'Avengers: Doomsday sold over $...' runs 6.9s: split it (change visuals every 2-4s)",
       "scene 'Its final trailer pulled 563 m...' runs 7.0s: split it (change visuals every 2-4s)",
@@ -118,22 +348,400 @@
       "scene 'It passed $40 million in presa...' runs 6.7s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/011-avengers-doomsday.research.json",
-    "at": "2026-12-14T09:11:15+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49248879673",
-    "length": {
-      "sec": 144.1,
-      "target": [
-        120,
-        180
-      ]
-    }
+    ]
   },
-  "last_render": {
-    "ok": false,
-    "blocked": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49244652882",
-    "at": "2026-12-14T08:54:47+00:00"
+  "clip_previews": "011-avengers-doomsday_clips.jpg",
+  "asset_credits": [
+    {
+      "type": "clip",
+      "name": "trailer-final",
+      "credit_line": "MARVEL · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "trailer-1",
+      "credit_line": "MARVEL · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "happy",
+      "credit_line": "HAPPY · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "kfc",
+      "credit_line": "KFC · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "dunkin",
+      "credit_line": "DUNKIN' · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "jeep",
+      "credit_line": "JEEP · YOUTUBE",
+      "url": ""
+    }
+  ],
+  "found_clips": [],
+  "clip_log": {
+    "clips": [
+      {
+        "name": "trailer-final",
+        "src": "clips/011/trailer-final.mp4",
+        "official": true,
+        "credit": "MARVEL · YOUTUBE",
+        "brand": "Marvel Studios",
+        "scene": "Avengers: Doomsday | Final Trailer",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk"
+      },
+      {
+        "name": "happy",
+        "src": "clips/011/happy.mp4",
+        "official": true,
+        "credit": "HAPPY · YOUTUBE",
+        "brand": "happy coffee",
+        "scene": "Happy | Marvel Studios' Avengers: Doomsday",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1i69GASAXvX3AiCdMtl77vKqfcNStcz1H/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1i69GASAXvX3AiCdMtl77vKqfcNStcz1H/view?usp=drivesdk"
+      },
+      {
+        "name": "trailer-1",
+        "src": "clips/011/trailer-1.mp4",
+        "official": true,
+        "credit": "MARVEL · YOUTUBE",
+        "brand": "Marvel Studios",
+        "scene": "Avengers: Doomsday | Official Trailer",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk"
+      },
+      {
+        "name": "kfc",
+        "src": "clips/011/kfc.mp4",
+        "official": true,
+        "credit": "KFC · YOUTUBE",
+        "brand": "KFC",
+        "scene": "KFC & Doctor Doom",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/111fK6sgLUdrfVFvmEsL7pF8hYXSoc7O6/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/111fK6sgLUdrfVFvmEsL7pF8hYXSoc7O6/view?usp=drivesdk"
+      },
+      {
+        "name": "dunkin",
+        "src": "clips/011/dunkin.mp4",
+        "official": true,
+        "credit": "DUNKIN' · YOUTUBE",
+        "brand": "Dunkin'",
+        "scene": "Avengers: Doomsday - Munchkins Incursion Dunkin' Commercial",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1SoGeIOiBA8m8hA-0sgmvm8YwG_5mr2H9/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1SoGeIOiBA8m8hA-0sgmvm8YwG_5mr2H9/view?usp=drivesdk"
+      },
+      {
+        "name": "jeep",
+        "src": "clips/011/jeep.mp4",
+        "official": true,
+        "credit": "JEEP · YOUTUBE",
+        "brand": "Jeep",
+        "scene": "Avengers: Doomsday: A Jeep 4x4 For Any Universe",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1gxUL54UrOkPGdTl3h1Wfmrr03Z76ERi9/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1gxUL54UrOkPGdTl3h1Wfmrr03Z76ERi9/view?usp=drivesdk"
+      }
+    ],
+    "shots": [
+      {
+        "scene": 1,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 133.0,
+        "out": 138.0,
+        "seconds_used": 5.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 2,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 103.0,
+        "out": 111.0,
+        "seconds_used": 8.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 3,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 137.0,
+        "out": 144.5,
+        "seconds_used": 7.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 4,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 84.0,
+        "out": 89.5,
+        "seconds_used": 5.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 5,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 95.0,
+        "out": 103.03,
+        "seconds_used": 8.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 6,
+        "clip": "happy",
+        "brand": "happy coffee",
+        "what": "Happy | Marvel Studios' Avengers: Doomsday",
+        "source": "https://drive.google.com/file/d/1i69GASAXvX3AiCdMtl77vKqfcNStcz1H/view?usp=drivesdk",
+        "in": 1.8,
+        "out": 5.8,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 7,
+        "clip": "happy",
+        "brand": "happy coffee",
+        "what": "Happy | Marvel Studios' Avengers: Doomsday",
+        "source": "https://drive.google.com/file/d/1i69GASAXvX3AiCdMtl77vKqfcNStcz1H/view?usp=drivesdk",
+        "in": 6.0,
+        "out": 14.0,
+        "seconds_used": 8.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 8,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 97.6,
+        "out": 101.8,
+        "seconds_used": 4.2,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 9,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 8.0,
+        "out": 12.4,
+        "seconds_used": 4.4,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 10,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 164.5,
+        "out": 169.8,
+        "seconds_used": 5.3,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 11,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 143.0,
+        "out": 147.7,
+        "seconds_used": 4.7,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 12,
+        "clip": "kfc",
+        "brand": "KFC",
+        "what": "KFC & Doctor Doom",
+        "source": "https://drive.google.com/file/d/111fK6sgLUdrfVFvmEsL7pF8hYXSoc7O6/view?usp=drivesdk",
+        "in": 50.0,
+        "out": 58.0,
+        "seconds_used": 8.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 13,
+        "clip": "kfc",
+        "brand": "KFC",
+        "what": "KFC & Doctor Doom",
+        "source": "https://drive.google.com/file/d/111fK6sgLUdrfVFvmEsL7pF8hYXSoc7O6/view?usp=drivesdk",
+        "in": 11.0,
+        "out": 18.6,
+        "seconds_used": 7.6,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 14,
+        "clip": "dunkin",
+        "brand": "Dunkin'",
+        "what": "Avengers: Doomsday - Munchkins Incursion Dunkin' Commercial",
+        "source": "https://drive.google.com/file/d/1SoGeIOiBA8m8hA-0sgmvm8YwG_5mr2H9/view?usp=drivesdk",
+        "in": 21.5,
+        "out": 29.53,
+        "seconds_used": 8.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 15,
+        "clip": "jeep",
+        "brand": "Jeep",
+        "what": "Avengers: Doomsday: A Jeep 4x4 For Any Universe",
+        "source": "https://drive.google.com/file/d/1gxUL54UrOkPGdTl3h1Wfmrr03Z76ERi9/view?usp=drivesdk",
+        "in": 37.0,
+        "out": 45.03,
+        "seconds_used": 8.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 16,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 135.5,
+        "out": 140.0,
+        "seconds_used": 4.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 17,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 55.5,
+        "out": 59.3,
+        "seconds_used": 3.8,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 18,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 65.0,
+        "out": 69.9,
+        "seconds_used": 4.9,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 19,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 171.0,
+        "out": 175.8,
+        "seconds_used": 4.8,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 20,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 45.0,
+        "out": 50.7,
+        "seconds_used": 5.7,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 21,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 95.5,
+        "out": 98.0,
+        "seconds_used": 2.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 22,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 151.0,
+        "out": 156.2,
+        "seconds_used": 5.2,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 23,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 155.5,
+        "out": 161.5,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 24,
+        "clip": "trailer-1",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Official Trailer",
+        "source": "https://drive.google.com/file/d/1_HXWceL6Thh1FSXyZcAel9CHYP4jbmLD/view?usp=drivesdk",
+        "in": 93.5,
+        "out": 98.1,
+        "seconds_used": 4.6,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 25,
+        "clip": "trailer-final",
+        "brand": "Marvel Studios",
+        "what": "Avengers: Doomsday | Final Trailer",
+        "source": "https://drive.google.com/file/d/1zq7H0foG-sfLPBNTXj6BiWO4NgOVtYLD/view?usp=drivesdk",
+        "in": 178.0,
+        "out": 182.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      }
+    ]
+  },
+  "video": {
+    "release_tag": "ep-011-avengers-doomsday",
+    "asset": "011-avengers-doomsday.mp4",
+    "clips_asset": "011-avengers-doomsday_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49248879673",
+    "rendered_at": "2026-12-14T09:32:40+00:00"
   }
 }
