@@ -111,8 +111,8 @@
       "status": "FAKE BRAND",
       "say": "Weazel News. A fake Fox News.",
       "clip": "tom-petty",
-      "start": 64.0,
-      "dur": 0.9,
+      "start": 61.0,
+      "dur": 0.7,
       "focus": [
         0.14,
         0.85,
@@ -186,6 +186,22 @@
     },
     {
       "visual": "brand",
+      "brand_name": "Pindayho",
+      "product": "VICE CITY'S FAKE BEER",
+      "status": "FAKE BRAND",
+      "say": "Pindayho. Even the beer they're drinking is fake.",
+      "clip": "pointer-sisters",
+      "start": 77.55,
+      "dur": 0.1,
+      "focus": [
+        0.71,
+        0.86,
+        0.8
+      ],
+      "sharp": true
+    },
+    {
+      "visual": "brand",
       "brand_name": "Chacey's",
       "product": "A FAKE ARBY'S",
       "say": "One fake chain, Chacey's, mocks Arby's.",
@@ -233,7 +249,7 @@
       "visual": "clip",
       "clip": "tom-petty",
       "start": 19.0,
-      "dur": 6.0,
+      "dur": 8.0,
       "brand_name": "Tom Petty",
       "product": "Love Is a Long Road · Trailer 1",
       "status": "IN TRAILER 1",
@@ -251,8 +267,8 @@
       "status_kind": "promo",
       "stat": "SPOTIFY STREAMS: +182,000%",
       "seq": "2 OF 4",
-      "start": 76.5,
-      "dur": 5.5,
+      "start": 78.3,
+      "dur": 4.0,
       "picked": "Lucia and Jason clinking fake Pindayho beers at a bar, then the dock at sunset"
     },
     {
