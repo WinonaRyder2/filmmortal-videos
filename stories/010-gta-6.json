@@ -21,7 +21,7 @@
   "topic": "GTA 6",
   "target_sec": [
     105,
-    130
+    145
   ],
   "clips_only": true,
   "beats": [
@@ -29,13 +29,19 @@
       "visual": "money",
       "big": "$3.79B",
       "sub": "GTA VI · DAY ONE",
-      "say": "GTA 6 made $3.79 billion in one day."
+      "say": "GTA 6 made $3.79 billion in one day.",
+      "clip": "tom-petty",
+      "start": 8.0,
+      "dur": 3.9
     },
     {
       "visual": "brand",
       "brand_name": "#1 ever",
       "product": "BIGGEST ENTERTAINMENT LAUNCH IN HISTORY",
-      "say": "The biggest entertainment launch in history. Any movie, any album, any game."
+      "say": "The biggest entertainment launch in history. Any movie, any album, any game.",
+      "clip": "tom-petty",
+      "start": 27.6,
+      "dur": 6.0
     },
     {
       "visual": "bars",
@@ -48,169 +54,193 @@
         "Avengers: Endgame"
       ],
       "title": "ONE DAY VS. A WHOLE MOVIE RUN",
-      "say": "That's more than Avengers: Endgame made in its entire run: $2.94 billion."
+      "say": "That's more than Avengers: Endgame made in its entire run: $2.94 billion.",
+      "clip": "pointer-sisters",
+      "start": 135.0,
+      "dur": 5.0
     },
     {
       "visual": "money",
       "big": "32.5M",
       "sub": "COPIES SOLD BEFORE LAUNCH",
-      "say": "32.5 million copies sold before it even came out."
+      "say": "32.5 million copies sold before it even came out.",
+      "clip": "pointer-sisters",
+      "start": 3.0,
+      "dur": 5.0
     },
     {
       "visual": "brand",
       "brand_name": "No real brands",
       "product": "NO PRODUCT PLACEMENT",
-      "say": "And not one real brand paid to be in it."
+      "say": "And not one real brand paid to be in it.",
+      "clip": "pointer-sisters",
+      "start": 31.5,
+      "dur": 5.0
     },
     {
       "visual": "brand",
       "brand_name": "Ad agencies",
       "product": "WANTED IN. GOT TOLD NO.",
-      "say": "Ad agencies were furious."
+      "say": "Ad agencies were furious.",
+      "clip": "tom-petty",
+      "start": 25.0,
+      "dur": 2.4
     },
     {
       "visual": "brand",
       "brand_name": "Rockstar said no",
       "product": "\"ALL THE BRANDS ARE MADE UP\"",
-      "say": "Brands wanted in. Take-Two's boss: all the brands are made up."
+      "say": "Brands wanted in. Take-Two's boss: all the brands are made up.",
+      "clip": "tom-petty",
+      "start": 16.0,
+      "dur": 6.0
     },
     {
       "visual": "brand",
       "brand_name": "Look closer",
       "product": "EVERY LOGO IN VICE CITY IS FAKE",
-      "say": "Look closer. Every logo in Vice City is fake."
+      "say": "Look closer. Every logo in Vice City is fake.",
+      "clip": "tom-petty",
+      "start": 65.95,
+      "dur": 1.5
     },
     {
-      "visual": "clip",
+      "visual": "brand",
+      "brand_name": "Weazel News",
+      "product": "PARODY OF FOX NEWS",
+      "status": "FAKE BRAND",
+      "say": "Weazel News. A fake Fox News.",
       "clip": "tom-petty",
-      "song_secs": 0,
-      "max_dur": 10,
-      "seq": "PARODY BRANDS",
-      "cuts": [
-        [
-          60.95,
-          61.65,
-          {
-            "hold": 0.9,
-            "brand_name": "Weazel News",
-            "product": "PARODY OF FOX NEWS",
-            "status": "FAKE BRAND",
-            "status_kind": "promo",
-            "zoom": [
-              0.0,
-              0.26,
-              0.78
-            ]
-          }
-        ],
-        [
-          61.95,
-          62.7,
-          {
-            "hold": 0.9,
-            "brand_name": "Mega Noticias",
-            "product": "PARODY OF TELEMUNDO",
-            "status": "FAKE BRAND",
-            "status_kind": "promo",
-            "zoom": [
-              0.3,
-              0.3,
-              0.7
-            ]
-          }
-        ],
-        [
-          65.95,
-          66.5,
-          {
-            "hold": 0.9,
-            "brand_name": "Pißwasser",
-            "product": "PARODY OF BUDWEISER",
-            "status": "FAKE BRAND",
-            "status_kind": "promo",
-            "zoom": [
-              0.02,
-              0.18,
-              0.35
-            ]
-          }
-        ],
-        [
-          66.5,
-          67.45,
-          {
-            "hold": 0.9,
-            "brand_name": "eCola",
-            "product": "PARODY OF COCA-COLA",
-            "status": "FAKE BRAND",
-            "status_kind": "promo",
-            "zoom": [
-              0.0,
-              0.0,
-              0.6
-            ]
-          }
-        ],
-        [
-          74.0,
-          74.65,
-          {
-            "hold": 1.0,
-            "brand_name": "Logger Light",
-            "product": "FAKE BEER, REAL PRICE TAG",
-            "status": "FAKE BRAND",
-            "status_kind": "promo",
-            "zoom": [
-              0.55,
-              0.55,
-              0.45
-            ]
-          }
-        ]
-      ]
+      "start": 64.0,
+      "dur": 0.9,
+      "focus": [
+        0.14,
+        0.85,
+        0.45
+      ],
+      "sharp": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Mega Noticias",
+      "product": "PARODY OF TELEMUNDO",
+      "status": "FAKE BRAND",
+      "say": "Mega Noticias. A fake Telemundo.",
+      "clip": "tom-petty",
+      "start": 61.95,
+      "dur": 0.8,
+      "focus": [
+        0.9,
+        0.85,
+        0.45
+      ],
+      "sharp": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "eCola",
+      "product": "PARODY OF COCA-COLA",
+      "status": "FAKE BRAND",
+      "say": "eCola. A fake Coca-Cola.",
+      "clip": "tom-petty",
+      "start": 67.25,
+      "dur": 0.2,
+      "focus": [
+        0.17,
+        0.27,
+        0.4
+      ],
+      "sharp": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Pißwasser",
+      "product": "PARODY OF BUDWEISER",
+      "status": "FAKE BRAND",
+      "say": "Pißwasser. A fake Budweiser.",
+      "clip": "tom-petty",
+      "start": 67.25,
+      "dur": 0.2,
+      "focus": [
+        0.53,
+        0.16,
+        0.35
+      ],
+      "sharp": true
+    },
+    {
+      "visual": "brand",
+      "brand_name": "Logger Light",
+      "product": "FAKE BEER, REAL PRICE TAG",
+      "status": "FAKE BRAND",
+      "say": "Logger Light. Fake beer.",
+      "clip": "tom-petty",
+      "start": 74.0,
+      "dur": 0.65,
+      "focus": [
+        0.86,
+        0.72,
+        0.5
+      ],
+      "sharp": true
     },
     {
       "visual": "brand",
       "brand_name": "Chacey's",
       "product": "A FAKE ARBY'S",
-      "say": "One fake chain, Chacey's, mocks Arby's."
+      "say": "One fake chain, Chacey's, mocks Arby's.",
+      "clip": "pointer-sisters",
+      "start": 123.0,
+      "dur": 3.0
     },
     {
       "visual": "brand",
       "brand_name": "Arby's loved it",
       "product": "PRAISED ROCKSTAR ON X · FOR FREE",
-      "say": "Arby's loved it, and praised Rockstar on X. For free."
+      "say": "Arby's loved it, and praised Rockstar on X. For free.",
+      "clip": "pointer-sisters",
+      "start": 87.0,
+      "dur": 5.0
     },
     {
       "visual": "brand",
       "brand_name": "Fake beer, real cans",
       "product": "14 BEER LABELS FILED",
-      "say": "Then the fake beer became real. 14 beer labels, filed."
+      "say": "Then the fake beer became real. 14 beer labels, filed.",
+      "clip": "pointer-sisters",
+      "start": 38.0,
+      "dur": 4.0
     },
     {
       "visual": "money",
       "big": "$200",
       "sub": "3 CANS OF FAKE BEER, RESOLD",
-      "say": "Three-can sets resell for up to $200."
+      "say": "Three-can sets resell for up to $200.",
+      "clip": "pointer-sisters",
+      "start": 91.0,
+      "dur": 4.0
     },
     {
       "visual": "brand",
       "brand_name": "So who cashed in?",
       "product": "THE SONGS, THE CONSOLE, THE CITY",
-      "say": "So who cashed in?"
+      "say": "So who cashed in?",
+      "clip": "pointer-sisters",
+      "start": 96.0,
+      "dur": 3.0
     },
     {
       "visual": "clip",
       "clip": "tom-petty",
+      "start": 19.0,
+      "dur": 6.0,
       "brand_name": "Tom Petty",
       "product": "Love Is a Long Road · Trailer 1",
       "status": "IN TRAILER 1",
-      "status_kind": "promo",
       "stat": "SPOTIFY STREAMS: +36,979%",
-      "seq": "1 OF 4",
-      "start": 19.0,
-      "dur": 6.0,
-      "picked": "flamingos, the beach crowd and a boat in Vice City, as Love Is a Long Road plays"
+      "picked": "flamingos, the beach crowd and a boat in Vice City",
+      "status_kind": "promo",
+      "seq": "1 OF 4"
     },
     {
       "visual": "clip",
@@ -222,7 +252,7 @@
       "stat": "SPOTIFY STREAMS: +182,000%",
       "seq": "2 OF 4",
       "start": 76.5,
-      "dur": 6.0,
+      "dur": 5.5,
       "picked": "Lucia and Jason clinking fake Pindayho beers at a bar, then the dock at sunset"
     },
     {
@@ -236,7 +266,7 @@
       "seq": "3 OF 4",
       "picked": "skydive over Vice City into the GTA VI x PS5 end card and PlayStation logo",
       "start": 43.4,
-      "dur": 8.0
+      "dur": 5.5
     },
     {
       "visual": "clip",
@@ -248,19 +278,25 @@
       "stat": "REAL BURGER SHOT MEAL: $37+",
       "seq": "4 OF 4",
       "start": 75.0,
-      "dur": 8.0
+      "dur": 4.0
     },
     {
       "visual": "money",
       "big": "39M",
       "sub": "PS5 PLAYERS IN 4 DAYS",
-      "say": "In four days: 39 million PS5 players."
+      "say": "In four days: 39 million PS5 players.",
+      "clip": "playstation",
+      "start": 17.0,
+      "dur": 5.0
     },
     {
       "visual": "money",
       "big": "683M",
       "sub": "HOURS IN VICE CITY",
-      "say": "683 million hours in Vice City."
+      "say": "683 million hours in Vice City.",
+      "clip": "playstation",
+      "start": 25.4,
+      "dur": 3.4
     },
     {
       "visual": "bars",
@@ -273,7 +309,10 @@
         "GTA V"
       ],
       "title": "DAY ONE SALES",
-      "say": "Day one was about 4.7 times what its predecessor made."
+      "say": "Day one was about 4.7 times what its predecessor made.",
+      "clip": "playstation",
+      "start": 32.0,
+      "dur": 3.5
     },
     {
       "visual": "bars",
@@ -282,13 +321,19 @@
         "VIEWS"
       ],
       "title": "VIEWS IN 24 HOURS",
-      "say": "Its second trailer pulled 475 million views in a day."
+      "say": "Its second trailer pulled 475 million views in a day.",
+      "clip": "pointer-sisters",
+      "start": 144.0,
+      "dur": 4.0
     },
     {
       "visual": "brand",
       "brand_name": "The brand that said no",
       "product": "BIGGEST ENTERTAINMENT LAUNCH EVER",
-      "say": "Rockstar can afford to say no to brands. Can you?"
+      "say": "Rockstar can afford to say no to brands. Can you?",
+      "clip": "pointer-sisters",
+      "start": 150.0,
+      "dur": 3.0
     },
     {
       "visual": "endcard",
@@ -368,7 +413,7 @@
   ],
   "hook": {
     "clip": "playstation",
-    "start": 9.0,
+    "start": 8.0,
     "secs": 5,
     "big": "$3.79B",
     "sub": "IN 24 HOURS",
@@ -386,5 +431,7 @@
         "sub": "BIGGEST LAUNCH IN HISTORY"
       }
     ]
-  }
+  },
+  "voice_over_footage": true,
+  "big_clips": true
 }
