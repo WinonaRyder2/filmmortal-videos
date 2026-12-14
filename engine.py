@@ -1050,15 +1050,26 @@ def video_height(path):
     return full_frame_crop(path)[3]
 
 
-def extract_clip(src, start, dur, crop, outdir, behind_text=False):
+def extract_clip(src, start, dur, crop, outdir, behind_text=False, focus=None, sharp=False, tall=False):
     """Cut a short clip once: graded foreground frames + a blurred full-screen backdrop.
     behind_text: the footage fills the screen, lightly blurred and dimmed, behind a card."""
     os.makedirs(outdir, exist_ok=True)
     x, y, w, h = crop
     if behind_text:
+        pre_ = None
+        if focus:   # frame a part of the picture (a logo, a sign): [x, y] centre and h, as fractions
+            fx, fy, fh = [float(v) for v in focus]
+            rh = max(64, int(h * min(1.0, fh)) // 2 * 2)
+            rw = min(w, int(rh * 9 / 16) // 2 * 2)
+            x0 = int(min(max(0, fx * w - rw / 2), w - rw))
+            y0 = int(fy * h - 0.62 * rh)   # the logo sits low on screen, under the title; black fills above
+            pre_ = f"crop={w}:{h}:{x}:{y},pad={w}:{h + 2 * rh}:0:{rh}:black,crop={rw}:{rh}:{x0}:{y0 + rh}"
+            x, y, w, h = 0, 0, 0, 0
+        look_ = ("eq=brightness=-0.04:saturation=1.12:contrast=1.08,unsharp=5:5:0.6" if sharp
+                 else "boxblur=2:1,eq=brightness=-0.14:saturation=1.15:contrast=1.05")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
-                        "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:1920:flags=lanczos,crop=1080:1920,boxblur=2:1,"
-                               f"eq=brightness=-0.14:saturation=1.15:contrast=1.05,fps={FPS}",
+                        "-vf", (pre_ if focus else f"crop={w}:{h}:{x}:{y}") + ",scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+                               f"crop=1080:1920,{look_},fps={FPS}",
                         "-pix_fmt", "yuvj420p", "-q:v", "3", os.path.join(outdir, "b_%04d.jpg")], check=True)
         n = len([f for f in os.listdir(outdir) if f.startswith("b_")])
         for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
@@ -1066,7 +1077,7 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False):
         return n
     grade = "eq=contrast=1.10:saturation=1.12:gamma=0.97,unsharp=5:5:0.7"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
-                    "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale=1080:-2:flags=lanczos,fps={FPS}",
+                    "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale={'-2:1000' if tall else '1080:-2'}:flags=lanczos,fps={FPS}",
                     "-pix_fmt", "yuvj420p", "-q:v", "2", os.path.join(outdir, "f_%04d.jpg")], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},scale=-2:480,crop=270:480,boxblur=18:2,"
@@ -1106,6 +1117,10 @@ def rounded_mask(w, h, r):
 
 def clip_panel(c, b, t, dur, cy=962, pw=1000):
     fr = clip_pick(b, t)
+    if b.get("_square") and fr.width > fr.height:   # big square panel: the middle of the picture
+        ox_ = (fr.width - fr.height) // 2
+        fr = fr.crop((ox_, 0, ox_ + fr.height, fr.height))
+        cy = 1130
     ph = int(pw * fr.height / fr.width)
     # slow push-in across the whole beat; freeze on the last frame if the shot is shorter
     z = 1.0 + 0.07 * clamp(t / max(dur, 0.1))
@@ -2132,7 +2147,7 @@ def build(story_path, out_dir, preview=False, check_only=False):
     for k, b in enumerate(beats):
         if not b.get("clip"):
             continue
-        if lane and b.get("visual") != "clip" and (b.get("say") or b.get("speak")):
+        if lane and b.get("visual") != "clip" and (b.get("say") or b.get("speak")) and not story.get("voice_over_footage"):
             # house rule: the voice never plays over film footage. Real clips play alone, with their own sound;
             # the narrated card goes over the product photo, or the plain background when there is none.
             ck = b.pop("clip")
@@ -2308,7 +2323,11 @@ def build(story_path, out_dir, preview=False, check_only=False):
                 dur = min(dur, max(1.0, total_ - start - 0.1))
                 b["start"], b["dur"] = round(start, 2), round(dur, 2)
         try:
-            b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot)
+            b["_n"] = extract_clip(src, start, dur, crop, d_, behind_text=not shot,
+                                   focus=None if shot else b.get("focus"), sharp=bool(b.get("sharp")),
+                                   tall=bool(shot and story.get("big_clips")))
+            if shot and story.get("big_clips"):
+                b["_square"] = True   # the real clip fills a big square panel instead of a thin strip
         except subprocess.CalledProcessError:
             report["errors"].append(f"scene {k + 1}: couldn't cut {dur:.1f}s at {start:.1f}s from "
                                     f"{os.path.basename(cdef['src'])} (the video may be shorter or damaged). "
