@@ -1,7 +1,7 @@
 {
   "id": "010-gta-6",
   "title": "GTA 6 Made $3.79 Billion in a Day. No Real Brands Allowed.",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "Tom Petty",
@@ -55,10 +55,14 @@
       {
         "stage": "checked",
         "at": "2026-12-14T01:58:35+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-14T02:17:58+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-14T01:58:35+00:00"
+    "stage": "landed",
+    "at": "2026-12-14T02:17:58+00:00"
   },
   "description": "GTA 6 made $3.79B on day one, the biggest entertainment launch ever, and Rockstar let no real brands in: Weazel News, Pißwasser and eCola are all parodies. Who cashed in anyway: Tom Petty (+36,979% streams), The Pointer Sisters (+182,000%), PlayStation's marketing deal and the Miami Heat's Vice City night.\n\n@RockstarGames #fyp #viral #foryou",
   "hashtags": [
@@ -92,33 +96,256 @@
   "contains_ai_voice": true,
   "checks": {
     "pass": true,
-    "errors": [],
-    "warnings": [
-      "scene 'GTA 6 made $3.79 billion in on...' runs 4.8s: split it (change visuals every 2-4s)",
-      "scene 'The biggest entertainment laun...' runs 5.2s: split it (change visuals every 2-4s)",
-      "scene 'That's more than Avengers: End...' runs 6.0s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
     "research": "stories/010-gta-6.research.json",
-    "at": "2026-12-14T01:58:35+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49192676510",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "money",
+        "start": 5.0,
+        "dur": 5.63,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "brand",
+        "start": 10.45,
+        "dur": 5.97,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "bars",
+        "start": 16.25,
+        "dur": 6.76,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "money",
+        "start": 22.83,
+        "dur": 3.92,
+        "clip_lane": false
+      },
+      {
+        "beat": 5,
+        "visual": "brand",
+        "start": 26.56,
+        "dur": 3.6,
+        "clip_lane": false
+      },
+      {
+        "beat": 6,
+        "visual": "brand",
+        "start": 29.98,
+        "dur": 2.35,
+        "clip_lane": false
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 32.15,
+        "dur": 5.2,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 37.18,
+        "dur": 4.18,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "brand",
+        "start": 41.18,
+        "dur": 2.7,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "brand",
+        "start": 43.7,
+        "dur": 2.83,
+        "clip_lane": false
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 46.35,
+        "dur": 1.42,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 47.58,
+        "dur": 1.78,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "brand",
+        "start": 49.19,
+        "dur": 2.54,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "brand",
+        "start": 51.55,
+        "dur": 3.17,
+        "clip_lane": false
+      },
+      {
+        "beat": 15,
+        "visual": "brand",
+        "start": 54.54,
+        "dur": 3.54,
+        "clip_lane": false
+      },
+      {
+        "beat": 16,
+        "visual": "brand",
+        "start": 57.9,
+        "dur": 4.16,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 61.88,
+        "dur": 5.23,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "money",
+        "start": 66.93,
+        "dur": 3.06,
+        "clip_lane": false
+      },
+      {
+        "beat": 19,
+        "visual": "brand",
+        "start": 69.81,
+        "dur": 1.92,
+        "clip_lane": false
+      },
+      {
+        "beat": 20,
+        "visual": "clip",
+        "start": 71.72,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 21,
+        "visual": "clip",
+        "start": 79.72,
+        "dur": 4.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 22,
+        "visual": "clip",
+        "start": 83.72,
+        "dur": 5.5,
+        "clip_lane": true
+      },
+      {
+        "beat": 23,
+        "visual": "clip",
+        "start": 89.22,
+        "dur": 4.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 24,
+        "visual": "money",
+        "start": 93.26,
+        "dur": 4.07,
+        "clip_lane": false
+      },
+      {
+        "beat": 25,
+        "visual": "money",
+        "start": 97.14,
+        "dur": 3.42,
+        "clip_lane": false
+      },
+      {
+        "beat": 26,
+        "visual": "bars",
+        "start": 100.38,
+        "dur": 4.21,
+        "clip_lane": false
+      },
+      {
+        "beat": 27,
+        "visual": "bars",
+        "start": 104.41,
+        "dur": 4.54,
+        "clip_lane": false
+      },
+      {
+        "beat": 28,
+        "visual": "brand",
+        "start": 108.77,
+        "dur": 3.68,
+        "clip_lane": false
+      },
+      {
+        "beat": 29,
+        "visual": "endcard",
+        "start": 112.27,
+        "dur": 3.75,
+        "clip_lane": false
+      }
+    ],
     "length": {
       "sec": 115.0,
       "target": [
         105,
         145
       ]
-    }
+    },
+    "music_share": 0.35
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49183394617",
-    "at": "2026-12-14T01:16:58+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49192676510",
+    "at": "2026-12-14T02:17:58+00:00"
   },
   "file": "010-gta-6.mp4",
   "aspect": "9:16",
-  "duration_sec": 109.0,
+  "duration_sec": 115.0,
   "pinned_comment": "Should Rockstar have sold ad space in Vice City? Yes or no.",
   "share_line": "",
   "viral_check": {
@@ -126,7 +353,7 @@
     "warnings": [
       "scene 'GTA 6 made $3.79 billion in on...' runs 4.8s: split it (change visuals every 2-4s)",
       "scene 'The biggest entertainment laun...' runs 5.2s: split it (change visuals every 2-4s)",
-      "scene 'That's more than Avengers: End...' runs 5.8s: split it (change visuals every 2-4s)",
+      "scene 'That's more than Avengers: End...' runs 6.0s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -312,9 +539,9 @@
         "brand": "Tom Petty",
         "what": "Grand Theft Auto VI Trailer 1",
         "source": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
-        "in": 64.0,
-        "out": 64.9,
-        "seconds_used": 0.9,
+        "in": 61.0,
+        "out": 61.7,
+        "seconds_used": 0.7,
         "audio_confirmed": false
       },
       {
@@ -367,13 +594,24 @@
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
         "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+        "in": 77.55,
+        "out": 77.65,
+        "seconds_used": 0.1,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 16,
+        "clip": "pointer-sisters",
+        "brand": "The Pointer Sisters",
+        "what": "Grand Theft Auto VI Trailer 2",
+        "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
         "in": 123.0,
         "out": 126.0,
         "seconds_used": 3.0,
         "audio_confirmed": false
       },
       {
-        "scene": 16,
+        "scene": 17,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -384,7 +622,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 17,
+        "scene": 18,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -395,7 +633,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 18,
+        "scene": 19,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -406,7 +644,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 19,
+        "scene": 20,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -417,29 +655,29 @@
         "audio_confirmed": false
       },
       {
-        "scene": 20,
+        "scene": 21,
         "clip": "tom-petty",
         "brand": "Tom Petty",
         "what": "Grand Theft Auto VI Trailer 1",
         "source": "https://drive.google.com/file/d/1JZSvs4o6fsHt3cMmjuAe4RTMWu_enuWl/view",
         "in": 19.0,
-        "out": 25.0,
-        "seconds_used": 6.0,
-        "audio_confirmed": true
-      },
-      {
-        "scene": 21,
-        "clip": "pointer-sisters",
-        "brand": "The Pointer Sisters",
-        "what": "Grand Theft Auto VI Trailer 2",
-        "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
-        "in": 76.5,
-        "out": 82.0,
-        "seconds_used": 5.5,
+        "out": 27.0,
+        "seconds_used": 8.0,
         "audio_confirmed": true
       },
       {
         "scene": 22,
+        "clip": "pointer-sisters",
+        "brand": "The Pointer Sisters",
+        "what": "Grand Theft Auto VI Trailer 2",
+        "source": "https://drive.google.com/file/d/1_vIYi3_rx-3lDt1FVDgkGh9fTXfnjPoL/view",
+        "in": 78.3,
+        "out": 82.3,
+        "seconds_used": 4.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 23,
         "clip": "playstation",
         "brand": "PlayStation",
         "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
@@ -450,7 +688,7 @@
         "audio_confirmed": true
       },
       {
-        "scene": 23,
+        "scene": 24,
         "clip": "miami-heat",
         "brand": "Miami Heat",
         "what": "A Night In Vice City | GTA VI x Miami Heat",
@@ -461,7 +699,7 @@
         "audio_confirmed": true
       },
       {
-        "scene": 24,
+        "scene": 25,
         "clip": "playstation",
         "brand": "PlayStation",
         "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
@@ -472,7 +710,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 25,
+        "scene": 26,
         "clip": "playstation",
         "brand": "PlayStation",
         "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
@@ -483,7 +721,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 26,
+        "scene": 27,
         "clip": "playstation",
         "brand": "PlayStation",
         "what": "Grand Theft Auto VI - Features Trailer | PS5 Games",
@@ -494,7 +732,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 27,
+        "scene": 28,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -505,7 +743,7 @@
         "audio_confirmed": false
       },
       {
-        "scene": 28,
+        "scene": 29,
         "clip": "pointer-sisters",
         "brand": "The Pointer Sisters",
         "what": "Grand Theft Auto VI Trailer 2",
@@ -527,7 +765,7 @@
     "release_tag": "ep-010-gta-6",
     "asset": "010-gta-6.mp4",
     "clips_asset": "010-gta-6_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49183394617",
-    "rendered_at": "2026-12-14T01:16:58+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49192676510",
+    "rendered_at": "2026-12-14T02:17:58+00:00"
   }
 }
