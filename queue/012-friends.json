@@ -1,7 +1,7 @@
 {
   "id": "012-friends",
   "title": "Friends Ended 22 Years Ago. It Still Makes $1 Billion a Year.",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "HBO Max",
@@ -74,10 +74,38 @@
       "file_url": "https://drive.google.com/file/d/1ZYGq2DOXb15aS0nXQpeAdBMGkZEE0kf1/view?usp=drivesdk"
     }
   ],
-  "description": "",
-  "hashtags": [],
-  "sources": [],
-  "contains_ai_voice": false,
+  "description": "Friends ended in 2004 and still reportedly earns Warner Bros. $1B a year. Diet Coke's 1996 Friends deal, Pottery Barn's apothecary-table episode, Rachel's Ralph Lauren job, Nestlé Toll House, the $2M finale ads, the $425M streaming deal and the cast's $1M-an-episode pay.\n\n@friends #fyp #viral #foryou",
+  "hashtags": [
+    "@friends",
+    "#fyp",
+    "#viral",
+    "#foryou"
+  ],
+  "sources": [
+    "https://Wikipedia.com/wiki/Friends",
+    "https://amp.cnn.com/cnn/style/article/friends-ralph-lauren-collection-scli",
+    "https://corporate.ralphlauren.com/pr_190918_FriendsCollection.html",
+    "https://foxbusiness.com/lifestyle/netflix-bids-farewell-to-friends",
+    "https://friends.fandom.com/wiki/The_One_With_The_Apothecary_Table",
+    "https://hollywoodbranded.com/press/pottery-barn-is-releasing-a-friends-collection/",
+    "https://nexttv.com/news/friends-a-timeline-of-obscene-profitability",
+    "https://www.aol.com/much-friends-cast-paid-reunion-151604534.html",
+    "https://www.aol.com/news/pottery-barn-just-released-friends-183449895.html",
+    "https://www.buzzfeed.com/stephenlaconte/friends-pottery-barn-product-placement",
+    "https://www.cbc.ca/1.4933032",
+    "https://www.cbsnews.com/news/friends-ads-bring-super-price",
+    "https://www.channel4.com/press/news/friends-returns-home-channel-4",
+    "https://www.cheatsheet.com/news/friends-shows-best-product-placement-arc-was-so-seamless-fans-didnt-notice.html",
+    "https://www.hollywoodreporter.com/live-feed/friends-officially-leaving-netflix-warnermedias-streaming-service-1223151",
+    "https://www.marketplace.org/story/2018/12/11/friends-television-show-keeps-giving",
+    "https://www.mashed.com/1514653/friends-diet-coke-super-bowl-ad-campaign",
+    "https://www.newsweek.com/let-backlash-begin-179758",
+    "https://www.televisionacademy.com/news/industry-news/friends-oral-history-30th-anniversary-matthew-perry",
+    "https://www.tvguide.com/news/friends-25th-anniversary-ralph-lauren-line",
+    "https://www.tvguide.com/news/pricey-friends-42869/",
+    "https://www.yahoo.com/entertainment/lego-releases-friends-set-honor-130051593.html"
+  ],
+  "contains_ai_voice": true,
   "progress": {
     "run_id": "49992516612",
     "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
@@ -89,14 +117,245 @@
       {
         "stage": "checked",
         "at": "2026-12-17T06:49:50+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-17T07:30:03+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-17T06:49:50+00:00"
+    "stage": "landed",
+    "at": "2026-12-17T07:30:03+00:00"
   },
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/012-friends.research.json",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "money",
+        "start": 5.03,
+        "dur": 8.17,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "bars",
+        "start": 13.02,
+        "dur": 12.26,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 25.1,
+        "dur": 6.94,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "brand",
+        "start": 31.86,
+        "dur": 3.81,
+        "clip_lane": false
+      },
+      {
+        "beat": 5,
+        "visual": "clip",
+        "start": 35.67,
+        "dur": 7.23,
+        "clip_lane": true
+      },
+      {
+        "beat": 6,
+        "visual": "money",
+        "start": 42.91,
+        "dur": 8.82,
+        "clip_lane": false
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 51.55,
+        "dur": 6.3,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 57.67,
+        "dur": 4.67,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "brand",
+        "start": 62.16,
+        "dur": 3.73,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "clip",
+        "start": 65.89,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 73.92,
+        "dur": 4.53,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 78.27,
+        "dur": 7.47,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "money",
+        "start": 85.56,
+        "dur": 4.68,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "brand",
+        "start": 90.06,
+        "dur": 5.69,
+        "clip_lane": false
+      },
+      {
+        "beat": 15,
+        "visual": "clip",
+        "start": 95.75,
+        "dur": 6.43,
+        "clip_lane": true
+      },
+      {
+        "beat": 16,
+        "visual": "brand",
+        "start": 102.18,
+        "dur": 5.33,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 107.33,
+        "dur": 6.35,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "clip",
+        "start": 113.68,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 19,
+        "visual": "money",
+        "start": 121.68,
+        "dur": 7.71,
+        "clip_lane": false
+      },
+      {
+        "beat": 20,
+        "visual": "money",
+        "start": 129.21,
+        "dur": 2.07,
+        "clip_lane": false
+      },
+      {
+        "beat": 21,
+        "visual": "bars",
+        "start": 131.1,
+        "dur": 6.92,
+        "clip_lane": false
+      },
+      {
+        "beat": 22,
+        "visual": "money",
+        "start": 137.84,
+        "dur": 8.34,
+        "clip_lane": false
+      },
+      {
+        "beat": 23,
+        "visual": "brand",
+        "start": 146.0,
+        "dur": 5.64,
+        "clip_lane": false
+      },
+      {
+        "beat": 24,
+        "visual": "money",
+        "start": 151.46,
+        "dur": 5.04,
+        "clip_lane": false
+      },
+      {
+        "beat": 25,
+        "visual": "brand",
+        "start": 156.32,
+        "dur": 6.99,
+        "clip_lane": false
+      },
+      {
+        "beat": 26,
+        "visual": "endcard",
+        "start": 163.13,
+        "dur": 4.31,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 166.4,
+      "target": [
+        120,
+        180
+      ]
+    },
+    "music_share": 0.23
+  },
+  "file": "012-friends.mp4",
+  "aspect": "9:16",
+  "duration_sec": 166.4,
+  "pinned_comment": "Which Friends brand moment do you remember: Pottery Barn, Diet Coke or Ralph Lauren?",
+  "share_line": "",
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "scene 'Friends ended 22 years ago. It...' runs 7.4s: split it (change visuals every 2-4s)",
       "scene 'Streamers went to war over it....' runs 11.5s: split it (change visuals every 2-4s)",
@@ -113,16 +372,439 @@
       "scene 'Next month, it's back, free, o...' runs 6.3s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/012-friends.research.json",
-    "at": "2026-12-17T06:49:50+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
-    "length": {
-      "sec": 166.4,
-      "target": [
-        120,
-        180
-      ]
+    ]
+  },
+  "clip_previews": "012-friends_clips.jpg",
+  "asset_credits": [
+    {
+      "type": "clip",
+      "name": "reunion",
+      "credit_line": "HBO MAX · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "anniversary",
+      "credit_line": "MAX · YOUTUBE",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "diet-coke",
+      "credit_line": "DIET COKE · 1996",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "pottery-barn",
+      "credit_line": "WARNER BROS. TV",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "ralph-lauren",
+      "credit_line": "WARNER BROS. TV",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "toll-house",
+      "credit_line": "WARNER BROS. TV",
+      "url": ""
+    },
+    {
+      "type": "clip",
+      "name": "lego",
+      "credit_line": "LEGO · YOUTUBE",
+      "url": ""
     }
+  ],
+  "found_clips": [],
+  "clip_log": {
+    "clips": [
+      {
+        "name": "reunion",
+        "src": "clips/012/reunion.mp4",
+        "official": true,
+        "credit": "HBO MAX · YOUTUBE",
+        "brand": "HBO Max",
+        "scene": "Friends: The Reunion | Official Trailer",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk"
+      },
+      {
+        "name": "anniversary",
+        "src": "clips/012/anniversary.mp4",
+        "official": true,
+        "credit": "MAX · YOUTUBE",
+        "brand": "Max",
+        "scene": "Friends 30th Anniversary | Official Trailer",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1sC50f1fWV1hnByxYIpfX6Zb4ujcDtdvg/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1sC50f1fWV1hnByxYIpfX6Zb4ujcDtdvg/view?usp=drivesdk"
+      },
+      {
+        "name": "diet-coke",
+        "src": "clips/012/diet-coke.mp4",
+        "official": false,
+        "credit": "DIET COKE · 1996",
+        "brand": "Diet Coke",
+        "scene": "Friends Diet Coke commercial (1996)",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/187usjSZV_NDkty8Xdi3yjg4KqkvgebEb/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/187usjSZV_NDkty8Xdi3yjg4KqkvgebEb/view?usp=drivesdk"
+      },
+      {
+        "name": "pottery-barn",
+        "src": "clips/012/pottery-barn.mp4",
+        "official": true,
+        "credit": "WARNER BROS. TV",
+        "brand": "Pottery Barn",
+        "scene": "The One with the Apothecary Table (S6 E11)",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk"
+      },
+      {
+        "name": "ralph-lauren",
+        "src": "clips/012/ralph-lauren.mp4",
+        "official": true,
+        "credit": "WARNER BROS. TV",
+        "brand": "Ralph Lauren",
+        "scene": "Rachel's Ralph Lauren interview (S5 E17)",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1x6vzEkwLOioct-bUq9OMergtosowRP_Q/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1x6vzEkwLOioct-bUq9OMergtosowRP_Q/view?usp=drivesdk"
+      },
+      {
+        "name": "toll-house",
+        "src": "clips/012/toll-house.mp4",
+        "official": true,
+        "credit": "WARNER BROS. TV",
+        "brand": "Nestlé Toll House",
+        "scene": "The One with Phoebe's Cookies (S7 E3)",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1tw9axwqFHFbCEBScptRnhTd4pUzyVb44/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1tw9axwqFHFbCEBScptRnhTd4pUzyVb44/view?usp=drivesdk"
+      },
+      {
+        "name": "lego",
+        "src": "clips/012/lego.mp4",
+        "official": true,
+        "credit": "LEGO · YOUTUBE",
+        "brand": "LEGO",
+        "scene": "LEGO Ideas Central Perk 21319",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1ZYGq2DOXb15aS0nXQpeAdBMGkZEE0kf1/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1ZYGq2DOXb15aS0nXQpeAdBMGkZEE0kf1/view?usp=drivesdk"
+      }
+    ],
+    "shots": [
+      {
+        "scene": 1,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 24.0,
+        "out": 29.03,
+        "seconds_used": 5.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 2,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 2.0,
+        "out": 9.0,
+        "seconds_used": 7.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 3,
+        "clip": "anniversary",
+        "brand": "Max",
+        "what": "Friends 30th Anniversary | Official Trailer",
+        "source": "https://drive.google.com/file/d/1sC50f1fWV1hnByxYIpfX6Zb4ujcDtdvg/view?usp=drivesdk",
+        "in": 5.0,
+        "out": 13.0,
+        "seconds_used": 8.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 4,
+        "clip": "diet-coke",
+        "brand": "Diet Coke",
+        "what": "Friends Diet Coke commercial (1996)",
+        "source": "https://drive.google.com/file/d/187usjSZV_NDkty8Xdi3yjg4KqkvgebEb/view?usp=drivesdk",
+        "in": 12.0,
+        "out": 17.0,
+        "seconds_used": 5.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 5,
+        "clip": "diet-coke",
+        "brand": "Diet Coke",
+        "what": "Friends Diet Coke commercial (1996)",
+        "source": "https://drive.google.com/file/d/187usjSZV_NDkty8Xdi3yjg4KqkvgebEb/view?usp=drivesdk",
+        "in": 28.0,
+        "out": 31.5,
+        "seconds_used": 3.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 6,
+        "clip": "diet-coke",
+        "brand": "Diet Coke",
+        "what": "Friends Diet Coke commercial (1996)",
+        "source": "https://drive.google.com/file/d/187usjSZV_NDkty8Xdi3yjg4KqkvgebEb/view?usp=drivesdk",
+        "in": 31.0,
+        "out": 38.23,
+        "seconds_used": 7.23,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 7,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 58.0,
+        "out": 64.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 8,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 37.0,
+        "out": 43.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 9,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 130.0,
+        "out": 134.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 10,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 9.0,
+        "out": 13.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 11,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 28.2,
+        "out": 36.23,
+        "seconds_used": 8.03,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 12,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 59.0,
+        "out": 64.0,
+        "seconds_used": 5.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 13,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 140.0,
+        "out": 146.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 14,
+        "clip": "pottery-barn",
+        "brand": "Pottery Barn",
+        "what": "The One with the Apothecary Table (S6 E11)",
+        "source": "https://drive.google.com/file/d/13Gbb8ZnDbTVlLCQ0ziFE1xldnuaMjS1K/view?usp=drivesdk",
+        "in": 126.0,
+        "out": 130.5,
+        "seconds_used": 4.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 15,
+        "clip": "ralph-lauren",
+        "brand": "Ralph Lauren",
+        "what": "Rachel's Ralph Lauren interview (S5 E17)",
+        "source": "https://drive.google.com/file/d/1x6vzEkwLOioct-bUq9OMergtosowRP_Q/view?usp=drivesdk",
+        "in": 0.0,
+        "out": 5.0,
+        "seconds_used": 5.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 16,
+        "clip": "ralph-lauren",
+        "brand": "Ralph Lauren",
+        "what": "Rachel's Ralph Lauren interview (S5 E17)",
+        "source": "https://drive.google.com/file/d/1x6vzEkwLOioct-bUq9OMergtosowRP_Q/view?usp=drivesdk",
+        "in": 102.6,
+        "out": 109.03,
+        "seconds_used": 6.43,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 17,
+        "clip": "ralph-lauren",
+        "brand": "Ralph Lauren",
+        "what": "Rachel's Ralph Lauren interview (S5 E17)",
+        "source": "https://drive.google.com/file/d/1x6vzEkwLOioct-bUq9OMergtosowRP_Q/view?usp=drivesdk",
+        "in": 120.0,
+        "out": 126.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 18,
+        "clip": "toll-house",
+        "brand": "Nestlé Toll House",
+        "what": "The One with Phoebe's Cookies (S7 E3)",
+        "source": "https://drive.google.com/file/d/1tw9axwqFHFbCEBScptRnhTd4pUzyVb44/view?usp=drivesdk",
+        "in": 263.0,
+        "out": 268.0,
+        "seconds_used": 5.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 19,
+        "clip": "toll-house",
+        "brand": "Nestlé Toll House",
+        "what": "The One with Phoebe's Cookies (S7 E3)",
+        "source": "https://drive.google.com/file/d/1tw9axwqFHFbCEBScptRnhTd4pUzyVb44/view?usp=drivesdk",
+        "in": 236.4,
+        "out": 244.4,
+        "seconds_used": 8.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 20,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 43.0,
+        "out": 50.0,
+        "seconds_used": 7.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 21,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 76.0,
+        "out": 80.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 22,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 49.0,
+        "out": 55.5,
+        "seconds_used": 6.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 23,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 84.0,
+        "out": 90.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 24,
+        "clip": "lego",
+        "brand": "LEGO",
+        "what": "LEGO Ideas Central Perk 21319",
+        "source": "https://drive.google.com/file/d/1ZYGq2DOXb15aS0nXQpeAdBMGkZEE0kf1/view?usp=drivesdk",
+        "in": 26.0,
+        "out": 30.5,
+        "seconds_used": 4.5,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 25,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 104.0,
+        "out": 108.0,
+        "seconds_used": 4.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 26,
+        "clip": "reunion",
+        "brand": "HBO Max",
+        "what": "Friends: The Reunion | Official Trailer",
+        "source": "https://drive.google.com/file/d/1OnHP4tclev7vb07irwrbOmdFxFlxmNwn/view?usp=drivesdk",
+        "in": 108.0,
+        "out": 113.5,
+        "seconds_used": 5.5,
+        "audio_confirmed": false
+      }
+    ]
+  },
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "video": {
+    "release_tag": "ep-012-friends",
+    "asset": "012-friends.mp4",
+    "clips_asset": "012-friends_clips.jpg",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
+    "rendered_at": "2026-12-17T07:30:03+00:00"
+  },
+  "last_render": {
+    "ok": true,
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
+    "at": "2026-12-17T07:30:03+00:00"
   }
 }
