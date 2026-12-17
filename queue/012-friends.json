@@ -1,7 +1,7 @@
 {
   "id": "012-friends",
   "title": "Friends Ended 22 Years Ago. It Still Makes $1 Billion a Year.",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "HBO Max",
@@ -117,14 +117,245 @@
       {
         "stage": "checked",
         "at": "2026-12-17T08:05:04+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-17T08:26:22+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-17T08:05:04+00:00"
+    "stage": "landed",
+    "at": "2026-12-17T08:26:22+00:00"
   },
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/012-friends.research.json",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "money",
+        "start": 5.03,
+        "dur": 8.17,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "bars",
+        "start": 13.02,
+        "dur": 12.26,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 25.1,
+        "dur": 6.94,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "brand",
+        "start": 31.86,
+        "dur": 3.81,
+        "clip_lane": false
+      },
+      {
+        "beat": 5,
+        "visual": "clip",
+        "start": 35.67,
+        "dur": 7.23,
+        "clip_lane": true
+      },
+      {
+        "beat": 6,
+        "visual": "money",
+        "start": 42.91,
+        "dur": 7.37,
+        "clip_lane": false
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 50.09,
+        "dur": 6.3,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 56.21,
+        "dur": 4.67,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "brand",
+        "start": 60.7,
+        "dur": 3.73,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "clip",
+        "start": 64.43,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 72.46,
+        "dur": 4.53,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 76.81,
+        "dur": 6.48,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "money",
+        "start": 83.11,
+        "dur": 6.23,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "brand",
+        "start": 89.16,
+        "dur": 5.69,
+        "clip_lane": false
+      },
+      {
+        "beat": 15,
+        "visual": "clip",
+        "start": 94.85,
+        "dur": 6.43,
+        "clip_lane": true
+      },
+      {
+        "beat": 16,
+        "visual": "brand",
+        "start": 101.29,
+        "dur": 7.26,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 108.36,
+        "dur": 5.08,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "clip",
+        "start": 113.44,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 19,
+        "visual": "money",
+        "start": 121.44,
+        "dur": 7.71,
+        "clip_lane": false
+      },
+      {
+        "beat": 20,
+        "visual": "money",
+        "start": 128.97,
+        "dur": 3.07,
+        "clip_lane": false
+      },
+      {
+        "beat": 21,
+        "visual": "bars",
+        "start": 131.86,
+        "dur": 6.92,
+        "clip_lane": false
+      },
+      {
+        "beat": 22,
+        "visual": "money",
+        "start": 138.59,
+        "dur": 7.02,
+        "clip_lane": false
+      },
+      {
+        "beat": 23,
+        "visual": "brand",
+        "start": 145.44,
+        "dur": 5.64,
+        "clip_lane": false
+      },
+      {
+        "beat": 24,
+        "visual": "money",
+        "start": 150.89,
+        "dur": 5.04,
+        "clip_lane": false
+      },
+      {
+        "beat": 25,
+        "visual": "brand",
+        "start": 155.76,
+        "dur": 6.99,
+        "clip_lane": false
+      },
+      {
+        "beat": 26,
+        "visual": "endcard",
+        "start": 162.57,
+        "dur": 4.76,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 166.3,
+      "target": [
+        120,
+        180
+      ]
+    },
+    "music_share": 0.24
+  },
+  "file": "012-friends.mp4",
+  "aspect": "9:16",
+  "duration_sec": 166.3,
+  "pinned_comment": "Which Friends brand moment do you remember: Pottery Barn, Diet Coke or Ralph Lauren?",
+  "share_line": "",
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "scene 'Friends ended 22 years ago. It...' runs 7.4s: split it (change visuals every 2-4s)",
       "scene 'Streamers went to war over it....' runs 11.5s: split it (change visuals every 2-4s)",
@@ -138,41 +369,6 @@
       "scene 'By the finale, NBC charged 2 m...' runs 6.9s: split it (change visuals every 2-4s)",
       "scene 'The cast started at 22,500 dol...' runs 6.2s: split it (change visuals every 2-4s)",
       "scene 'For the 2021 reunion, they rep...' runs 6.3s: split it (change visuals every 2-4s)",
-      "scene 'Then the toys. LEGO built Cent...' runs 4.9s: split it (change visuals every 2-4s)",
-      "scene 'Next month, it's back, free, o...' runs 6.3s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/012-friends.research.json",
-    "at": "2026-12-17T08:05:04+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50005017540",
-    "length": {
-      "sec": 166.3,
-      "target": [
-        120,
-        180
-      ]
-    }
-  },
-  "file": "012-friends.mp4",
-  "aspect": "9:16",
-  "duration_sec": 166.4,
-  "pinned_comment": "Which Friends brand moment do you remember: Pottery Barn, Diet Coke or Ralph Lauren?",
-  "share_line": "",
-  "viral_check": {
-    "pass": false,
-    "warnings": [
-      "scene 'Friends ended 22 years ago. It...' runs 7.4s: split it (change visuals every 2-4s)",
-      "scene 'Streamers went to war over it....' runs 11.5s: split it (change visuals every 2-4s)",
-      "scene 'But the brands got there first...' runs 6.2s: split it (change visuals every 2-4s)",
-      "scene 'The big reveal ran during the ...' runs 8.0s: split it (change visuals every 2-4s)",
-      "scene 'Then came the backlash. Co-cre...' runs 5.6s: split it (change visuals every 2-4s)",
-      "scene 'Its parent company said the ph...' runs 6.7s: split it (change visuals every 2-4s)",
-      "scene 'Then Rachel landed her dream j...' runs 5.0s: split it (change visuals every 2-4s)",
-      "scene 'Even Phoebe's secret family co...' runs 5.6s: split it (change visuals every 2-4s)",
-      "scene 'By the finale, NBC charged 2 m...' runs 6.9s: split it (change visuals every 2-4s)",
-      "scene 'The cast started at 22,500 dol...' runs 6.2s: split it (change visuals every 2-4s)",
-      "scene 'For the 2021 reunion, they rep...' runs 7.6s: split it (change visuals every 2-4s)",
       "scene 'Then the toys. LEGO built Cent...' runs 4.9s: split it (change visuals every 2-4s)",
       "scene 'Next month, it's back, free, o...' runs 6.3s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
@@ -604,12 +800,12 @@
     "release_tag": "ep-012-friends",
     "asset": "012-friends.mp4",
     "clips_asset": "012-friends_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
-    "rendered_at": "2026-12-17T07:30:03+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50005017540",
+    "rendered_at": "2026-12-17T08:26:22+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
-    "at": "2026-12-17T07:30:03+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50005017540",
+    "at": "2026-12-17T08:26:22+00:00"
   }
 }
