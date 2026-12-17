@@ -303,6 +303,12 @@ def _tight_take(audio, text):
         return _trim(audio, SR)
     st = heard[blocks[0].b][1]
     en = heard[blocks[-1].b + blocks[-1].size - 1][2]
+    if blocks[-1].a + blocks[-1].size < len(want):   # script ends on words heard differently (a number): keep them
+        rest = heard[blocks[-1].b + blocks[-1].size:]
+        en = max([en] + [e for _, s_, e in rest if s_ - en < 1.2][:len(want) - blocks[-1].a - blocks[-1].size + 2])
+    if blocks[0].a > 0:
+        before = [s_ for _, s_, e in heard[:blocks[0].b]]
+        st = min([st] + [s_ for s_ in before[-(blocks[0].a + 1):] if st - s_ < 1.2])
     seg = audio[int(max(0.0, st - 0.08) * SR):int(min(len(audio) / SR, en + 0.3) * SR)]
     if len(audio) - len(seg) > SR:
         print(f"voice: cut {(len(audio) - len(seg)) / SR:.1f}s of extra sound from a {len(audio) / SR:.1f}s take", flush=True)
@@ -349,6 +355,30 @@ def natural_voice_beats(beats, voice):
             b0 = first.get(k + 1, len(audio) / SR) - 0.25
             if b0 - a0 > 0.4:
                 first[k], last[k] = a0, b0
+    # a paragraph whose LAST (or first) words weren't matched -- usually a number the speech model writes
+    # differently ("1,099" heard as "1" ",099") -- keeps every heard word up to the next paragraph, so
+    # the number is never cut off mid-word
+    matched = set()
+    for a, b_, size in sm.get_matching_blocks():
+        matched.update(range(a, a + size))
+    k_words = {}
+    for j, k in enumerate(owner):
+        k_words.setdefault(k, []).append(j)
+    end_all_ = len(audio) / SR
+    for k in range(len(texts)):
+        if k not in first:
+            continue
+        ws = k_words[k]
+        if ws[-1] not in matched:
+            nxt = first.get(k + 1, end_all_ + 1)
+            tail = [e for w, s_, e in heard if s_ >= last[k] - 0.01 and s_ < nxt - 0.05]
+            if tail:
+                last[k] = max(last[k], max(tail))
+        if ws[0] not in matched and k:
+            prv = last.get(k - 1, -1)
+            head = [s_ for w, s_, e in heard if s_ > prv + 0.05 and s_ <= first[k] + 0.01]
+            if head:
+                first[k] = min(first[k], min(head))
     if len(first) < len(texts) or sm.ratio() < 0.45:   # couldn't follow the take: one take per beat instead
         out = [None] * len(beats)
         for i, t in zip(idx, texts):
