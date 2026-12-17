@@ -1,0 +1,116 @@
+{
+  "id": "008-jaguar-yt",
+  "title": "Jaguar: 11 Screen Roles, $880K Car (YouTube cut)",
+  "status": "draft",
+  "clips_needed": [
+    {
+      "brand": "Inspector Morse",
+      "url": "https://www.youtube.com/watch?v=uLQjTfwf7bQ",
+      "save_as": "clips/008/inspector-morse.mp4",
+      "title": "Inspector Morse - Masonic Car Mystery (check the red Jaguar is on screen)",
+      "channel": "simonxhayes",
+      "seconds": 22,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1eek3WCdUZLHOpttV5K5KeeUtP3AVYBxe/view"
+    },
+    {
+      "brand": "Austin Powers",
+      "url": "https://www.youtube.com/watch?v=SSZd65D458U",
+      "save_as": "clips/008/austin-powers.mp4",
+      "title": "Austin Powers International Man of Mystery Austin Powers Jumps to his Jaguar E Type Convertible",
+      "channel": "NA",
+      "seconds": 35,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1-me6JXqYqY40NjI6vJB3jLHoKZus9PNY/view"
+    },
+    {
+      "brand": "Beautiful Stranger",
+      "url": "https://www.youtube.com/watch?v=Dsh0TfIKhoE",
+      "save_as": "clips/008/beautiful-stranger.mp4",
+      "title": "Madonna - Beautiful Stranger (Official Video) [HD]",
+      "channel": "Madonna",
+      "seconds": 276,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1daGgQR3uQOxFpNFafdrZJYu98pAOzCe0/view"
+    },
+    {
+      "brand": "Desert Rose",
+      "url": "https://www.youtube.com/watch?v=C3lWwBslWqg",
+      "save_as": "clips/008/desert-rose.mp4",
+      "title": "Sting - Desert Rose",
+      "channel": "Sting",
+      "seconds": 284,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1JGpBORVyjeBkWZjic86_ipV--d1HrC5d/view"
+    },
+    {
+      "brand": "Mad Men",
+      "url": "https://www.youtube.com/watch?v=y-po2PAEZ1M",
+      "save_as": "clips/008/mad-men.mp4",
+      "title": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "channel": "Man Talk",
+      "seconds": 267,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1x74Okb527AyhgW4L0_4Sk4n6ZKe4nWzE/view"
+    },
+    {
+      "brand": "Burning Desire",
+      "url": "https://www.youtube.com/watch?v=zx_dTSPzXlk",
+      "save_as": "clips/008/burning-desire.mp4",
+      "title": "Lana Del Rey - Burning Desire",
+      "channel": "Lana Del Rey",
+      "seconds": 227,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1ixXbYjEk2Od0AkCNP9CT_EgHkHmECJ68/view"
+    },
+    {
+      "brand": "Rendezvous",
+      "url": "https://www.youtube.com/watch?v=1gX2JJ4MKAo",
+      "save_as": "clips/008/rendezvous.mp4",
+      "title": "TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official Big Game Commercial 2014",
+      "channel": "Motoren & Mehr",
+      "seconds": 61,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1KhLxgWu3SPuqSqTH_p65-n5WB6bhtfSG/view?usp=sharing"
+    },
+    {
+      "brand": "Spectre",
+      "url": "https://www.youtube.com/watch?v=EVRGvFwgNMU",
+      "save_as": "clips/008/spectre.mp4",
+      "title": "SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond",
+      "channel": "James Bond 007",
+      "seconds": 394,
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1OADQOky1yu13FHrRmNZLkGIPfpHG0CrM/view"
+    },
+    {
+      "brand": "Memento",
+      "url": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
+      "save_as": "clips/008/memento.mp4",
+      "title": "Memento - Jaguar Dealership",
+      "seconds": 22,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1k-qLIhDdXBQUrPRNiOHB9UCW9W6G_4ZD/view"
+    },
+    {
+      "brand": "Die Another Day",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/008/die-another-day.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
+    },
+    {
+      "brand": "Better Call Saul",
+      "url": "https://www.youtube.com/watch?v=eU786zNmj-E",
+      "save_as": "clips/008/better-call-saul.mp4",
+      "title": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+      "channel": "YouTube",
+      "seconds": 157,
+      "official": false,
+      "file_url": "https://drive.google.com/file/d/1CWuDWzeotzFrTT8nE98CjAalvnegbIl-/view"
+    }
+  ]
+}

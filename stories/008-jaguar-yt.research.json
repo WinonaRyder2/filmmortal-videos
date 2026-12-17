@@ -1,0 +1,1094 @@
+{
+  "topic": "Jaguar (the car brand) across movies, TV shows and music videos",
+  "verdict": "",
+  "subject": "classic movie cars",
+  "title_of_work": "Jaguar",
+  "year": null,
+  "brands": [
+    {
+      "name": "Jaguar",
+      "product": "Jaguar E-Type",
+      "wikipedia": "Jaguar E-Type",
+      "handle": "@Jaguar"
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar F-Type",
+      "wikipedia": "Jaguar F-Type",
+      "handle": "@Jaguar"
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar S-Type",
+      "wikipedia": "Jaguar S-Type",
+      "handle": "@Jaguar"
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar Mk II",
+      "wikipedia": "Jaguar Mark 2",
+      "handle": "@Jaguar"
+    },
+    {
+      "name": "Jaguar",
+      "product": "Jaguar C-X75",
+      "wikipedia": "Jaguar C-X75",
+      "handle": "@Jaguar"
+    },
+    {
+      "name": "Land Rover",
+      "product": "Range Rover Sport",
+      "wikipedia": "Range Rover Sport",
+      "handle": "@LandRover"
+    },
+    {
+      "name": "Land Rover",
+      "product": "Land Rover Defender",
+      "wikipedia": "Land Rover Defender",
+      "handle": "@LandRover"
+    }
+  ],
+  "figures": [
+    {
+      "id": "jaguar-promo",
+      "brand": "Jaguar",
+      "tag": "PROMO",
+      "status": "confirmed",
+      "value": 18500000.0,
+      "display": "$18.5 million",
+      "what": "Jaguar's investment in commercials built around the Desert Rose video",
+      "source": "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
+      "label": "commercial time"
+    },
+    {
+      "id": "jaguar-sales-5",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 41.0,
+      "display": "41 percent",
+      "what": "U.S. sales increase in 2013",
+      "source": "https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial",
+      "kind": "growth",
+      "label": "U.S. sales increase in 2013"
+    },
+    {
+      "id": "jaguar-us-1988",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -9.56,
+      "display": "-10%",
+      "what": "Jaguar U.S. sales change in 1988 vs 1987",
+      "label": "Jaguar U.S. sales 1988",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales fell from 22,919 in 1987 to 20,727 in 1988"
+    },
+    {
+      "id": "jaguar-us-1998",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 15.38,
+      "display": "+15%",
+      "what": "Jaguar U.S. sales change in 1998 vs 1997",
+      "label": "Jaguar U.S. sales 1998",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 19,503 in 1997 to 22,503 in 1998"
+    },
+    {
+      "id": "jaguar-us-2000",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 24.8,
+      "display": "+25%",
+      "what": "Jaguar U.S. sales change in 2000 vs 1999",
+      "label": "Jaguar U.S. sales 2000",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 35,039 in 1999 to 43,728 in 2000"
+    },
+    {
+      "id": "jaguar-us-2001",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 1.84,
+      "display": "+2%",
+      "what": "Jaguar U.S. sales change in 2001 vs 2000",
+      "label": "Jaguar U.S. sales 2001",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales rose from 43,728 in 2000 to 44,532 in 2001"
+    },
+    {
+      "id": "jaguar-us-2003",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -10.7,
+      "display": "-11%",
+      "what": "Jaguar U.S. sales change in 2003 vs 2002",
+      "label": "Jaguar U.S. sales 2003",
+      "kind": "growth",
+      "source": "https://www.productioncars.com/production-numbers/jaguar_new.php",
+      "note": "Jaguar U.S. sales fell from 61,204 in 2002 to 54,655 in 2003"
+    },
+    {
+      "id": "jaguar-us-2013",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 41.14,
+      "display": "+41%",
+      "what": "Jaguar U.S. sales change in 2013 vs 2012",
+      "label": "Jaguar U.S. sales 2013",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2014",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -6.95,
+      "display": "-7%",
+      "what": "Jaguar U.S. sales change in 2014 vs 2013",
+      "label": "Jaguar U.S. sales 2014",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2015",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -8.1,
+      "display": "-8%",
+      "what": "Jaguar U.S. sales change in 2015 vs 2014",
+      "label": "Jaguar U.S. sales 2015",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2016",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": 115.53,
+      "display": "+116%",
+      "what": "Jaguar U.S. sales change in 2016 vs 2015",
+      "label": "Jaguar U.S. sales 2016",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    },
+    {
+      "id": "jaguar-us-2021",
+      "brand": "Jaguar",
+      "tag": "SALES",
+      "status": "confirmed",
+      "value": -21.28,
+      "display": "-21%",
+      "what": "Jaguar U.S. sales change in 2021 vs 2020",
+      "label": "Jaguar U.S. sales 2021",
+      "kind": "growth",
+      "source": "https://www.goodcarbadcar.net/jaguar-us-sales-figures/"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Inspector Morse's burgundy Jaguar Mk II, registration 248 RPA, was sold recently for well over £100,000.",
+      "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+      "kind": "facts"
+    },
+    {
+      "text": "The auction winner plonked down between £120,000 and £150,000 in a sealed bid contest.",
+      "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar appeared in all 33 episodes of Inspector Morse when it ran from 1987-2000.",
+      "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+      "kind": "facts"
+    },
+    {
+      "text": "In May 2002, the car underwent a nut and bolt restoration costing over £100,000.",
+      "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+      "kind": "facts"
+    },
+    {
+      "text": "No other Jaguar E-Type was used in filming, making this the only vehicle from the film franchise which grossed a combined $675 million at the box office.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "Since filming, the car has resided in a private collection, occasionally making appearances for Jaguar corporate events as well as in Madonna's music video for “Beautiful Stranger,” in which actor Mike Myers drove the Jaguar.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "Complete with the Union Jack paint scheme, the car is an unmistakable fixture of the classic James Bond spoof, but is indeed an authentic 1967 E-Type said to be an excellent condition and partially restored by Jaguar in the mid-2000s.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "The record for any 1967 Jaguar E-Type at auction in recent years was $395,000, according to Hagerty.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "The 1967 Jaguar E-Type known as the Shaguar and driven by Mike Myers in the three Austin Powers movies has a distinctive British Union Jack flag paint scheme.",
+      "source": "https://www.aroundosceola.com/news/mecum-kissimmee-closed-again-over-200-million-sales",
+      "kind": "facts"
+    },
+    {
+      "text": "The 1967 Jaguar E-Type Roadster known as the 'Shaguar' was the only E-Type used during the filming of all three Austin Powers films.",
+      "source": "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+      "kind": "facts"
+    },
+    {
+      "text": "The car appeared in Madonna's Beautiful Stranger music video, which was a tie-in for the franchise.",
+      "source": "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+      "kind": "facts"
+    },
+    {
+      "text": "The car features a Union Jack livery and dark blue trimmings in the cabin.",
+      "source": "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+      "kind": "facts"
+    },
+    {
+      "text": "The car was fully restored by Jaguar Land Rover in the mid-2000s and recently underwent a mechanical restoration.",
+      "source": "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+      "kind": "facts"
+    },
+    {
+      "text": "The odometer shows the E-Type has been driven a touch over 63,900 miles.",
+      "source": "https://www.carscoops.com/2024/11/groovy-baby-austin-powers-shaguar-goes-to-auction/",
+      "kind": "facts"
+    },
+    {
+      "text": "Director Paul Boyd used a new Jaguar S-Type in Sting's Desert Rose music video.",
+      "source": "https://www.songfacts.com/facts/sting/desert-rose",
+      "kind": "facts"
+    },
+    {
+      "text": "Sales of Jaguars jumped as younger buyers checked out the cars.",
+      "source": "https://www.songfacts.com/facts/sting/desert-rose",
+      "kind": "facts"
+    },
+    {
+      "text": "Sting appeared in a major car commercial for Jaguar where he scored his biggest U.S. hit in six years with Desert Rose.",
+      "source": "https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-1203161143/",
+      "kind": "facts"
+    },
+    {
+      "text": "Sting's Jaguar commercial originated from a last-minute product integration into the music video for Desert Rose.",
+      "source": "https://variety.com/2019/music/news/sting-shaggy-fiat-grammy-winning-songs-for-screens-1203161143/",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar F-Type features in a music video by Lana Del Rey for her song Burning Desire.",
+      "source": "https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-video-1874/",
+      "kind": "facts"
+    },
+    {
+      "text": "The F-Type is available in three models priced at £58,500, £67,500 and £79,950.",
+      "source": "https://www.superyachts.com/lifestyle/story/jaguar-f-type-features-in-lana-del-rey-music-video-1874/",
+      "kind": "facts"
+    },
+    {
+      "text": "Today's Jaguar Cars did not advertise in Mad Men, nor did it pay for any product or brand placement.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar received more searches and traffic to its website during the Mad Men episodes than companies that actually advertised during the series.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar ran an ad in Advertising Age congratulating the producers and cast of Mad Men.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "Writers or researchers for Mad Men called Jaguar anonymously, posing as students, seeking information about 1960s Jaguar dealerships and asking how to make an E-Type not start.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "David Pryor told the caller that loosening the wires to the distributor would make an E-Type not start.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar co-hosted a party at the Pebble Beach Concours d'Elegance with Playboy Magazine featuring Mad Men star Christina Hendricks.",
+      "source": "http://web.archive.org/web/20201202131053/https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar did not ask to be written into Mad Men and does not pay for product placement.",
+      "source": "https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal",
+      "kind": "facts"
+    },
+    {
+      "text": "Series story researchers contacted Jaguar when episodes were being written to nail down details about sixties models and a Manhattan dealership.",
+      "source": "https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar set up a special PR team to directly respond to episodes on Twitter after they air.",
+      "source": "https://theweek.com/articles/474875/jaguar-vs-mad-men-how-company-dealing-shows-unflattering-portrayal",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar Land Rover announced a partnership to feature vehicles including the Jaguar C-X75, Range Rover Sport SVR, and Defender 'Big Foot' in the 24th James Bond adventure, Spectre.",
+      "source": "https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar C-X75 vehicles were built in collaboration with Williams Advanced Engineering facility in Oxfordshire, England.",
+      "source": "https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+      "kind": "facts"
+    },
+    {
+      "text": "Previously, a Defender 110 Double Cab Pick Up was driven by field agent Eve Moneypenny in the opening sequence of Skyfall in 2012.",
+      "source": "https://media.jlr.com/corporate/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar C-X75, Land Rover Sport SVR and Defender Big Foot appear in the Bond film SPECTRE.",
+      "source": "https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre",
+      "kind": "facts"
+    },
+    {
+      "text": "Special Vehicle Operations modified the cars for the movie.",
+      "source": "https://jamesbondlifestyle.com/index%2ephp/news/jaguar-land-rover-confirm-jaguar-c-x75-land-rover-sport-svr-and-defender-big-foot-spectre",
+      "kind": "facts"
+    },
+    {
+      "text": "\"Rendezvous\" is Jaguar's first ever Super Bowl commercial.",
+      "source": "https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record",
+      "kind": "facts"
+    },
+    {
+      "text": "The commercial achieved 8.5 million YouTube views in 6 days.",
+      "source": "https://media.jlr.com/archive-jaguar/en-us/news/2014/02/first-ever-jaguar-super-bowl-commercial-launches-f-type-coupe-and-drives-record",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar announced its first Super Bowl commercial titled Rendezvous to launch the British Villains campaign.",
+      "source": "https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial",
+      "kind": "facts"
+    },
+    {
+      "text": "The commercial stars Sir Ben Kingsley, Tom Hiddleston, and Mark Strong, and was directed by Tom Hooper.",
+      "source": "https://media.jlr.com/jaguar/news/2014/01/jaguar-announces-three-renowned-actors-appear-its-first-super-bowl-commercial",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar Land Rover's Jaguar brand will be all-electric by 2025.",
+      "source": "https://www.bbc.com/news/business-56072019",
+      "kind": "facts"
+    },
+    {
+      "text": "The company plans to spend about £2.5bn a year on new technology for its cars.",
+      "source": "https://www.bbc.com/news/business-56072019",
+      "kind": "facts"
+    },
+    {
+      "text": "Luxury car manufacturer Jaguar has unveiled a new logo and branding ahead of its relaunch as an electric-only brand.",
+      "source": "https://www.bbc.com/news/articles/cgr0pw00n7qo",
+      "kind": "facts"
+    },
+    {
+      "text": "The British vehicle maker, owned by Tata Motors, will launch three new electric cars in 2026, having taken new cars off sale more than a year ago to focus on reinventing the brand.",
+      "source": "https://www.bbc.com/news/articles/cgr0pw00n7qo",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar's road version of the Type 00 is set to be released in 2026 with a £100,000 price tag.",
+      "source": "https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar sales fell from 180,000 in 2018 to fewer than 67,000 in 2023.",
+      "source": "https://www.theguardian.com/world/2024/dec/04/wednesday-briefing-what-jaguars-radical-rebrand-reveals-about-the-shift-to-electric-cars",
+      "kind": "facts"
+    },
+    {
+      "text": "The average sale price for a car from the group was £44,000 ($55,000) in 2019.",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    },
+    {
+      "text": "JLR was selling 660,000 units a year in 2019.",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    },
+    {
+      "text": "By 2023, JLR volume had dropped to 300,000 units.",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar sold 64,241 units worldwide in 2023 out of JLR's total of 431,733.",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    },
+    {
+      "text": "The company is investing £15 billion over five years to electrify Jaguar.",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    },
+    {
+      "text": "Tatas are set to be named the top choice for buying Ford's iconic British brands Jaguar and Land Rover.",
+      "source": "http://web.archive.org/web/20090103010149/http://timesofindia.indiatimes.com:80/Tata_set_to_clinch_Jaguar-Land_Rover_deal_Report/articleshow/2637533.cms",
+      "kind": "facts"
+    },
+    {
+      "text": "Tata Motors acquired Jaguar and Land Rover.",
+      "source": "https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/",
+      "kind": "facts"
+    },
+    {
+      "text": "Rights to Daimler, Rover, and Lanchester were included in the deal from Ford to Tata.",
+      "source": "https://leftlanenews.com/5-for-2-special-tata-acquires-3-other-british-marques-in-jaguar-land-rover-deal/1117/",
+      "kind": "facts"
+    },
+    {
+      "text": "In the year ending last March, Jaguar sold just under 43,000 cars globally, while the combined Land Rover brands managed nearly 280,000.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "In the U.S., 8,000 Jaguars found homes compared to 66,000 Land Rovers.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "Volumes declined catastrophically since 2017 when Jaguar moved 179,000 cars around the world, nearly 40,000 of which came to the U.S.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "JLR announced that Jaguar would become an EV-only brand by 2025.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "A fully electric XJ was cancelled in 2021 after most development work had been done at a nine-figure cost.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "More than 40 Jaguar dealers in the States have voluntarily surrendered their franchises.",
+      "source": "https://www.roadandtrack.com/news/a46879750/jaguar-must-die-to-be-born-again-ev-plan/",
+      "kind": "facts"
+    },
+    {
+      "text": "Lana Del Rey was named the new figurehead of the latest brand of the Jaguar F-Type automobile in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+      "kind": "facts"
+    },
+    {
+      "text": "Del Rey sang 'Burning Desire' at the Paris Motor Show to promote the photoshoot.",
+      "source": "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+      "kind": "facts"
+    },
+    {
+      "text": "A promotional video for 'Burning Desire' featuring the Jaguar F-Type appeared online on Valentine's Day of 2013.",
+      "source": "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+      "kind": "facts"
+    },
+    {
+      "text": "The song 'Burning Desire' serves as the title track to a 13-minute promotional short film for the Jaguar F-Type called Desire.",
+      "source": "https://en.wikipedia.org/wiki/Burning_Desire_%28song%29",
+      "kind": "facts"
+    },
+    {
+      "text": "Kjell Qvale added Jaguar to the car brands imported into the United States through his business British Motor Car Distributors.",
+      "source": "https://en.wikipedia.org/wiki/Kjell_Qvale",
+      "kind": "facts"
+    },
+    {
+      "text": "The burgundy Mark II Jaguar used on TV's Inspector Morse series was sold for more than 100,000 to a UK-based businessman.",
+      "source": "http://news.bbc.co.uk/1/hi/entertainment/4485816.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "The 1960 car was bought by Morse producers Carlton TV in 1987 and remained with the company until the series ended in 2000.",
+      "source": "http://news.bbc.co.uk/1/hi/entertainment/4485816.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "In July 2004, the car beat Chitty Chitty Bang Bang and James Bond's Aston Martin in a Post Office poll for the UK's all-time favourite famous car.",
+      "source": "http://news.bbc.co.uk/1/hi/entertainment/4485816.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Actor John Thaw once described the Jaguar as a beggar to drive.",
+      "source": "http://news.bbc.co.uk/1/hi/entertainment/4485816.stm",
+      "kind": "facts"
+    },
+    {
+      "text": "Inspector Morse's Jaguar MkII was actually included by accident because the production team could not find a clapped-out Lancia as originally written by author Colin Dexter.",
+      "source": "https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html",
+      "kind": "facts"
+    },
+    {
+      "text": "A couple of hundred pounds was paid for the Jaguar at a scrapyard.",
+      "source": "https://www.telegraph.co.uk/motoring/2746644/Back-from-the-dead.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar teamed up with rock star Sting for a co-branded campaign for its S-Type car.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "Sting appeared without a fee in return for excerpts from his Desert Rose music video being shown in the ad.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar believed the campaign would bolster its image among younger car buyers.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "The idea originated from Sting choosing the car in his Desert Rose video, which features a black S-Type in the Nevada desert.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "Polydor Records approached Jaguar to develop the video into an advertisement.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "The advertisement was created by J Walter Thompson and launched on British TV on March 26.",
+      "source": "http://web.archive.org/web/20251210235832/https://www.campaignlive.co.uk/article/jaguar-teams-sting/69084",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar executives offered to air a portion of Sting's music video as a TV commercial serving as an ad for the car and his album.",
+      "source": "https://www.chicagotribune.com/2003/10/03/sting-rides-again/",
+      "kind": "facts"
+    },
+    {
+      "text": "The album Brand New Day became one of the biggest sellers of Sting's post-Police career following the commercial.",
+      "source": "https://www.chicagotribune.com/2003/10/03/sting-rides-again/",
+      "kind": "facts"
+    },
+    {
+      "text": "Pete Campbell actively pursued the idea of Joan selling her body so to improve SCDP's chances with Jaguar.",
+      "source": "https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11",
+      "kind": "facts"
+    },
+    {
+      "text": "Ken attributes Don's actions to a belief that SCDP had lost Jaguar.",
+      "source": "https://www.theguardian.com/tv-and-radio/tvandradioblog/2012/may/29/mad-men-episode-11",
+      "kind": "facts"
+    },
+    {
+      "text": "In 1964, the E-Type received several important upgrades including a 4.2-litre version of the famous XK engine.",
+      "source": "https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/",
+      "kind": "facts"
+    },
+    {
+      "text": "Total production of 4.2 coupes was 7,770 cars with just 1,957 made in right hand drive.",
+      "source": "https://www.supercars.net/blog/1965-jaguar-e-type-4-2-coupe/",
+      "kind": "facts"
+    },
+    {
+      "text": "Lana Del Rey features a red Jaguar F-Type in her music video \"Burning Desire\".",
+      "source": "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Lana Del Rey signed a six-figure deal to be the face of Jaguar.",
+      "source": "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar's global marketing communications director is Ian Armstrong.",
+      "source": "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar is getting Ridley Scott to make a film called Desire with Damian Lewis, featuring the single as the title track.",
+      "source": "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Lana Del Rey was hired to drape herself across car bonnets at the Paris Motor Show.",
+      "source": "https://www.the-independent.com/arts-entertainment/music/features/lana-del-rey-talks-strident-creative-beliefs-as-burning-desire-video-promotes-jaguar-8496632.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar's Super Bowl ad features actors Sir Ben Kingsley, Tom Hiddleston, and Mark Strong, and was directed by Tom Hooper.",
+      "source": "https://www.businessinsider.com/jaguars-super-bowl-ad-explains-why-all-the-best-movie-villains-are-british-2014-1",
+      "kind": "facts"
+    },
+    {
+      "text": "Ridley Scott produced a car-related short film titled Desire featuring the Jaguar F-TYPE and starring Damian Lewis.",
+      "source": "https://thefilmstage.com/watch-teaser-for-ridley-scott-produced-jaguar-short-desire-with-damian-lewis-tarsems-sony-commercial/",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar unveiled plans to build a £700,000 ($1.15m) petrol-electric hybrid supercar in the UK in partnership with Formula 1 team Williams F1.",
+      "source": "https://www.bbc.co.uk/news/business-13307919",
+      "kind": "facts"
+    },
+    {
+      "text": "The partners will build 250 cars.",
+      "source": "https://www.bbc.co.uk/news/business-13307919",
+      "kind": "facts"
+    },
+    {
+      "text": "The C-X75 can accelerate from nought to 60mph in three seconds and has a top speed of more than 200mph.",
+      "source": "https://www.bbc.co.uk/news/business-13307919",
+      "kind": "facts"
+    },
+    {
+      "text": "The move is part of a £5bn investment plan announced by Jaguar Land Rover in March at the Geneva motor show.",
+      "source": "https://www.bbc.co.uk/news/business-13307919",
+      "kind": "facts"
+    },
+    {
+      "text": "Production of the C-X75 will create more than 100 highly-skilled jobs in the UK.",
+      "source": "https://www.bbc.co.uk/news/business-13307919",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar Land Rover announced its vehicle line-up for the 24th James Bond adventure, SPECTRE.",
+      "source": "http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar C-X75 features in a car chase sequence through Rome in Spectre alongside the Aston Martin DB10.",
+      "source": "http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html",
+      "kind": "facts"
+    },
+    {
+      "text": "The C-X75 vehicles were built in collaboration with Williams Advanced Engineering facility in Oxfordshire, England.",
+      "source": "http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html",
+      "kind": "facts"
+    },
+    {
+      "text": "Land Rover Defender 110 Double Cab Pick Up was driven by field agent Eve Moneypenny in SKYFALL.",
+      "source": "http://web.archive.org/web/20180725112514/https://www.jaguar.com/news/jlr-james-bond-partnership.html",
+      "kind": "facts"
+    },
+    {
+      "text": "The Jaguar appeared in all 33 episodes of the series.",
+      "source": "https://www.pistonheads.com/news/general-pistonheads/morse-jag-sold-for-100k/12601",
+      "kind": "on_screen"
+    },
+    {
+      "text": "The show depicted the partners going after and ultimately landing the Jaguar account.",
+      "source": "https://www.autoblog.com/2012/08/17/jaguars-mad-men-bump-and-how-the-brand-unknowingly-he/",
+      "kind": "on_screen"
+    },
+    {
+      "text": "The Jaguar C-X75 concept vehicles are set to feature in the movie Spectre as part of a chase scene.",
+      "source": "https://media.jaguarlandrover.com/en-us/news/2015/02/jaguar-and-land-rover-announce-partnership-spectre-24th-james-bond-adventure",
+      "kind": "on_screen"
+    },
+    {
+      "text": "In Better Call Saul, Howard Hamlin drives a dark green 1998 Jaguar XJ8 with the license plate NAMAST3.",
+      "source": "https://en.wikipedia.org/wiki/Howard_Hamlin",
+      "kind": "facts"
+    },
+    {
+      "text": "In the episode Namaste, Jimmy McGill throws bowling balls over Howard's gate; two of the three hit his Jaguar, denting the hood and smashing the back windshield.",
+      "source": "https://tvtropes.org:443/pmwiki/pmwiki.php/Recap/BetterCallSaulS5E4Namaste",
+      "kind": "facts"
+    },
+    {
+      "text": "Namaste aired on March 10, 2020 as Better Call Saul season 5, episode 4.",
+      "source": "https://fanfare.metafilter.com/15714/Better-Call-Saul-Namaste",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, Leonard Shelby drives the car of Natalie's boyfriend, Jimmy Grantz, whom he killed.",
+      "source": "https://wikipedia.com/wiki/Memento_(film)",
+      "kind": "facts"
+    },
+    {
+      "text": "A 2016 Jaguar XJ is a character's car in Ozark from season 3, episode 3 on.",
+      "source": "https://www.imcdb.org/m5071412.html",
+      "kind": "facts"
+    },
+    {
+      "text": "In Die Another Day, the villain Zao drove a Jaguar XKR with a front grille machine gun, door panel missiles, a rear Gatling gun and boot mortars.",
+      "source": "https://www.torquenews.com/3477/should-james-bond-drive-jaguar-f-type",
+      "kind": "facts"
+    },
+    {
+      "text": "8 Jaguar XKRs were customized for filming Die Another Day by Jaguar's Special Vehicle Operations and the Pinewood Studios special effects team.",
+      "source": "https://www.jaguarwichita.com/jaguars-in-bond-films/",
+      "kind": "facts"
+    },
+    {
+      "text": "In Spectre, the assassin Mr. Hinx chases Bond in a Jaguar C-X75 and loses him during a frantic pursuit on the streets of Rome.",
+      "source": "https://www.hotcars.com/times-bond-villains-drove-awesome-cars/",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, Leonard Shelby drives a 1997 Jaguar XK8 convertible.",
+      "source": "https://imcdb.org/vehicle_2280-Jaguar-XK8-X100-1997.html",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, a Polaroid identifies Leonard's car, a Jaguar with a broken passenger-side window.",
+      "source": "https://catalog.afi.com/Catalog/moviedetails/53928",
+      "kind": "facts"
+    },
+    {
+      "text": "In Memento, when Leonard says his wife's insurance paid for his car and clothes, Teddy mocks him for drowning his sorrows at a Jaguar dealership.",
+      "source": "https://it.wikiquote.org/wiki/Memento",
+      "kind": "facts"
+    },
+    {
+      "text": "Memento was Christopher Nolan's second feature and his breakthrough film; his first feature was Following (1998).",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+      "kind": "facts"
+    },
+    {
+      "text": "Jaguar invested $18.5 million in commercials built around Sting's Desert Rose video.",
+      "source": "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
+      "kind": "facts"
+    },
+    {
+      "text": "The 'Shaguar' used in all three 'Austin Powers' films sold for $880k at Mecum Auctions in its first public sale Saturday.",
+      "source": "http://web.archive.org/web/20260515193551/https://www.cllct.com/sports-collectibles/auctions/yeah-baby-austin-powers-shaguar-coming-to-auction",
+      "kind": "facts"
+    },
+    {
+      "text": "By early 2023, the average sale price for a JLR car was £71,000 ($89,000).",
+      "source": "http://web.archive.org/web/20261014233529/https://www.forbes.com/sites/jamesmorris/2024/11/23/jaguar-rebrand-is-absolute-geniusheres-the-reason-why/",
+      "kind": "facts"
+    }
+  ],
+  "do_not_say": [
+    "Jaguar paid for product placement in Mad Men",
+    "Multiple E-Types were used during the filming of Austin Powers"
+  ],
+  "could_not_verify": [
+    {
+      "claim": "source wouldn't open: https://www.carwow.co.uk/motors-in-the-movies",
+      "tried": "https://www.carwow.co.uk/motors-in-the-movies"
+    },
+    {
+      "claim": "Jaguar: $880,000 (sales)",
+      "number": "$880,000",
+      "tried": "it isn't a sales number (views, followers and web traffic aren't sales)"
+    },
+    {
+      "claim": "Jaguar PROMO: six-figure",
+      "tried": "no usable number"
+    },
+    {
+      "claim": "Jaguar: not pay (cash)",
+      "number": "not pay",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar: $23.8 billion (value)",
+      "number": "$23.8 billion",
+      "tried": "the sentence isn't about paying for or promoting a placement"
+    },
+    {
+      "claim": "Jaguar: 180,000 (sales)",
+      "number": "180,000",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar: 67,000 (sales)",
+      "number": "67,000",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Range Rover: 6,000 (sales)",
+      "number": "6,000",
+      "tried": "the sales figure isn't tied to the work in its own sentence"
+    },
+    {
+      "claim": "Jaguar: 1-billion pound (cash)",
+      "number": "1-billion pound",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar: 100,000 (value)",
+      "number": "100,000",
+      "tried": "the sentence isn't about paying for or promoting a placement"
+    },
+    {
+      "claim": "Jaguar: 53,200 (value)",
+      "number": "53,200",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar: £53,200 (sales)",
+      "number": "£53,200",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar: $18.5 million (promo)",
+      "number": "$18.5 million",
+      "tried": "the source sentence doesn't name this brand"
+    },
+    {
+      "claim": "Jaguar CASH: six-figure",
+      "tried": "no usable number"
+    }
+  ],
+  "id": "008-jaguar",
+  "made_by": "autopilot 2026-12-07T08:28Z",
+  "brands_lineup": [
+    {
+      "name": "Inspector Morse",
+      "work": "Inspector Morse (1987)",
+      "year": 1987,
+      "kind": "tv",
+      "brand": "Jaguar",
+      "product": "Jaguar Mark II",
+      "wikipedia": "Inspector Morse (TV series)",
+      "key": "inspector-morse",
+      "scene": "Inspector Morse drives his iconic burgundy 1960 Jaguar Mk II (registration 248 RPA) across Oxford throughout all 33 episodes of the series",
+      "search": "Inspector Morse burgundy Jaguar Mark II",
+      "handle": "",
+      "checked": "The Jaguar appeared in all 33 episodes of the series."
+    },
+    {
+      "name": "Austin Powers",
+      "work": "Austin Powers: International Man of Mystery (1997)",
+      "year": 1997,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar E-Type Roadster 'Shaguar'",
+      "wikipedia": "Austin Powers: International Man of Mystery",
+      "key": "austin-powers",
+      "scene": "Austin Powers drives his famous Union Jack-painted 1967 Jaguar E-Type Roadster through London",
+      "search": "Austin Powers Shaguar scene",
+      "handle": ""
+    },
+    {
+      "name": "Beautiful Stranger",
+      "work": "Madonna: Beautiful Stranger (1999)",
+      "year": 1999,
+      "kind": "music video",
+      "brand": "Jaguar",
+      "product": "Jaguar E-Type Roadster 'Shaguar'",
+      "wikipedia": "Beautiful Stranger",
+      "key": "beautiful-stranger",
+      "scene": "Mike Myers as Austin Powers drives the Union Jack E-Type Jaguar to a nightclub where Madonna performs",
+      "search": "Madonna Beautiful Stranger music video Austin Powers Jaguar",
+      "handle": ""
+    },
+    {
+      "name": "Desert Rose",
+      "work": "Sting: Desert Rose (1999)",
+      "year": 1999,
+      "kind": "music video",
+      "brand": "Jaguar",
+      "product": "Jaguar S-Type",
+      "wikipedia": "Desert Rose (Sting song)",
+      "key": "desert-rose",
+      "scene": "Sting is driven through the desert in the back seat of a Jaguar S-Type before taking photos with the luxury sedan",
+      "search": "Sting Desert Rose Jaguar S-Type music video",
+      "handle": ""
+    },
+    {
+      "name": "Mad Men",
+      "work": "Mad Men (2012)",
+      "year": 2012,
+      "kind": "tv",
+      "brand": "Jaguar",
+      "product": "Jaguar E-Type",
+      "wikipedia": "Mad Men",
+      "key": "mad-men",
+      "scene": "Lane Pryce attempts to commit suicide in his new Jaguar E-Type, but the car fails to start after distributor wires are loosened",
+      "search": "Mad Men Jaguar E-Type won't start scene",
+      "handle": "",
+      "checked": "The show depicted the partners going after and ultimately landing the Jaguar account."
+    },
+    {
+      "name": "Burning Desire",
+      "work": "Lana Del Rey: Burning Desire (2013)",
+      "year": 2013,
+      "kind": "music video",
+      "brand": "Jaguar",
+      "product": "Jaguar F-Type",
+      "wikipedia": "Burning Desire (song)",
+      "key": "burning-desire",
+      "scene": "Lana Del Rey sings in a glamorous ballroom interspersed with cinematic shots of a bright red Jaguar F-Type driving",
+      "search": "Lana Del Rey Burning Desire Jaguar F-Type music video",
+      "handle": ""
+    },
+    {
+      "name": "Rendezvous",
+      "work": "Jaguar: British Villains - Rendezvous (2014)",
+      "year": 2014,
+      "kind": "ad",
+      "brand": "Jaguar",
+      "product": "Jaguar F-Type Coupe",
+      "wikipedia": "F-Type (Jaguar)",
+      "key": "rendezvous",
+      "scene": "Sir Ben Kingsley, Tom Hiddleston, and Mark Strong drive the Jaguar F-Type while explaining why British actors make the best Hollywood villains",
+      "search": "Jaguar Rendezvous Super Bowl commercial Tom Hiddleston",
+      "handle": ""
+    },
+    {
+      "name": "Spectre",
+      "work": "Spectre (2015)",
+      "year": 2015,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar C-X75",
+      "wikipedia": "Spectre (2015 film)",
+      "key": "spectre",
+      "scene": "Villain assassin Hinx pursues James Bond in an orange Jaguar C-X75 concept hypercar during a high-speed chase through Rome",
+      "search": "Spectre Jaguar C-X75 Rome car chase",
+      "handle": "",
+      "checked": "The Jaguar C-X75 concept vehicles are set to feature in the movie Spectre as part of a chase scene."
+    },
+    {
+      "name": "Memento",
+      "work": "Memento (2000)",
+      "year": 2000,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar XK8 convertible",
+      "key": "memento",
+      "handle": ""
+    },
+    {
+      "name": "Die Another Day",
+      "work": "Die Another Day (2002)",
+      "year": 2002,
+      "kind": "film",
+      "brand": "Jaguar",
+      "product": "Jaguar XKR convertible",
+      "key": "die-another-day",
+      "handle": ""
+    },
+    {
+      "name": "Better Call Saul",
+      "work": "Better Call Saul (2015)",
+      "year": 2020,
+      "kind": "tv",
+      "brand": "Jaguar",
+      "product": "Jaguar XJ8",
+      "key": "better-call-saul",
+      "handle": ""
+    }
+  ],
+  "clips_needed": [
+    {
+      "brand": "Inspector Morse",
+      "url": "https://www.youtube.com/watch?v=DcYuXkwyM5w",
+      "save_as": "clips/008/inspector-morse.mp4",
+      "title": "Inspector Morse, The Remorseful Day, Ensanguining the Skies Scene",
+      "channel": "DaedulasandOz",
+      "seconds": 105,
+      "official": false
+    },
+    {
+      "brand": "Austin Powers",
+      "url": "https://www.youtube.com/watch?v=SSZd65D458U",
+      "save_as": "clips/008/austin-powers.mp4",
+      "title": "Austin Powers International Man of Mystery Austin Powers Jumps to his Jaguar E Type Convertible",
+      "channel": "NA",
+      "seconds": 35,
+      "official": false
+    },
+    {
+      "brand": "Beautiful Stranger",
+      "url": "https://www.youtube.com/watch?v=Dsh0TfIKhoE",
+      "save_as": "clips/008/beautiful-stranger.mp4",
+      "title": "Madonna - Beautiful Stranger (Official Video) [HD]",
+      "channel": "Madonna",
+      "seconds": 276,
+      "official": false
+    },
+    {
+      "brand": "Desert Rose",
+      "url": "https://www.youtube.com/watch?v=C3lWwBslWqg",
+      "save_as": "clips/008/desert-rose.mp4",
+      "title": "Sting - Desert Rose",
+      "channel": "Sting",
+      "seconds": 284,
+      "official": false
+    },
+    {
+      "brand": "Mad Men",
+      "url": "https://www.youtube.com/watch?v=y-po2PAEZ1M",
+      "save_as": "clips/008/mad-men.mp4",
+      "title": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "channel": "Man Talk",
+      "seconds": 267,
+      "official": false
+    },
+    {
+      "brand": "Burning Desire",
+      "url": "https://www.youtube.com/watch?v=zx_dTSPzXlk",
+      "save_as": "clips/008/burning-desire.mp4",
+      "title": "Lana Del Rey - Burning Desire",
+      "channel": "Lana Del Rey",
+      "seconds": 227,
+      "official": false
+    },
+    {
+      "brand": "Rendezvous",
+      "url": "https://www.youtube.com/watch?v=1gX2JJ4MKAo",
+      "save_as": "clips/008/rendezvous.mp4",
+      "title": "TV-Spot: Jaguar British Villains Rendezvous - F-TYPE Coupé - Official Big Game Commercial 2014",
+      "channel": "Motoren & Mehr",
+      "seconds": 61,
+      "official": false
+    },
+    {
+      "brand": "Spectre",
+      "url": "https://www.youtube.com/watch?v=EVRGvFwgNMU",
+      "save_as": "clips/008/spectre.mp4",
+      "title": "SPECTRE | Rome Car Chase – Daniel Craig, Dave Bautista | James Bond",
+      "channel": "James Bond 007",
+      "seconds": 394,
+      "official": true
+    },
+    {
+      "brand": "Memento",
+      "url": "https://www.youtube.com/watch?v=e8Sp_NOmvNo",
+      "save_as": "clips/008/memento.mp4",
+      "title": "Memento - Jaguar Dealership",
+      "channel": "",
+      "seconds": 22,
+      "official": false
+    },
+    {
+      "brand": "Die Another Day",
+      "url": "https://www.youtube.com/watch?v=NeWG3lSw34A",
+      "save_as": "clips/008/die-another-day.mp4",
+      "title": "DIE ANOTHER DAY | Frozen Lake Chase",
+      "channel": "James Bond 007",
+      "seconds": 410,
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1U7-Mtg3H46O-McFbj3scoX-T26WNyxwy/view?usp=drivesdk"
+    },
+    {
+      "brand": "Better Call Saul",
+      "url": "https://www.youtube.com/watch?v=eU786zNmj-E",
+      "save_as": "clips/008/better-call-saul.mp4",
+      "title": "Jimmy's Bowling Ball Prank On Howard | Namaste I Better Call Saul",
+      "channel": "YouTube",
+      "seconds": 157,
+      "official": false
+    }
+  ]
+}
