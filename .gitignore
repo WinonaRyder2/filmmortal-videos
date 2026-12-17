@@ -4,3 +4,12 @@ out/
 __pycache__/
 .work/
 clips/900/
+
+# raw source clips never go in the repo (Drive links on the card instead)
+clips/**/*.mp4
+clips/**/*.mov
+clips/**/*.webm
+clips/**/*.wav
+clips/**/*.mp3
+clips/**/*.m4a
+clips/**/*.mkv
