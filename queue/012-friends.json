@@ -1,7 +1,7 @@
 {
   "id": "012-friends",
   "title": "Friends Ended 22 Years Ago. It Still Makes $1 Billion a Year.",
-  "status": "rendered",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "HBO Max",
@@ -107,24 +107,16 @@
   ],
   "contains_ai_voice": true,
   "progress": {
-    "run_id": "49992516612",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
+    "run_id": "50005017540",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50005017540",
     "history": [
       {
         "stage": "started",
-        "at": "2026-12-17T06:31:25+00:00"
-      },
-      {
-        "stage": "checked",
-        "at": "2026-12-17T06:49:50+00:00"
-      },
-      {
-        "stage": "landed",
-        "at": "2026-12-17T07:30:03+00:00"
+        "at": "2026-12-17T07:56:01+00:00"
       }
     ],
-    "stage": "landed",
-    "at": "2026-12-17T07:30:03+00:00"
+    "stage": "started",
+    "at": "2026-12-17T07:56:01+00:00"
   },
   "checks": {
     "pass": true,
