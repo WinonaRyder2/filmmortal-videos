@@ -85,9 +85,44 @@
       {
         "stage": "started",
         "at": "2026-12-17T06:31:25+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-17T06:49:50+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-17T06:31:25+00:00"
+    "stage": "checked",
+    "at": "2026-12-17T06:49:50+00:00"
+  },
+  "checks": {
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "scene 'Friends ended 22 years ago. It...' runs 7.4s: split it (change visuals every 2-4s)",
+      "scene 'Streamers went to war over it....' runs 11.5s: split it (change visuals every 2-4s)",
+      "scene 'But the brands got there first...' runs 6.2s: split it (change visuals every 2-4s)",
+      "scene 'The big reveal ran during the ...' runs 8.0s: split it (change visuals every 2-4s)",
+      "scene 'Then came the backlash. Co-cre...' runs 5.6s: split it (change visuals every 2-4s)",
+      "scene 'Its parent company said the ph...' runs 6.7s: split it (change visuals every 2-4s)",
+      "scene 'Then Rachel landed her dream j...' runs 5.0s: split it (change visuals every 2-4s)",
+      "scene 'Even Phoebe's secret family co...' runs 5.6s: split it (change visuals every 2-4s)",
+      "scene 'By the finale, NBC charged 2 m...' runs 6.9s: split it (change visuals every 2-4s)",
+      "scene 'The cast started at 22,500 dol...' runs 6.2s: split it (change visuals every 2-4s)",
+      "scene 'For the 2021 reunion, they rep...' runs 7.6s: split it (change visuals every 2-4s)",
+      "scene 'Then the toys. LEGO built Cent...' runs 4.9s: split it (change visuals every 2-4s)",
+      "scene 'Next month, it's back, free, o...' runs 6.3s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
+    ],
+    "research": "stories/012-friends.research.json",
+    "at": "2026-12-17T06:49:50+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/49992516612",
+    "length": {
+      "sec": 166.4,
+      "target": [
+        120,
+        180
+      ]
+    }
   }
 }
