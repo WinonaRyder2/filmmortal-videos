@@ -108,7 +108,7 @@
  "big_clips": true,
  "hook": {
   "clip": "reunion",
-  "start": 0.0,
+  "start": 24.0,
   "secs": 5,
   "big": "$1B",
   "sub": "A YEAR, 22 YEARS AFTER IT ENDED",
@@ -134,7 +134,7 @@
    "sub": "A YEAR · 22 YEARS AFTER THE FINALE",
    "say": "Friends ended 22 years ago. It still reportedly brings Warner Bros. a billion dollars a year.",
    "clip": "reunion",
-   "start": 0.0,
+   "start": 2.0,
    "dur": 7.0
   },
   {
@@ -149,8 +149,8 @@
    "title": "WHAT STREAMERS PAID FOR FRIENDS",
    "say": "Streamers went to war over it. Netflix paid 100 million to keep it one more year. HBO Max paid a reported 425 million to take it.",
    "clip": "anniversary",
-   "start": 0.0,
-   "dur": 9.0
+   "start": 5.0,
+   "dur": 8.0
   },
   {
    "visual": "brand",
@@ -158,7 +158,7 @@
    "product": "1996 · BOTH WANTED THE CAST",
    "say": "But the brands got there first. In 1996, Coke and Pepsi both wanted Friends.",
    "clip": "diet-coke",
-   "start": 0.0,
+   "start": 12.0,
    "dur": 5.0
   },
   {
@@ -167,15 +167,15 @@
    "product": "ABOUT $10M DEAL",
    "say": "Coke won, with a deal worth about 10 million dollars.",
    "clip": "diet-coke",
-   "start": 4.0,
+   "start": 28.0,
    "dur": 3.5,
    "sharp": true
   },
   {
    "visual": "clip",
    "clip": "diet-coke",
-   "start": 0.0,
-   "dur": 8.0,
+   "start": 31.0,
+   "dur": 7.2,
    "brand_name": "Diet Coke",
    "product": "Who's gonna drink the Diet Coke? · 1996",
    "status": "PAID · ABOUT $10M DEAL",
@@ -189,8 +189,8 @@
    "big": "52.9M",
    "sub": "WATCHED THE EPISODE AFTER THE SUPER BOWL",
    "say": "The big reveal ran during the episode after the Super Bowl. 52.9 million people watched.",
-   "clip": "anniversary",
-   "start": 10.0,
+   "clip": "reunion",
+   "start": 58.0,
    "dur": 6.0
   },
   {
@@ -199,17 +199,26 @@
    "product": "CO-CREATOR: “MY BIGGEST REGRET”",
    "say": "Then came the backlash. Co-creator Marta Kauffman later called that ad her biggest regret.",
    "clip": "reunion",
-   "start": 20.0,
+   "start": 37.0,
    "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "One store",
+   "product": "A WHOLE EPISODE · 2000",
+   "say": "Four years later, a whole episode was about one store.",
+   "clip": "pottery-barn",
+   "start": 130.0,
+   "dur": 4.0
   },
   {
    "visual": "brand",
    "brand_name": "Pottery Barn",
    "product": "SAID 18 TIMES IN ONE EPISODE",
-   "say": "Four years later, a whole episode was about one store. Pottery Barn. Said 18 times.",
+   "say": "Pottery Barn. Said 18 times.",
    "clip": "pottery-barn",
    "start": 9.0,
-   "dur": 5.5,
+   "dur": 4.0,
    "sharp": true
   },
   {
@@ -228,11 +237,20 @@
   {
    "visual": "brand",
    "brand_name": "Donated, not paid",
-   "product": "CATALOG CALLS SPIKE EVERY RERUN",
-   "say": "Pottery Barn says it never paid. It just donated the table. Its parent company said the phones light up with catalog requests every time the episode reruns.",
+   "product": "THE TABLE WAS A GIFT",
+   "say": "Pottery Barn says it never paid. It just donated the table.",
    "clip": "pottery-barn",
    "start": 59.0,
-   "dur": 8.0
+   "dur": 5.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Williams-Sonoma",
+   "product": "CATALOG CALLS SPIKE EVERY RERUN",
+   "say": "Its parent company said the phones light up with catalog requests every time the episode reruns.",
+   "clip": "pottery-barn",
+   "start": 140.0,
+   "dur": 6.0
   },
   {
    "visual": "money",
@@ -256,10 +274,10 @@
   {
    "visual": "clip",
    "clip": "ralph-lauren",
-   "start": 0.0,
-   "dur": 8.8,
+   "start": 102.6,
+   "dur": 6.4,
    "brand_name": "Ralph Lauren",
-   "product": "Rachel's job interview · 1999",
+   "product": "Rachel gets the call · 1999",
    "status": "NO FEE EVER DISCLOSED",
    "status_kind": "none",
    "stat": "2019 RACHEL COLLECTION · UP TO $3,000",
@@ -288,8 +306,8 @@
   {
    "visual": "clip",
    "clip": "toll-house",
-   "start": 240.5,
-   "dur": 9.0,
+   "start": 236.4,
+   "dur": 8.0,
    "brand_name": "Nestlé Toll House",
    "product": "Phoebe's cookies · 2000",
    "status": "NO DEAL REPORTED",
@@ -301,16 +319,25 @@
    "visual": "money",
    "big": "$2M",
    "sub": "PER 30-SECOND AD · THE FINALE",
-   "say": "By the finale, NBC charged 2 million dollars for 30 seconds of ads. A record for an entertainment show. 52.5 million watched.",
+   "say": "By the finale, NBC charged 2 million dollars for 30 seconds of ads. A record for an entertainment show.",
    "clip": "reunion",
-   "start": 40.0,
-   "dur": 9.0
+   "start": 43.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "money",
+   "big": "52.5M",
+   "sub": "WATCHED THE FINALE",
+   "say": "52.5 million watched.",
+   "clip": "reunion",
+   "start": 76.0,
+   "dur": 4.0
   },
   {
    "visual": "bars",
    "mode": "paid",
    "tags": [
-    "VALUE"
+    "CASH"
    ],
    "brands": [
     "Cast"
@@ -318,7 +345,7 @@
    "title": "CAST PAY PER EPISODE, EACH",
    "say": "The cast started at 22,500 dollars an episode. They finished at a million each.",
    "clip": "reunion",
-   "start": 55.0,
+   "start": 49.0,
    "dur": 6.5
   },
   {
@@ -327,7 +354,7 @@
    "sub": "EACH · FOR ONE REUNION SPECIAL",
    "say": "For the 2021 reunion, they reportedly got at least 2.5 million each. For one special.",
    "clip": "reunion",
-   "start": 70.0,
+   "start": 84.0,
    "dur": 6.0
   },
   {
@@ -346,16 +373,16 @@
    "sub": "PER STAR, PER YEAR, FROM RERUNS",
    "say": "And each star reportedly still makes about 20 million a year from reruns.",
    "clip": "reunion",
-   "start": 85.0,
-   "dur": 5.0
+   "start": 104.0,
+   "dur": 4.0
   },
   {
    "visual": "brand",
    "brand_name": "Channel 4",
    "product": "BACK FREE IN THE UK · JANUARY 2027",
    "say": "Next month, it's back, free, on Channel 4 in the UK. Friends is still selling.",
-   "clip": "anniversary",
-   "start": 20.0,
+   "clip": "reunion",
+   "start": 108.0,
    "dur": 5.5
   },
   {
