@@ -1,0 +1,396 @@
+{
+ "id": "012-friends",
+ "episode": 12,
+ "series": "THE BRAND THAT SAID NO",
+ "look": "violet",
+ "loop": true,
+ "tts": "natural",
+ "narrator": "Charon",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "clip_lane": true,
+ "title": "Friends Ended 22 Years Ago. It Still Makes $1 Billion a Year.",
+ "share_line": "",
+ "description": "Friends ended in 2004 and still reportedly earns Warner Bros. $1B a year. Diet Coke's 1996 Friends deal, Pottery Barn's apothecary-table episode, Rachel's Ralph Lauren job, Nestlé Toll House, the $2M finale ads, the $425M streaming deal and the cast's $1M-an-episode pay.",
+ "pinned_comment": "Which Friends brand moment do you remember: Pottery Barn, Diet Coke or Ralph Lauren?",
+ "brand_handle": "@friends",
+ "hashtags": [
+  "@friends"
+ ],
+ "made_by": "claude (manual research)",
+ "topic": "Friends",
+ "target_sec": [
+  120,
+  180
+ ],
+ "clips_only": true,
+ "clips": {
+  "reunion": {
+   "src": "clips/012/reunion.mp4",
+   "youtube": "",
+   "search": "Friends The Reunion official trailer HBO Max",
+   "official": true,
+   "brand": "HBO Max",
+   "scene": "Friends: The Reunion | Official Trailer",
+   "credit": "HBO MAX · YOUTUBE",
+   "min_height": 360,
+   "song": false
+  },
+  "anniversary": {
+   "src": "clips/012/anniversary.mp4",
+   "youtube": "",
+   "search": "Friends 30th anniversary official trailer Max",
+   "official": true,
+   "brand": "Max",
+   "scene": "Friends 30th Anniversary | Official Trailer",
+   "credit": "MAX · YOUTUBE",
+   "min_height": 360,
+   "song": false
+  },
+  "diet-coke": {
+   "src": "clips/012/diet-coke.mp4",
+   "youtube": "",
+   "search": "Friends Diet Coke commercial 1996 who's gonna drink the Diet Coke",
+   "official": false,
+   "brand": "Diet Coke",
+   "scene": "Friends Diet Coke commercial (1996)",
+   "credit": "DIET COKE · 1996",
+   "min_height": 360,
+   "song": false
+  },
+  "pottery-barn": {
+   "src": "clips/012/pottery-barn.mp4",
+   "youtube": "",
+   "search": "Friends apothecary table Pottery Barn scene",
+   "official": true,
+   "brand": "Pottery Barn",
+   "scene": "The One with the Apothecary Table (S6 E11)",
+   "credit": "WARNER BROS. TV",
+   "min_height": 360,
+   "song": false
+  },
+  "ralph-lauren": {
+   "src": "clips/012/ralph-lauren.mp4",
+   "youtube": "",
+   "search": "Friends Rachel Ralph Lauren interview Zelner kiss",
+   "official": true,
+   "brand": "Ralph Lauren",
+   "scene": "Rachel's Ralph Lauren interview (S5 E17)",
+   "credit": "WARNER BROS. TV",
+   "min_height": 360,
+   "song": false
+  },
+  "toll-house": {
+   "src": "clips/012/toll-house.mp4",
+   "youtube": "",
+   "search": "Friends Phoebe cookies Nestle Toulouse",
+   "official": true,
+   "brand": "Nestlé Toll House",
+   "scene": "The One with Phoebe's Cookies (S7 E3)",
+   "credit": "WARNER BROS. TV",
+   "min_height": 360,
+   "song": false
+  },
+  "lego": {
+   "src": "clips/012/lego.mp4",
+   "youtube": "",
+   "search": "LEGO Ideas Central Perk 21319 designer video",
+   "official": true,
+   "brand": "LEGO",
+   "scene": "LEGO Ideas Central Perk 21319",
+   "credit": "LEGO · YOUTUBE",
+   "min_height": 360,
+   "song": false
+  }
+ },
+ "photos": {},
+ "voice_over_footage": true,
+ "big_clips": true,
+ "hook": {
+  "clip": "reunion",
+  "start": 0.0,
+  "secs": 5,
+  "big": "$1B",
+  "sub": "A YEAR, 22 YEARS AFTER IT ENDED",
+  "steps": [
+   {
+    "big": "$1B",
+    "sub": "A YEAR, 22 YEARS AFTER IT ENDED"
+   },
+   {
+    "big": "$425M",
+    "sub": "TO STREAM IT"
+   },
+   {
+    "big": "$2M",
+    "sub": "FOR 30 SECONDS OF FINALE ADS"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "visual": "money",
+   "big": "$1B",
+   "sub": "A YEAR · 22 YEARS AFTER THE FINALE",
+   "say": "Friends ended 22 years ago. It still reportedly brings Warner Bros. a billion dollars a year.",
+   "clip": "reunion",
+   "start": 0.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "bars",
+   "mode": "paid",
+   "tags": [
+    "CASH"
+   ],
+   "brands": [
+    "Streaming"
+   ],
+   "title": "WHAT STREAMERS PAID FOR FRIENDS",
+   "say": "Streamers went to war over it. Netflix paid 100 million to keep it one more year. HBO Max paid a reported 425 million to take it.",
+   "clip": "anniversary",
+   "start": 0.0,
+   "dur": 9.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Coke vs. Pepsi",
+   "product": "1996 · BOTH WANTED THE CAST",
+   "say": "But the brands got there first. In 1996, Coke and Pepsi both wanted Friends.",
+   "clip": "diet-coke",
+   "start": 0.0,
+   "dur": 5.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Diet Coke",
+   "product": "ABOUT $10M DEAL",
+   "say": "Coke won, with a deal worth about 10 million dollars.",
+   "clip": "diet-coke",
+   "start": 4.0,
+   "dur": 3.5,
+   "sharp": true
+  },
+  {
+   "visual": "clip",
+   "clip": "diet-coke",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Diet Coke",
+   "product": "Who's gonna drink the Diet Coke? · 1996",
+   "status": "PAID · ABOUT $10M DEAL",
+   "status_kind": "paid",
+   "stat": "EACH STAR PAID $250K–$500K",
+   "seq": "1 OF 4",
+   "subtitles": false
+  },
+  {
+   "visual": "money",
+   "big": "52.9M",
+   "sub": "WATCHED THE EPISODE AFTER THE SUPER BOWL",
+   "say": "The big reveal ran during the episode after the Super Bowl. 52.9 million people watched.",
+   "clip": "anniversary",
+   "start": 10.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "The backlash",
+   "product": "CO-CREATOR: “MY BIGGEST REGRET”",
+   "say": "Then came the backlash. Co-creator Marta Kauffman later called that ad her biggest regret.",
+   "clip": "reunion",
+   "start": 20.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Pottery Barn",
+   "product": "SAID 18 TIMES IN ONE EPISODE",
+   "say": "Four years later, a whole episode was about one store. Pottery Barn. Said 18 times.",
+   "clip": "pottery-barn",
+   "start": 0.0,
+   "dur": 5.5,
+   "sharp": true
+  },
+  {
+   "visual": "clip",
+   "clip": "pottery-barn",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Pottery Barn",
+   "product": "The apothecary table · 2000",
+   "status": "DONATED · NO FEE",
+   "status_kind": "none",
+   "stat": "NAMED 18 TIMES",
+   "seq": "2 OF 4",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Donated, not paid",
+   "product": "CATALOG CALLS SPIKE EVERY RERUN",
+   "say": "Pottery Barn says it never paid. It just donated the table. Its parent company said the phones light up with catalog requests every time the episode reruns.",
+   "clip": "pottery-barn",
+   "start": 10.0,
+   "dur": 8.0
+  },
+  {
+   "visual": "money",
+   "big": "$1,099",
+   "sub": "THE SAME TABLE, SOLD AGAIN IN 2019",
+   "say": "In 2019, it sold the same table again. For 1,099 dollars.",
+   "clip": "pottery-barn",
+   "start": 20.0,
+   "dur": 4.5
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Ralph Lauren",
+   "product": "RACHEL'S REAL-LIFE EMPLOYER",
+   "say": "Then Rachel landed her dream job. At a real company. Ralph Lauren.",
+   "clip": "ralph-lauren",
+   "start": 0.0,
+   "dur": 5.0,
+   "sharp": true
+  },
+  {
+   "visual": "clip",
+   "clip": "ralph-lauren",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Ralph Lauren",
+   "product": "Rachel's job interview · 1999",
+   "status": "NO FEE EVER DISCLOSED",
+   "status_kind": "none",
+   "stat": "2019 RACHEL COLLECTION · UP TO $3,000",
+   "seq": "3 OF 4",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "The payoff",
+   "product": "RACHEL GREEN COLLECTION · 2019",
+   "say": "Twenty years later, Ralph Lauren sold a Rachel Green collection. Up to 3,000 dollars a piece.",
+   "clip": "ralph-lauren",
+   "start": 10.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Nestlé Toll House",
+   "product": "“NESTLÉ TOULOUSE” · SEASON 7",
+   "say": "Even Phoebe's secret family cookie recipe came off the back of a Nestlé bag.",
+   "clip": "toll-house",
+   "start": 0.0,
+   "dur": 5.0,
+   "sharp": true
+  },
+  {
+   "visual": "clip",
+   "clip": "toll-house",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Nestlé Toll House",
+   "product": "Phoebe's cookies · 2000",
+   "status": "NO DEAL REPORTED",
+   "status_kind": "none",
+   "seq": "4 OF 4",
+   "subtitles": false
+  },
+  {
+   "visual": "money",
+   "big": "$2M",
+   "sub": "PER 30-SECOND AD · THE FINALE",
+   "say": "By the finale, NBC charged 2 million dollars for 30 seconds of ads. A record for an entertainment show. 52.5 million watched.",
+   "clip": "reunion",
+   "start": 40.0,
+   "dur": 9.0
+  },
+  {
+   "visual": "bars",
+   "mode": "paid",
+   "tags": [
+    "VALUE"
+   ],
+   "brands": [
+    "Cast"
+   ],
+   "title": "CAST PAY PER EPISODE, EACH",
+   "say": "The cast started at 22,500 dollars an episode. They finished at a million each.",
+   "clip": "reunion",
+   "start": 55.0,
+   "dur": 6.5
+  },
+  {
+   "visual": "money",
+   "big": "$2.5M",
+   "sub": "EACH · FOR ONE REUNION SPECIAL",
+   "say": "For the 2021 reunion, they reportedly got at least 2.5 million each. For one special.",
+   "clip": "reunion",
+   "start": 70.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "LEGO",
+   "product": "CENTRAL PERK · 1,070 PIECES",
+   "say": "Then the toys. LEGO built Central Perk in 1,070 pieces.",
+   "clip": "lego",
+   "start": 0.0,
+   "dur": 4.5,
+   "sharp": true
+  },
+  {
+   "visual": "money",
+   "big": "$20M",
+   "sub": "PER STAR, PER YEAR, FROM RERUNS",
+   "say": "And each star reportedly still makes about 20 million a year from reruns.",
+   "clip": "reunion",
+   "start": 85.0,
+   "dur": 5.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Channel 4",
+   "product": "BACK FREE IN THE UK · JANUARY 2027",
+   "say": "Next month, it's back, free, on Channel 4 in the UK. Friends is still selling.",
+   "clip": "anniversary",
+   "start": 20.0,
+   "dur": 5.5
+  },
+  {
+   "visual": "endcard",
+   "line1": "DON'T BE THE BRAND",
+   "line1b": "THAT SAID NO.",
+   "line2": "Brands + filmmakers meet here",
+   "url": "filmmortal.com",
+   "next": "FOLLOW FOR THE NEXT DEAL",
+   "say": "Filmmortal dot com. Don't be the brand that said no.",
+   "speak": "Film mortal dot com. Don't be the brand that said no."
+  }
+ ],
+ "sources": [
+  "https://Wikipedia.com/wiki/Friends",
+  "https://amp.cnn.com/cnn/style/article/friends-ralph-lauren-collection-scli",
+  "https://corporate.ralphlauren.com/pr_190918_FriendsCollection.html",
+  "https://foxbusiness.com/lifestyle/netflix-bids-farewell-to-friends",
+  "https://friends.fandom.com/wiki/The_One_With_The_Apothecary_Table",
+  "https://hollywoodbranded.com/press/pottery-barn-is-releasing-a-friends-collection/",
+  "https://nexttv.com/news/friends-a-timeline-of-obscene-profitability",
+  "https://www.aol.com/much-friends-cast-paid-reunion-151604534.html",
+  "https://www.aol.com/news/pottery-barn-just-released-friends-183449895.html",
+  "https://www.buzzfeed.com/stephenlaconte/friends-pottery-barn-product-placement",
+  "https://www.cbc.ca/1.4933032",
+  "https://www.cbsnews.com/news/friends-ads-bring-super-price",
+  "https://www.channel4.com/press/news/friends-returns-home-channel-4",
+  "https://www.cheatsheet.com/news/friends-shows-best-product-placement-arc-was-so-seamless-fans-didnt-notice.html",
+  "https://www.hollywoodreporter.com/live-feed/friends-officially-leaving-netflix-warnermedias-streaming-service-1223151",
+  "https://www.marketplace.org/story/2018/12/11/friends-television-show-keeps-giving",
+  "https://www.mashed.com/1514653/friends-diet-coke-super-bowl-ad-campaign",
+  "https://www.newsweek.com/let-backlash-begin-179758",
+  "https://www.televisionacademy.com/news/industry-news/friends-oral-history-30th-anniversary-matthew-perry",
+  "https://www.tvguide.com/news/friends-25th-anniversary-ralph-lauren-line",
+  "https://www.tvguide.com/news/pricey-friends-42869/",
+  "https://www.yahoo.com/entertainment/lego-releases-friends-set-honor-130051593.html"
+ ]
+}

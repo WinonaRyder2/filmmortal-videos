@@ -1,0 +1,208 @@
+{
+ "topic": "Friends",
+ "subject": "Friends",
+ "title_of_work": "Friends",
+ "year": 1994,
+ "id": "012-friends",
+ "made_by": "claude (manual research)",
+ "verdict": "Only Diet Coke has a reported fee (~$10M, 1996). Pottery Barn says it donated the table, no fee. Ralph Lauren and Nestle Toll House: no deal ever reported. The big money is in rights, ads and pay.",
+ "brands": [
+  "Diet Coke",
+  "Pottery Barn",
+  "Ralph Lauren",
+  "Nestlé Toll House",
+  "LEGO"
+ ],
+ "figures": [
+  {
+   "id": "hbomax-425",
+   "brand": "Streaming",
+   "label": "HBO Max · 5 years",
+   "tag": "CASH",
+   "status": "confirmed",
+   "value": 425000000.0,
+   "display": "$425M",
+   "what": "HBO Max · 5 years",
+   "source": "https://www.hollywoodreporter.com/live-feed/friends-officially-leaving-netflix-warnermedias-streaming-service-1223151"
+  },
+  {
+   "id": "netflix-2014",
+   "brand": "Streaming",
+   "label": "Netflix · 2015–2018",
+   "tag": "CASH",
+   "status": "confirmed",
+   "value": 120000000.0,
+   "display": "$120M",
+   "what": "Netflix · 2015–2018",
+   "source": "https://nexttv.com/news/friends-a-timeline-of-obscene-profitability"
+  },
+  {
+   "id": "netflix-2019",
+   "brand": "Streaming",
+   "label": "Netflix · 2019 only",
+   "tag": "CASH",
+   "status": "confirmed",
+   "value": 100000000.0,
+   "display": "$100M",
+   "what": "Netflix · 2019 only",
+   "source": "https://www.cbc.ca/1.4933032"
+  },
+  {
+   "id": "pay-s910",
+   "brand": "Cast",
+   "label": "Seasons 9–10",
+   "tag": "VALUE",
+   "status": "confirmed",
+   "value": 1000000.0,
+   "display": "$1M",
+   "what": "Seasons 9–10",
+   "source": "https://Wikipedia.com/wiki/Friends"
+  },
+  {
+   "id": "pay-s78",
+   "brand": "Cast",
+   "label": "Seasons 7–8",
+   "tag": "VALUE",
+   "status": "confirmed",
+   "value": 750000.0,
+   "display": "$750K",
+   "what": "Seasons 7–8",
+   "source": "https://Wikipedia.com/wiki/Friends"
+  },
+  {
+   "id": "pay-s3",
+   "brand": "Cast",
+   "label": "Season 3",
+   "tag": "VALUE",
+   "status": "confirmed",
+   "value": 75000.0,
+   "display": "$75K",
+   "what": "Season 3",
+   "source": "https://Wikipedia.com/wiki/Friends"
+  },
+  {
+   "id": "pay-s1",
+   "brand": "Cast",
+   "label": "Season 1",
+   "tag": "VALUE",
+   "status": "confirmed",
+   "value": 22500,
+   "display": "$22.5K",
+   "what": "Season 1",
+   "source": "https://Wikipedia.com/wiki/Friends"
+  }
+ ],
+ "facts": [
+  {
+   "text": "Friends' finale aired May 6, 2004, 22 years ago; it was watched by about 52.5 million Americans.",
+   "source": "https://Wikipedia.com/wiki/Friends",
+   "kind": "facts"
+  },
+  {
+   "text": "Warner Bros. reportedly earns about $1 billion a year from Friends; each of the six stars gets 2 percent, about $20 million a year (USA Today / Marketplace, unconfirmed by the studio).",
+   "source": "https://www.marketplace.org/story/2018/12/11/friends-television-show-keeps-giving",
+   "kind": "facts"
+  },
+  {
+   "text": "Netflix paid about $100 million to keep Friends through 2019, up from about $30 million a year.",
+   "source": "https://www.cbc.ca/1.4933032",
+   "kind": "facts"
+  },
+  {
+   "text": "WarnerMedia reportedly paid $85 million a year for five years, $425 million total, to put Friends on HBO Max.",
+   "source": "https://www.hollywoodreporter.com/live-feed/friends-officially-leaving-netflix-warnermedias-streaming-service-1223151",
+   "kind": "facts"
+  },
+  {
+   "text": "Netflix paid $120 million for a four-year deal in 2014; NBC paid $10 million an episode, $180 million, for season 10.",
+   "source": "https://nexttv.com/news/friends-a-timeline-of-obscene-profitability",
+   "kind": "facts"
+  },
+  {
+   "text": "In 1996 Pepsi wanted Friends too, but Coke won with an estimated $10 million deal; the cast were paid somewhere between $250,000 and $500,000 each.",
+   "source": "https://www.newsweek.com/let-backlash-begin-179758",
+   "kind": "facts"
+  },
+  {
+   "text": "The Diet Coke 'Who's gonna drink the Diet Coke?' campaign ran in January 1996; the post-Super Bowl episode drew 52.9 million viewers.",
+   "source": "https://www.mashed.com/1514653/friends-diet-coke-super-bowl-ad-campaign",
+   "kind": "facts"
+  },
+  {
+   "text": "Co-creator Marta Kauffman: 'My biggest regret is the Diet Coke ad we did.'",
+   "source": "https://www.televisionacademy.com/news/industry-news/friends-oral-history-30th-anniversary-matthew-perry",
+   "kind": "facts"
+  },
+  {
+   "text": "Five of the six friends say 'Pottery Barn' 18 times in The One with the Apothecary Table (Jan 6, 2000), four years after the Diet Coke deal.",
+   "source": "https://hollywoodbranded.com/press/pottery-barn-is-releasing-a-friends-collection/",
+   "kind": "facts"
+  },
+  {
+   "text": "Pottery Barn says it did not pay for the placement; the table was donated.",
+   "source": "https://www.buzzfeed.com/stephenlaconte/friends-pottery-barn-product-placement",
+   "kind": "facts"
+  },
+  {
+   "text": "In 2004 Williams-Sonoma's Patrick Connolly said phones light up with catalog requests every time the episode airs in syndication.",
+   "source": "https://friends.fandom.com/wiki/The_One_With_The_Apothecary_Table",
+   "kind": "facts"
+  },
+  {
+   "text": "In 2019 Pottery Barn re-released the apothecary coffee table for $1,099 in its Friends collection.",
+   "source": "https://www.aol.com/news/pottery-barn-just-released-friends-183449895.html",
+   "kind": "facts"
+  },
+  {
+   "text": "Rachel got her Ralph Lauren job in season 5, episode 17 (1999); twenty years later, in 2019, Ralph Lauren launched a Friends collection with Warner Bros.",
+   "source": "https://amp.cnn.com/cnn/style/article/friends-ralph-lauren-collection-scli",
+   "kind": "facts"
+  },
+  {
+   "text": "Ralph Lauren x Friends prices ran from $30 to $3,000.",
+   "source": "https://www.tvguide.com/news/friends-25th-anniversary-ralph-lauren-line",
+   "kind": "facts"
+  },
+  {
+   "text": "The One with Phoebe's Cookies, season 7 (Oct 19, 2000): Phoebe's family recipe came from 'Nestle Toulouse', the Nestle Toll House bag.",
+   "source": "https://www.cheatsheet.com/news/friends-shows-best-product-placement-arc-was-so-seamless-fans-didnt-notice.html",
+   "kind": "facts"
+  },
+  {
+   "text": "NBC charged $2 million for a 30-second spot in the 2004 finale, a record for an entertainment show.",
+   "source": "https://www.tvguide.com/news/pricey-friends-42869/",
+   "kind": "facts"
+  },
+  {
+   "text": "Cast pay: $22,500 an episode in season 1 rising to $1 million an episode in seasons 9 and 10.",
+   "source": "https://Wikipedia.com/wiki/Friends",
+   "kind": "facts"
+  },
+  {
+   "text": "For the 2021 HBO Max reunion each of the six reportedly got at least $2.5 million.",
+   "source": "https://www.aol.com/much-friends-cast-paid-reunion-151604534.html",
+   "kind": "facts"
+  },
+  {
+   "text": "LEGO Ideas Central Perk (2019): 1,070 pieces, $59.99.",
+   "source": "https://www.yahoo.com/entertainment/lego-releases-friends-set-honor-130051593.html",
+   "kind": "facts"
+  },
+  {
+   "text": "Channel 4 announced Friends returns free to Channel 4 and E4 in January 2027.",
+   "source": "https://www.channel4.com/press/news/friends-returns-home-channel-4",
+   "kind": "facts"
+  }
+ ],
+ "could_not_verify": [
+  "Any fee Ralph Lauren paid to be Rachel's employer on the show",
+  "Any fee Nestle paid for the Toulouse cookie episode",
+  "Sales lift for Pottery Barn after the episode (only the catalog-calls quote exists)"
+ ],
+ "do_not_say": [
+  "sold out",
+  "sellout",
+  "cash grab",
+  "shill"
+ ]
+}

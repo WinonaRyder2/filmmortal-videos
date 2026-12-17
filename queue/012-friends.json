@@ -1,0 +1,70 @@
+{
+  "id": "012-friends",
+  "title": "Friends Ended 22 Years Ago. It Still Makes $1 Billion a Year.",
+  "status": "needs clips",
+  "clips_needed": [
+    {
+      "brand": "HBO Max",
+      "url": "",
+      "save_as": "clips/012/reunion.mp4",
+      "title": "Friends: The Reunion | Official Trailer",
+      "channel": "HBO Max",
+      "find": "HBO Max's official \"Friends: The Reunion | Official Trailer\" (2021, about 2 min). Likely https://www.youtube.com/watch?v=HRXVQ77ehRQ, confirm it's the HBO Max channel.",
+      "official": true
+    },
+    {
+      "brand": "Max",
+      "url": "",
+      "save_as": "clips/012/anniversary.mp4",
+      "title": "Friends 30th Anniversary | Official Trailer",
+      "channel": "Max / Friends",
+      "find": "Max's official \"Friends 30th Anniversary\" trailer (2024, about 30 sec), from the Max or Friends channel.",
+      "official": true
+    },
+    {
+      "brand": "Diet Coke",
+      "url": "",
+      "save_as": "clips/012/diet-coke.mp4",
+      "title": "Friends Diet Coke commercial (1996)",
+      "channel": "any",
+      "find": "The 1996 Friends Diet Coke ad, police-station set, \"Someone stole a Diet Coke from Monica and Rachel's apartment\". Any clean upload, best picture you can find.",
+      "official": false
+    },
+    {
+      "brand": "Pottery Barn",
+      "url": "",
+      "save_as": "clips/012/pottery-barn.mp4",
+      "title": "The One with the Apothecary Table (S6 E11)",
+      "channel": "Friends (official)",
+      "find": "Friends S6 E11 \"The One with the Apothecary Table\": the scene where Rachel and Phoebe pass the Pottery Barn window, or Rachel showing off the table (\"it's from yore\"). Official Friends channel first.",
+      "official": true
+    },
+    {
+      "brand": "Ralph Lauren",
+      "url": "",
+      "save_as": "clips/012/ralph-lauren.mp4",
+      "title": "Rachel's Ralph Lauren interview (S5 E17)",
+      "channel": "Friends (official)",
+      "find": "Friends S5 E17: Rachel's Ralph Lauren job interview with Mr. Zelner (the accidental kiss), or Rachel at her Ralph Lauren office. Official Friends channel first.",
+      "official": true
+    },
+    {
+      "brand": "Nestlé Toll House",
+      "url": "",
+      "save_as": "clips/012/toll-house.mp4",
+      "title": "The One with Phoebe's Cookies (S7 E3)",
+      "channel": "Friends (official)",
+      "find": "Friends S7 E3 \"The One with Phoebe's Cookies\": the \"Nestlé Toulouse\" reveal, Monica holding the Toll House bag. Official Friends channel first.",
+      "official": true
+    },
+    {
+      "brand": "LEGO",
+      "url": "",
+      "save_as": "clips/012/lego.mp4",
+      "title": "LEGO Ideas Central Perk 21319",
+      "channel": "LEGO",
+      "find": "LEGO's official video for LEGO Ideas 21319 Central Perk (2019), from the LEGO channel.",
+      "official": true
+    }
+  ]
+}
