@@ -208,14 +208,14 @@
    "product": "SAID 18 TIMES IN ONE EPISODE",
    "say": "Four years later, a whole episode was about one store. Pottery Barn. Said 18 times.",
    "clip": "pottery-barn",
-   "start": 0.0,
+   "start": 9.0,
    "dur": 5.5,
    "sharp": true
   },
   {
    "visual": "clip",
    "clip": "pottery-barn",
-   "start": 0.0,
+   "start": 28.2,
    "dur": 8.0,
    "brand_name": "Pottery Barn",
    "product": "The apothecary table · 2000",
@@ -231,7 +231,7 @@
    "product": "CATALOG CALLS SPIKE EVERY RERUN",
    "say": "Pottery Barn says it never paid. It just donated the table. Its parent company said the phones light up with catalog requests every time the episode reruns.",
    "clip": "pottery-barn",
-   "start": 10.0,
+   "start": 59.0,
    "dur": 8.0
   },
   {
@@ -240,7 +240,7 @@
    "sub": "THE SAME TABLE, SOLD AGAIN IN 2019",
    "say": "In 2019, it sold the same table again. For 1,099 dollars.",
    "clip": "pottery-barn",
-   "start": 20.0,
+   "start": 126.0,
    "dur": 4.5
   },
   {
@@ -257,7 +257,7 @@
    "visual": "clip",
    "clip": "ralph-lauren",
    "start": 0.0,
-   "dur": 8.0,
+   "dur": 8.8,
    "brand_name": "Ralph Lauren",
    "product": "Rachel's job interview · 1999",
    "status": "NO FEE EVER DISCLOSED",
@@ -272,7 +272,7 @@
    "product": "RACHEL GREEN COLLECTION · 2019",
    "say": "Twenty years later, Ralph Lauren sold a Rachel Green collection. Up to 3,000 dollars a piece.",
    "clip": "ralph-lauren",
-   "start": 10.0,
+   "start": 120.0,
    "dur": 6.0
   },
   {
@@ -281,15 +281,15 @@
    "product": "“NESTLÉ TOULOUSE” · SEASON 7",
    "say": "Even Phoebe's secret family cookie recipe came off the back of a Nestlé bag.",
    "clip": "toll-house",
-   "start": 0.0,
+   "start": 263.0,
    "dur": 5.0,
    "sharp": true
   },
   {
    "visual": "clip",
    "clip": "toll-house",
-   "start": 0.0,
-   "dur": 8.0,
+   "start": 240.5,
+   "dur": 9.0,
    "brand_name": "Nestlé Toll House",
    "product": "Phoebe's cookies · 2000",
    "status": "NO DEAL REPORTED",
@@ -336,7 +336,7 @@
    "product": "CENTRAL PERK · 1,070 PIECES",
    "say": "Then the toys. LEGO built Central Perk in 1,070 pieces.",
    "clip": "lego",
-   "start": 0.0,
+   "start": 26.0,
    "dur": 4.5,
    "sharp": true
   },
