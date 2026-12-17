@@ -1,0 +1,31 @@
+name: Move release tags to clean history
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Point each episode tag at its scrubbed commit
+        run: |
+          git config user.name "filmmortal-bot"; git config user.email "info@webtronaut.com"
+          while read t sha; do
+            [ -z "$t" ] && continue
+            git tag -f "$t" "$sha"
+            git push -f origin "refs/tags/$t"
+          done <<'MAP'
+          ep-001-et-reeses-pieces 3f4f0957a42f12e5d3b81e2fbddfadbc32225387
+          ep-003-shakira-casio 2419dc793a4be822a92f7dcdd7f232cd3fe017da
+          ep-004-rundmc-adidas 5b577b40547518c5dcc6d89398dac32df4df6aac
+          ep-005-maverick-rayban 1f3a245a669f792fba8d9e16d32398db1bd5a6d2
+          ep-006-seinfeld-juniormint 49ce91a2b61f6fcec33fc42d72d68c7cfa7e3220
+          ep-007-die-another-day 255008ae617634f5bd92f593f932d27c4aff5837
+          ep-008-jaguar ef419974e4fda58ae4b7c054a0aa15edca00b6ad
+          ep-009-spider-man-brand-new-day e422dfe6b66d5aea40ace90921ce4fd498fb9f76
+          ep-010-gta-6 ecf5a54d68dd8e9d9f2522991a1fb666283fb6ed
+          ep-011-avengers-doomsday afeca185fea3a1dbb68bbb523fcfa8a20d962297
+          ep-012-friends eb24cd0755bcc8925898bf727f7a9d8b19c2f00c
+          MAP
