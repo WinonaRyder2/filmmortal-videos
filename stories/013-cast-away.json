@@ -100,7 +100,7 @@
    "brand": "FedEx",
    "scene": "FedEx Super Bowl ad · 2003",
    "credit": "FEDEX · 2003",
-   "min_height": 360,
+   "min_height": 340,
    "song": false
   }
  },
@@ -109,7 +109,7 @@
  "big_clips": true,
  "hook": {
   "clip": "lose-wilson",
-  "start": 0.0,
+  "start": 99.9,
   "secs": 5,
   "big": "$0",
   "sub": "WHAT FEDEX PAID FOR CAST AWAY",
@@ -134,9 +134,9 @@
    "brand_name": "Chuck Noland",
    "product": "FEDEX · LIVES BY THE CLOCK",
    "say": "Chuck Noland lived by the clock. A FedEx man who counted every second.",
-   "clip": "trailer",
-   "start": 0.0,
-   "dur": 5.0
+   "clip": "crash",
+   "start": 90.0,
+   "dur": 6.0
   },
   {
    "visual": "brand",
@@ -144,13 +144,13 @@
    "product": "ONE FLIGHT OVER THE PACIFIC",
    "say": "Then, at Christmas, he promised the woman he loved he'd be right back. He boarded one flight over the Pacific.",
    "clip": "trailer",
-   "start": 10.0,
-   "dur": 7.0
+   "start": 31.5,
+   "dur": 8.0
   },
   {
    "visual": "clip",
    "clip": "crash",
-   "start": 0.0,
+   "start": 305.0,
    "dur": 8.0,
    "brand_name": "FedEx",
    "product": "The crash",
@@ -164,9 +164,9 @@
    "brand_name": "Nothing left",
    "product": "JUST THE PACKAGES",
    "say": "He washed up on an island with nothing. Nothing but the boxes he was supposed to deliver.",
-   "clip": "trailer",
-   "start": 20.0,
-   "dur": 6.0
+   "clip": "meet-wilson",
+   "start": 2.0,
+   "dur": 7.0
   },
   {
    "visual": "brand",
@@ -174,14 +174,14 @@
    "product": "A VOLLEYBALL. THEN A FRIEND.",
    "say": "Inside one was a volleyball. He gave it a face, in his own blood. Then he gave it a name.",
    "clip": "meet-wilson",
-   "start": 0.0,
-   "dur": 6.0,
+   "start": 70.0,
+   "dur": 8.0,
    "sharp": true
   },
   {
    "visual": "clip",
    "clip": "meet-wilson",
-   "start": 0.0,
+   "start": 136.0,
    "dur": 8.0,
    "brand_name": "Wilson",
    "product": "Meeting Wilson",
@@ -195,23 +195,23 @@
    "brand_name": "Four years",
    "product": "ONE PACKAGE HE NEVER OPENED",
    "say": "Four years alone. He opened every box but one. The one with angel wings on it. He kept it to deliver.",
-   "clip": "trailer",
-   "start": 30.0,
-   "dur": 7.0
+   "clip": "meet-wilson",
+   "start": 20.0,
+   "dur": 8.5
   },
   {
    "visual": "brand",
    "brand_name": "The raft",
    "product": "THE ONLY WAY HOME",
    "say": "He built a raft and rowed into the open sea. And in the storm, he lost the only friend he had.",
-   "clip": "trailer",
-   "start": 40.0,
-   "dur": 7.0
+   "clip": "lose-wilson",
+   "start": 0.0,
+   "dur": 8.5
   },
   {
    "visual": "clip",
    "clip": "lose-wilson",
-   "start": 0.0,
+   "start": 62.0,
    "dur": 8.0,
    "brand_name": "Wilson",
    "product": "“Wilson!”",
@@ -224,15 +224,15 @@
    "visual": "brand",
    "brand_name": "Welcome home",
    "product": "FILMED AT FEDEX'S MEMPHIS HUB",
-   "say": "When he finally came home, FedEx threw him a welcome. The man waiting to shake his hand was FedEx's real founder, Fred Smith, playing himself.",
+   "say": "When he finally came home, FedEx threw him a welcome. The man giving the welcome speech was FedEx's real founder, Fred Smith, playing himself.",
    "clip": "homecoming",
-   "start": 0.0,
-   "dur": 8.0
+   "start": 150.0,
+   "dur": 10.0
   },
   {
    "visual": "clip",
    "clip": "homecoming",
-   "start": 0.0,
+   "start": 140.3,
    "dur": 8.0,
    "brand_name": "FedEx",
    "product": "Fred Smith plays himself",
@@ -256,17 +256,17 @@
    "sub": "WHAT FEDEX PAID TO BE IN IT",
    "say": "Now the part nobody believes. FedEx paid nothing for any of it. Zero dollars. Wilson gave the balls for free.",
    "clip": "trailer",
-   "start": 50.0,
-   "dur": 7.0
+   "start": 15.8,
+   "dur": 8.0
   },
   {
    "visual": "money",
    "big": "$429.6M",
    "sub": "BOX OFFICE · ON A $90M BUDGET",
    "say": "Cast Away made 429.6 million dollars on a 90 million dollar budget. The third biggest film of 2000.",
-   "clip": "trailer",
-   "start": 60.0,
-   "dur": 7.0
+   "clip": "meet-wilson",
+   "start": 327.3,
+   "dur": 9.0
   },
   {
    "visual": "money",
@@ -274,8 +274,8 @@
    "sub": "PEOPLE SAW FEDEX THROUGH THE FILM",
    "say": "FedEx said 54 million people saw its brand through the film. Worth several million dollars in ads.",
    "clip": "trailer",
-   "start": 70.0,
-   "dur": 6.0
+   "start": 48.0,
+   "dur": 7.0
   },
   {
    "visual": "brand",
@@ -283,7 +283,7 @@
    "product": "JOB APPLICATIONS REPORTEDLY UP 30%",
    "say": "Its name grew in Asia and Europe. And job applications reportedly jumped 30 percent.",
    "clip": "homecoming",
-   "start": 10.0,
+   "start": 224.0,
    "dur": 6.0
   },
   {
@@ -292,13 +292,13 @@
    "product": "11 MINUTES ON SCREEN",
    "say": "Wilson got about 11 minutes on screen. That's more than 21 TV ads. Then it sold the face as a replica ball.",
    "clip": "meet-wilson",
-   "start": 10.0,
-   "dur": 7.0
+   "start": 168.0,
+   "dur": 8.5
   },
   {
    "visual": "clip",
    "clip": "superbowl",
-   "start": 0.0,
+   "start": 34.0,
    "dur": 8.0,
    "brand_name": "FedEx",
    "product": "The Super Bowl sequel · 2003",
@@ -318,9 +318,9 @@
    ],
    "title": "FEDEX YEARLY REVENUE",
    "say": "FedEx made 20.1 billion dollars the year Cast Away came out. This year, 94.7 billion.",
-   "clip": "trailer",
-   "start": 80.0,
-   "dur": 7.0
+   "clip": "crash",
+   "start": 22.0,
+   "dur": 8.0
   },
   {
    "visual": "brand",
@@ -328,8 +328,8 @@
    "product": "1944 – 2025",
    "say": "Fred Smith died in June 2025, at 80. His only movie role was welcoming a lost man home.",
    "clip": "homecoming",
-   "start": 20.0,
-   "dur": 7.0
+   "start": 160.0,
+   "dur": 7.5
   },
   {
    "visual": "endcard",
