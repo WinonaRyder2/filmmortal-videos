@@ -303,9 +303,15 @@ def _tight_take(audio, text):
         return _trim(audio, SR)
     st = heard[blocks[0].b][1]
     en = heard[blocks[-1].b + blocks[-1].size - 1][2]
-    if blocks[-1].a + blocks[-1].size < len(want):   # script ends on words heard differently (a number): keep them
+    owed = len(want) - blocks[-1].a - blocks[-1].size
+    if owed > 0:   # script ends on words heard differently (a number) or too softly to hear: keep them
         rest = heard[blocks[-1].b + blocks[-1].size:]
-        en = max([en] + [e for _, s_, e in rest if s_ - en < 1.2][:len(want) - blocks[-1].a - blocks[-1].size + 2])
+        got, edge = [], en
+        for _, s_, e in rest:
+            if s_ - edge < 1.2 and len(got) < owed:
+                got.append(e)
+                edge = e
+        en = max(got) if got else min(len(audio) / SR, en + 0.6 * owed + 0.3)
     if blocks[0].a > 0:
         before = [s_ for _, s_, e in heard[:blocks[0].b]]
         st = min([st] + [s_ for s_ in before[-(blocks[0].a + 1):] if st - s_ < 1.2])
@@ -337,13 +343,21 @@ def natural_voice_beats(beats, voice):
                 want.append(n)
                 owner.append(k)
     sm = difflib.SequenceMatcher(None, want, hw, autojunk=False)
-    first, last = {}, {}
+    first, last, last_i = {}, {}, {}
     for a, b_, size in sm.get_matching_blocks():
         for j in range(size):
             k = owner[a + j]
             st, en = heard[b_ + j][1], heard[b_ + j][2]
             first.setdefault(k, st)
             last[k] = en
+            last_i[k] = b_ + j
+    # the voice sometimes says a paragraph's last word twice ("in ads. Ads."): when the heard word just
+    # before the matched last word is an unmatched near-copy of it, the paragraph ends at that first copy
+    for k, i_ in last_i.items():
+        if i_ >= 1 and hw[i_ - 1] and \
+                difflib.SequenceMatcher(None, hw[i_ - 1], hw[i_]).ratio() >= 0.6 and \
+                not any(b_ <= i_ - 1 < b_ + s for _, b_, s in sm.get_matching_blocks()):
+            last[k] = heard[i_ - 1][2]
     # a paragraph the speech model couldn't match word for word (numbers, names) gets its edges from its
     # neighbours, so one odd word doesn't throw away the whole flowing take
     miss = [k for k in range(len(texts)) if k not in first]
@@ -369,16 +383,30 @@ def natural_voice_beats(beats, voice):
         if k not in first:
             continue
         ws = k_words[k]
-        if ws[-1] not in matched:
+        n_tail = 0
+        while n_tail < len(ws) and ws[-1 - n_tail] not in matched:
+            n_tail += 1
+        if n_tail:
+            # take only as many heard words as the script still owes (a voice that repeats a word, or
+            # mumbles an extra one, doesn't get it glued on), chained with short gaps
             nxt = first.get(k + 1, end_all_ + 1)
-            tail = [e for w, s_, e in heard if s_ >= last[k] - 0.01 and s_ < nxt - 0.05]
+            tail, edge = [], last[k]
+            for w, s_, e in heard:
+                if s_ >= last[k] - 0.01 and s_ < nxt - 0.05 and s_ - edge < 1.2 and len(tail) < n_tail:
+                    tail.append(e)
+                    edge = e
             if tail:
                 last[k] = max(last[k], max(tail))
-        if ws[0] not in matched and k:
+            else:   # spoken too softly for the speech model to hear (a quiet last word): keep ~1 word's room
+                last[k] = min(nxt - 0.1, end_all_, last[k] + 0.6 * n_tail + 0.3)
+        n_head = 0
+        while n_head < len(ws) and ws[n_head] not in matched:
+            n_head += 1
+        if n_head and k:
             prv = last.get(k - 1, -1)
-            head = [s_ for w, s_, e in heard if s_ > prv + 0.05 and s_ <= first[k] + 0.01]
+            head = [s_ for w, s_, e in heard if s_ > prv + 0.05 and s_ <= first[k] + 0.01 and first[k] - s_ < 1.2 * n_head + 0.6]
             if head:
-                first[k] = min(first[k], min(head))
+                first[k] = min(first[k], min(head[-n_head:]))
     if len(first) < len(texts) or sm.ratio() < 0.45:   # couldn't follow the take: one take per beat instead
         out = [None] * len(beats)
         for i, t in zip(idx, texts):
