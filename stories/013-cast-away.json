@@ -347,7 +347,8 @@
     0.5,
     0.32,
     0.55
-   ]
+   ],
+   "pause_after": 1.2
   },
   {
    "visual": "endcard",
