@@ -1,7 +1,7 @@
 {
   "id": "013-cast-away",
   "title": "FedEx Paid $0 for Cast Away. Its Founder Played Himself.",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "FedEx",
@@ -103,46 +103,213 @@
       {
         "stage": "checked",
         "at": "2026-12-20T11:30:09+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-20T11:43:07+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-20T11:30:09+00:00"
+    "stage": "landed",
+    "at": "2026-12-20T11:43:07+00:00"
   },
   "checks": {
     "pass": true,
-    "errors": [],
-    "warnings": [
-      "scene 'Chuck Noland lived by the cloc...' runs 5.4s: split it (change visuals every 2-4s)",
-      "scene 'Then, at Christmas, he promise...' runs 7.2s: split it (change visuals every 2-4s)",
-      "scene 'He washed up on an island with...' runs 5.4s: split it (change visuals every 2-4s)",
-      "scene 'Inside one was a volleyball. H...' runs 6.6s: split it (change visuals every 2-4s)",
-      "scene 'Four years alone. He opened ev...' runs 8.1s: split it (change visuals every 2-4s)",
-      "scene 'He built a raft and rowed into...' runs 6.7s: split it (change visuals every 2-4s)",
-      "scene 'When he finally came home, Fed...' runs 9.2s: split it (change visuals every 2-4s)",
-      "scene 'Now the part nobody believes. ...' runs 8.1s: split it (change visuals every 2-4s)",
-      "scene 'Cast Away made 429.6 million d...' runs 7.7s: split it (change visuals every 2-4s)",
-      "scene 'FedEx said 54 million people s...' runs 6.1s: split it (change visuals every 2-4s)",
-      "scene 'Its name grew in Asia and Euro...' runs 6.3s: split it (change visuals every 2-4s)",
-      "scene 'Wilson got about 11 minutes on...' runs 7.4s: split it (change visuals every 2-4s)",
-      "scene 'FedEx made 20.1 billion dollar...' runs 7.4s: split it (change visuals every 2-4s)",
-      "scene 'Fred Smith died in June 2025, ...' runs 8.1s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
     "research": "stories/013-cast-away.research.json",
-    "at": "2026-12-20T11:30:09+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50616849876",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 5.03,
+        "dur": 6.2,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "brand",
+        "start": 11.06,
+        "dur": 7.91,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "clip",
+        "start": 18.97,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 4,
+        "visual": "brand",
+        "start": 26.97,
+        "dur": 6.17,
+        "clip_lane": false
+      },
+      {
+        "beat": 5,
+        "visual": "brand",
+        "start": 32.96,
+        "dur": 7.37,
+        "clip_lane": false
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 40.33,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "brand",
+        "start": 48.36,
+        "dur": 8.93,
+        "clip_lane": false
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 57.11,
+        "dur": 7.39,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "clip",
+        "start": 64.5,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 10,
+        "visual": "clip",
+        "start": 72.5,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 11,
+        "visual": "brand",
+        "start": 80.53,
+        "dur": 9.95,
+        "clip_lane": false
+      },
+      {
+        "beat": 12,
+        "visual": "clip",
+        "start": 90.48,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 13,
+        "visual": "brand",
+        "start": 98.48,
+        "dur": 4.69,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "money",
+        "start": 102.99,
+        "dur": 8.84,
+        "clip_lane": false
+      },
+      {
+        "beat": 15,
+        "visual": "money",
+        "start": 111.65,
+        "dur": 8.43,
+        "clip_lane": false
+      },
+      {
+        "beat": 16,
+        "visual": "money",
+        "start": 119.9,
+        "dur": 6.84,
+        "clip_lane": false
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 126.56,
+        "dur": 7.02,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "brand",
+        "start": 133.41,
+        "dur": 8.14,
+        "clip_lane": false
+      },
+      {
+        "beat": 19,
+        "visual": "clip",
+        "start": 141.54,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 20,
+        "visual": "bars",
+        "start": 149.54,
+        "dur": 8.19,
+        "clip_lane": false
+      },
+      {
+        "beat": 21,
+        "visual": "brand",
+        "start": 157.56,
+        "dur": 9.5,
+        "clip_lane": false
+      },
+      {
+        "beat": 22,
+        "visual": "endcard",
+        "start": 166.88,
+        "dur": 4.67,
+        "clip_lane": false
+      }
+    ],
     "length": {
       "sec": 170.5,
       "target": [
         120,
         180
       ]
-    }
+    },
+    "music_share": 0.21
   },
   "file": "013-cast-away.mp4",
   "aspect": "9:16",
-  "duration_sec": 170.6,
+  "duration_sec": 170.5,
   "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
   "share_line": "",
   "viral_check": {
@@ -310,9 +477,9 @@
         "brand": "FedEx",
         "what": "Cast Away | Official Trailer (2000)",
         "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 5.0,
-        "out": 8.8,
-        "seconds_used": 3.8,
+        "in": 17.0,
+        "out": 22.0,
+        "seconds_used": 5.0,
         "audio_confirmed": false
       },
       {
@@ -332,9 +499,9 @@
         "brand": "FedEx",
         "what": "The plane crash scene",
         "source": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
-        "in": 295.0,
-        "out": 303.03,
-        "seconds_used": 8.03,
+        "in": 304.5,
+        "out": 312.5,
+        "seconds_used": 8.0,
         "audio_confirmed": true
       },
       {
@@ -471,12 +638,12 @@
       },
       {
         "scene": 17,
-        "clip": "trailer",
-        "brand": "FedEx",
-        "what": "Cast Away | Official Trailer (2000)",
-        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 20.0,
-        "out": 26.0,
+        "clip": "lose-wilson",
+        "brand": "Wilson",
+        "what": "“Wilson!” · the raft scene",
+        "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
+        "in": 42.0,
+        "out": 48.0,
         "seconds_used": 6.0,
         "audio_confirmed": false
       },
@@ -515,12 +682,12 @@
       },
       {
         "scene": 21,
-        "clip": "trailer",
-        "brand": "FedEx",
-        "what": "Cast Away | Official Trailer (2000)",
-        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 80.0,
-        "out": 87.0,
+        "clip": "lose-wilson",
+        "brand": "Wilson",
+        "what": "“Wilson!” · the raft scene",
+        "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
+        "in": 120.0,
+        "out": 127.0,
         "seconds_used": 7.0,
         "audio_confirmed": false
       },
@@ -547,12 +714,12 @@
     "release_tag": "ep-013-cast-away",
     "asset": "013-cast-away.mp4",
     "clips_asset": "013-cast-away_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50610553359",
-    "rendered_at": "2026-12-20T10:57:19+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50616849876",
+    "rendered_at": "2026-12-20T11:43:07+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50610553359",
-    "at": "2026-12-20T10:57:19+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50616849876",
+    "at": "2026-12-20T11:43:07+00:00"
   }
 }
