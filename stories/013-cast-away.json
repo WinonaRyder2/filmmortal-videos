@@ -1,0 +1,362 @@
+{
+ "id": "013-cast-away",
+ "episode": 13,
+ "series": "THE BRAND THAT SAID NO",
+ "look": "violet",
+ "loop": true,
+ "tts": "natural",
+ "narrator": "Charon",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "clip_lane": true,
+ "title": "FedEx Paid $0 for Cast Away. Its Founder Played Himself.",
+ "share_line": "",
+ "description": "The whole Cast Away story, then the money: FedEx paid nothing, founder Fred Smith played himself, Wilson donated the balls, and the film made $429.6M.",
+ "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
+ "brand_handle": "@fedex",
+ "hashtags": [
+  "@fedex",
+  "@wilson"
+ ],
+ "made_by": "claude (manual research)",
+ "topic": "Cast Away",
+ "target_sec": [
+  120,
+  180
+ ],
+ "clips_only": true,
+ "clips": {
+  "trailer": {
+   "src": "clips/013/trailer.mp4",
+   "youtube": "",
+   "search": "Cast Away official trailer 2000 Tom Hanks",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "Cast Away | Official Trailer (2000)",
+   "credit": "20TH CENTURY STUDIOS · YOUTUBE",
+   "min_height": 360,
+   "song": false
+  },
+  "crash": {
+   "src": "clips/013/crash.mp4",
+   "youtube": "",
+   "search": "Cast Away plane crash scene",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "The plane crash scene",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "meet-wilson": {
+   "src": "clips/013/meet-wilson.mp4",
+   "youtube": "",
+   "search": "Cast Away Wilson face scene / I have made fire",
+   "official": true,
+   "brand": "Wilson",
+   "scene": "Chuck meets Wilson",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "lose-wilson": {
+   "src": "clips/013/lose-wilson.mp4",
+   "youtube": "",
+   "search": "Cast Away Wilson I'm sorry raft scene",
+   "official": true,
+   "brand": "Wilson",
+   "scene": "“Wilson!” · the raft scene",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "homecoming": {
+   "src": "clips/013/homecoming.mp4",
+   "youtube": "",
+   "search": "Cast Away homecoming FedEx Memphis welcome back Fred Smith",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "Chuck comes home · FedEx Memphis",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "delivery": {
+   "src": "clips/013/delivery.mp4",
+   "youtube": "",
+   "search": "Cast Away ending package delivery angel wings crossroads",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "The last delivery",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "superbowl": {
+   "src": "clips/013/superbowl.mp4",
+   "youtube": "",
+   "search": "FedEx Cast Away Super Bowl commercial 2003 desert island",
+   "official": false,
+   "brand": "FedEx",
+   "scene": "FedEx Super Bowl ad · 2003",
+   "credit": "FEDEX · 2003",
+   "min_height": 360,
+   "song": false
+  }
+ },
+ "photos": {},
+ "voice_over_footage": true,
+ "big_clips": true,
+ "hook": {
+  "clip": "lose-wilson",
+  "start": 0.0,
+  "secs": 5,
+  "big": "$0",
+  "sub": "WHAT FEDEX PAID FOR CAST AWAY",
+  "steps": [
+   {
+    "big": "$0",
+    "sub": "WHAT FEDEX PAID FOR CAST AWAY"
+   },
+   {
+    "big": "$429.6M",
+    "sub": "BOX OFFICE"
+   },
+   {
+    "big": "54M",
+    "sub": "SAW THE FEDEX LOGO"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "visual": "brand",
+   "brand_name": "Chuck Noland",
+   "product": "FEDEX · LIVES BY THE CLOCK",
+   "say": "Chuck Noland lived by the clock. A FedEx man who counted every second.",
+   "clip": "trailer",
+   "start": 0.0,
+   "dur": 5.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Christmas Eve",
+   "product": "ONE FLIGHT OVER THE PACIFIC",
+   "say": "Then, at Christmas, he promised the woman he loved he'd be right back. He boarded one flight over the Pacific.",
+   "clip": "trailer",
+   "start": 10.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "clip",
+   "clip": "crash",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "FedEx",
+   "product": "The crash",
+   "status": "FEDEX PAID $0",
+   "status_kind": "none",
+   "seq": "1 OF 5",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Nothing left",
+   "product": "JUST THE PACKAGES",
+   "say": "He washed up on an island with nothing. Nothing but the boxes he was supposed to deliver.",
+   "clip": "trailer",
+   "start": 20.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Wilson",
+   "product": "A VOLLEYBALL. THEN A FRIEND.",
+   "say": "Inside one was a volleyball. He gave it a face, in his own blood. Then he gave it a name.",
+   "clip": "meet-wilson",
+   "start": 0.0,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "clip",
+   "clip": "meet-wilson",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Wilson",
+   "product": "Meeting Wilson",
+   "status": "BALLS DONATED · $0",
+   "status_kind": "none",
+   "seq": "2 OF 5",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Four years",
+   "product": "ONE PACKAGE HE NEVER OPENED",
+   "say": "Four years alone. He opened every box but one. The one with angel wings on it. He kept it to deliver.",
+   "clip": "trailer",
+   "start": 30.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "The raft",
+   "product": "THE ONLY WAY HOME",
+   "say": "He built a raft and rowed into the open sea. And in the storm, he lost the only friend he had.",
+   "clip": "trailer",
+   "start": 40.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "clip",
+   "clip": "lose-wilson",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "Wilson",
+   "product": "“Wilson!”",
+   "status": "REAL BALL SOLD FOR $308K",
+   "status_kind": "none",
+   "seq": "3 OF 5",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Welcome home",
+   "product": "FILMED AT FEDEX'S MEMPHIS HUB",
+   "say": "When he finally came home, FedEx threw him a welcome. The man waiting to shake his hand was FedEx's real founder, Fred Smith, playing himself.",
+   "clip": "homecoming",
+   "start": 0.0,
+   "dur": 8.0
+  },
+  {
+   "visual": "clip",
+   "clip": "homecoming",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "FedEx",
+   "product": "Fred Smith plays himself",
+   "status": "FOUNDER CAMEO",
+   "status_kind": "none",
+   "seq": "4 OF 5",
+   "subtitles": false
+  },
+  {
+   "visual": "brand",
+   "brand_name": "The last delivery",
+   "product": "THE BOX WITH ANGEL WINGS",
+   "say": "Then he drove the last package to its door. He delivered it.",
+   "clip": "delivery",
+   "start": 0.0,
+   "dur": 5.0
+  },
+  {
+   "visual": "money",
+   "big": "$0",
+   "sub": "WHAT FEDEX PAID TO BE IN IT",
+   "say": "Now the part nobody believes. FedEx paid nothing for any of it. Zero dollars. Wilson gave the balls for free.",
+   "clip": "trailer",
+   "start": 50.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "money",
+   "big": "$429.6M",
+   "sub": "BOX OFFICE · ON A $90M BUDGET",
+   "say": "Cast Away made 429.6 million dollars on a 90 million dollar budget. The third biggest film of 2000.",
+   "clip": "trailer",
+   "start": 60.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "money",
+   "big": "54M",
+   "sub": "PEOPLE SAW FEDEX THROUGH THE FILM",
+   "say": "FedEx said 54 million people saw its brand through the film. Worth several million dollars in ads.",
+   "clip": "trailer",
+   "start": 70.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "FedEx",
+   "product": "JOB APPLICATIONS REPORTEDLY UP 30%",
+   "say": "Its name grew in Asia and Europe. And job applications reportedly jumped 30 percent.",
+   "clip": "homecoming",
+   "start": 10.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Wilson",
+   "product": "11 MINUTES ON SCREEN",
+   "say": "Wilson got about 11 minutes on screen. That's more than 21 TV ads. Then it sold the face as a replica ball.",
+   "clip": "meet-wilson",
+   "start": 10.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "clip",
+   "clip": "superbowl",
+   "start": 0.0,
+   "dur": 8.0,
+   "brand_name": "FedEx",
+   "product": "The Super Bowl sequel · 2003",
+   "status": "FEDEX'S OWN AD",
+   "status_kind": "none",
+   "seq": "5 OF 5",
+   "subtitles": false
+  },
+  {
+   "visual": "bars",
+   "mode": "paid",
+   "tags": [
+    "SALES"
+   ],
+   "brands": [
+    "FedEx"
+   ],
+   "title": "FEDEX YEARLY REVENUE",
+   "say": "FedEx made 20.1 billion dollars the year Cast Away came out. This year, 94.7 billion.",
+   "clip": "trailer",
+   "start": 80.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Fred Smith",
+   "product": "1944 – 2025",
+   "say": "Fred Smith died in June 2025, at 80. His only movie role was welcoming a lost man home.",
+   "clip": "homecoming",
+   "start": 20.0,
+   "dur": 7.0
+  },
+  {
+   "visual": "endcard",
+   "line1": "DON'T BE THE BRAND",
+   "line1b": "THAT SAID NO.",
+   "line2": "Brands + filmmakers meet here",
+   "url": "filmmortal.com",
+   "next": "FOLLOW FOR THE NEXT DEAL",
+   "say": "Filmmortal dot com. Don't be the brand that said no.",
+   "speak": "Film mortal dot com. Don't be the brand that said no."
+  }
+ ],
+ "sources": [
+  "https://20thcenturystudios.fandom.com/wiki/Cast_Away",
+  "https://companiesmarketcap.com/fedex/revenue/",
+  "https://en.arincen.com/instruments/FDX/revenue",
+  "https://en.wikipedia.org/wiki/Cast_Away",
+  "https://m.imdb.com/title/tt0162222/trivia",
+  "https://money.cnn.com/2003/01/27/news/companies/superbowl_fedex/",
+  "https://newsroom.fedex.com/newsroom/global-english/frederick-w-smith-visionary-founder-of-fedex-dies-at-80",
+  "https://studentskeepitreel.blogspot.com/2014/02/wilson-in-cast-away.html",
+  "https://www.boxofficemojo.com/title/tt0162222",
+  "https://www.creativebloq.com/features/5-outrageous-product-placements-in-movies",
+  "https://www.eweek.com/development/paid-programming/",
+  "https://www.inboundlogistics.com/articles/logistics-goes-to-hollywood/",
+  "https://www.mentalfloss.com/entertainment/movies/13-surprising-facts-about-cast-away",
+  "https://www.snopes.com/news/2021/11/14/cast-away-volleyball-auction/",
+  "https://www.wilson.com/en-us/blog/volleyball/behind-scenes/true-story-wilson-volleyball"
+ ]
+}

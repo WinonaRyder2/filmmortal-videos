@@ -1,0 +1,124 @@
+{
+ "topic": "Cast Away",
+ "subject": "Cast Away",
+ "title_of_work": "Cast Away",
+ "year": 2000,
+ "id": "013-cast-away",
+ "made_by": "claude (manual research)",
+ "verdict": "Neither FedEx nor Wilson paid. FedEx cooperated (planes, Memphis hub, founder cameo) and got 54M+ brand exposures; Wilson donated the balls and sold replicas.",
+ "brands": [
+  "FedEx",
+  "Wilson"
+ ],
+ "figures": [
+  {
+   "id": "fdx-fy2001",
+   "brand": "FedEx",
+   "label": "FY2001 · Cast Away year",
+   "tag": "SALES",
+   "status": "confirmed",
+   "value": 20120000000.0,
+   "display": "$20.1B",
+   "what": "FY2001 · Cast Away year",
+   "source": "https://companiesmarketcap.com/fedex/revenue/"
+  },
+  {
+   "id": "fdx-fy2026",
+   "brand": "FedEx",
+   "label": "FY2026",
+   "tag": "SALES",
+   "status": "confirmed",
+   "value": 94720000000.0,
+   "display": "$94.7B",
+   "what": "FY2026",
+   "source": "https://en.arincen.com/instruments/FDX/revenue"
+  }
+ ],
+ "facts": [
+  {
+   "text": "FedEx did not pay for its presence in Cast Away; CEO Fred Smith made a cameo and the homecoming scene was filmed at FedEx's Memphis facility. FedEx paid $0.",
+   "source": "https://www.inboundlogistics.com/articles/logistics-goes-to-hollywood/",
+   "kind": "facts"
+  },
+  {
+   "text": "FedEx saw an increase in brand awareness in Asia and Europe after the film.",
+   "source": "https://20thcenturystudios.fandom.com/wiki/Cast_Away",
+   "kind": "facts"
+  },
+  {
+   "text": "A FedEx spokeswoman estimated more than 54 million people worldwide were exposed to the FedEx brand through the movie, worth several million dollars of advertising.",
+   "source": "https://www.eweek.com/development/paid-programming/",
+   "kind": "facts"
+  },
+  {
+   "text": "Job applications for FedEx reportedly went up 30% after the film (IMDb trivia, unconfirmed).",
+   "source": "https://m.imdb.com/title/tt0162222/trivia",
+   "kind": "facts"
+  },
+  {
+   "text": "Cast Away grossed $429.6 million worldwide on a $90 million budget, the third-highest-grossing film of 2000; released December 22, 2000.",
+   "source": "https://en.wikipedia.org/wiki/Cast_Away",
+   "kind": "facts"
+  },
+  {
+   "text": "Chuck Noland is a FedEx systems analyst in 1995 who resolves productivity problems at FedEx depots; he is stranded for four years.",
+   "source": "https://en.wikipedia.org/wiki/Cast_Away",
+   "kind": "facts"
+  },
+  {
+   "text": "Fox asked Wilson Sporting Goods to provide balls; Zemeckis said neither FedEx nor Wilson paid, the products were provided free of charge.",
+   "source": "https://www.creativebloq.com/features/5-outrageous-product-placements-in-movies",
+   "kind": "facts"
+  },
+  {
+   "text": "Wilson received about 11 minutes of screen time, equal to over 21 thirty-second commercials.",
+   "source": "https://studentskeepitreel.blogspot.com/2014/02/wilson-in-cast-away.html",
+   "kind": "facts"
+  },
+  {
+   "text": "Wilson sold a replica volleyball with the bloody handprint face.",
+   "source": "https://www.wilson.com/en-us/blog/volleyball/behind-scenes/true-story-wilson-volleyball",
+   "kind": "facts"
+  },
+  {
+   "text": "In 2021 a Wilson ball used in the film sold at auction for 230,000 pounds, more than $308,544 ($308K).",
+   "source": "https://www.snopes.com/news/2021/11/14/cast-away-volleyball-auction/",
+   "kind": "facts"
+  },
+  {
+   "text": "FedEx ran a Cast Away parody ad in the 2003 Super Bowl.",
+   "source": "https://money.cnn.com/2003/01/27/news/companies/superbowl_fedex/",
+   "kind": "facts"
+  },
+  {
+   "text": "Fred Smith, FedEx founder, born 1944, died June 21, 2025 at 80.",
+   "source": "https://newsroom.fedex.com/newsroom/global-english/frederick-w-smith-visionary-founder-of-fedex-dies-at-80",
+   "kind": "facts"
+  },
+  {
+   "text": "FedEx revenue: $20.12B in fiscal 2001 (the year covering Cast Away's release; 20.1 billion).",
+   "source": "https://companiesmarketcap.com/fedex/revenue/",
+   "kind": "facts"
+  },
+  {
+   "text": "FedEx revenue: $94.72B in fiscal 2026 (94.7 billion).",
+   "source": "https://en.arincen.com/instruments/FDX/revenue",
+   "kind": "facts"
+  },
+  {
+   "text": "Hanks gained 50 pounds, then filming paused a year so he could lose it. FedEx and Wilson are the film's two brands.",
+   "source": "https://www.mentalfloss.com/entertainment/movies/13-surprising-facts-about-cast-away",
+   "kind": "facts"
+  }
+ ],
+ "could_not_verify": [
+  "Any sales-lift number for Wilson volleyballs",
+  "FedEx's 30% job-application rise beyond IMDb trivia"
+ ],
+ "do_not_say": [
+  "sold out",
+  "sellout",
+  "cash grab",
+  "shill"
+ ]
+}
