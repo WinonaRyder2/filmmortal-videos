@@ -1,7 +1,7 @@
 {
   "id": "013-cast-away",
   "title": "FedEx Paid $0 for Cast Away. Its Founder Played Himself.",
-  "status": "needs clips",
+  "status": "rendering",
   "clips_needed": [
     {
       "brand": "FedEx",
@@ -70,5 +70,17 @@
   "description": "",
   "hashtags": [],
   "sources": [],
-  "contains_ai_voice": false
+  "contains_ai_voice": false,
+  "progress": {
+    "run_id": "50597894605",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50597894605",
+    "history": [
+      {
+        "stage": "started",
+        "at": "2026-12-20T07:44:38+00:00"
+      }
+    ],
+    "stage": "started",
+    "at": "2026-12-20T07:44:38+00:00"
+  }
 }
