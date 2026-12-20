@@ -5,59 +5,66 @@
   "clips_needed": [
     {
       "brand": "FedEx",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
       "save_as": "clips/013/trailer.mp4",
       "title": "Cast Away | Official Trailer (2000)",
       "find": "Official Cast Away trailer (2000), 20th Century Studios channel if available, about 2 min.",
-      "official": true
+      "official": true,
+      "seconds": 128
     },
     {
       "brand": "FedEx",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
       "save_as": "clips/013/crash.mp4",
       "title": "The plane crash scene",
       "find": "The FedEx plane crash over the ocean (Movieclips or 20th Century upload).",
-      "official": true
+      "official": true,
+      "seconds": 523
     },
     {
       "brand": "Wilson",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
       "save_as": "clips/013/meet-wilson.mp4",
       "title": "Chuck meets Wilson",
       "find": "Chuck draws the face on the Wilson ball / 'I have made fire' / talking to Wilson in the cave.",
-      "official": true
+      "official": true,
+      "seconds": 371
     },
     {
       "brand": "Wilson",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
       "save_as": "clips/013/lose-wilson.mp4",
       "title": "“Wilson!” · the raft scene",
       "find": "Wilson floats off the raft, Chuck screaming 'Wilson! I'm sorry!'.",
-      "official": true
+      "official": true,
+      "seconds": 161
     },
     {
       "brand": "FedEx",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
       "save_as": "clips/013/homecoming.mp4",
       "title": "Chuck comes home · FedEx Memphis",
       "find": "Chuck's welcome-home at the FedEx hangar in Memphis (Fred Smith, FedEx's founder, greets him).",
-      "official": true
+      "official": true,
+      "seconds": 325
     },
     {
       "brand": "FedEx",
-      "url": "",
+      "url": "https://drive.google.com/file/d/154jjIAfrU33ndTh8ZPJo7Sc7vysT1UXk/view?usp=drivesdk",
       "save_as": "clips/013/delivery.mp4",
       "title": "The last delivery",
       "find": "Ending: Chuck delivers the angel-wings package / the crossroads scene.",
-      "official": true
+      "official": true,
+      "seconds": 163
     },
     {
       "brand": "FedEx",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1K_1qKMqoKSDgyAO30Noi3uy33VfI4dXT/view?usp=drivesdk",
       "save_as": "clips/013/superbowl.mp4",
       "title": "FedEx Super Bowl ad · 2003",
       "find": "FedEx 2003 Super Bowl 'Cast Away' parody ad (castaway delivers the package, asks what's inside).",
-      "official": false
+      "official": false,
+      "seconds": 49
     }
   ]
 }
