@@ -135,8 +135,8 @@
    "product": "FEDEX · LIVES BY THE CLOCK",
    "say": "Chuck Noland lived by the clock. A FedEx man who counted every second.",
    "clip": "trailer",
-   "start": 5.0,
-   "dur": 3.8
+   "start": 17.0,
+   "dur": 5.0
   },
   {
    "visual": "brand",
@@ -150,7 +150,7 @@
   {
    "visual": "clip",
    "clip": "crash",
-   "start": 295.0,
+   "start": 304.5,
    "dur": 8.0,
    "brand_name": "FedEx",
    "product": "The crash",
@@ -285,8 +285,8 @@
    "big": "54M",
    "sub": "PEOPLE SAW FEDEX THROUGH THE FILM",
    "say": "FedEx said 54 million people saw its brand through the film. Worth several million dollars in ads.",
-   "clip": "trailer",
-   "start": 20.0,
+   "clip": "lose-wilson",
+   "start": 42.0,
    "dur": 6.0
   },
   {
@@ -330,8 +330,8 @@
    ],
    "title": "FEDEX YEARLY REVENUE",
    "say": "FedEx made 20.1 billion dollars the year Cast Away came out. This year, 94.7 billion.",
-   "clip": "trailer",
-   "start": 80.0,
+   "clip": "lose-wilson",
+   "start": 120.0,
    "dur": 7.0
   },
   {
