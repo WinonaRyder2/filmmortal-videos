@@ -8,7 +8,8 @@
  "verdict": "Neither FedEx nor Wilson paid. FedEx cooperated (planes, Memphis hub, founder cameo) and got 54M+ brand exposures; Wilson donated the balls and sold replicas.",
  "brands": [
   "FedEx",
-  "Wilson"
+  "Wilson",
+  "Dr Pepper"
  ],
  "figures": [
   {
@@ -109,11 +110,17 @@
    "text": "Hanks gained 50 pounds, then filming paused a year so he could lose it. FedEx and Wilson are the film's two brands.",
    "source": "https://www.mentalfloss.com/entertainment/movies/13-surprising-facts-about-cast-away",
    "kind": "facts"
+  },
+  {
+   "text": "On the flight home in the film, Chuck is offered one Dr Pepper and two cups of ice; no Dr Pepper placement deal has been reported.",
+   "source": "https://en.wikipedia.org/wiki/Cast_Away",
+   "kind": "facts"
   }
  ],
  "could_not_verify": [
   "Any sales-lift number for Wilson volleyballs",
-  "FedEx's 30% job-application rise beyond IMDb trivia"
+  "FedEx's 30% job-application rise beyond IMDb trivia",
+  "Any Dr Pepper placement fee"
  ],
  "do_not_say": [
   "sold out",
