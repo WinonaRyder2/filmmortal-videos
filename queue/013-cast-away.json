@@ -1,7 +1,7 @@
 {
   "id": "013-cast-away",
   "title": "FedEx Paid $0 to Be in Cast Away",
-  "status": "rendering",
+  "status": "rendered",
   "clips_needed": [
     {
       "brand": "FedEx",
@@ -130,14 +130,259 @@
       {
         "stage": "checked",
         "at": "2026-12-21T20:10:08+00:00"
+      },
+      {
+        "stage": "landed",
+        "at": "2026-12-21T20:29:51+00:00"
       }
     ],
-    "stage": "checked",
-    "at": "2026-12-21T20:10:08+00:00"
+    "stage": "landed",
+    "at": "2026-12-21T20:29:51+00:00"
   },
   "checks": {
     "pass": true,
-    "errors": [],
+    "research": "stories/013-cast-away.research.json",
+    "motif": {
+      "shape": "reel",
+      "colors": [
+        [
+          200,
+          200,
+          210
+        ],
+        [
+          70,
+          70,
+          80
+        ],
+        [
+          255,
+          192,
+          77
+        ]
+      ]
+    },
+    "scenes": [
+      {
+        "beat": 0,
+        "visual": "clip",
+        "start": 0.0,
+        "dur": 5.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 1,
+        "visual": "brand",
+        "start": 5.03,
+        "dur": 4.43,
+        "clip_lane": false
+      },
+      {
+        "beat": 2,
+        "visual": "brand",
+        "start": 9.28,
+        "dur": 5.21,
+        "clip_lane": false
+      },
+      {
+        "beat": 3,
+        "visual": "brand",
+        "start": 14.32,
+        "dur": 2.13,
+        "clip_lane": false
+      },
+      {
+        "beat": 4,
+        "visual": "brand",
+        "start": 16.26,
+        "dur": 2.02,
+        "clip_lane": false
+      },
+      {
+        "beat": 5,
+        "visual": "clip",
+        "start": 18.28,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 6,
+        "visual": "clip",
+        "start": 26.28,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 7,
+        "visual": "clip",
+        "start": 34.28,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 8,
+        "visual": "brand",
+        "start": 42.32,
+        "dur": 6.53,
+        "clip_lane": false
+      },
+      {
+        "beat": 9,
+        "visual": "brand",
+        "start": 48.67,
+        "dur": 6.81,
+        "clip_lane": false
+      },
+      {
+        "beat": 10,
+        "visual": "brand",
+        "start": 55.3,
+        "dur": 4.02,
+        "clip_lane": false
+      },
+      {
+        "beat": 11,
+        "visual": "clip",
+        "start": 59.32,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 12,
+        "visual": "brand",
+        "start": 67.35,
+        "dur": 5.84,
+        "clip_lane": false
+      },
+      {
+        "beat": 13,
+        "visual": "brand",
+        "start": 73.01,
+        "dur": 8.35,
+        "clip_lane": false
+      },
+      {
+        "beat": 14,
+        "visual": "clip",
+        "start": 81.35,
+        "dur": 12.2,
+        "clip_lane": true
+      },
+      {
+        "beat": 15,
+        "visual": "brand",
+        "start": 93.55,
+        "dur": 9.16,
+        "clip_lane": false
+      },
+      {
+        "beat": 16,
+        "visual": "clip",
+        "start": 102.71,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 17,
+        "visual": "brand",
+        "start": 110.75,
+        "dur": 7.65,
+        "clip_lane": false
+      },
+      {
+        "beat": 18,
+        "visual": "money",
+        "start": 118.22,
+        "dur": 6.01,
+        "clip_lane": false
+      },
+      {
+        "beat": 19,
+        "visual": "money",
+        "start": 124.05,
+        "dur": 5.91,
+        "clip_lane": false
+      },
+      {
+        "beat": 20,
+        "visual": "money",
+        "start": 129.78,
+        "dur": 3.77,
+        "clip_lane": false
+      },
+      {
+        "beat": 21,
+        "visual": "brand",
+        "start": 133.37,
+        "dur": 5.51,
+        "clip_lane": false
+      },
+      {
+        "beat": 22,
+        "visual": "brand",
+        "start": 138.69,
+        "dur": 5.96,
+        "clip_lane": false
+      },
+      {
+        "beat": 23,
+        "visual": "money",
+        "start": 144.47,
+        "dur": 6.04,
+        "clip_lane": false
+      },
+      {
+        "beat": 24,
+        "visual": "clip",
+        "start": 150.51,
+        "dur": 8.03,
+        "clip_lane": true
+      },
+      {
+        "beat": 25,
+        "visual": "clip",
+        "start": 158.54,
+        "dur": 8.0,
+        "clip_lane": true
+      },
+      {
+        "beat": 26,
+        "visual": "bars",
+        "start": 166.54,
+        "dur": 7.42,
+        "clip_lane": false
+      },
+      {
+        "beat": 27,
+        "visual": "brand",
+        "start": 173.78,
+        "dur": 7.66,
+        "clip_lane": false
+      },
+      {
+        "beat": 28,
+        "visual": "endcard",
+        "start": 181.26,
+        "dur": 4.42,
+        "clip_lane": false
+      }
+    ],
+    "length": {
+      "sec": 184.7,
+      "target": [
+        120,
+        200
+      ]
+    },
+    "music_share": 0.22
+  },
+  "file": "013-cast-away.mp4",
+  "aspect": "9:16",
+  "duration_sec": 184.7,
+  "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
+  "share_line": "",
+  "viral_check": {
+    "pass": false,
     "warnings": [
       "scene 'He washed up on an empty islan...' runs 5.7s: split it (change visuals every 2-4s)",
       "scene 'In one box was a Wilson volley...' runs 6.1s: split it (change visuals every 2-4s)",
@@ -151,37 +396,6 @@
       "scene 'In 2021, a real Wilson ball fr...' runs 5.3s: split it (change visuals every 2-4s)",
       "scene 'FedEx made 20.1 billion dollar...' runs 6.6s: split it (change visuals every 2-4s)",
       "scene 'Fred Smith died in June 2025, ...' runs 6.3s: split it (change visuals every 2-4s)",
-      "no comment prompt on screen",
-      "no real product photo (assets/<ep>/product-*.png)"
-    ],
-    "research": "stories/013-cast-away.research.json",
-    "at": "2026-12-21T20:10:08+00:00",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
-    "length": {
-      "sec": 184.7,
-      "target": [
-        120,
-        200
-      ]
-    }
-  },
-  "file": "013-cast-away.mp4",
-  "aspect": "9:16",
-  "duration_sec": 172.1,
-  "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
-  "share_line": "",
-  "viral_check": {
-    "pass": false,
-    "warnings": [
-      "scene 'He washed up on an empty islan...' runs 5.1s: split it (change visuals every 2-4s)",
-      "scene 'In one box was a Wilson volley...' runs 5.5s: split it (change visuals every 2-4s)",
-      "scene 'He built a raft and rowed out ...' runs 5.7s: split it (change visuals every 2-4s)",
-      "scene 'A ship found him. FedEx flew h...' runs 6.1s: split it (change visuals every 2-4s)",
-      "scene 'Then he drove the last box to ...' runs 5.9s: split it (change visuals every 2-4s)",
-      "scene 'Now the part nobody believes. ...' runs 5.4s: split it (change visuals every 2-4s)",
-      "scene 'In 2021, a real Wilson ball fr...' runs 5.9s: split it (change visuals every 2-4s)",
-      "scene 'FedEx made 20.1 billion dollar...' runs 6.0s: split it (change visuals every 2-4s)",
-      "scene 'Fred Smith died in June 2025, ...' runs 5.8s: split it (change visuals every 2-4s)",
       "no comment prompt on screen",
       "no real product photo (assets/<ep>/product-*.png)"
     ]
@@ -235,17 +449,6 @@
   "clip_log": {
     "clips": [
       {
-        "name": "lose-wilson",
-        "src": "clips/013/lose-wilson.mp4",
-        "official": true,
-        "credit": "20TH CENTURY FOX",
-        "brand": "Wilson",
-        "scene": "“Wilson!” · the raft scene",
-        "via": "direct link",
-        "page": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-        "download_url": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk"
-      },
-      {
         "name": "trailer",
         "src": "clips/013/trailer.mp4",
         "official": true,
@@ -277,6 +480,17 @@
         "via": "direct link",
         "page": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
         "download_url": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk"
+      },
+      {
+        "name": "lose-wilson",
+        "src": "clips/013/lose-wilson.mp4",
+        "official": true,
+        "credit": "20TH CENTURY FOX",
+        "brand": "Wilson",
+        "scene": "“Wilson!” · the raft scene",
+        "via": "direct link",
+        "page": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
+        "download_url": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk"
       },
       {
         "name": "homecoming",
@@ -315,12 +529,12 @@
     "shots": [
       {
         "scene": 1,
-        "clip": "lose-wilson",
-        "brand": "Wilson",
-        "what": "“Wilson!” · the raft scene",
-        "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-        "in": 101.5,
-        "out": 106.53,
+        "clip": "trailer",
+        "brand": "FedEx",
+        "what": "Cast Away | Official Trailer (2000)",
+        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
+        "in": 68.0,
+        "out": 73.03,
         "seconds_used": 5.03,
         "audio_confirmed": true
       },
@@ -330,9 +544,9 @@
         "brand": "FedEx",
         "what": "Cast Away | Official Trailer (2000)",
         "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 16,
-        "out": 22,
-        "seconds_used": 6,
+        "in": 16.0,
+        "out": 22.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -343,7 +557,7 @@
         "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
         "in": 34.5,
         "out": 40.5,
-        "seconds_used": 6,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -352,21 +566,21 @@
         "brand": "FedEx",
         "what": "Cast Away | Official Trailer (2000)",
         "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 44,
-        "out": 50,
-        "seconds_used": 6,
+        "in": 46.5,
+        "out": 52.5,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
         "scene": 5,
-        "clip": "crash",
+        "clip": "trailer",
         "brand": "FedEx",
-        "what": "The plane crash scene",
-        "source": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
-        "in": 168,
-        "out": 176,
-        "seconds_used": 8,
-        "audio_confirmed": true
+        "what": "Cast Away | Official Trailer (2000)",
+        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
+        "in": 53.0,
+        "out": 59.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
       },
       {
         "scene": 6,
@@ -374,13 +588,24 @@
         "brand": "FedEx",
         "what": "The plane crash scene",
         "source": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
-        "in": 304.5,
-        "out": 312.5,
-        "seconds_used": 8,
+        "in": 168.0,
+        "out": 176.0,
+        "seconds_used": 8.0,
         "audio_confirmed": true
       },
       {
         "scene": 7,
+        "clip": "crash",
+        "brand": "FedEx",
+        "what": "The plane crash scene",
+        "source": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
+        "in": 304.5,
+        "out": 312.5,
+        "seconds_used": 8.0,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 8,
         "clip": "crash",
         "brand": "FedEx",
         "what": "The plane crash scene",
@@ -391,25 +616,14 @@
         "audio_confirmed": true
       },
       {
-        "scene": 8,
+        "scene": 9,
         "clip": "meet-wilson",
         "brand": "Wilson",
         "what": "Chuck meets Wilson",
         "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
         "in": 11.5,
         "out": 17.5,
-        "seconds_used": 6,
-        "audio_confirmed": false
-      },
-      {
-        "scene": 9,
-        "clip": "meet-wilson",
-        "brand": "Wilson",
-        "what": "Chuck meets Wilson",
-        "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 70,
-        "out": 76,
-        "seconds_used": 6,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -418,9 +632,9 @@
         "brand": "Wilson",
         "what": "Chuck meets Wilson",
         "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 144,
-        "out": 150,
-        "seconds_used": 6,
+        "in": 70.0,
+        "out": 76.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -429,10 +643,10 @@
         "brand": "Wilson",
         "what": "Chuck meets Wilson",
         "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 329,
-        "out": 337.03,
-        "seconds_used": 8.03,
-        "audio_confirmed": true
+        "in": 144.0,
+        "out": 150.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
       },
       {
         "scene": 12,
@@ -440,20 +654,20 @@
         "brand": "Wilson",
         "what": "Chuck meets Wilson",
         "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 22,
-        "out": 28,
-        "seconds_used": 6,
-        "audio_confirmed": false
+        "in": 329.0,
+        "out": 337.03,
+        "seconds_used": 8.03,
+        "audio_confirmed": true
       },
       {
         "scene": 13,
-        "clip": "lose-wilson",
+        "clip": "meet-wilson",
         "brand": "Wilson",
-        "what": "“Wilson!” · the raft scene",
-        "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-        "in": 0,
-        "out": 6,
-        "seconds_used": 6,
+        "what": "Chuck meets Wilson",
+        "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
+        "in": 22.0,
+        "out": 28.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -462,24 +676,35 @@
         "brand": "Wilson",
         "what": "“Wilson!” · the raft scene",
         "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-        "in": 110.6,
-        "out": 118.63,
-        "seconds_used": 8.03,
-        "audio_confirmed": true
+        "in": 0.0,
+        "out": 6.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
       },
       {
         "scene": 15,
+        "clip": "lose-wilson",
+        "brand": "Wilson",
+        "what": "“Wilson!” · the raft scene",
+        "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
+        "in": 0.0,
+        "out": 12.2,
+        "seconds_used": 12.2,
+        "audio_confirmed": true
+      },
+      {
+        "scene": 16,
         "clip": "homecoming",
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
         "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
-        "in": 4,
-        "out": 10,
-        "seconds_used": 6,
+        "in": 4.0,
+        "out": 10.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
-        "scene": 16,
+        "scene": 17,
         "clip": "homecoming",
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
@@ -490,47 +715,36 @@
         "audio_confirmed": true
       },
       {
-        "scene": 17,
+        "scene": 18,
         "clip": "delivery",
         "brand": "FedEx",
         "what": "The last delivery",
         "source": "https://drive.google.com/file/d/154jjIAfrU33ndTh8ZPJo7Sc7vysT1UXk/view?usp=drivesdk",
-        "in": 94,
-        "out": 100,
-        "seconds_used": 6,
+        "in": 94.0,
+        "out": 100.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
-        "scene": 18,
+        "scene": 19,
         "clip": "homecoming",
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
         "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
         "in": 150.5,
         "out": 156.5,
-        "seconds_used": 6,
-        "audio_confirmed": false
-      },
-      {
-        "scene": 19,
-        "clip": "trailer",
-        "brand": "FedEx",
-        "what": "Cast Away | Official Trailer (2000)",
-        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-        "in": 106,
-        "out": 112,
-        "seconds_used": 6,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
         "scene": 20,
-        "clip": "homecoming",
+        "clip": "trailer",
         "brand": "FedEx",
-        "what": "Chuck comes home · FedEx Memphis",
-        "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
-        "in": 160,
-        "out": 166,
-        "seconds_used": 6,
+        "what": "Cast Away | Official Trailer (2000)",
+        "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
+        "in": 106.0,
+        "out": 112.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -539,20 +753,20 @@
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
         "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
-        "in": 172,
-        "out": 178,
-        "seconds_used": 6,
+        "in": 160.0,
+        "out": 166.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
         "scene": 22,
-        "clip": "meet-wilson",
-        "brand": "Wilson",
-        "what": "Chuck meets Wilson",
-        "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 138,
-        "out": 144,
-        "seconds_used": 6,
+        "clip": "homecoming",
+        "brand": "FedEx",
+        "what": "Chuck comes home · FedEx Memphis",
+        "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
+        "in": 172.0,
+        "out": 178.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
@@ -561,13 +775,24 @@
         "brand": "Wilson",
         "what": "Chuck meets Wilson",
         "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
-        "in": 114,
-        "out": 120,
-        "seconds_used": 6,
+        "in": 138.0,
+        "out": 144.0,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       },
       {
         "scene": 24,
+        "clip": "meet-wilson",
+        "brand": "Wilson",
+        "what": "Chuck meets Wilson",
+        "source": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
+        "in": 114.0,
+        "out": 120.0,
+        "seconds_used": 6.0,
+        "audio_confirmed": false
+      },
+      {
+        "scene": 25,
         "clip": "homecoming",
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
@@ -578,36 +803,36 @@
         "audio_confirmed": true
       },
       {
-        "scene": 25,
+        "scene": 26,
         "clip": "superbowl",
         "brand": "FedEx",
         "what": "FedEx Super Bowl ad · 2003",
         "source": "https://drive.google.com/file/d/1K_1qKMqoKSDgyAO30Noi3uy33VfI4dXT/view?usp=drivesdk",
         "in": 33.8,
         "out": 41.8,
-        "seconds_used": 8,
+        "seconds_used": 8.0,
         "audio_confirmed": true
       },
       {
-        "scene": 26,
+        "scene": 27,
         "clip": "lose-wilson",
         "brand": "Wilson",
         "what": "“Wilson!” · the raft scene",
         "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-        "in": 120,
-        "out": 127,
-        "seconds_used": 7,
+        "in": 120.0,
+        "out": 127.0,
+        "seconds_used": 7.0,
         "audio_confirmed": false
       },
       {
-        "scene": 27,
+        "scene": 28,
         "clip": "homecoming",
         "brand": "FedEx",
         "what": "Chuck comes home · FedEx Memphis",
         "source": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
         "in": 144.5,
         "out": 150.5,
-        "seconds_used": 6,
+        "seconds_used": 6.0,
         "audio_confirmed": false
       }
     ]
@@ -622,12 +847,12 @@
     "release_tag": "ep-013-cast-away",
     "asset": "013-cast-away.mp4",
     "clips_asset": "013-cast-away_clips.jpg",
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50748424534",
-    "rendered_at": "2026-12-21T08:00:44+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
+    "rendered_at": "2026-12-21T20:29:51+00:00"
   },
   "last_render": {
     "ok": true,
-    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50748424534",
-    "at": "2026-12-21T08:00:44+00:00"
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
+    "at": "2026-12-21T20:29:51+00:00"
   }
 }
