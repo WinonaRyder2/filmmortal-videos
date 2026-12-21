@@ -1,0 +1,16 @@
+name: Record narration takes
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: "json with style, text, voices, models", required: true}
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          F: ${{ inputs.file }}
+        run: python3 voice_takes.py "$F"
+      - uses: actions/upload-artifact@v4
+        with: {name: takes, path: takes}

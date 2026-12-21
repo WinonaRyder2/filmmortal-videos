@@ -1,0 +1,45 @@
+{
+ "style": "Read this like a real person telling a friend the story of a movie they love: relaxed, warm, low and natural, never announcer-like. Steady pace, same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba",
+  "Iapetus",
+  "Sulafat"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "FedEx let a movie crash its plane. And paid zero dollars for it.",
+  "This is Chuck Noland. He works for FedEx, and he lives by the clock.",
+  "It's Christmas. He tells Kelly, the woman he loves, that he'll be right back.",
+  "She drives him to the airport.",
+  "And he boards a FedEx jet.",
+  "He washes up on an empty island.",
+  "Then the FedEx boxes wash up, too.",
+  "Inside one of them, a Wilson volleyball.",
+  "He cuts his hand. And the bloody print becomes a face.",
+  "He names it Wilson. It's the only friend he has.",
+  "Four years go by. So he builds a raft, and leaves.",
+  "Then, out at sea, he loses Wilson.",
+  "And just when he's done fighting, a cargo ship finds him.",
+  "FedEx flies him home. And the man giving the welcome speech? That's Fred Smith. The real founder of FedEx, playing himself.",
+  "There was one box Chuck never opened. The one with the angel wings. He delivers it himself.",
+  "His note says, this package saved my life.",
+  "And for the first time, he has all the time in the world.",
+  "So what did FedEx pay for all this? Zero dollars.",
+  "Wilson gave the volleyballs for free.",
+  "The movie made 429.6 million dollars, on a 90 million dollar budget.",
+  "FedEx says 54 million people saw its brand because of it.",
+  "Its name grew in Asia and Europe. And job applications reportedly jumped 30 percent.",
+  "Wilson got eleven minutes on screen. That's more than 21 TV ads, for free.",
+  "In 2021, one of the real balls sold for 308 thousand dollars.",
+  "Even Dr Pepper got a line.",
+  "Then FedEx made its own sequel, for the Super Bowl.",
+  "The year Cast Away came out, FedEx made 20.1 billion dollars. This year, 94.7 billion.",
+  "Fred Smith died in June 2025. He was 80. In this movie, he welcomed a lost man home.",
+  "Don't be the brand that said no. Filmmortal dot com."
+ ],
+ "text": "FedEx let a movie crash its plane. And paid zero dollars for it.\n\nThis is Chuck Noland. He works for FedEx, and he lives by the clock.\n\nIt's Christmas. He tells Kelly, the woman he loves, that he'll be right back.\n\nShe drives him to the airport.\n\nAnd he boards a FedEx jet.\n\nHe washes up on an empty island.\n\nThen the FedEx boxes wash up, too.\n\nInside one of them, a Wilson volleyball.\n\nHe cuts his hand. And the bloody print becomes a face.\n\nHe names it Wilson. It's the only friend he has.\n\nFour years go by. So he builds a raft, and leaves.\n\nThen, out at sea, he loses Wilson.\n\nAnd just when he's done fighting, a cargo ship finds him.\n\nFedEx flies him home. And the man giving the welcome speech? That's Fred Smith. The real founder of FedEx, playing himself.\n\nThere was one box Chuck never opened. The one with the angel wings. He delivers it himself.\n\nHis note says, this package saved my life.\n\nAnd for the first time, he has all the time in the world.\n\nSo what did FedEx pay for all this? Zero dollars.\n\nWilson gave the volleyballs for free.\n\nThe movie made 429.6 million dollars, on a 90 million dollar budget.\n\nFedEx says 54 million people saw its brand because of it.\n\nIts name grew in Asia and Europe. And job applications reportedly jumped 30 percent.\n\nWilson got eleven minutes on screen. That's more than 21 TV ads, for free.\n\nIn 2021, one of the real balls sold for 308 thousand dollars.\n\nEven Dr Pepper got a line.\n\nThen FedEx made its own sequel, for the Super Bowl.\n\nThe year Cast Away came out, FedEx made 20.1 billion dollars. This year, 94.7 billion.\n\nFred Smith died in June 2025. He was 80. In this movie, he welcomed a lost man home.\n\nDon't be the brand that said no. Filmmortal dot com."
+}
