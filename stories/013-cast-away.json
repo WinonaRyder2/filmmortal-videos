@@ -152,11 +152,21 @@
   },
   {
    "visual": "brand",
-   "brand_name": "One flight",
-   "product": "OVER THE PACIFIC",
-   "say": "She drove him to the airport. He boarded one FedEx flight over the Pacific.",
+   "brand_name": "The airport",
+   "product": "THE LAST GOODBYE",
+   "say": "She drove him to the airport.",
    "clip": "trailer",
-   "start": 44.0,
+   "start": 46.5,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "brand",
+   "brand_name": "One flight",
+   "product": "A FEDEX JET OVER THE PACIFIC",
+   "say": "He boarded a FedEx jet.",
+   "clip": "trailer",
+   "start": 53.0,
    "dur": 6.0,
    "sharp": true
   },
