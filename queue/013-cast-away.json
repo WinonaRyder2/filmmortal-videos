@@ -99,205 +99,41 @@
       {
         "stage": "started",
         "at": "2026-12-21T05:17:52+00:00"
+      },
+      {
+        "stage": "checked",
+        "at": "2026-12-21T06:04:14+00:00"
       }
     ],
-    "stage": "started",
-    "at": "2026-12-21T05:17:52+00:00"
+    "stage": "checked",
+    "at": "2026-12-21T06:04:14+00:00"
   },
   "checks": {
     "pass": true,
-    "research": "stories/013-cast-away.research.json",
-    "motif": {
-      "shape": "reel",
-      "colors": [
-        [
-          200,
-          200,
-          210
-        ],
-        [
-          70,
-          70,
-          80
-        ],
-        [
-          255,
-          192,
-          77
-        ]
-      ]
-    },
-    "scenes": [
-      {
-        "beat": 0,
-        "visual": "clip",
-        "start": 0.0,
-        "dur": 5.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 1,
-        "visual": "brand",
-        "start": 5.03,
-        "dur": 6.2,
-        "clip_lane": false
-      },
-      {
-        "beat": 2,
-        "visual": "brand",
-        "start": 11.06,
-        "dur": 7.91,
-        "clip_lane": false
-      },
-      {
-        "beat": 3,
-        "visual": "clip",
-        "start": 18.97,
-        "dur": 8.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 4,
-        "visual": "brand",
-        "start": 26.97,
-        "dur": 6.17,
-        "clip_lane": false
-      },
-      {
-        "beat": 5,
-        "visual": "brand",
-        "start": 32.96,
-        "dur": 7.37,
-        "clip_lane": false
-      },
-      {
-        "beat": 6,
-        "visual": "clip",
-        "start": 40.33,
-        "dur": 8.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 7,
-        "visual": "brand",
-        "start": 48.36,
-        "dur": 8.93,
-        "clip_lane": false
-      },
-      {
-        "beat": 8,
-        "visual": "brand",
-        "start": 57.11,
-        "dur": 7.39,
-        "clip_lane": false
-      },
-      {
-        "beat": 9,
-        "visual": "clip",
-        "start": 64.5,
-        "dur": 8.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 10,
-        "visual": "clip",
-        "start": 72.5,
-        "dur": 8.03,
-        "clip_lane": true
-      },
-      {
-        "beat": 11,
-        "visual": "brand",
-        "start": 80.53,
-        "dur": 9.95,
-        "clip_lane": false
-      },
-      {
-        "beat": 12,
-        "visual": "clip",
-        "start": 90.48,
-        "dur": 8.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 13,
-        "visual": "brand",
-        "start": 98.48,
-        "dur": 4.69,
-        "clip_lane": false
-      },
-      {
-        "beat": 14,
-        "visual": "money",
-        "start": 102.99,
-        "dur": 8.84,
-        "clip_lane": false
-      },
-      {
-        "beat": 15,
-        "visual": "money",
-        "start": 111.65,
-        "dur": 8.43,
-        "clip_lane": false
-      },
-      {
-        "beat": 16,
-        "visual": "money",
-        "start": 119.9,
-        "dur": 6.84,
-        "clip_lane": false
-      },
-      {
-        "beat": 17,
-        "visual": "brand",
-        "start": 126.56,
-        "dur": 7.02,
-        "clip_lane": false
-      },
-      {
-        "beat": 18,
-        "visual": "brand",
-        "start": 133.41,
-        "dur": 8.14,
-        "clip_lane": false
-      },
-      {
-        "beat": 19,
-        "visual": "clip",
-        "start": 141.54,
-        "dur": 8.0,
-        "clip_lane": true
-      },
-      {
-        "beat": 20,
-        "visual": "bars",
-        "start": 149.54,
-        "dur": 8.19,
-        "clip_lane": false
-      },
-      {
-        "beat": 21,
-        "visual": "brand",
-        "start": 157.56,
-        "dur": 9.5,
-        "clip_lane": false
-      },
-      {
-        "beat": 22,
-        "visual": "endcard",
-        "start": 166.88,
-        "dur": 4.67,
-        "clip_lane": false
-      }
+    "errors": [],
+    "warnings": [
+      "scene 'He washed up on an empty islan...' runs 5.1s: split it (change visuals every 2-4s)",
+      "scene 'In one box was a Wilson volley...' runs 5.5s: split it (change visuals every 2-4s)",
+      "scene 'He built a raft and rowed out ...' runs 5.7s: split it (change visuals every 2-4s)",
+      "scene 'A ship found him. FedEx flew h...' runs 6.1s: split it (change visuals every 2-4s)",
+      "scene 'Then he drove the last box to ...' runs 5.9s: split it (change visuals every 2-4s)",
+      "scene 'Now the part nobody believes. ...' runs 5.4s: split it (change visuals every 2-4s)",
+      "scene 'In 2021, a real Wilson ball fr...' runs 5.9s: split it (change visuals every 2-4s)",
+      "scene 'FedEx made 20.1 billion dollar...' runs 6.0s: split it (change visuals every 2-4s)",
+      "scene 'Fred Smith died in June 2025, ...' runs 5.8s: split it (change visuals every 2-4s)",
+      "no comment prompt on screen",
+      "no real product photo (assets/<ep>/product-*.png)"
     ],
+    "research": "stories/013-cast-away.research.json",
+    "at": "2026-12-21T06:04:14+00:00",
+    "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50734018389",
     "length": {
-      "sec": 170.5,
+      "sec": 156.1,
       "target": [
         120,
         180
       ]
-    },
-    "music_share": 0.21
+    }
   },
   "file": "013-cast-away.mp4",
   "aspect": "9:16",
