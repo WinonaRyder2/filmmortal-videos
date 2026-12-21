@@ -2,17 +2,6 @@
   "episode": "013-cast-away",
   "clips": [
     {
-      "name": "lose-wilson",
-      "src": "clips/013/lose-wilson.mp4",
-      "official": true,
-      "credit": "20TH CENTURY FOX",
-      "brand": "Wilson",
-      "scene": "“Wilson!” · the raft scene",
-      "via": "direct link",
-      "page": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-      "download_url": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk"
-    },
-    {
       "name": "trailer",
       "src": "clips/013/trailer.mp4",
       "official": true,
@@ -20,6 +9,10 @@
       "brand": "FedEx",
       "scene": "Cast Away | Official Trailer (2000)",
       "via": "direct link",
+      "seconds_in_source": 128.5,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk"
     },
@@ -31,6 +24,10 @@
       "brand": "FedEx",
       "scene": "The plane crash scene",
       "via": "direct link",
+      "seconds_in_source": 522.7,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1CvcEVghkqXoEDAPb1vQfwjJ5NflPFBmy/view?usp=drivesdk"
     },
@@ -42,8 +39,27 @@
       "brand": "Wilson",
       "scene": "Chuck meets Wilson",
       "via": "direct link",
+      "seconds_in_source": 371.3,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1WDHqcFixRjtUrz45h6gH6ybEGRKYSMdO/view?usp=drivesdk"
+    },
+    {
+      "name": "lose-wilson",
+      "src": "clips/013/lose-wilson.mp4",
+      "official": true,
+      "credit": "20TH CENTURY FOX",
+      "brand": "Wilson",
+      "scene": "“Wilson!” · the raft scene",
+      "via": "direct link",
+      "seconds_in_source": 161.4,
+      "audio_confirmed": true,
+      "height": 1080,
+      "verified_lines": [],
+      "page": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
+      "download_url": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk"
     },
     {
       "name": "homecoming",
@@ -53,6 +69,10 @@
       "brand": "FedEx",
       "scene": "Chuck comes home · FedEx Memphis",
       "via": "direct link",
+      "seconds_in_source": 325.4,
+      "audio_confirmed": true,
+      "height": 2160,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1db1TRjRyP6dIxvFGP2IPNG12UJ1kJZZb/view?usp=drivesdk"
     },
@@ -64,6 +84,10 @@
       "brand": "FedEx",
       "scene": "The last delivery",
       "via": "direct link",
+      "seconds_in_source": 162.7,
+      "audio_confirmed": true,
+      "height": 720,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/154jjIAfrU33ndTh8ZPJo7Sc7vysT1UXk/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/154jjIAfrU33ndTh8ZPJo7Sc7vysT1UXk/view?usp=drivesdk"
     },
@@ -75,6 +99,10 @@
       "brand": "FedEx",
       "scene": "FedEx Super Bowl ad · 2003",
       "via": "direct link",
+      "seconds_in_source": 49.4,
+      "audio_confirmed": true,
+      "height": 360,
+      "verified_lines": [],
       "page": "https://drive.google.com/file/d/1K_1qKMqoKSDgyAO30Noi3uy33VfI4dXT/view?usp=drivesdk",
       "download_url": "https://drive.google.com/file/d/1K_1qKMqoKSDgyAO30Noi3uy33VfI4dXT/view?usp=drivesdk"
     }
@@ -82,12 +110,12 @@
   "shots": [
     {
       "scene": 1,
-      "clip": "lose-wilson",
-      "brand": "Wilson",
-      "what": "“Wilson!” · the raft scene",
-      "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-      "in": 101.5,
-      "out": 106.53,
+      "clip": "trailer",
+      "brand": "FedEx",
+      "what": "Cast Away | Official Trailer (2000)",
+      "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
+      "in": 68.0,
+      "out": 73.03,
       "seconds_used": 5.03,
       "audio_confirmed": true
     },
@@ -119,13 +147,24 @@
       "brand": "FedEx",
       "what": "Cast Away | Official Trailer (2000)",
       "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
-      "in": 44.0,
-      "out": 50.0,
+      "in": 46.5,
+      "out": 52.5,
       "seconds_used": 6.0,
       "audio_confirmed": false
     },
     {
       "scene": 5,
+      "clip": "trailer",
+      "brand": "FedEx",
+      "what": "Cast Away | Official Trailer (2000)",
+      "source": "https://drive.google.com/file/d/1ZOHIaa8DpQl6v4WCA2maL-46kdmie1yO/view?usp=drivesdk",
+      "in": 53.0,
+      "out": 59.0,
+      "seconds_used": 6.0,
+      "audio_confirmed": false
+    },
+    {
+      "scene": 6,
       "clip": "crash",
       "brand": "FedEx",
       "what": "The plane crash scene",
@@ -136,7 +175,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 6,
+      "scene": 7,
       "clip": "crash",
       "brand": "FedEx",
       "what": "The plane crash scene",
@@ -147,7 +186,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 7,
+      "scene": 8,
       "clip": "crash",
       "brand": "FedEx",
       "what": "The plane crash scene",
@@ -158,7 +197,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 8,
+      "scene": 9,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -169,7 +208,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 9,
+      "scene": 10,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -180,7 +219,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 10,
+      "scene": 11,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -191,7 +230,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 11,
+      "scene": 12,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -202,7 +241,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 12,
+      "scene": 13,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -213,7 +252,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 13,
+      "scene": 14,
       "clip": "lose-wilson",
       "brand": "Wilson",
       "what": "“Wilson!” · the raft scene",
@@ -224,18 +263,18 @@
       "audio_confirmed": false
     },
     {
-      "scene": 14,
+      "scene": 15,
       "clip": "lose-wilson",
       "brand": "Wilson",
       "what": "“Wilson!” · the raft scene",
       "source": "https://drive.google.com/file/d/1fTXhZgZ78iRtwGVHKCavxuvxcn3YJTmK/view?usp=drivesdk",
-      "in": 110.6,
-      "out": 118.63,
-      "seconds_used": 8.03,
+      "in": 0.0,
+      "out": 12.2,
+      "seconds_used": 12.2,
       "audio_confirmed": true
     },
     {
-      "scene": 15,
+      "scene": 16,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -246,7 +285,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 16,
+      "scene": 17,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -257,7 +296,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 17,
+      "scene": 18,
       "clip": "delivery",
       "brand": "FedEx",
       "what": "The last delivery",
@@ -268,7 +307,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 18,
+      "scene": 19,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -279,7 +318,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 19,
+      "scene": 20,
       "clip": "trailer",
       "brand": "FedEx",
       "what": "Cast Away | Official Trailer (2000)",
@@ -290,7 +329,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 20,
+      "scene": 21,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -301,7 +340,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 21,
+      "scene": 22,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -312,7 +351,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 22,
+      "scene": 23,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -323,7 +362,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 23,
+      "scene": 24,
       "clip": "meet-wilson",
       "brand": "Wilson",
       "what": "Chuck meets Wilson",
@@ -334,7 +373,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 24,
+      "scene": 25,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
@@ -345,7 +384,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 25,
+      "scene": 26,
       "clip": "superbowl",
       "brand": "FedEx",
       "what": "FedEx Super Bowl ad · 2003",
@@ -356,7 +395,7 @@
       "audio_confirmed": true
     },
     {
-      "scene": 26,
+      "scene": 27,
       "clip": "lose-wilson",
       "brand": "Wilson",
       "what": "“Wilson!” · the raft scene",
@@ -367,7 +406,7 @@
       "audio_confirmed": false
     },
     {
-      "scene": 27,
+      "scene": 28,
       "clip": "homecoming",
       "brand": "FedEx",
       "what": "Chuck comes home · FedEx Memphis",
