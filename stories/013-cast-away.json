@@ -109,8 +109,8 @@
  "voice_over_footage": true,
  "big_clips": true,
  "hook": {
-  "clip": "lose-wilson",
-  "start": 101.5,
+  "clip": "trailer",
+  "start": 68.0,
   "secs": 5,
   "big": "$0",
   "sub": "WHAT FEDEX PAID FOR CAST AWAY",
@@ -263,18 +263,57 @@
   {
    "visual": "clip",
    "clip": "lose-wilson",
-   "start": 110.6,
-   "dur": 8.0,
+   "dur": 13.6,
    "brand_name": "Wilson",
-   "product": "“I'M SORRY, WILSON!”",
+   "product": "“WILSON! I'M SORRY!”",
    "status_kind": "none",
-   "subtitles": false
+   "subtitles": false,
+   "cuts": [
+    [
+     20.0,
+     21.6
+    ],
+    [
+     23.0,
+     24.0
+    ],
+    [
+     24.2,
+     25.4
+    ],
+    [
+     49.5,
+     50.8
+    ],
+    [
+     52.6,
+     53.8
+    ],
+    [
+     56.0,
+     57.6
+    ],
+    [
+     100.5,
+     102.4
+    ],
+    [
+     44.0,
+     45.2
+    ],
+    [
+     23.0,
+     24.2
+    ]
+   ],
+   "cuts_audio_from": 103.0,
+   "max_dur": 14
   },
   {
    "visual": "brand",
    "brand_name": "Rescued",
    "product": "FLOWN HOME BY FEDEX",
-   "say": "A ship found him. FedEx flew him home, and its real founder, Fred Smith, gave the welcome speech, playing himself.",
+   "say": "Weeks later, he was finally rescued and flown home. And the man who gave the welcome speech was FedEx's real founder, Fred Smith, playing himself.",
    "clip": "homecoming",
    "start": 4.0,
    "dur": 6.0,
