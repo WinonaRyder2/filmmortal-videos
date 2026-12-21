@@ -109,7 +109,7 @@
  "big_clips": true,
  "hook": {
   "clip": "lose-wilson",
-  "start": 101.0,
+  "start": 101.5,
   "secs": 5,
   "big": "$0",
   "sub": "WHAT FEDEX PAID FOR CAST AWAY",
@@ -132,47 +132,68 @@
   {
    "visual": "brand",
    "brand_name": "Chuck Noland",
-   "product": "FEDEX · LIVES BY THE CLOCK",
-   "say": "Chuck Noland lived by the clock. A FedEx man who counted every second.",
+   "product": "FEDEX · EVERY SECOND COUNTS",
+   "say": "Chuck Noland was a FedEx man who lived by the clock.",
    "clip": "trailer",
-   "start": 17.0,
-   "dur": 5.0
+   "start": 16.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "brand",
-   "brand_name": "Christmas Eve",
-   "product": "ONE FLIGHT OVER THE PACIFIC",
-   "say": "Then, at Christmas, he promised the woman he loved he'd be right back. He boarded one flight over the Pacific.",
+   "brand_name": "Christmas",
+   "product": "ONE LAST GOODBYE",
+   "say": "At Christmas, he promised Kelly, the woman he loved, that he'd be right back.",
    "clip": "trailer",
-   "start": 32.0,
-   "dur": 7.0
+   "start": 34.5,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "brand",
+   "brand_name": "One flight",
+   "product": "OVER THE PACIFIC",
+   "say": "She drove him to the airport. He boarded one FedEx flight over the Pacific.",
+   "clip": "trailer",
+   "start": 44.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "clip",
    "clip": "crash",
    "start": 304.5,
    "dur": 8.0,
-   "brand_name": "FedEx",
-   "product": "The crash",
-   "status": "FEDEX PAID $0",
+   "brand_name": "The crash",
+   "product": "SOMEWHERE OVER THE PACIFIC",
    "status_kind": "none",
-   "seq": "1 OF 6",
    "subtitles": false
   },
   {
    "visual": "brand",
-   "brand_name": "Nothing left",
-   "product": "JUST THE PACKAGES",
-   "say": "He washed up on an island with nothing. Nothing but the boxes he was supposed to deliver.",
+   "brand_name": "Stranded",
+   "product": "JUST THE FEDEX BOXES",
+   "say": "He washed up on an empty island. All he had were the FedEx boxes that washed up with him.",
    "clip": "meet-wilson",
-   "start": 11.0,
-   "dur": 6.0
+   "start": 11.5,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "brand",
    "brand_name": "Wilson",
-   "product": "A VOLLEYBALL. THEN A FRIEND.",
-   "say": "Inside one was a volleyball. He gave it a face, in his own blood. Then he gave it a name.",
+   "product": "A VOLLEYBALL IN A BOX",
+   "say": "In one box was a Wilson volleyball. He cut his hand, and his bloody handprint became a face.",
+   "clip": "meet-wilson",
+   "start": 70.0,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Wilson",
+   "product": "HIS ONLY FRIEND",
+   "say": "He named it Wilson. And he talked to it every day.",
    "clip": "meet-wilson",
    "start": 144.0,
    "dur": 6.0,
@@ -181,112 +202,98 @@
   {
    "visual": "clip",
    "clip": "meet-wilson",
-   "start": 189.5,
+   "start": 329.0,
    "dur": 8.0,
-   "brand_name": "Wilson",
-   "product": "Meeting Wilson",
-   "status": "BALLS DONATED · $0",
+   "brand_name": "Fire",
+   "product": "“LOOK WHAT I HAVE CREATED!”",
    "status_kind": "none",
-   "seq": "2 OF 6",
    "subtitles": false
   },
   {
    "visual": "brand",
    "brand_name": "Four years",
-   "product": "ONE PACKAGE HE NEVER OPENED",
-   "say": "Four years alone. He opened every box but one. The one with angel wings on it. He kept it to deliver.",
+   "product": "ONE BOX HE NEVER OPENED",
+   "say": "Four years passed. He opened every box but one, the one with angel wings.",
    "clip": "meet-wilson",
-   "start": 28.0,
-   "dur": 7.0
+   "start": 22.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "brand",
    "brand_name": "The raft",
    "product": "THE ONLY WAY HOME",
-   "say": "He built a raft and rowed into the open sea. And in the storm, he lost the only friend he had.",
+   "say": "He built a raft and rowed out past the waves. Then one morning, he woke up, and Wilson was gone.",
    "clip": "lose-wilson",
    "start": 0.0,
-   "dur": 7.0
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "clip",
    "clip": "lose-wilson",
-   "start": 110.4,
+   "start": 110.6,
    "dur": 8.0,
    "brand_name": "Wilson",
-   "product": "“Wilson!”",
-   "status": "REAL BALL SOLD FOR $308K",
+   "product": "“I'M SORRY, WILSON!”",
    "status_kind": "none",
-   "seq": "3 OF 6",
-   "subtitles": false
-  },
-  {
-   "visual": "clip",
-   "clip": "homecoming",
-   "start": 13.5,
-   "dur": 8.0,
-   "brand_name": "Dr Pepper",
-   "product": "On the flight home",
-   "status": "NO DEAL REPORTED",
-   "status_kind": "none",
-   "seq": "4 OF 6",
    "subtitles": false
   },
   {
    "visual": "brand",
-   "brand_name": "Welcome home",
-   "product": "FILMED AT FEDEX'S MEMPHIS HUB",
-   "say": "When he finally came home, FedEx threw him a welcome. The man waiting to shake his hand was FedEx's real founder, Fred Smith, playing himself.",
+   "brand_name": "Rescued",
+   "product": "FLOWN HOME BY FEDEX",
+   "say": "A ship found him. FedEx flew him home, and its real founder, Fred Smith, gave the welcome speech, playing himself.",
    "clip": "homecoming",
-   "start": 152.0,
-   "dur": 8.0
+   "start": 4.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "clip",
    "clip": "homecoming",
-   "start": 141.5,
+   "start": 142.4,
    "dur": 8.0,
-   "brand_name": "FedEx",
-   "product": "Fred Smith plays himself",
-   "status": "FOUNDER CAMEO",
+   "brand_name": "Fred Smith",
+   "product": "FEDEX'S REAL FOUNDER",
    "status_kind": "none",
-   "seq": "5 OF 6",
    "subtitles": false
   },
   {
    "visual": "brand",
-   "brand_name": "The last delivery",
-   "product": "THE BOX WITH ANGEL WINGS",
-   "say": "Then he drove the last package to its door. He delivered it.",
+   "brand_name": "The last box",
+   "product": "THE ONE WITH ANGEL WINGS",
+   "say": "Then he drove the last box to its door himself. And for the first time, he had all the time in the world.",
    "clip": "delivery",
-   "start": 100.0,
-   "dur": 5.0
+   "start": 94.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "money",
    "big": "$0",
    "sub": "WHAT FEDEX PAID TO BE IN IT",
-   "say": "Now the part nobody believes. FedEx paid nothing for any of it. Zero dollars. Wilson gave the balls for free.",
-   "clip": "trailer",
-   "start": 106.0,
-   "dur": 7.0
+   "say": "Now the part nobody believes. FedEx paid zero dollars. Wilson gave its balls for free.",
+   "clip": "homecoming",
+   "start": 150.5,
+   "dur": 6.0
   },
   {
    "visual": "money",
    "big": "$429.6M",
    "sub": "BOX OFFICE · ON A $90M BUDGET",
-   "say": "Cast Away made 429.6 million dollars on a 90 million dollar budget. The third biggest film of 2000.",
+   "say": "Cast Away made 429.6 million dollars on a 90 million dollar budget.",
    "clip": "trailer",
-   "start": 61.0,
-   "dur": 7.0
+   "start": 106.0,
+   "dur": 6.0
   },
   {
    "visual": "money",
    "big": "54M",
    "sub": "PEOPLE SAW FEDEX THROUGH THE FILM",
-   "say": "FedEx said 54 million people saw its brand through the film. Worth several million dollars in ads.",
-   "clip": "lose-wilson",
-   "start": 42.0,
+   "say": "FedEx says 54 million people saw its brand through the film.",
+   "clip": "homecoming",
+   "start": 160.0,
    "dur": 6.0
   },
   {
@@ -295,17 +302,39 @@
    "product": "JOB APPLICATIONS REPORTEDLY UP 30%",
    "say": "Its name grew in Asia and Europe. And job applications reportedly jumped 30 percent.",
    "clip": "homecoming",
-   "start": 170.0,
-   "dur": 6.0
+   "start": 172.0,
+   "dur": 6.0,
+   "sharp": true
   },
   {
    "visual": "brand",
    "brand_name": "Wilson",
    "product": "11 MINUTES ON SCREEN",
-   "say": "Wilson got about 11 minutes on screen. That's more than 21 TV ads. Then it sold the face as a replica ball.",
+   "say": "Wilson got about 11 minutes on screen. That's more than 21 TV ads, for free.",
    "clip": "meet-wilson",
-   "start": 200.5,
-   "dur": 7.0
+   "start": 138.0,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "money",
+   "big": "$308K",
+   "sub": "A REAL BALL FROM THE FILM · 2021",
+   "say": "In 2021, a real Wilson ball from the film sold at auction for 308 thousand dollars.",
+   "clip": "meet-wilson",
+   "start": 114.0,
+   "dur": 6.0
+  },
+  {
+   "visual": "clip",
+   "clip": "homecoming",
+   "start": 13.5,
+   "dur": 8.0,
+   "brand_name": "Dr Pepper",
+   "product": "“ONE DR. PEPPER. TWO CUPS OF ICE.”",
+   "status_kind": "none",
+   "subtitles": false,
+   "status": "NO DEAL REPORTED"
   },
   {
    "visual": "clip",
@@ -313,11 +342,10 @@
    "start": 33.8,
    "dur": 8.0,
    "brand_name": "FedEx",
-   "product": "The Super Bowl sequel · 2003",
-   "status": "FEDEX'S OWN AD",
+   "product": "THE SUPER BOWL SEQUEL",
    "status_kind": "none",
-   "seq": "6 OF 6",
-   "subtitles": false
+   "subtitles": false,
+   "status": "FEDEX'S OWN AD"
   },
   {
    "visual": "bars",
@@ -341,7 +369,7 @@
    "say": "Fred Smith died in June 2025, at 80. His only movie role was welcoming a lost man home.",
    "clip": "homecoming",
    "start": 144.5,
-   "dur": 7.0,
+   "dur": 6.0,
    "sharp": true,
    "focus": [
     0.5,
