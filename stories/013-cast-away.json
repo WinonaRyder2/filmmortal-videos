@@ -103,6 +103,40 @@
    "credit": "FEDEX · 2003",
    "min_height": 340,
    "song": false
+  },
+  "crash-outside": {
+   "src": "clips/013/crash-outside.mp4",
+   "youtube": "",
+   "search": "Cast Away plane crash Movieclips 1/5",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "The crash from outside: the ocean on fire",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false,
+   "gamma": 1.4
+  },
+  "ship-rescue": {
+   "src": "clips/013/ship-rescue.mp4",
+   "youtube": "",
+   "search": "Cast Away Chuck found by ship",
+   "official": true,
+   "brand": "FedEx",
+   "scene": "The cargo ship finds Chuck",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
+  },
+  "wilson-drift": {
+   "src": "clips/013/wilson-drift.mp4",
+   "youtube": "",
+   "search": "Cast Away Wilson's departure",
+   "official": true,
+   "brand": "Wilson",
+   "scene": "Wilson drifts away",
+   "credit": "20TH CENTURY FOX",
+   "min_height": 360,
+   "song": false
   }
  },
  "photos": {},
@@ -192,9 +226,9 @@
   },
   {
    "visual": "clip",
-   "clip": "crash",
-   "start": 376.5,
-   "dur": 8.0,
+   "clip": "crash-outside",
+   "start": 99.5,
+   "dur": 6.0,
    "brand_name": "The crash",
    "product": "THE OCEAN ON FIRE",
    "status_kind": "none",
@@ -262,58 +296,93 @@
   },
   {
    "visual": "clip",
-   "clip": "lose-wilson",
-   "dur": 13.6,
+   "clip": "wilson-drift",
+   "dur": 13.8,
    "brand_name": "Wilson",
    "product": "“WILSON! I'M SORRY!”",
    "status_kind": "none",
    "subtitles": false,
    "cuts": [
     [
-     20.0,
-     21.6
+     15.3,
+     16.7
     ],
     [
-     23.0,
-     24.0
+     26.5,
+     28.0,
+     {
+      "zoom": [
+       0.63,
+       0.33,
+       0.3
+      ]
+     }
     ],
     [
-     24.2,
-     25.4
+     21.8,
+     22.9
     ],
     [
-     49.5,
-     50.8
+     29.3,
+     30.6,
+     {
+      "zoom": [
+       0.64,
+       0.36,
+       0.3
+      ]
+     }
     ],
     [
-     52.6,
-     53.8
+     36.6,
+     37.8
     ],
     [
-     56.0,
-     57.6
+     32.3,
+     33.0,
+     {
+      "zoom": [
+       0.62,
+       0.36,
+       0.3
+      ]
+     }
     ],
     [
-     100.5,
-     102.4
+     39.0,
+     40.4
     ],
     [
-     44.0,
-     45.2
+     40.8,
+     42.4
     ],
     [
-     23.0,
-     24.2
+     45.6,
+     46.9
+    ],
+    [
+     52.2,
+     54.5
     ]
    ],
-   "cuts_audio_from": 103.0,
+   "cuts_audio_from": 45.0,
    "max_dur": 14
   },
   {
    "visual": "brand",
    "brand_name": "Rescued",
+   "product": "A CARGO SHIP FOUND HIM",
+   "say": "Weeks later, a cargo ship found him.",
+   "clip": "ship-rescue",
+   "start": 82.5,
+   "dur": 6.0,
+   "sharp": true
+  },
+  {
+   "visual": "brand",
+   "brand_name": "Home",
    "product": "FLOWN HOME BY FEDEX",
-   "say": "Weeks later, he was finally rescued and flown home. And the man who gave the welcome speech was FedEx's real founder, Fred Smith, playing himself.",
+   "say": "He was flown home. And the man who gave the welcome speech was FedEx's real founder, Fred Smith, playing himself.",
    "clip": "homecoming",
    "start": 4.0,
    "dur": 6.0,
