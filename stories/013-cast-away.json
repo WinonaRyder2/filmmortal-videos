@@ -2,7 +2,7 @@
  "id": "013-cast-away",
  "episode": 13,
  "series": "THE BRAND THAT SAID NO",
- "look": "violet",
+ "look": "webtronaut",
  "loop": true,
  "tts": "natural",
  "narrator": "Charon",
@@ -22,7 +22,7 @@
  "topic": "Cast Away",
  "target_sec": [
   120,
-  180
+  200
  ],
  "clips_only": true,
  "clips": {
@@ -46,7 +46,8 @@
    "scene": "The plane crash scene",
    "credit": "20TH CENTURY FOX",
    "min_height": 360,
-   "song": false
+   "song": false,
+   "gamma": 1.6
   },
   "meet-wilson": {
    "src": "clips/013/meet-wilson.mp4",
@@ -162,10 +163,30 @@
   {
    "visual": "clip",
    "clip": "crash",
+   "start": 168.0,
+   "dur": 8.0,
+   "brand_name": "The crash",
+   "product": "TURBULENCE OVER THE PACIFIC",
+   "status_kind": "none",
+   "subtitles": false
+  },
+  {
+   "visual": "clip",
+   "clip": "crash",
    "start": 304.5,
    "dur": 8.0,
    "brand_name": "The crash",
-   "product": "SOMEWHERE OVER THE PACIFIC",
+   "product": "THE PLANE HITS THE WATER",
+   "status_kind": "none",
+   "subtitles": false
+  },
+  {
+   "visual": "clip",
+   "clip": "crash",
+   "start": 376.5,
+   "dur": 8.0,
+   "brand_name": "The crash",
+   "product": "THE OCEAN ON FIRE",
    "status_kind": "none",
    "subtitles": false
   },

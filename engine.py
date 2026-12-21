@@ -54,6 +54,8 @@ LOOKS = {  # rotate per episode so the channel never looks like one template
     "violet": {"accent": (143, 120, 255), "leak1": (123, 97, 255), "leak2": (255, 90, 110)},
     "mint":   {"accent": (52, 226, 165), "leak1": (40, 180, 140), "leak2": (143, 180, 255)},
     "red":    {"accent": (255, 90, 110), "leak1": (255, 60, 80), "leak2": (255, 170, 60)},
+    # Webtronaut teal, sampled from the "WI" in the Webtronaut logo: text pops and plate edges in teal, no purple
+    "webtronaut": {"accent": (0, 180, 160), "leak1": (0, 150, 135), "leak2": (56, 188, 248), "edge": (0, 180, 160)},
 }
 
 CANDY = [(255, 120, 20), (255, 120, 20), (110, 60, 30), (255, 205, 40)]
@@ -97,10 +99,12 @@ def prog(t, t0, dur):
 # ---------------------------------------------------------------- text layers
 TEAL = (9, 66, 72)       # Filmmortal dark teal: the plate behind every line of text
 VIOLET = (123, 97, 255)  # Filmmortal violet
+CLIP_GAMMA = {}           # clip file name -> gamma, filled from the story's clips.<id>.gamma
 
 
-def plate(layer, fill=TEAL, alpha=232, padx=30, pady=14, edge=VIOLET):
-    """Text on a solid rounded dark-teal plate with a violet edge: readable over any footage."""
+def plate(layer, fill=TEAL, alpha=232, padx=30, pady=14, edge=None):
+    """Text on a solid rounded dark-teal plate with an edge in the look's colour: readable over any footage."""
+    edge = VIOLET if edge is None else edge
     bb = layer.getbbox() or (0, 0, layer.width, layer.height)
     tight = layer.crop(bb)
     w, h = tight.width + padx * 2, tight.height + pady * 2
@@ -1150,7 +1154,8 @@ def extract_clip(src, start, dur, crop, outdir, behind_text=False, focus=None, s
         for i in range(1, n + 1):   # the foreground isn't used behind text; keep the count consistent
             os.link(os.path.join(outdir, f"b_{i:04d}.jpg"), os.path.join(outdir, f"f_{i:04d}.jpg"))
         return n
-    grade = "eq=contrast=1.10:saturation=1.12:gamma=0.97,unsharp=5:5:0.7"
+    g = CLIP_GAMMA.get(os.path.basename(src), 0.97)   # a story can lift a night-time clip: clips.<id>.gamma
+    grade = f"eq=contrast=1.10:saturation=1.12:gamma={g},unsharp=5:5:0.7"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", src,
                     "-vf", f"crop={w}:{h}:{x}:{y},{grade},scale={'-2:1000' if tall else '1080:-2'}:flags=lanczos,fps={FPS}",
                     "-pix_fmt", "yuvj420p", "-q:v", "2", os.path.join(outdir, "f_%04d.jpg")], check=True)
@@ -2125,6 +2130,11 @@ def build(story_path, out_dir, preview=False, check_only=False):
     research = rs.load_research(story_path, story)
     hard = rs.requires_research(story)
     look = LOOKS[story.get("look", "amber")]
+    global VIOLET
+    VIOLET = look.get("edge", (123, 97, 255))   # plate and bar edges follow the look (teal for "webtronaut")
+    for _c in story.get("clips", {}).values():
+        if _c.get("gamma") and _c.get("src"):
+            CLIP_GAMMA[os.path.basename(_c["src"])] = float(_c["gamma"])
     beats = story["beats"]
     os.makedirs(out_dir, exist_ok=True)
     work = os.path.join(HERE, ".work", story["id"])   # scratch frames never ship in the artifact
