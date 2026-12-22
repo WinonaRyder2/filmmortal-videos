@@ -20,34 +20,10 @@
    "file_url": ""
   },
   {
-   "brand": "Grey Poupon",
-   "url": "https://www.youtube.com/watch?v=ktZSjanDIvg",
-   "save_as": "clips/014/poupon.mp4",
-   "title": "Grey Poupon car window",
-   "official": true,
-   "file_url": ""
-  },
-  {
-   "brand": "Fender",
-   "url": "https://www.youtube.com/watch?v=rJbbrmHX29E",
-   "save_as": "clips/014/guitar.mp4",
-   "title": "Guitar store",
-   "official": true,
-   "file_url": ""
-  },
-  {
    "brand": "Wayne's World",
    "url": "https://www.youtube.com/watch?v=OIuhsHpcNAU",
    "save_as": "clips/014/trailer.mp4",
    "title": "Trailer (basement show)",
-   "official": true,
-   "file_url": ""
-  },
-  {
-   "brand": "Wayne's World",
-   "url": "https://www.youtube.com/watch?v=MQEwJdhfddk",
-   "save_as": "clips/014/delaware.mp4",
-   "title": "Exciting Delaware (basement/studio)",
    "official": true,
    "file_url": ""
   }
