@@ -1,47 +1,50 @@
 {
- "id": "014-waynes-world",
- "title": "Wayne's World Put 5 Brands in 1 Scene. Who Paid?",
- "status": "needs_clips",
- "clips_needed": [
-  {
-   "brand": "Pizza Hut, Doritos, Reebok, Nuprin, Pepsi",
-   "url": "https://www.youtube.com/watch?v=KjB6r-HDDI0",
-   "save_as": "clips/014/sponsor.mp4",
-   "title": "I Will Not Bow to Any Sponsor",
-   "official": true,
-   "file_url": ""
-  },
-  {
-   "brand": "AMC",
-   "url": "https://www.youtube.com/watch?v=VzUU7SRRsGo",
-   "save_as": "clips/014/bohemian.mp4",
-   "title": "Bohemian Rhapsody car scene (shows the car)",
-   "official": true,
-   "file_url": ""
-  },
-  {
-   "brand": "Wayne's World",
-   "url": "https://www.youtube.com/watch?v=OIuhsHpcNAU",
-   "save_as": "clips/014/trailer.mp4",
-   "title": "Trailer (basement show)",
-   "official": true,
-   "file_url": ""
-  }
- ],
- "contains_ai_voice": true,
- "aspect": "9:16",
- "platforms": [
-  "youtube_shorts",
-  "facebook_reels",
-  "instagram_reels",
-  "tiktok"
- ],
- "topic": "Wayne's World",
- "pinned_comment": "Which one stuck with you: Pizza Hut, Doritos, Reebok, Nuprin or Pepsi?",
- "hashtags": [
-  "@pizzahut",
-  "@doritos",
-  "@reebok",
-  "@pepsi"
- ]
+  "id": "014-waynes-world",
+  "title": "Wayne's World Put 5 Brands in 1 Scene. Who Paid?",
+  "status": "needs_clips",
+  "clips_needed": [
+    {
+      "brand": "Pizza Hut, Doritos, Reebok, Nuprin, Pepsi",
+      "url": "https://www.youtube.com/watch?v=KjB6r-HDDI0",
+      "save_as": "clips/014/sponsor.mp4",
+      "title": "I Will Not Bow to Any Sponsor",
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1Ca7xNQNZfaBaSEoGKPwCyMgh6KerMogo/view",
+      "seconds": 100
+    },
+    {
+      "brand": "AMC",
+      "url": "https://www.youtube.com/watch?v=VzUU7SRRsGo",
+      "save_as": "clips/014/bohemian.mp4",
+      "title": "Bohemian Rhapsody car scene (shows the car)",
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1zTmwMZ1-3MB6q2URDt9RVRdttvXmBSLw/view",
+      "seconds": 203
+    },
+    {
+      "brand": "Wayne's World",
+      "url": "https://www.youtube.com/watch?v=OIuhsHpcNAU",
+      "save_as": "clips/014/trailer.mp4",
+      "title": "Trailer (basement show)",
+      "official": true,
+      "file_url": "https://drive.google.com/file/d/1Ew_1TnxKNhRYl3ZqrmkLlLFMNkdKfr8r/view",
+      "seconds": 123
+    }
+  ],
+  "contains_ai_voice": true,
+  "aspect": "9:16",
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "topic": "Wayne's World",
+  "pinned_comment": "Which one stuck with you: Pizza Hut, Doritos, Reebok, Nuprin or Pepsi?",
+  "hashtags": [
+    "@pizzahut",
+    "@doritos",
+    "@reebok",
+    "@pepsi"
+  ]
 }
