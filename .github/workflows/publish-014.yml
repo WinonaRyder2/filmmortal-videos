@@ -1,0 +1,22 @@
+name: Publish EP014
+on:
+  push:
+    branches: [upload-014]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and verify
+        run: |
+          cat part.* > 014-waynes-world.mp4
+          echo "88380d93f57035c442f2aa8f7324e8bdb744bdd635a2b632c9c0c9356b65693e  014-waynes-world.mp4" | sha256sum -c
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=ep-014-waynes-world
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target main --title "014-waynes-world" --notes "Finished episode, full quality." --latest=false
+          gh release upload "$TAG" 014-waynes-world.mp4 --clobber
