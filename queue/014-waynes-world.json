@@ -1,0 +1,143 @@
+{
+ "id": "014-waynes-world",
+ "title": "Wayne's World Put 5 Brands in 1 Scene. Who Paid?",
+ "status": "needs_clips",
+ "clips_needed": [
+  {
+   "brand": "Pizza Hut, Doritos, Reebok, Nuprin, Pepsi",
+   "url": "https://www.youtube.com/watch?v=KjB6r-HDDI0",
+   "save_as": "clips/014/sponsor.mp4",
+   "title": "I Will Not Bow to Any Sponsor",
+   "official": true,
+   "file_url": ""
+  },
+  {
+   "brand": "AMC",
+   "url": "https://www.youtube.com/watch?v=VzUU7SRRsGo",
+   "save_as": "clips/014/bohemian.mp4",
+   "title": "Bohemian Rhapsody car scene (shows the car)",
+   "official": true,
+   "file_url": ""
+  },
+  {
+   "brand": "Grey Poupon",
+   "url": "https://www.youtube.com/watch?v=ktZSjanDIvg",
+   "save_as": "clips/014/poupon.mp4",
+   "title": "Grey Poupon car window",
+   "official": true,
+   "file_url": ""
+  },
+  {
+   "brand": "Fender",
+   "url": "https://www.youtube.com/watch?v=rJbbrmHX29E",
+   "save_as": "clips/014/guitar.mp4",
+   "title": "Guitar store",
+   "official": true,
+   "file_url": ""
+  },
+  {
+   "brand": "Wayne's World",
+   "url": "https://www.youtube.com/watch?v=OIuhsHpcNAU",
+   "save_as": "clips/014/trailer.mp4",
+   "title": "Trailer (basement show)",
+   "official": true,
+   "file_url": ""
+  },
+  {
+   "brand": "Wayne's World",
+   "url": "https://www.youtube.com/watch?v=MQEwJdhfddk",
+   "save_as": "clips/014/delaware.mp4",
+   "title": "Exciting Delaware (basement/studio)",
+   "official": true,
+   "file_url": ""
+  }
+ ],
+ "hashtags": [
+  "@fedex",
+  "#fyp",
+  "#viral",
+  "#foryou"
+ ],
+ "contains_ai_voice": true,
+ "progress": {
+  "run_id": "50881755135",
+  "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
+  "history": [
+   {
+    "stage": "started",
+    "at": "2026-12-21T19:35:35+00:00"
+   },
+   {
+    "stage": "checked",
+    "at": "2026-12-21T20:10:08+00:00"
+   },
+   {
+    "stage": "landed",
+    "at": "2026-12-21T20:29:51+00:00"
+   }
+  ],
+  "stage": "landed",
+  "at": "2026-12-21T20:29:51+00:00"
+ },
+ "aspect": "9:16",
+ "duration_sec": 184.7,
+ "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
+ "share_line": "",
+ "asset_credits": [
+  {
+   "type": "clip",
+   "name": "trailer",
+   "credit_line": "20TH CENTURY STUDIOS · YOUTUBE",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "crash",
+   "credit_line": "20TH CENTURY FOX",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "meet-wilson",
+   "credit_line": "20TH CENTURY FOX",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "lose-wilson",
+   "credit_line": "20TH CENTURY FOX",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "homecoming",
+   "credit_line": "20TH CENTURY FOX",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "delivery",
+   "credit_line": "20TH CENTURY FOX",
+   "url": ""
+  },
+  {
+   "type": "clip",
+   "name": "superbowl",
+   "credit_line": "FEDEX · 2003",
+   "url": ""
+  }
+ ],
+ "found_clips": [],
+ "platforms": [
+  "youtube_shorts",
+  "facebook_reels",
+  "instagram_reels",
+  "tiktok"
+ ],
+ "last_render": {
+  "ok": true,
+  "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
+  "at": "2026-12-21T20:29:51+00:00"
+ },
+ "topic": "Wayne's World"
+}
