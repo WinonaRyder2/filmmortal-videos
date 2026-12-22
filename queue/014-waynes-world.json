@@ -52,92 +52,20 @@
    "file_url": ""
   }
  ],
- "hashtags": [
-  "@fedex",
-  "#fyp",
-  "#viral",
-  "#foryou"
- ],
  "contains_ai_voice": true,
- "progress": {
-  "run_id": "50881755135",
-  "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
-  "history": [
-   {
-    "stage": "started",
-    "at": "2026-12-21T19:35:35+00:00"
-   },
-   {
-    "stage": "checked",
-    "at": "2026-12-21T20:10:08+00:00"
-   },
-   {
-    "stage": "landed",
-    "at": "2026-12-21T20:29:51+00:00"
-   }
-  ],
-  "stage": "landed",
-  "at": "2026-12-21T20:29:51+00:00"
- },
  "aspect": "9:16",
- "duration_sec": 184.7,
- "pinned_comment": "Did you cry when Wilson floated away? Be honest.",
- "share_line": "",
- "asset_credits": [
-  {
-   "type": "clip",
-   "name": "trailer",
-   "credit_line": "20TH CENTURY STUDIOS · YOUTUBE",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "crash",
-   "credit_line": "20TH CENTURY FOX",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "meet-wilson",
-   "credit_line": "20TH CENTURY FOX",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "lose-wilson",
-   "credit_line": "20TH CENTURY FOX",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "homecoming",
-   "credit_line": "20TH CENTURY FOX",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "delivery",
-   "credit_line": "20TH CENTURY FOX",
-   "url": ""
-  },
-  {
-   "type": "clip",
-   "name": "superbowl",
-   "credit_line": "FEDEX · 2003",
-   "url": ""
-  }
- ],
- "found_clips": [],
  "platforms": [
   "youtube_shorts",
   "facebook_reels",
   "instagram_reels",
   "tiktok"
  ],
- "last_render": {
-  "ok": true,
-  "run_url": "https://github.com/WinonaRyder2/filmmortal-videos/actions/runs/50881755135",
-  "at": "2026-12-21T20:29:51+00:00"
- },
- "topic": "Wayne's World"
+ "topic": "Wayne's World",
+ "pinned_comment": "Which one stuck with you: Pizza Hut, Doritos, Reebok, Nuprin or Pepsi?",
+ "hashtags": [
+  "@pizzahut",
+  "@doritos",
+  "@reebok",
+  "@pepsi"
+ ]
 }
