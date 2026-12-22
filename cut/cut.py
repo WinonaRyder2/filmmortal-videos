@@ -40,7 +40,7 @@ def voice(line):
     ws = []
     for s, e, wd in words:
         for a0, b0, off in m:
-            if a0 - .15 <= (s + e) / 2 <= b0 + .1: ws.append([max(0, s - a0) + off, e - a0 + off, wd]); break
+            if a0 - .45 <= (s + e) / 2 <= b0 + .1: ws.append([max(0, s - a0) + off, e - a0 + off, wd]); break
     return y, ws, t
 def clip_audio(src, ss, d, sp=1):
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str(d), "-i", P(SRC[src]["f"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
@@ -95,7 +95,7 @@ if "--plan" in sys.argv:
     for a, b, s, ss, o in T: print(f"{a:6.2f}-{b:6.2f} {s:12} @{ss}")
     print("total", round(TOTAL, 1)); sys.exit()
 if "--dump" in sys.argv:
-    json.dump(dict(shots=[[a, b, x, ss] for a, b, x, ss, o in T], words=[[a, b, w_] for a, b, w_, k in caps if k != "q"]), open(sys.argv[2], "w")); sys.exit()
+    json.dump(dict(total=TOTAL, bigs=[x[:4] for x in bigs], labels=labels, quotes=[[a, b, w_] for a, b, w_, k in caps if k == "q"], shots=[[a, b, x, ss] for a, b, x, ss, o in T], opts=[o for *_, o in T], words=[[a, b, w_] for a, b, w_, k in caps if k != "q"]), open(sys.argv[2], "w")); sys.exit()
 # ---------- text
 def rgba(im): a = np.asarray(im); return a[..., 2::-1].astype(np.uint8), a[..., 3:4].astype(np.uint16)
 def put(fr, tile, x, y, k=1.0):
@@ -236,5 +236,6 @@ mus = mus / (rms(mus)) * .022 * duck
 mix = voi + mov + mus; mix = np.tanh(mix * 1.05)[:int(TOTAL * SR)]
 f = int(.4 * SR); mix[-f:] *= np.linspace(1, 0, f)
 with wave.open("/tmp/v6/mix.wav", "wb") as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((np.clip(mix, -1, 1) * 32000).astype("<i2").tobytes())
+if "--audio-only" in sys.argv: sys.exit()
 render()
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/v6/pic.mp4", "-i", "/tmp/v6/mix.wav", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sys.argv[2]], check=True); print("done", round(TOTAL, 1))
