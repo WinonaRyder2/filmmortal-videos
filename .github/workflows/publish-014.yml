@@ -12,7 +12,7 @@ jobs:
       - name: Join and verify
         run: |
           cat part.* > 014-waynes-world.mp4
-          echo "88380d93f57035c442f2aa8f7324e8bdb744bdd635a2b632c9c0c9356b65693e  014-waynes-world.mp4" | sha256sum -c
+          echo "84545cd0d1eeed653bce1ed7bec07c3eac6ae80e1eceec048d3c446f3ec80432  014-waynes-world.mp4" | sha256sum -c
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
