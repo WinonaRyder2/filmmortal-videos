@@ -94,6 +94,8 @@ TOTAL = t
 if "--plan" in sys.argv:
     for a, b, s, ss, o in T: print(f"{a:6.2f}-{b:6.2f} {s:12} @{ss}")
     print("total", round(TOTAL, 1)); sys.exit()
+if "--dump" in sys.argv:
+    json.dump(dict(shots=[[a, b, x, ss] for a, b, x, ss, o in T], words=[[a, b, w_] for a, b, w_, k in caps if k != "q"]), open(sys.argv[2], "w")); sys.exit()
 # ---------- text
 def rgba(im): a = np.asarray(im); return a[..., 2::-1].astype(np.uint8), a[..., 3:4].astype(np.uint16)
 def put(fr, tile, x, y, k=1.0):

@@ -1,0 +1,28 @@
+{
+ "style": "Read this like a funny friend telling you a great story: relaxed, warm, low and natural, a little amused, never announcer-like. Steady pace, same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "How do you sell five brands in fifty-six seconds? Swear you never would.",
+  "It's 1992. Two guys run a TV show from a basement in Aurora, Illinois.",
+  "Then a big producer buys it, for five thousand dollars each. And the sponsor gets a spot on the show.",
+  "So Wayne takes a stand.",
+  "Those lines were real. Little, yellow, different? That was Nuprin's own slogan. The choice of a new generation? That was Pepsi's.",
+  "Five brands, in fifty-six seconds. So who paid for it?",
+  "No price was ever made public. Even the director says she doesn't know how the deals worked.",
+  "But she does remember the shoes. They tried to get Nike. It didn't work out. So they used Reebok.",
+  "And look what else took off. Garth's car, an old AMC Pacer, once sold for ninety-five hundred dollars. In 2022, it sold for seventy-one thousand five hundred. A record for a Pacer.",
+  "And a song from 1975 climbed all the way back to number two.",
+  "The soundtrack hit number one. And the movie made 183 million dollars.",
+  "All from a joke about saying no to sponsors.",
+  "And Nike? Nike missed it.",
+  "Don't be the brand that said no. Filmmortal dot com."
+ ],
+ "text": "How do you sell five brands in fifty-six seconds? Swear you never would.\n\nIt's 1992. Two guys run a TV show from a basement in Aurora, Illinois.\n\nThen a big producer buys it, for five thousand dollars each. And the sponsor gets a spot on the show.\n\nSo Wayne takes a stand.\n\nThose lines were real. Little, yellow, different? That was Nuprin's own slogan. The choice of a new generation? That was Pepsi's.\n\nFive brands, in fifty-six seconds. So who paid for it?\n\nNo price was ever made public. Even the director says she doesn't know how the deals worked.\n\nBut she does remember the shoes. They tried to get Nike. It didn't work out. So they used Reebok.\n\nAnd look what else took off. Garth's car, an old AMC Pacer, once sold for ninety-five hundred dollars. In 2022, it sold for seventy-one thousand five hundred. A record for a Pacer.\n\nAnd a song from 1975 climbed all the way back to number two.\n\nThe soundtrack hit number one. And the movie made 183 million dollars.\n\nAll from a joke about saying no to sponsors.\n\nAnd Nike? Nike missed it.\n\nDon't be the brand that said no. Filmmortal dot com."
+}
