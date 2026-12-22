@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,Audio,Composition,Easing,Img,continueRender,delayRender,interpolate,registerRoot,spring,staticFile,useCurrentFrame} from "remotion";
+import {AbsoluteFill,Audio,OffthreadVideo,Composition,Easing,Img,continueRender,delayRender,interpolate,registerRoot,spring,staticFile,useCurrentFrame} from "remotion";
 import {A,G} from "./fonts";
 import tl from "./tl";
 ([["Archivo",A,"900"],["Geist",G,"700"]] as any[]).forEach(([n,f,w])=>{const q=atob(f.split(",")[1]),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);(document as any).fonts.add(new FontFace(n,u.buffer,{weight:w}))});
@@ -31,7 +31,7 @@ const Stamp:React.FC<any>=({x=540,y,t,at,z=120,c=R,r=-8,wd,children})=>{const k=
 const Src=({f="#fff",y=1290,children}:any)=><Tx g y={y} z={32} f={f} opacity={.85}>{children}</Tx>;
 /* ---------- scenes: t = global seconds, a = scene start ---------- */
 const S:React.FC<{t:number,a:number}>[]=[
-({t})=>{const cnt=Math.round(ip(t,0,w(8)+.2,1,56,Easing.linear)),nv=w(11);const pos=[[250,1090],[830,1080],[540,1200],[320,860],[770,860]];return <><Bg c={T} d="#0ABFAA" t={t}/>
+({t})=>{const cnt=Math.round(ip(t,0,w(8)+.2,5,56,Easing.linear)),nv=w(11);const pos=[[250,1090],[830,1080],[540,1200],[320,860],[770,860]];return <><Bg c={T} d="#0ABFAA" t={t}/>
  <Tx y={440} z={330} f={K}>5 <tspan fill="#fff" fontSize={150}>BRANDS</tspan></Tx><Tx y={610} z={140} f="#fff"><tspan fill={K}>{cnt}</tspan> SECONDS</Tx>
  {pos.map(([x,y],i)=>{const at=-1.35+i*.31,k=pop(t,at,9);return <At key={i} x={x} y={y+(1-k)*-900+Math.sin(t*5+i)*9} r={(i%2?1:-1)*(8+Math.sin(t*4+i*2)*5)} s={.98}>{React.createElement(OB[i])}</At>})}
  <Stamp y={980} t={t} at={nv} z={210} wd={860} r={-7}>NEVER!</Stamp></>},
@@ -68,7 +68,59 @@ const S:React.FC<{t:number,a:number}>[]=[
 ({t,a})=><><Bg c={K} d="#0A2926" t={t}/>{[["DON'T BE",270,170,"#fff"],["THE BRAND",272,170,"#fff"],["THAT SAID",274,170,"#fff"]].map(([s,i,z,c]:any,k)=><At key={k} x={540} y={400+k*165} s={pop(t,w(i)-.05)}><Tx x={0} y={0} z={z} f={c}>{s}</Tx></At>)}<Stamp y={940} t={t} at={w(276)} z={250} wd={600} r={-6}>NO</Stamp><At x={540} y={1250+Math.sin(t*3)*6} s={pop(t,w(277)-.1)}><rect x={-440} y={-85} width={880} height={170} rx={85} fill={T}/><Tx x={0} y={38} z={108} m={790}>filmmortal.com</Tx></At></>];
 /* ---------- captions ---------- */
 const CH:number[][]=[];{let c:number[]=[];W.forEach((x,i)=>{c.push(i);const n=W[i+1];if(!n||n[3]!==x[3]||/[.?!]$/.test(x[2])||/,$/.test(x[2])&&c.length>1||c.length>=4||c.map(j=>W[j][2]).join(" ").length>17){CH.push(c);c=[]}});for(let k=CH.length-1;k>0;k--){const p=CH[k-1],q=CH[k];if(q.length===1&&W[p[0]][3]===W[q[0]][3]&&!/[.?!]$/.test(W[p[p.length-1]][2])&&[...p,...q].map(j=>W[j][2]).join(" ").length<=23){p.push(...q);CH.splice(k,1)}}}
-const Cap=({t}:{t:number})=>{const i=CH.findIndex((c,k)=>t>=w(c[0])-.08&&(k===CH.length-1||t<w(CH[k+1][0])-.08));if(i<0||w(CH[i][0])>w(269)+.1)return null;const c=CH[i];if(t>W[c[c.length-1]][1]+.7)return null;return <div style={{position:"absolute",left:40,right:40,top:1400,display:"flex",justifyContent:"center"}}><div style={{background:"rgba(4,18,17,.94)",borderRadius:24,padding:"14px 34px 18px",fontFamily:"Archivo",fontWeight:900,fontSize:72,letterSpacing:-1.2,color:"#fff",whiteSpace:"nowrap"}}>{c.map(j=><span key={j} style={{color:t>=w(j)-.04&&(j===c[c.length-1]||t<w(j+1)-.04)?H:"#fff"}}>{W[j][2]}{j!==c[c.length-1]?" ":""}</span>)}</div></div>};
-const st:number[]=tl.starts.map((i:number,k:number)=>k?w(i)-.12:0);
-const V=()=>{const t=useCurrentFrame()/30;let i=0;st.forEach((x,k)=>{if(t>=x)i=k});const C=S[i],k=i?ip(t,st[i],st[i]+.2):1;const P0=i?S[i-1]:null;return <AbsoluteFill style={{background:K}}><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:"absolute"}}>{k<1&&P0?<><g transform={`translate(${-1080*k} 0)`}><P0 t={t} a={st[i-1]}/></g><g transform={`translate(${1080*(1-k)} 0)`}><C t={t} a={st[i]}/></g></>:<C t={t} a={st[i]}/>}</svg><Cap t={t}/><div style={{position:"absolute",top:60,left:54,background:"#fff",borderRadius:12,padding:"8px 14px"}}><Img src={staticFile("logo.png")} style={{width:190,display:"block"}}/></div><Audio src={staticFile("mix.m4a")}/></AbsoluteFill>};
+const Cap=({t,y=1400}:{t:number,y?:number})=>{const i=CH.findIndex((c,k)=>t>=w(c[0])-.08&&(k===CH.length-1||t<w(CH[k+1][0])-.08));if(i<0||w(CH[i][0])>w(269)+.1)return null;const c=CH[i];if(t>W[c[c.length-1]][1]+.7)return null;return <div style={{position:"absolute",left:40,right:40,top:y,display:"flex",justifyContent:"center"}}><div style={{background:"rgba(4,18,17,.94)",borderRadius:24,padding:"14px 34px 18px",fontFamily:"Archivo",fontWeight:900,fontSize:c.map(j=>W[j][2]).join(" ").length>23?64:72,letterSpacing:-1.2,color:"#fff",whiteSpace:"nowrap"}}>{c.map(j=><span key={j} style={{color:t>=w(j)-.04&&(j===c[c.length-1]||t<w(j+1)-.04)?H:"#fff"}}>{W[j][2]}{j!==c[c.length-1]?" ":""}</span>)}</div></div>};
+
+const Hd:React.FC<any>=({t,a,b,l,z=[130,130],c=["#fff",H],y=1185})=>{if(t<a-.05||t>=b-.05)return null;return <g>{l.map((q:string,i:number)=><At key={i} x={540} y={y+(i?Math.max(136,z[1]*.82+16):0)} s={.75+.25*pop(t,a-.05+i*.08,14)}><Tx x={0} y={0} z={z[i]} m={980} f={c[i]} stroke={K} strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">{q}</Tx></At>)}</g>};
+const Strip=({t}:{t:number})=>{let i=-1;NW.forEach((x,k)=>{if(t>=w(x)-.06)i=k});if(i<0||t>w(50)-.2)return null;const k=pop(t,w(NW[i])-.06,12);return <g transform={`translate(540 1235) scale(${.8+.2*k})`}><path d="M-470 -105 H470 V105 H-470Z" fill={P}/><rect x={-470} y={-105} width={120} height={210} fill={T}/><Tx x={-410} y={38} z={104}>{i+1}</Tx><Tx x={-315} y={38} z={110} m={530} a="start" f={K}>{NM[i]}</Tx><Tx x={435} y={38} z={110} a="end" f="#007F71">$ ?</Tx></g>};
+const cv=(x:number)=>x;
+const Ov=({t}:{t:number})=>{const E=(i:number)=>W[i][1] as number;const cnt=Math.round(ip(t,0,w(8)+.2,5,56,Easing.linear)),yr=Math.round(ip(t,w(143),w(146)+.2,0,34,Easing.linear)),mv=Math.round(183*ip(t,w(232),w(235)+.1,0,1,Easing.inOut(Easing.cubic))),rk=Math.round(ip(t,w(208),w(211)+.15,9,2,Easing.linear)),bar=ip(t,w(236),w(240),0,1,Easing.inOut(Easing.cubic));return <>
+<Hd t={t} a={-.5} b={w(9)} l={["5 BRANDS",cnt+" SECONDS"]} z={[190,150]} y={1160}/>
+<Stamp y={1200} t={t<w(13)-.15?t:-1} at={w(11)} z={210} wd={860} r={-5}>NEVER!</Stamp>
+<Hd t={t} a={w(13)-.05} b={w(21)} l={["THE MOST FAMOUS","PLACEMENT JOKE"]}/>
+<Hd t={t} a={w(21)} b={w(24)-.1} l={["WAYNE'S WORLD","1992"]} z={[130,150]} c={["#fff",Y]}/>
+<Hd t={t} a={w(27)} b={w(34)} l={['"I WILL NOT BOW','TO ANY SPONSOR"']}/>
+<Hd t={t} a={w(34)} b={w(40)-.1} l={["...SAYS THE GUY","WITH THE PIZZA"]} c={["#fff",Y]}/>
+<Hd t={t} a={w(40)} b={w(44)} l={["THEN IT","DOESN'T STOP"]}/>
+<Strip t={t}/>
+<Hd t={t} a={w(51)} b={w(58)} l={["2 PUNCHLINES","WERE REAL ADS"]}/>
+<Hd t={t} a={w(58)} b={w(59)} l={["LITTLE."]} z={[190]} y={1260}/><Hd t={t} a={w(59)} b={w(60)} l={["YELLOW."]} z={[190]} c={[Y]} y={1260}/><Hd t={t} a={w(60)} b={w(61)} l={["DIFFERENT?"]} z={[170]} y={1260}/>
+<Stamp y={1225} t={t<w(65)-.2?t:-1} at={w(63)-.2} z={104} wd={960} c="#007F71" r={-3}>NUPRIN'S REAL AD LINE</Stamp>
+<Hd t={t} a={w(65)} b={w(71)} l={["THE CHOICE OF A","NEW GENERATION?"]} c={["#fff",Y]}/>
+<Stamp y={1225} t={t<w(74)-.2?t:-1} at={w(73)-.2} z={104} wd={960} c={R} r={-3}>PEPSI'S REAL AD LINE</Stamp>
+{t>w(74)-.1&&t<w(79)-.16&&<g transform={`translate(230 ${870+(1-pop(t,w(74)-.05,14))*700}) rotate(${Math.sin(t*2)*1} 300 0) scale(.775 .66)`}><Slip n={5} h={780} total hi={-1}/><Tx x={746} y={724} z={90} a="end" f={R}>?</Tx></g>}
+<Hd t={t} a={w(79)} b={w(85)} l={["NO PRICE WAS","EVER MADE PUBLIC"]}/>
+<Hd t={t} a={w(85)} b={w(95)} l={["THE COST,","IN ONE WORD:"]}/>
+<Stamp y={1225} t={t<w(96)-.2?t:-1} at={w(95)} z={190} wd={960} r={-4}>UNKNOWN</Stamp>
+<Hd t={t} a={w(96)} b={w(107)-.1} l={["THE DIRECTOR","DOESN'T KNOW"]} c={["#fff",Y]}/>
+<Hd t={t} a={w(107)} b={w(113)} l={["BUT THE","SHOES?"]} z={[120,170]}/>
+{t>w(113)-.05&&t<w(122)-.05&&<g><At x={540} y={1210} s={pop(t,w(113)-.05)}><rect x={-400} y={-120} width={800} height={225} rx={24} fill={K} stroke="#BFD3CF" strokeWidth={9} strokeDasharray="26 18"/><Tx x={0} y={-52} z={46} f="#BFD3CF">FIRST CHOICE</Tx><Tx x={0} y={78} z={150}>NIKE</Tx></At>{t>w(118)&&<path d={`M130 1310 L${130+820*ip(t,w(118),w(118)+.2)} ${1310-200*ip(t,w(118),w(118)+.2)}`} stroke={R} strokeWidth={34} strokeLinecap="round"/>}</g>}
+{t>w(122)-.05&&t<w(126)-.15&&<At x={540} y={1210} s={pop(t,w(122)-.05)}><rect x={-440} y={-120} width={880} height={225} rx={24} fill={T}/><Tx x={0} y={-52} z={46} f={K}>WHAT THEY USED</Tx><Tx x={0} y={78} z={150}>REEBOK</Tx></At>}
+<Hd t={t} a={w(126)} b={w(133)} l={["ONE DEAL GOES","DIFFERENTLY..."]}/>
+<Hd t={t} a={w(133)} b={w(143)} l={["AND THIS SAYS","NIKE"]} z={[120,170]} c={["#fff",Y]}/>
+<Hd t={t} a={w(143)} b={w(148)-.1} l={[yr+" YEARS","STILL TALKING"]} z={[180,120]} c={[Y,"#fff"]} y={1190}/>
+<Hd t={t} a={w(148)} b={w(157)-.1} l={["WHO ELSE","WON?"]} z={[120,170]} c={["#fff",Y]}/>
+<Hd t={t} a={w(157)} b={w(167)} l={["ONE OLD","AMC PACER"]} z={[110,150]} c={["#fff",Y]}/>
+<Hd t={t} a={w(167)} b={w(173)} l={["$9,500","PAWN STARS"]} z={[230,90]} c={[Y,"#fff"]} y={1200}/>
+<Hd t={t} a={w(173)+.1} b={w(179)} l={["$37,400","2016 AUCTION"]} z={[230,90]} c={[Y,"#fff"]} y={1200}/>
+<Hd t={t} a={w(179)+.1} b={w(190)-.1} l={["$71,500","2022 AUCTION"]} z={[230,90]} c={[Y,"#fff"]} y={1200}/>
+<Stamp x={540} y={930} t={t<w(190)-.2?t:-1} at={w(186)} z={96} wd={760} r={-5}>PACER RECORD</Stamp>
+<Hd t={t} a={w(190)} b={w(196)} l={["BOHEMIAN","RHAPSODY"]}/>
+<Hd t={t} a={w(196)} b={w(202)-.1} l={["NO. 9","1976"]} z={[230,110]} y={1200}/>
+<Hd t={t} a={w(202)} b={w(208)} l={["16 YEARS LATER","+ ONE MOVIE"]} c={["#fff",Y]}/>
+<Hd t={t} a={w(208)} b={w(212)-.1} l={["NO. "+rk,"1992"]} z={[230,110]} c={[Y,"#fff"]} y={1200}/>
+<Hd t={t} a={w(212)} b={w(218)} l={["SOUNDTRACK:","NO. 1"]} z={[110,190]} c={["#fff",Y]} y={1165}/>
+<Stamp y={1225} t={t<w(221)-.2?t:-1} at={w(219)} z={140} wd={980} c={T} r={-3}>DOUBLE PLATINUM</Stamp>
+<Hd t={t} a={w(221)} b={w(228)} l={["AND THE","MOVIE?"]} z={[120,170]}/>
+<Hd t={t} a={w(228)} b={w(232)} l={["$14 MILLION","TO MAKE"]} z={[160,110]} c={["#fff",H]}/>
+<Hd t={t} a={w(232)} b={w(236)-.1} l={["$"+mv+" MILLION","WORLDWIDE"]} z={[170,110]} c={[Y,"#fff"]}/>
+{t>w(236)-.1&&t<w(249)-.15&&<g><rect x={0} y={1010} width={1080} height={370} fill={K} opacity={.82}/><Tx y={1085} z={66} m={980}>BIGGEST MOVIE FROM AN SNL SKETCH</Tx>{([["WAYNE'S WORLD",183,Y],["THE BLUES BROTHERS",115,H]] as any[]).map(([n,v,c],i)=><g key={n}><Tx x={50} y={1150+i*122} z={42} a="start">{n}</Tx><rect x={50} y={1163+i*122} width={Math.max(8,v*4*bar)} height={62} rx={10} fill={c}/><Tx x={70+v*4*bar} y={1213+i*122} z={64} a="start" f={c}>${Math.round(v*bar)}M</Tx></g>)}</g>}
+<Hd t={t} a={w(249)} b={w(258)-.1} l={["ALL FROM","ONE JOKE"]} z={[130,170]} c={["#fff",Y]}/>
+<Hd t={t} a={w(258)} b={w(266)} l={["WHEN A MOVIE","CALLS..."]}/>
+<Hd t={t} a={w(266)} b={w(270)-.1} l={["PICK UP","THE PHONE"]} z={[170,150]}/>
+{([[w(28),w(40),""],[w(95),w(96)-.2,"Source: The Grocer"],[w(96),w(126)-.2,"Director Penelope Spheeris, Forbes, 2017"],[w(196),w(212)-.2,"Billboard Hot 100"],[w(224),w(236)-.2,"Cost per the director. Often reported as $20M."],[w(236),w(249)-.2,"Worldwide box office"]] as any[]).map(([a,b,s],i)=>s&&t>a&&t<b?<Tx key={i} g y={1552} z={32} opacity={.85}>{s}</Tx>:null)}
+</>};
+const cu:number[]=tl.cuts;
+const V=()=>{const t=useCurrentFrame()/30;const e=w(270)-.16;let k=0;cu.forEach((x,i)=>{if(t>=x-.001)k=i});const z=1.02+Math.min(1,(t-cu[k])/3)*.05;const End=S[S.length-1];return <AbsoluteFill style={{background:K}}>
+{t<e?<><div style={{position:"absolute",top:0,left:0,width:1080,height:1920,overflow:"hidden"}}><OffthreadVideo muted src={staticFile("bg.mp4")} style={{width:1080,height:1920,transform:`scale(${z})`}}/></div><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:"absolute"}}><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={K} stopOpacity={0}/><stop offset=".6" stopColor={K} stopOpacity={.6}/><stop offset="1" stopColor={K} stopOpacity={.78}/></linearGradient></defs><rect y={1010} width={1080} height={392} fill="url(#f)"/><rect y={1401} width={1080} height={520} fill={K} opacity={.78}/><rect x={0} y={1890} width={1080*t/tl.total} height={12} fill={T}/><g transform="translate(0 115)"><Ov t={t}/></g></svg></>:<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:"absolute"}}><End t={t} a={e}/></svg>}
+<Cap t={t} y={1515}/><div style={{position:"absolute",top:60,left:54,background:"#fff",borderRadius:12,padding:"8px 14px"}}><Img src={staticFile("logo.png")} style={{width:190,display:"block"}}/></div><Audio src={staticFile("mix.m4a")}/></AbsoluteFill>};
 registerRoot(()=><Composition id="WW" component={V} width={1080} height={1920} fps={30} durationInFrames={Math.floor(tl.total*30)}/>);
