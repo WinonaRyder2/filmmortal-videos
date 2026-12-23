@@ -1,0 +1,17 @@
+{
+ "style": "Read this like a confident, warm movie storyteller: natural, conversational, steady pace, with real weight on the numbers. Never announcer-like, never jokey, never slow. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "Production took off too. More than double.",
+  "And the NRA? The revolver from the first movie went on display in their museum. But Clint himself told CNN he'd always supported a certain amount of gun control.",
+  "So the sequel put the gun right in the title."
+ ],
+ "text": "Production took off too. More than double.\n\nAnd the NRA? The revolver from the first movie went on display in their museum. But Clint himself told CNN he'd always supported a certain amount of gun control.\n\nSo the sequel put the gun right in the title."
+}
