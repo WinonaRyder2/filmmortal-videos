@@ -3,10 +3,12 @@ on: workflow_dispatch
 jobs:
   go:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq ffmpeg >/dev/null
       - env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
         run: python3 tools/music_audition.py
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: {name: music, path: music}
