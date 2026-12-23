@@ -1,10 +1,22 @@
 import json,subprocess,numpy as np,wave
 from scipy.signal import resample_poly,lfilter,butter
 src=open('/tmp/v6/snd14.py').read();P='/home/claude/OpenMontage/projects/dirty-harry/';SR=48000
-W=json.load(open('/tmp/v6/raw15.json'))['words'];E=json.load(open('/tmp/v6/edges15.json'))
-E[10]=[94.65,97.15];E[9][1]=94.12;E[17]=[142.0,143.17]
-_w=wave.open('/tmp/t15/Algieba.wav');vo=resample_poly(np.frombuffer(_w.readframes(_w.getnframes()),'<i2').astype(np.float32)/32768,2,1);vo=vo.copy();_f=int(.07*SR);_e=int(143.11*SR);vo[_e-_f:_e]*=np.linspace(1,0,_f);vo[_e:]=0;vo[int(81.83*SR):int(82.5*SR)]=0;vo[:int(18*SR)]=0;vo/=abs(vo).max()
-fv=np.sqrt(np.convolve(vo[int(18*SR):]**2,np.ones(4800)/4800,'same'));ref=np.percentile(fv,88)
+W=json.load(open('/tmp/v6/raw15.json'))['words']+json.load(open('/tmp/v7/w2m.json'));E=json.load(open('/tmp/v6/edges15.json'))
+def rd(p):
+    w=wave.open(p);return resample_poly(np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768,2,1)
+vo=rd('/tmp/t15/Algieba.wav').copy();v2=rd('/tmp/t15b/Algieba.wav').copy();_f=int(.05*SR)
+def cut(x,t):e=int(t*SR);x[e-_f:e]*=np.linspace(1,0,_f);x[e:]=0
+cut(vo,143.11);cut(v2,47.09);vo[int(81.83*SR):int(82.5*SR)]=0;vo[:int(18*SR)]=0;v2[:int(21.8*SR)]=0
+sp=lambda x:np.percentile(np.sqrt(np.convolve(x[abs(x).cumsum()>0]**2,np.ones(4800)/4800,'same')),88)
+v2*=sp(vo)/sp(v2);A=np.zeros(int(200*SR),np.float32);A[:len(vo)]=vo;A[150*SR:150*SR+len(v2)]=v2;vo=A
+db=lambda t:20*np.log10(np.sqrt(np.mean(vo[int(t*SR):int((t+.03)*SR)]**2))+1e-7)
+def tail(t):
+    while max(db(t),db(t+.03),db(t+.06),db(t+.09))>-52:t+=.01
+    return round(t,3)
+E[2]=[E[2][0],tail(W[38][1])];E[4]=[E[4][0],tail(W[92][1])];E[1]=[E[1][0],tail(W[21][1])];E[3]=[E[3][0],tail(W[59][1])];E[10]=[94.65,97.15];E[9][1]=94.12;E[11]=[E[11][0],tail(W[218][1])];E[17]=[142.0,143.17]
+E=dict(enumerate(E));E[20]=[171.97,185.72];E[21]=[186.68,197.09];LIM={2:39,4:93,1:22,3:60,10:198,11:219}
+print({k:E[k] for k in(1,3,11)},[W[i][0] for i in(22,60,219)])
+fv=np.sqrt(np.convolve(vo[int(18*SR):int(143*SR)]**2,np.ones(4800)/4800,'same'));ref=np.percentile(fv,88)
 C=dict(l='lucky',m='magnum-open',k='makemyday',a='automag',n='mmd2')
 def clip(k,a,b):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',f'/tmp/c15/{C[k]}.mp4','-ac','1','-ar','48000','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
@@ -14,7 +26,7 @@ KD={x[0]:x for x in K}
 nw=[None]*len(W);Z={};clips=[];ev=[];T=.1
 for o in order:
     if isinstance(o,int):
-        ix=[i for i,w in enumerate(W) if w[3]==o and (o!=10 or i<198)];a,b=E[o][0]-.12,E[o][1]+.3
+        ix=[i for i,w in enumerate(W) if w[3]==o and i<LIM.get(o,999)];a,b=E[o][0]-.12,E[o][1]+.28
         if o==9:b=94.5
         ev.append((T,vo[int(a*SR):int(b*SR)].copy(),'v'))
         for i in ix:nw[i]=[round(max(W[i][0],E[o][0]-.05)-a+T,3),round(W[i][1]-a+T,3),W[i][2],o]
@@ -36,7 +48,7 @@ for t0,x,q in ev:
     else:
         cl[i:i+len(x)]+=x;f=int(.15*SR);gate[max(0,i-f):i+len(x)+int(.05*SR)]=0
 gate=np.convolve(gate,np.ones(9600)/9600,'same')
-w0=lambda i:nw[i][0];m=np.zeros(N);b=60/92;KK,S,H=kick(),snare(),hat();quiet=w0(287)-.3;sad0,sad1=w0(13)-.4,w0(22)-.2
+w0=lambda i:nw[i][0];m=np.zeros(N);b=60/92;KK,S,H=kick(),snare(),hat();quiet=w0(287)-.3;sad0,sad1=w0(13)-.4,Z[1]
 E1=41.2;prog=[(41.2,[196,247,294,370]),(41.2,[196,247,294,370]),(55,[220,262,330,392]),(49,[196,247,294,330])]
 for bar in range(int(T/(4*b))+1):
     r,ch=prog[bar%4];t0=bar*4*b
@@ -52,10 +64,10 @@ fx=np.zeros(N)
 def thud():x=t(.35);return np.sin(2*np.pi*(60*x+6*(1-np.exp(-x*40))))*np.exp(-x*11)+lp(rng.normal(size=len(x)),1500)*np.exp(-x*45)
 def ding(f=1568):x=t(.9);return sum(np.sin(2*np.pi*f*k*x)*g*np.exp(-x*(4+k)) for k,g in((1,.5),(2.01,.3),(3.02,.15)))
 def wh():x=t(.35);return hp(lp(rng.normal(size=len(x)),3500),500)*np.sin(np.pi*x/.35)**2*.6
-for i in(32,49,68,108,129,141,157,188,226,249):add(fx,wh(),w0(i)-.2,.4)
-for i in(44,150,230):add(fx,thud(),w0(i),.6)
-for i in(82,85,165,180,268):add(fx,ding(),w0(i),.28)
+for i in(32,49,68,108,129,141,157,188,226,311,340,355):add(fx,wh(),w0(i)-.2,.4)
+for i in(44,150,230,337):add(fx,thud(),w0(i),.6)
+for i in(82,85,165,180,323,336,342):add(fx,ding(),w0(i),.28)
 mix=v*.8+cl*.8+m*gate+fx*.35;mix/=max(1,abs(mix).max()/.97)
 w=wave.open('/tmp/v7/mix.wav','w');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((mix*32767).astype('<i2').tobytes());w.close()
-open('/tmp/v7/tl_check.ts','w').write('const tl:any='+json.dumps(dict(total=T,words=nw,Z=Z,clips=clips))+';export default tl;')
+open(P+'tl.ts','w').write('const tl:any='+json.dumps(dict(total=T,words=nw,Z=Z,clips=clips))+';export default tl;')
 print('total',round(T,1));[print(c['n'],c['a'],c['b']) for c in clips];print(Z)

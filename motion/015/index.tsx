@@ -18,23 +18,21 @@ const Cap=({t,y=1400}:{t:number,y?:number})=>{let i=-1;CH.forEach((c,k)=>{if(w(c
 const Z=tl.Z as Record<number,number>;
 const Hd:React.FC<any>=({t,a,b,l,z=[130,130],c=["#fff",H],y=1185})=>{if(t<a-.05||t>=b-.05)return null;return <g>{l.map((q:string,i:number)=><At key={i} x={540} y={y+(i?Math.max(136,z[1]*.82+16):0)} s={.75+.25*pop(t,a-.05+i*.08,14)}><Tx x={0} y={0} z={z[i]} m={980} f={c[i]} stroke={K} strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">{q}</Tx></At>)}</g>};
 
-const Src=({t}:any)=>{const r=([[w(44),w(108)-.3,"Source: American Rifleman"],[w(120),w(129)-.3,"U.S. box office: The Numbers"],[w(157),w(169)-.1,"American Film Institute, 100 Movie Quotes"],[w(169),w(188)-.2,"Heritage Auctions, July 2026"],[w(230),w(249)-.2,"Sources: Wikipedia, Rock Island Auction"],[w(263),w(287)-.2,"Billboard Hot 100"]] as any[]).find(x=>t>x[0]&&t<x[1]);return r?<Tx g y={1552} z={32} opacity={.85}>{r[2]}</Tx>:null};
+const Src=({t}:any)=>{const r=([[w(49),w(311)-.2,"Source: American Rifleman"],[w(120),w(129)-.3,"U.S. box office: The Numbers"],[w(157),w(169)-.1,"American Film Institute, 100 Movie Quotes"],[w(169),w(188)-.2,"Heritage Auctions, July 2026"],[w(230),w(287)-.2,"Sources: Wikipedia, Rock Island Auction"],[w(318),w(108)-.2,"Estimate from serial number ranges. All large-frame S&W models."],[w(340),w(355)-.1,"Sources: BAMF Style, InsideHook"],[w(355),w(206)-.2,"Ray-Ban.com"]] as any[]).find(x=>t>x[0]&&t<x[1]);return r?<Tx g y={1552} z={32} opacity={.85}>{r[2]}</Tx>:null};
 const Ov=({t}:{t:number})=>{const h=(a:number,b:number,l:string[],z?:number[],c?:string[],y?:number)=><Hd key={a} t={t} a={a} b={b} l={l} z={z||[130,130]} c={c||["#fff",H]} y={y||1185}/>;const price=Math.round(ip(t,w(178),w(186),0,206250,Easing.out(Easing.cubic))/50)*50;return <>
 {h(-.5,w(7),["1971:","NOBODY'S MAKING IT"],[170,130],[Y,"#fff"])}
 {h(w(7),w(13)-.2,["1 LINE","3X THE PRICE"],[190,150],["#fff",Y],1170)}
-{h(w(13),w(22),["CLINT EASTWOOD","1930 – 2026"],[130,130])}
-{h(w(22),Z[1],["THE BRAND","HE MADE FAMOUS"],[130,130])}
-{h(w(32),w(39)-.1,["SMITH & WESSON","MODEL 29"],[130,170],["#fff",Y])}
-{h(w(39),w(44)-.1,["CAMERAS","ROLLING..."])}
-<Stamp y={1225} t={t<w(49)-.15?t:-1} at={w(44)} z={118} wd={1000} r={-4}>OUT OF PRODUCTION</Stamp>
+{h(w(13),Z[1],["CLINT EASTWOOD","1930 – 2026"],[130,130])}
+{h(w(32),Z[2]+.1,["SMITH & WESSON","MODEL 29"],[130,170],["#fff",Y])}
 {h(w(49),w(54)-.05,["SALES","DROPPED"],[150,170],["#fff",R])}
-{h(w(54),w(60)-.1,["THEY STOPPED","BUILDING IT"])}
-{h(w(60),w(68)-.15,["MOVIE GUN:","MADE FROM PARTS"],[130,130],["#fff",Y])}
+{h(w(54),Z[3]+.1,["THEY STOPPED","BUILDING IT"])}
 {h(w(68),w(73),["THEN THE MOVIE","CAME OUT"])}
 {h(w(73),w(77)-.1,["EVERYBODY","WANTED ONE"],[140,140],["#fff",Y])}
 {h(w(77),w(85)-.1,["$194","LIST PRICE"],[240,100],[Y,"#fff"],1200)}
-{h(w(85),w(93)-.1,["UP TO 3X","THE LIST PRICE"],[220,110],[Y,"#fff"],1195)}
-<Stamp y={1225} t={t<w(108)-.15?t:-1} at={w(93)+.3} z={150} wd={960} r={-4}>IF YOU FIND ONE</Stamp>
+{h(w(85),Z[4]+.1,["UP TO 3X","THE LIST PRICE"],[220,110],[Y,"#fff"],1195)}
+{h(w(311),w(318)-.1,["AND THE","GROWTH?"],[120,180],["#fff",Y],1170)}
+{t>w(318)-.1&&t<w(108)-.15&&<g><rect x={0} y={1010} width={1080} height={372} fill={K} opacity={.86}/><Tx y={1082} z={64} m={980}>BIG S&amp;W REVOLVERS MADE</Tx>{([["1970-72",60000,H,323],["1972-74",130000,Y,336]] as any[]).map(([n,v,c,i],k)=>{const q=ip(t,w(i)-.35,w(i)+.55,0,1,Easing.inOut(Easing.cubic));return t>w(i)-.4?<g key={n}><Tx x={50} y={1178+k*108} z={50} a="start">{n}</Tx><rect x={275} y={1130+k*108} width={Math.max(8,v/130000*430*q)} height={66} rx={10} fill={c}/><Tx x={295+v/130000*430*q} y={1183+k*108} z={70} a="start" f={c}>~{(Math.round(v*q/1000)*1000).toLocaleString("en-US")}</Tx></g>:null})}</g>}
+<Stamp y={890} t={t<w(108)-.15?t:-1} at={w(337)} z={130} wd={940} c={T} r={-4}>MORE THAN 2X</Stamp>
 {h(w(108),w(120)-.1,["THE SEQUEL","1973"],[130,170],["#fff",Y])}
 {h(w(120),Z[6]+.1,["MADE MORE THAN","THE FIRST ONE"])}
 {h(w(129),w(133),["MOVIE NO. 4","1983"],[130,170],["#fff",Y])}
@@ -45,19 +43,18 @@ const Ov=({t}:{t:number})=>{const h=(a:number,b:number,l:string[],z?:number[],c?
 {h(w(157),w(169)-.1,["NO. 6","MOVIE LINE OF ALL TIME"],[240,84],[Y,"#fff"],1200)}
 {h(w(169),w(178)-.1,["THIS SUMMER,","THAT GUN SOLD"])}
 {h(w(178),w(188)-.15,["$"+price.toLocaleString("en-US"),"AT AUCTION"],[220,100],[Y,"#fff"],1195)}
-{h(w(188),w(206)-.1,["NOT THE ONLY","BRAND ON SCREEN"])}
+{h(w(188),w(340)-.1,["NOT THE ONLY","BRAND ON SCREEN"])}
+{h(w(340),w(343)-.1,["HIS SUNGLASSES:","RAY-BAN"],[120,190],["#fff",Y])}
+{h(w(343),w(348)-.1,["THE BALORAMA","DIRTY HARRY, 1971"],[150,100],[Y,"#fff"])}
+{h(w(348),w(355)-.1,["SALES NUMBERS:","NONE FOUND"],[120,130])}
+{h(w(355),w(206)-.15,["55 YEARS LATER","STILL FOR SALE"],[130,140],[Y,"#fff"])}
 {h(w(206),w(213),["LOOK AT","THE THEATER"])}
-{h(w(213),w(219)-.1,["PLAY MISTY","FOR ME"],[150,170],[Y,"#fff"])}
-{h(w(219),Z[11]+.1,["THE FIRST MOVIE","HE DIRECTED"])}
+{h(w(213),Z[11]+.1,["PLAY MISTY","FOR ME"],[150,170],[Y,"#fff"])}
 {h(w(226),w(230)-.1,["THE","AUTO MAG"],[110,190],["#fff",Y])}
 <Stamp y={1225} t={t<w(238)-.15?t:-1} at={w(235)} z={150} wd={960} r={-4}>BANKRUPT, 1972</Stamp>
 {h(w(230),w(235)-.05,["THE COMPANY","BEHIND IT..."])}
 {h(w(238),w(241)-.1,["11 YEARS","LATER"],[180,150],[Y,"#fff"])}
-{h(w(241),w(249)-.15,["PEOPLE WENT","LOOKING FOR IT"])}
-{h(w(249),w(258)-.1,["A YOUNG","JIM CARREY"],[120,160],["#fff",Y])}
-{h(w(258),w(263)-.1,["LIP-SYNCING","GUNS N' ROSES"])}
-{h(w(263),w(267),["5 MONTHS","LATER..."])}
-{h(w(267),w(287)-.2,["TOP 10","BILLBOARD"],[230,100],[Y,"#fff"],1200)}
+{h(w(241),w(287)-.2,["PEOPLE WENT","LOOKING FOR IT"])}
 {h(w(287),w(291)-.05,["ONE","LINE"],[150,190],["#fff",Y])}
 {h(w(291),w(298)-.1,["BROUGHT IT","BACK TO LIFE"])}
 {h(w(298),w(305)-.4,["WHAT THE RIGHT","MOVIE CAN DO"],[120,140],["#fff",Y])}
