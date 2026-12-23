@@ -1,0 +1,22 @@
+name: Publish EP015
+on:
+  push:
+    branches: [upload-015]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and verify
+        run: |
+          cat part.* > 015-dirty-harry.mp4
+          echo "9be6f1445b5c5dbc03219840b16e710c61b293dd291ce8c7ea5c07e20c0a84af  015-dirty-harry.mp4" | sha256sum -c
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=ep-015-dirty-harry
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target main --title "015-dirty-harry" --notes "Finished episode, full quality." --latest=false
+          gh release upload "$TAG" 015-dirty-harry.mp4 --clobber
