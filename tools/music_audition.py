@@ -27,13 +27,14 @@ R = {}
 T0 = time.time()
 for f in sorted(os.listdir("music")):
     if time.time() - T0 > 560: break
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "music/" + f, "-t", "50", "-ac", "1", "-b:a", "64k", "/tmp/c.mp3"])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "music/" + f, "-ss", "8", "-t", "40", "-ac", "1", "-b:a", "64k", "/tmp/c.mp3"])
     b = {"contents": [{"parts": [{"text": P}, {"inlineData": {"mimeType": "audio/mpeg", "data": base64.b64encode(open("/tmp/c.mp3", "rb").read()).decode()}}]}], "generationConfig": {"responseMimeType": "application/json"}}
-    for m in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash"]:
+    for m in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"] * 2:
         try:
             r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": K})
-            t = json.loads(urllib.request.urlopen(r, timeout=45).read())["candidates"][0]["content"]["parts"][-1]["text"]
+            t = json.loads(urllib.request.urlopen(r, timeout=60).read())["candidates"][0]["content"]["parts"][-1]["text"]
             R[f] = t; print("##", f, m, re.sub(r"\s+", " ", t), flush=True); break
-        except Exception as e: print("  err", f, m, repr(e)[:90], flush=True); time.sleep(4)
+        except Exception as e:
+            print("  err", f, m, repr(e)[:90], flush=True); time.sleep(3)
     time.sleep(4)
 json.dump(R, open("music/ratings.json", "w"), indent=1)
