@@ -1,93 +1,93 @@
 {
- "id": "015-dirty-harry",
- "title": "Dirty Harry Made a $194 Gun Impossible to Buy",
- "status": "needs_clips",
- "clips_needed": [
-  {
-   "brand": "Smith & Wesson",
-   "url": "https://www.youtube.com/watch?v=0wPXfP8sDxs",
-   "backup_url": "https://www.youtube.com/watch?v=38mE6ba3qj8",
-   "save_as": "clips/015/lucky.mp4",
-   "title": "Dirty Harry: Do You Feel Lucky, Punk? (Warner Bros.)",
-   "file_url": ""
-  },
-  {
-   "brand": "Smith & Wesson",
-   "url": "https://www.youtube.com/watch?v=UgqTrxPHkBY",
-   "backup_url": "https://www.youtube.com/watch?v=gX63szEpg1g",
-   "save_as": "clips/015/magnum-open.mp4",
-   "title": "Magnum Force: opening titles, he says the .44 line",
-   "file_url": ""
-  },
-  {
-   "brand": "Smith & Wesson",
-   "url": "https://www.youtube.com/watch?v=Gs8AqzN9Ga4",
-   "backup_url": "",
-   "save_as": "clips/015/target.mp4",
-   "title": "Magnum Force: target practice",
-   "file_url": ""
-  },
-  {
-   "brand": "Smith & Wesson",
-   "url": "https://www.youtube.com/watch?v=H9RollqgtLA",
-   "backup_url": "https://www.youtube.com/watch?v=3ishbTwXf1g",
-   "save_as": "clips/015/makemyday.mp4",
-   "title": "Sudden Impact: Smith and Wesson and me, then Make My Day (Warner Bros.)",
-   "file_url": ""
-  },
-  {
-   "brand": "Auto Mag",
-   "url": "https://www.youtube.com/watch?v=zBEWkw6f_a0",
-   "backup_url": "https://www.youtube.com/watch?v=_wHYzOzuENE",
-   "save_as": "clips/015/automag.mp4",
-   "title": "Sudden Impact: the Auto Mag scene",
-   "file_url": ""
-  },
-  {
-   "brand": "The Enforcer",
-   "url": "https://www.youtube.com/watch?v=lPzw2NH25gg",
-   "backup_url": "https://www.youtube.com/watch?v=7_8quoTOQSY",
-   "save_as": "clips/015/enforcer.mp4",
-   "title": "The Enforcer (Warner Bros.)",
-   "file_url": ""
-  },
-  {
-   "brand": "Guns N' Roses",
-   "url": "https://www.youtube.com/watch?v=cMh6UjbjgRs",
-   "backup_url": "https://www.youtube.com/watch?v=43EJTd6cSZ8",
-   "save_as": "clips/015/jungle.mp4",
-   "title": "The Dead Pool: Jim Carrey scene",
-   "file_url": ""
-  },
-  {
-   "brand": "Ray-Ban",
-   "url": "https://www.youtube.com/watch?v=S6bnGiyBXuU",
-   "backup_url": "https://www.youtube.com/watch?v=0wN-KnYUaOc",
-   "save_as": "clips/015/trailer.mp4",
-   "title": "Dirty Harry trailer (sunglasses)",
-   "file_url": ""
-  },
-  {
-   "brand": "Dirty Harry",
-   "url": "https://www.youtube.com/watch?v=yKK93K1ykuA",
-   "backup_url": "https://www.youtube.com/watch?v=jAq4ZvpYL5E",
-   "save_as": "clips/015/badge.mp4",
-   "title": "Dirty Harry: ending, he throws the badge",
-   "file_url": ""
-  }
- ],
- "contains_ai_voice": true,
- "aspect": "9:16",
- "platforms": [
-  "youtube_shorts",
-  "facebook_reels",
-  "instagram_reels",
-  "tiktok"
- ],
- "topic": "Dirty Harry",
- "pinned_comment": "What's your favorite Clint Eastwood line?",
- "hashtags": [
-  "#ClintEastwood",
-  "#DirtyHarry"
- ]
+  "id": "015-dirty-harry",
+  "title": "Dirty Harry Made a $194 Gun Impossible to Buy",
+  "status": "needs_clips",
+  "clips_needed": [
+    {
+      "brand": "Smith & Wesson",
+      "url": "https://www.youtube.com/watch?v=0wPXfP8sDxs",
+      "backup_url": "https://www.youtube.com/watch?v=38mE6ba3qj8",
+      "save_as": "clips/015/lucky.mp4",
+      "title": "Dirty Harry: Do You Feel Lucky, Punk? (Warner Bros.)",
+      "file_url": "https://drive.google.com/file/d/1f4lHPKi3QEZQpxtBNZ-4rL-j3wPzMMd0/view"
+    },
+    {
+      "brand": "Smith & Wesson",
+      "url": "https://www.youtube.com/watch?v=UgqTrxPHkBY",
+      "backup_url": "https://www.youtube.com/watch?v=gX63szEpg1g",
+      "save_as": "clips/015/magnum-open.mp4",
+      "title": "Magnum Force: opening titles, he says the .44 line",
+      "file_url": "https://drive.google.com/file/d/1vN6fsIPOY_9jAAqlVOm506Cy5LmP1QWo/view"
+    },
+    {
+      "brand": "Smith & Wesson",
+      "url": "https://www.youtube.com/watch?v=Gs8AqzN9Ga4",
+      "backup_url": "",
+      "save_as": "clips/015/target.mp4",
+      "title": "Magnum Force: target practice",
+      "file_url": "https://drive.google.com/file/d/1gER7SL9QdvOu-jD6paSsacUKWxpL3TA3/view"
+    },
+    {
+      "brand": "Smith & Wesson",
+      "url": "https://www.youtube.com/watch?v=H9RollqgtLA",
+      "backup_url": "https://www.youtube.com/watch?v=3ishbTwXf1g",
+      "save_as": "clips/015/makemyday.mp4",
+      "title": "Sudden Impact: Smith and Wesson and me, then Make My Day (Warner Bros.)",
+      "file_url": "https://drive.google.com/file/d/11WPgJILx2-CRjg-gbH9vSpZUPK9xce9r/view"
+    },
+    {
+      "brand": "Auto Mag",
+      "url": "https://www.youtube.com/watch?v=zBEWkw6f_a0",
+      "backup_url": "https://www.youtube.com/watch?v=_wHYzOzuENE",
+      "save_as": "clips/015/automag.mp4",
+      "title": "Sudden Impact: the Auto Mag scene",
+      "file_url": "https://drive.google.com/file/d/1dVce8NhMzogm_0ximUiZVU85gjQmhf5b/view"
+    },
+    {
+      "brand": "The Enforcer",
+      "url": "https://www.youtube.com/watch?v=lPzw2NH25gg",
+      "backup_url": "https://www.youtube.com/watch?v=7_8quoTOQSY",
+      "save_as": "clips/015/enforcer.mp4",
+      "title": "The Enforcer (Warner Bros.)",
+      "file_url": "https://drive.google.com/file/d/1fRDI7VlwvjRQZSdUSSD66s3dBR70ifmJ/view"
+    },
+    {
+      "brand": "Guns N' Roses",
+      "url": "https://www.youtube.com/watch?v=cMh6UjbjgRs",
+      "backup_url": "https://www.youtube.com/watch?v=43EJTd6cSZ8",
+      "save_as": "clips/015/jungle.mp4",
+      "title": "The Dead Pool: Jim Carrey scene",
+      "file_url": "https://drive.google.com/file/d/1nCTRtHypys6lmePGd-rubOrOp3j0MhmQ/view"
+    },
+    {
+      "brand": "Ray-Ban",
+      "url": "https://www.youtube.com/watch?v=S6bnGiyBXuU",
+      "backup_url": "https://www.youtube.com/watch?v=0wN-KnYUaOc",
+      "save_as": "clips/015/trailer.mp4",
+      "title": "Dirty Harry trailer (sunglasses)",
+      "file_url": "https://drive.google.com/file/d/1tpm46BAVF7_hIiYRTTtpPE5BwYnPImCM/view"
+    },
+    {
+      "brand": "Dirty Harry",
+      "url": "https://www.youtube.com/watch?v=yKK93K1ykuA",
+      "backup_url": "https://www.youtube.com/watch?v=jAq4ZvpYL5E",
+      "save_as": "clips/015/badge.mp4",
+      "title": "Dirty Harry: ending, he throws the badge",
+      "file_url": "https://drive.google.com/file/d/1Z2Q9jCriuJ2pz_gUTMpYUQPL7sD-ySl4/view"
+    }
+  ],
+  "contains_ai_voice": true,
+  "aspect": "9:16",
+  "platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "instagram_reels",
+    "tiktok"
+  ],
+  "topic": "Dirty Harry",
+  "pinned_comment": "What's your favorite Clint Eastwood line?",
+  "hashtags": [
+    "#ClintEastwood",
+    "#DirtyHarry"
+  ]
 }
