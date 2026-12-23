@@ -26,3 +26,15 @@ $206,250 re-checked: Overstreet Access says it is the gun used in the "make my d
 - Ray-Ban Balorama sales: no published figure found. Still sold on Ray-Ban's site.
 - Not used: "$354.50 list price in 1979" (American Rifleman). True, but roughly inflation, so it is not growth.
 
+
+## Version 3
+| Claim | Source | Result |
+|---|---|---|
+| Ray-Ban signed a $50,000-a-year movie placement deal in 1982 | FundingUniverse (Bausch & Lomb history); Wikipedia | OK |
+| One style: under 20,000 pairs to 360,000 | 16,000 in 1982 (FundingUniverse) or 18,000 in 1981 (Wikipedia); 360,000 in 1983 (both) | OK. It is the WAYFARER after Risky Business, not Clint's Balorama. Labelled on screen |
+| Auto Mag cost under $250 new | $217.50 (Wikipedia); $247.50 (Guns.com, Morphy receipt) | OK |
+| Auto Mag sells for as much as $5,000 | LSB Auctions: $5,026, $4,000 | OK |
+| Dirty Harry revolver displayed at the NRA museum | NRA National Firearms Museum | OK |
+| Clint "always supported a certain amount of gun control" | CNN Crossfire transcript, May 18, 2000 | OK |
+| Clint was an NRA member or spokesman | No reliable source | NOT USED |
+MUSIC: "Hard Boiled" Kevin MacLeod (incompetech.com), CC BY 4.0. The credit MUST be in the video description.
