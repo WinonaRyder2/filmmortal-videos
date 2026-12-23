@@ -4,9 +4,7 @@ os.makedirs("music", exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0"}
 def get(u, t=90):
     return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
-INC = ["Hard Boiled", "Funkorama", "Guts and Bourbon", "Covert Affair", "Hidden Agenda", "Cool Vibes", "Slow Burn", "I Knew a Guy",
-       "Bass Vibes", "Backed Vibes Clean", "Faster Does It", "Hitman", "Interloper", "Crossing the Chasm", "Night on the Docks - Sax",
-       "Heavy Interlude", "Blue Feather", "Mining by Moonlight", "Spy Glass", "Vibing Over Venus", "Groove Grove", "Shades of Spring"]
+INC = ["Hard Boiled", "Covert Affair", "Hidden Agenda", "Slow Burn", "I Knew a Guy", "Interloper", "Guts and Bourbon", "Bass Vibes", "Spy Glass"]
 from concurrent.futures import ThreadPoolExecutor
 def one(a):
     name, u = a
@@ -20,10 +18,7 @@ def page(u):
     try: return subprocess.run(["curl", "-sSL", "-m", "30", "-A", UA["User-Agent"], u], capture_output=True).stdout.decode("utf8", "ignore")
     except Exception: return ""
 jobs = [("KM " + n, "https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + urllib.parse.quote(n + ".mp3")) for n in INC]
-for g in ["funk", "blues", "western", "jazz", "rock", "cinematic"]:
-    h = page(f"https://audionautix.com/?genre={g}"); m = list(dict.fromkeys(re.findall(r"([A-Za-z0-9%_\-]+\.mp3)", h)))
-    print("audionautix", g, len(h), len(m), m[:30], flush=True)
-    if g in ("funk", "blues", "western"): jobs += [("AN " + x[:-4], "https://audionautix.com/Music/" + x) for x in m[:12]]
+jobs += [("AN " + x, f"https://audionautix.com/Music/{x}.mp3") for x in ["PepperFunk", "90SecondsOfFunk", "LineOfFire", "HeadingWest", "DoubleBlues", "HeavyDrumsBass", "HardBounce", "BrookersBlues"]]
 jobs = list(dict(jobs).items())
 with ThreadPoolExecutor(8) as ex: list(ex.map(one, jobs))
 K = os.environ["GEMINI_API_KEY"].strip()
@@ -31,10 +26,10 @@ P = """You are a film music supervisor. This is a candidate background bed for a
 R = {}
 T0 = time.time()
 for f in sorted(os.listdir("music")):
-    if time.time() - T0 > 420: break
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "music/" + f, "-t", "75", "-ac", "1", "-b:a", "64k", "/tmp/c.mp3"])
+    if time.time() - T0 > 560: break
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "music/" + f, "-t", "50", "-ac", "1", "-b:a", "64k", "/tmp/c.mp3"])
     b = {"contents": [{"parts": [{"text": P}, {"inlineData": {"mimeType": "audio/mpeg", "data": base64.b64encode(open("/tmp/c.mp3", "rb").read()).decode()}}]}], "generationConfig": {"responseMimeType": "application/json"}}
-    for m in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"]:
+    for m in ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash"]:
         try:
             r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": K})
             t = json.loads(urllib.request.urlopen(r, timeout=45).read())["candidates"][0]["content"]["parts"][-1]["text"]
