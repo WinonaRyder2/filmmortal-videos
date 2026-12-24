@@ -1,0 +1,10 @@
+name: List free footage
+on:
+  push:
+    paths: [tools/open_footage.py]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/open_footage.py
