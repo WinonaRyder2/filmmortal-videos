@@ -1,0 +1,26 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "Bradford, Pennsylvania. 1932. The middle of the Great Depression.",
+  "George Blaisdell is not a winner. He hated school and quit in the fifth grade. He ended up at a military academy. It kicked him out after two years. He put his money into the oil business, and then the Depression crushed the oil business.",
+  "One night he's standing outside the Bradford Country Club, and he sees a friend, a well-dressed man, lighting a cigarette with an ugly, clunky lighter from Austria. It takes two hands. It looks terrible.",
+  "So Blaisdell asks him the obvious question. You're all dressed up. Why don't you get a lighter that looks decent?",
+  "And the man says, because it works.",
+  "That's it. That's the whole company. Everything that comes after this, the soldiers, the movies, the hundreds of millions of lighters, comes out of that one answer. It works.",
+  "Blaisdell tries the easy way first. He imports the Austrian lighters for twelve cents each and tries to sell them for a dollar. They flop.",
+  "So he decides to build a better one. He rents a room over a garage for ten dollars a month. He has two hundred sixty dollars' worth of equipment, and two employees.",
+  "He makes the case smaller, so it fits in one hand. He attaches the lid with a hinge, so you can open it with a thumb. And he keeps the best part of the Austrian design, the little metal chimney with holes in it. That chimney is why the flame stays lit in the wind.",
+  "He needs a name. There's another new invention he likes the sound of. The zipper. He plays with the word, and lands on Zippo.",
+  "The price is a dollar ninety-five. Remember, this is 1933. That's real money.",
+  "In the whole first year, he sells about eleven hundred of them. That's three a day."
+ ],
+ "text": "Bradford, Pennsylvania. 1932. The middle of the Great Depression.\n\nGeorge Blaisdell is not a winner. He hated school and quit in the fifth grade. He ended up at a military academy. It kicked him out after two years. He put his money into the oil business, and then the Depression crushed the oil business.\n\nOne night he's standing outside the Bradford Country Club, and he sees a friend, a well-dressed man, lighting a cigarette with an ugly, clunky lighter from Austria. It takes two hands. It looks terrible.\n\nSo Blaisdell asks him the obvious question. You're all dressed up. Why don't you get a lighter that looks decent?\n\nAnd the man says, because it works.\n\nThat's it. That's the whole company. Everything that comes after this, the soldiers, the movies, the hundreds of millions of lighters, comes out of that one answer. It works.\n\nBlaisdell tries the easy way first. He imports the Austrian lighters for twelve cents each and tries to sell them for a dollar. They flop.\n\nSo he decides to build a better one. He rents a room over a garage for ten dollars a month. He has two hundred sixty dollars' worth of equipment, and two employees.\n\nHe makes the case smaller, so it fits in one hand. He attaches the lid with a hinge, so you can open it with a thumb. And he keeps the best part of the Austrian design, the little metal chimney with holes in it. That chimney is why the flame stays lit in the wind.\n\nHe needs a name. There's another new invention he likes the sound of. The zipper. He plays with the word, and lands on Zippo.\n\nThe price is a dollar ninety-five. Remember, this is 1933. That's real money.\n\nIn the whole first year, he sells about eleven hundred of them. That's three a day."
+}

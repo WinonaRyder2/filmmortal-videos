@@ -1,0 +1,25 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "Now let's watch it work. This might be the greatest fifteen seconds a lighter ever had. And Zippo proudly counts it as one of its own.",
+  "New York. 1945. Somebody has tried to kill the Godfather, and he's lying in a hospital bed with nobody guarding him. His son Michael is not a gangster. He's the good one. The college kid. The war hero. The one who was supposed to stay clean.",
+  "He knows killers are on the way. And the only help he has is Enzo, a baker, who came to bring flowers.",
+  "So the two of them stand out front with their hands in their coats, and pretend to have guns.",
+  "Did you catch it?",
+  "Enzo's hands are shaking so hard he can't get the thing lit. So Michael takes the lighter. One flick. And then he stops, and he looks at his own hand.",
+  "It isn't shaking.",
+  "Nobody says a word about it. But that's the moment. That's when Michael Corleone finds out who he is. The good son just learned that he's calm when people come to kill him. And he learned it from a lighter.",
+  "Francis Ford Coppola could have written him a speech. He didn't need one. He had a Zippo.",
+  "Now ask yourself what a brand would pay for that. The turning point of maybe the greatest American movie ever made, and your product is in the middle of the frame, and it works on the first try.",
+  "It wasn't an ad. If it had been an ad, it would have ruined the scene."
+ ],
+ "text": "Now let's watch it work. This might be the greatest fifteen seconds a lighter ever had. And Zippo proudly counts it as one of its own.\n\nNew York. 1945. Somebody has tried to kill the Godfather, and he's lying in a hospital bed with nobody guarding him. His son Michael is not a gangster. He's the good one. The college kid. The war hero. The one who was supposed to stay clean.\n\nHe knows killers are on the way. And the only help he has is Enzo, a baker, who came to bring flowers.\n\nSo the two of them stand out front with their hands in their coats, and pretend to have guns.\n\nDid you catch it?\n\nEnzo's hands are shaking so hard he can't get the thing lit. So Michael takes the lighter. One flick. And then he stops, and he looks at his own hand.\n\nIt isn't shaking.\n\nNobody says a word about it. But that's the moment. That's when Michael Corleone finds out who he is. The good son just learned that he's calm when people come to kill him. And he learned it from a lighter.\n\nFrancis Ford Coppola could have written him a speech. He didn't need one. He had a Zippo.\n\nNow ask yourself what a brand would pay for that. The turning point of maybe the greatest American movie ever made, and your product is in the middle of the frame, and it works on the first try.\n\nIt wasn't an ad. If it had been an ad, it would have ruined the scene."
+}

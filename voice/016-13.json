@@ -1,0 +1,25 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "So where is Zippo now?",
+  "It's still in Bradford, Pennsylvania. Every one of those lighters is still made there. The company says it makes between ten and fifteen million a year, and that it's closing in on seven hundred million, total. And estimates put its yearly sales at close to four hundred million dollars. That includes knives and outdoor gear, and that's part of the point. It found new things to light. Campfires. Candles. Grills.",
+  "It outlived the disposable lighter that was supposed to kill it. And it outlived every one of those cigarette deals.",
+  "And if you own a brand, any brand, here's what to take from this.",
+  "First. Be useful to the story. Nobody writes a scene to sell a lighter. They write a scene, and then they need a light. If your product helps an actor do something, it gets to stay in the movie.",
+  "Second. Say one thing about the person holding it. A Zippo says, this one can take care of himself. What does your product say?",
+  "Third. Have a detail that people can't forget. For Zippo, it's a click. For somebody else, it's a color, or a shape, or the way a bottle opens.",
+  "And last. It has to work. Because on a movie set, just like in a foxhole, nobody cares what your slogan is.",
+  "In 1932, a man stood outside a country club, looked at an ugly lighter, and asked a simple question. Why do you use that thing?",
+  "Because it works.",
+  "More than ninety years later, that might be the best product placement deal in the history of Hollywood. And by the company's own account, it never cost a dime."
+ ],
+ "text": "So where is Zippo now?\n\nIt's still in Bradford, Pennsylvania. Every one of those lighters is still made there. The company says it makes between ten and fifteen million a year, and that it's closing in on seven hundred million, total. And estimates put its yearly sales at close to four hundred million dollars. That includes knives and outdoor gear, and that's part of the point. It found new things to light. Campfires. Candles. Grills.\n\nIt outlived the disposable lighter that was supposed to kill it. And it outlived every one of those cigarette deals.\n\nAnd if you own a brand, any brand, here's what to take from this.\n\nFirst. Be useful to the story. Nobody writes a scene to sell a lighter. They write a scene, and then they need a light. If your product helps an actor do something, it gets to stay in the movie.\n\nSecond. Say one thing about the person holding it. A Zippo says, this one can take care of himself. What does your product say?\n\nThird. Have a detail that people can't forget. For Zippo, it's a click. For somebody else, it's a color, or a shape, or the way a bottle opens.\n\nAnd last. It has to work. Because on a movie set, just like in a foxhole, nobody cares what your slogan is.\n\nIn 1932, a man stood outside a country club, looked at an ugly lighter, and asked a simple question. Why do you use that thing?\n\nBecause it works.\n\nMore than ninety years later, that might be the best product placement deal in the history of Hollywood. And by the company's own account, it never cost a dime."
+}

@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "With numbers like that, most companies would cut the price. Blaisdell did something else. He made a promise that sounds like a good way to go broke.",
+  "It works, or we fix it free.",
+  "Not for ninety days. Not for a year. Forever. No receipt. It doesn't matter how old it is, or who owned it first.",
+  "Think about what that means. He's selling a thing you buy once. And then he's promising to keep it alive, for nothing, for the rest of your life. And your kid's life.",
+  "It's still true today. By the company's count, it has done around eight million repairs. And Zippo says nobody has ever been charged for one.",
+  "But a promise doesn't help if nobody knows about it. So in the late 1930s, Blaisdell bets three thousand dollars on one full-page ad in Esquire magazine. It barely moves the needle.",
+  "What finally works is almost embarrassing. Punchboards. They were little gambling games on store counters. You paid a few cents, you punched a hole, and maybe you won a prize. The prize was a Zippo. More than three hundred thousand lighters went out the door that way, until punchboards were outlawed in 1940.",
+  "So picture where they are. A decent little company. A great product. A strange guarantee. And their best sales trick just became illegal.",
+  "Then came Pearl Harbor."
+ ],
+ "text": "With numbers like that, most companies would cut the price. Blaisdell did something else. He made a promise that sounds like a good way to go broke.\n\nIt works, or we fix it free.\n\nNot for ninety days. Not for a year. Forever. No receipt. It doesn't matter how old it is, or who owned it first.\n\nThink about what that means. He's selling a thing you buy once. And then he's promising to keep it alive, for nothing, for the rest of your life. And your kid's life.\n\nIt's still true today. By the company's count, it has done around eight million repairs. And Zippo says nobody has ever been charged for one.\n\nBut a promise doesn't help if nobody knows about it. So in the late 1930s, Blaisdell bets three thousand dollars on one full-page ad in Esquire magazine. It barely moves the needle.\n\nWhat finally works is almost embarrassing. Punchboards. They were little gambling games on store counters. You paid a few cents, you punched a hole, and maybe you won a prize. The prize was a Zippo. More than three hundred thousand lighters went out the door that way, until punchboards were outlawed in 1940.\n\nSo picture where they are. A decent little company. A great product. A strange guarantee. And their best sales trick just became illegal.\n\nThen came Pearl Harbor."
+}

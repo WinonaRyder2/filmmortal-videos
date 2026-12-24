@@ -1,0 +1,25 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "So did all of this sell lighters? Let's look at the money.",
+  "1933. The first year. About eleven hundred lighters.",
+  "1952. The company is bringing in nine and a half million dollars a year.",
+  "Then it gets stuck. All through the seventies and into the early eighties, sales sit at about thirty million dollars a year. Disposable lighters are everywhere. You could buy one for pocket change, and throw it away. In 1989, USA Today wrote Zippo off as a dead brand.",
+  "Now look at what happened next. Die Hard, 1988. The Last Crusade, 1989. Die Hard Two, 1990. Reservoir Dogs, 1992. The brand was all over the biggest screens in the world.",
+  "And by 1996, estimated sales hit a record. A hundred and fifty million dollars. That's five times where it had been stuck. The factory was turning out eighty thousand lighters a day. In the middle of the nineties, Zippo was selling about eighteen million lighters a year.",
+  "Did the movies do that? Not on their own, and we won't tell you they did. The company got a new boss in 1986. It went hard after collectors, and it sold like crazy overseas. By 1995, about sixty-five percent of its sales were outside the United States.",
+  "But think about why somebody in Tokyo wanted a lighter from Bradford, Pennsylvania. Where do you think they saw one?",
+  "Then the world changed. People stopped smoking. In 1965, forty-two percent of American adults smoked. By 2001, it was about twenty percent. In 2005, lighters were banned from airplanes, and the boss at Zippo figured that could cost up to thirty percent of sales. And in China, counterfeiters were reportedly making forty-five thousand fake Zippos a day.",
+  "By 2011, sales had dropped from eighteen million lighters a year, to about twelve million.",
+  "That should have been the end. A lighter company, in a world that quit smoking."
+ ],
+ "text": "So did all of this sell lighters? Let's look at the money.\n\n1933. The first year. About eleven hundred lighters.\n\n1952. The company is bringing in nine and a half million dollars a year.\n\nThen it gets stuck. All through the seventies and into the early eighties, sales sit at about thirty million dollars a year. Disposable lighters are everywhere. You could buy one for pocket change, and throw it away. In 1989, USA Today wrote Zippo off as a dead brand.\n\nNow look at what happened next. Die Hard, 1988. The Last Crusade, 1989. Die Hard Two, 1990. Reservoir Dogs, 1992. The brand was all over the biggest screens in the world.\n\nAnd by 1996, estimated sales hit a record. A hundred and fifty million dollars. That's five times where it had been stuck. The factory was turning out eighty thousand lighters a day. In the middle of the nineties, Zippo was selling about eighteen million lighters a year.\n\nDid the movies do that? Not on their own, and we won't tell you they did. The company got a new boss in 1986. It went hard after collectors, and it sold like crazy overseas. By 1995, about sixty-five percent of its sales were outside the United States.\n\nBut think about why somebody in Tokyo wanted a lighter from Bradford, Pennsylvania. Where do you think they saw one?\n\nThen the world changed. People stopped smoking. In 1965, forty-two percent of American adults smoked. By 2001, it was about twenty percent. In 2005, lighters were banned from airplanes, and the boss at Zippo figured that could cost up to thirty percent of sales. And in China, counterfeiters were reportedly making forty-five thousand fake Zippos a day.\n\nBy 2011, sales had dropped from eighteen million lighters a year, to about twelve million.\n\nThat should have been the end. A lighter company, in a world that quit smoking."
+}

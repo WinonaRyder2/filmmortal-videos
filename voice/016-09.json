@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "In the nineties, directors figured something out. You can hear a Zippo before you see it. And that makes it scary.",
+  "Reservoir Dogs. A man, a gas can, and a lighter. You already know what he's going to do. The click tells you.",
+  "For Lethal Weapon Three, it went into the music. The story goes that Eric Clapton was chain-smoking in the recording session, and they liked the rhythm of his lighter so much that they put the click in the song.",
+  "Kids got it too. In Hocus Pocus, a teenager scares off three witches with one. Bobbitt, the prop master, taught the actor to flick it open, and says he practiced all day and all night.",
+  "And in X-Men Two, a kid called Pyro can control fire, but he can't make it. So he carries a lighter with a shark on it, everywhere he goes.",
+  "Click. Click. Click. That's not a prop any more. That's a nervous habit. That's a threat. That sound is his whole character.",
+  "In Ocean's Eleven, a lighter helps take down a casino. In Four Rooms, a man bets his own finger on whether it will light ten times in a row. Even WALL-E, a robot alone on an empty planet, finds one in the trash, and keeps it.",
+  "And then in 2010, a movie came along where the lighter was pretty much the only other actor.",
+  "It's called Buried. One man. One box. Ninety-five minutes. By Zippo's count, the lighter is on screen for about three quarters of the movie. Ryan Reynolds burned his fingers on it making the film. And when the people from Zippo met him at the premiere, they say he looked at them and said, oh. My co-star."
+ ],
+ "text": "In the nineties, directors figured something out. You can hear a Zippo before you see it. And that makes it scary.\n\nReservoir Dogs. A man, a gas can, and a lighter. You already know what he's going to do. The click tells you.\n\nFor Lethal Weapon Three, it went into the music. The story goes that Eric Clapton was chain-smoking in the recording session, and they liked the rhythm of his lighter so much that they put the click in the song.\n\nKids got it too. In Hocus Pocus, a teenager scares off three witches with one. Bobbitt, the prop master, taught the actor to flick it open, and says he practiced all day and all night.\n\nAnd in X-Men Two, a kid called Pyro can control fire, but he can't make it. So he carries a lighter with a shark on it, everywhere he goes.\n\nClick. Click. Click. That's not a prop any more. That's a nervous habit. That's a threat. That sound is his whole character.\n\nIn Ocean's Eleven, a lighter helps take down a casino. In Four Rooms, a man bets his own finger on whether it will light ten times in a row. Even WALL-E, a robot alone on an empty planet, finds one in the trash, and keeps it.\n\nAnd then in 2010, a movie came along where the lighter was pretty much the only other actor.\n\nIt's called Buried. One man. One box. Ninety-five minutes. By Zippo's count, the lighter is on screen for about three quarters of the movie. Ryan Reynolds burned his fingers on it making the film. And when the people from Zippo met him at the premiere, they say he looked at them and said, oh. My co-star."
+}

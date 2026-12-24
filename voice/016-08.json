@@ -1,0 +1,22 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "By the eighties, the lighter had a new job. It wasn't just showing you who a man was. It was saving his life.",
+  "Christmas Eve. Los Angeles. A New York cop is crawling through the guts of a skyscraper with no shoes on. He has a gun, a radio, and one tiny light.",
+  "That little flame is doing the work of an entire lighting crew. It shows you his face. It shows you how tight the space is. And it tells you he's alone.",
+  "And in the sequel, he goes from using it as a flashlight to using it as a weapon. The bad guys are getting away. They're on a plane, on a runway, in the snow. And they're leaking fuel.",
+  "One lighter. One airplane. One profile of the company even says Bruce Willis won't use any other brand on screen.",
+  "Then there's Indiana Jones and The Last Crusade. Indy and his father are tied up, back to back, in a castle full of Nazis. Indy has a lucky lighter with a four-leaf clover on it. All they have to do is burn through the rope.",
+  "So his dad takes a turn.",
+  "It's one of the funniest scenes in the whole series. And it only works because the lighter does. That's the joke. The Zippo is the one thing in that room that does its job."
+ ],
+ "text": "By the eighties, the lighter had a new job. It wasn't just showing you who a man was. It was saving his life.\n\nChristmas Eve. Los Angeles. A New York cop is crawling through the guts of a skyscraper with no shoes on. He has a gun, a radio, and one tiny light.\n\nThat little flame is doing the work of an entire lighting crew. It shows you his face. It shows you how tight the space is. And it tells you he's alone.\n\nAnd in the sequel, he goes from using it as a flashlight to using it as a weapon. The bad guys are getting away. They're on a plane, on a runway, in the snow. And they're leaking fuel.\n\nOne lighter. One airplane. One profile of the company even says Bruce Willis won't use any other brand on screen.\n\nThen there's Indiana Jones and The Last Crusade. Indy and his father are tied up, back to back, in a castle full of Nazis. Indy has a lucky lighter with a four-leaf clover on it. All they have to do is burn through the rope.\n\nSo his dad takes a turn.\n\nIt's one of the funniest scenes in the whole series. And it only works because the lighter does. That's the joke. The Zippo is the one thing in that room that does its job."
+}

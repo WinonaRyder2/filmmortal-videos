@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "So what do you do when people don't need your product any more?",
+  "You figure out what they were really buying.",
+  "They were buying that.",
+  "Zippo had tried to register that sound as a trademark back in 1999. After about two years, it gave up. It's hard to own a noise. You have to prove that when people hear it, with nothing on the screen, they think of you, and only you.",
+  "So in 2016, they tried again. And this time they brought evidence. A studio recording of the click. And statements from filmmakers, about more than two thousand movies.",
+  "Think about that. All those scenes the company says it never paid for. Michael at the hospital. McClane in the vent. They turned into proof, in front of the United States government, that this sound belongs to one company.",
+  "In 2018, they won. The sound of a Zippo opening, lighting, and closing is now a registered trademark, like the lion that roars before an MGM movie. Zippo's own research said more than three quarters of adults could name it just from the sound.",
+  "People do love these things in a way that's hard to explain. A nearly perfect Zippo from 1933 sold at auction for thirty-seven thousand dollars. It cost a dollar ninety-five.",
+  "And when Frank Sinatra was buried in 1998, his family is reported to have sent him off with the things he'd want with him. A bottle of Jack Daniel's. A pack of Camels. Ten dimes, in case he had to make a phone call. And a Zippo."
+ ],
+ "text": "So what do you do when people don't need your product any more?\n\nYou figure out what they were really buying.\n\nThey were buying that.\n\nZippo had tried to register that sound as a trademark back in 1999. After about two years, it gave up. It's hard to own a noise. You have to prove that when people hear it, with nothing on the screen, they think of you, and only you.\n\nSo in 2016, they tried again. And this time they brought evidence. A studio recording of the click. And statements from filmmakers, about more than two thousand movies.\n\nThink about that. All those scenes the company says it never paid for. Michael at the hospital. McClane in the vent. They turned into proof, in front of the United States government, that this sound belongs to one company.\n\nIn 2018, they won. The sound of a Zippo opening, lighting, and closing is now a registered trademark, like the lion that roars before an MGM movie. Zippo's own research said more than three quarters of adults could name it just from the sound.\n\nPeople do love these things in a way that's hard to explain. A nearly perfect Zippo from 1933 sold at auction for thirty-seven thousand dollars. It cost a dollar ninety-five.\n\nAnd when Frank Sinatra was buried in 1998, his family is reported to have sent him off with the things he'd want with him. A bottle of Jack Daniel's. A pack of Camels. Ten dimes, in case he had to make a phone call. And a Zippo."
+}

@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "When America enters the war, Zippo stops selling to the public. Everything it makes goes to the military.",
+  "There's one problem. Brass is needed for the war. So Zippo makes the case out of cheap steel. And cheap steel rusts. So they spray it with thick black paint and bake it, and the paint comes out cracked and rough, like old leather. They called it black crackle.",
+  "It turned out to be perfect. It didn't shine. In a foxhole, at night, shiny gets you killed.",
+  "Now think about what a lighter means to a soldier in 1944. It's not about looking cool. It heats your food. It lights a stove. It gives you a few seconds of light to read a letter from home. And it works in the wind, and in the rain, with one hand.",
+  "The most famous war reporter in America was a man named Ernie Pyle. He lived with the troops, and wrote about ordinary soldiers. Blaisdell sent him lighters, and Pyle gave them away to the men he met.",
+  "In August 1944, Pyle told the whole country what he was seeing. He wrote that the Zippo was, quote, the most coveted thing in the army.",
+  "Read that again. Not the food. Not the whiskey. The lighter.",
+  "You can't buy an ad like that. And here's the thing nobody planned. A whole generation of men came home from that war with the same habit in their thumb.",
+  "And a lot of those men went to work in Hollywood. Or bought a ticket."
+ ],
+ "text": "When America enters the war, Zippo stops selling to the public. Everything it makes goes to the military.\n\nThere's one problem. Brass is needed for the war. So Zippo makes the case out of cheap steel. And cheap steel rusts. So they spray it with thick black paint and bake it, and the paint comes out cracked and rough, like old leather. They called it black crackle.\n\nIt turned out to be perfect. It didn't shine. In a foxhole, at night, shiny gets you killed.\n\nNow think about what a lighter means to a soldier in 1944. It's not about looking cool. It heats your food. It lights a stove. It gives you a few seconds of light to read a letter from home. And it works in the wind, and in the rain, with one hand.\n\nThe most famous war reporter in America was a man named Ernie Pyle. He lived with the troops, and wrote about ordinary soldiers. Blaisdell sent him lighters, and Pyle gave them away to the men he met.\n\nIn August 1944, Pyle told the whole country what he was seeing. He wrote that the Zippo was, quote, the most coveted thing in the army.\n\nRead that again. Not the food. Not the whiskey. The lighter.\n\nYou can't buy an ad like that. And here's the thing nobody planned. A whole generation of men came home from that war with the same habit in their thumb.\n\nAnd a lot of those men went to work in Hollywood. Or bought a ticket."
+}

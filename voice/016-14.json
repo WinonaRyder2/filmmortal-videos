@@ -1,0 +1,18 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "If you've got a brand, and you want it in a real movie, go to filmmortal dot com. The link is right below this video.",
+  "If you learned something, hit like. Send this to the one friend who still carries a Zippo. And subscribe, because we've got a lot more of these coming.",
+  "And tell us in the comments. What's the best lighter scene in any movie?",
+  "See you on the next one."
+ ],
+ "text": "If you've got a brand, and you want it in a real movie, go to filmmortal dot com. The link is right below this video.\n\nIf you learned something, hit like. Send this to the one friend who still carries a Zippo. And subscribe, because we've got a lot more of these coming.\n\nAnd tell us in the comments. What's the best lighter scene in any movie?\n\nSee you on the next one."
+}

@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "The company traces its movie career back to 1942, and to a pretty good place to start. Casablanca.",
+  "And once the war was over, it was everywhere. If you wanted to show that a man had been a soldier, you didn't need a speech. You put a Zippo in his hand.",
+  "Look at From Here to Eternity. 1953. Eight Academy Awards. Donna Reed and Montgomery Clift are two lonely people in Hawaii, just before Pearl Harbor. And a Zippo starts the romance.",
+  "And here's where we should talk about what a prop actually does.",
+  "Watch an actor with nothing in his hands. He doesn't know what to do with them. Now give him a lighter. Suddenly he can stall. He can think. He can flirt. He can threaten somebody without raising his voice. He can decide something, right in front of you, without a single word.",
+  "Russell Bobbitt knows this better than almost anyone. He's the prop master behind Marvel movies. He says a Zippo fits a character who's cool, who can take care of himself, and who's a little bit of a rebel. And he says nothing you see on a movie set is there by accident.",
+  "A good prop has to do three things. It has to look good in a close-up. It has to tell you who's holding it. And it has to work. Every take. First try. With two hundred people standing around, waiting.",
+  "And what did that man say, outside the country club?",
+  "Because it works."
+ ],
+ "text": "The company traces its movie career back to 1942, and to a pretty good place to start. Casablanca.\n\nAnd once the war was over, it was everywhere. If you wanted to show that a man had been a soldier, you didn't need a speech. You put a Zippo in his hand.\n\nLook at From Here to Eternity. 1953. Eight Academy Awards. Donna Reed and Montgomery Clift are two lonely people in Hawaii, just before Pearl Harbor. And a Zippo starts the romance.\n\nAnd here's where we should talk about what a prop actually does.\n\nWatch an actor with nothing in his hands. He doesn't know what to do with them. Now give him a lighter. Suddenly he can stall. He can think. He can flirt. He can threaten somebody without raising his voice. He can decide something, right in front of you, without a single word.\n\nRussell Bobbitt knows this better than almost anyone. He's the prop master behind Marvel movies. He says a Zippo fits a character who's cool, who can take care of himself, and who's a little bit of a rebel. And he says nothing you see on a movie set is there by accident.\n\nA good prop has to do three things. It has to look good in a close-up. It has to tell you who's holding it. And it has to work. Every take. First try. With two hundred people standing around, waiting.\n\nAnd what did that man say, outside the country club?\n\nBecause it works."
+}

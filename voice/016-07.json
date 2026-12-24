@@ -1,0 +1,25 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "There's another side to this story, and we're not going to skip it.",
+  "In Vietnam, the Zippo came along again. One historian's estimate is that American troops bought as many as half a million of them there.",
+  "And they did something new with them. They had them engraved. In little shops outside the bases. Names. Maps. Dates. Jokes. Prayers. Some of them are funny. Some of them are so angry they're hard to read. In a war where a lot of men felt that nobody was listening, they wrote it on the lighter.",
+  "One of those lighters may have saved a man's life. Sergeant Andres Martinez said an enemy bullet hit him in the left chest pocket, right where he kept his Zippo. The lighter took the bullet. In March 1966, the company told that story in a full-page ad in Life magazine.",
+  "But by then, America had already seen a different picture.",
+  "August 5th, 1965. The CBS Evening News. A reporter named Morley Safer is with the Marines in a village called Cam Ne.",
+  "A Marine holds a cigarette lighter to the roof of a home, and it goes up. Safer reported that as many as a hundred and fifty houses were burned. The Marines' own report counted fifty-one structures, and said they had taken fire from the village. People still argue about that day. But nobody who saw it forgot it.",
+  "Soldiers started using the brand name as a word for it. A Zippo raid. A Zippo mission. The flame-throwing tanks were called Zippos too.",
+  "No company wants that. No marketing department on earth would sign off on it. But it's what happens when a product becomes part of real life. You don't get to pick the scenes.",
+  "And when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof.",
+  "Platoon. Apocalypse Now. The same little click. A completely different feeling."
+ ],
+ "text": "There's another side to this story, and we're not going to skip it.\n\nIn Vietnam, the Zippo came along again. One historian's estimate is that American troops bought as many as half a million of them there.\n\nAnd they did something new with them. They had them engraved. In little shops outside the bases. Names. Maps. Dates. Jokes. Prayers. Some of them are funny. Some of them are so angry they're hard to read. In a war where a lot of men felt that nobody was listening, they wrote it on the lighter.\n\nOne of those lighters may have saved a man's life. Sergeant Andres Martinez said an enemy bullet hit him in the left chest pocket, right where he kept his Zippo. The lighter took the bullet. In March 1966, the company told that story in a full-page ad in Life magazine.\n\nBut by then, America had already seen a different picture.\n\nAugust 5th, 1965. The CBS Evening News. A reporter named Morley Safer is with the Marines in a village called Cam Ne.\n\nA Marine holds a cigarette lighter to the roof of a home, and it goes up. Safer reported that as many as a hundred and fifty houses were burned. The Marines' own report counted fifty-one structures, and said they had taken fire from the village. People still argue about that day. But nobody who saw it forgot it.\n\nSoldiers started using the brand name as a word for it. A Zippo raid. A Zippo mission. The flame-throwing tanks were called Zippos too.\n\nNo company wants that. No marketing department on earth would sign off on it. But it's what happens when a product becomes part of real life. You don't get to pick the scenes.\n\nAnd when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof.\n\nPlatoon. Apocalypse Now. The same little click. A completely different feeling."
+}
