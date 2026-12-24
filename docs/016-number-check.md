@@ -27,4 +27,6 @@
 | Sinatra buried with a Zippo | Smithsonian; others | OK, said as reported |
 | Usual Suspects gold lighter is a Dunhill | RPF collectors, Movie Smoke Database | Collectors' view, not confirmed by the film. Worded that way |
 | Buried: Zippo on screen ~75% | Zippo's Pat Grandy | OK, said as Zippo's count |
+| Adults who smoked: 42% (1965), 23% (2001) | CDC: 42.4% and 22.8% | OK |
+
 Left out: "Zippo in every John Wayne movie" (can't be true for Westerns), WWII unit counts (sources clash).

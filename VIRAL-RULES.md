@@ -34,3 +34,7 @@ The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these r
 24. GROWTH CHART: added for any brand with a checked SALES figure.
 25. VOICE: one natural take (Gemini voice "Charon", free tier), split into the beats; Kokoro is only the fallback.
 26. HOUSE RULE (Sal, 2026-12-06): product placement is smart money that funds films. Never frame it as "selling out" (no "sellout", "sold out", "cash grab", "shill") in titles, hooks, descriptions or narration in our own voice: that's the insult aimed at our own customers, filmmakers and brands. Quoting a critics' nickname from the time as history ("Buy Another Day", 2002) is fine. The script check enforces it.
+
+
+## Every ending (standing rule from Sal, Dec 2026)
+Every episode closes by asking viewers to like, share and subscribe for more, and points to the filmmortal.com link in the description.
