@@ -38,3 +38,6 @@ The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these r
 
 ## Every ending (standing rule from Sal, Dec 2026)
 Every episode closes by asking viewers to like, share and subscribe for more, and points to the filmmortal.com link in the description.
+
+## Brand tags
+Tag every brand with its real, verified @ account on every platform. List and rules: docs/BRAND-TAGS.md
