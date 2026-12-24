@@ -1,0 +1,10 @@
+name: List trailers
+on:
+  push:
+    paths: [tools/find_trailers.py]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/find_trailers.py
