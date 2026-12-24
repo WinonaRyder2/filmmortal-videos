@@ -1,23 +1,32 @@
-"""EP016: freely licensed Zippo photos, a real click recording, 1930s public-domain film. Writes credits.json."""
+"""EP016: freely licensed Zippo photos (Commons category + search) and 1930s public-domain film."""
 import json, os, re, subprocess, urllib.parse, urllib.request
 UA={"User-Agent":"FilmMortal/1.0 (info@webtronaut.com)"}
 def g(u):
     try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read())
-    except Exception as e: print("ERR",repr(e)[:90]); return {}
-os.makedirs("t",exist_ok=True); cred={}; n=0
-def dl(u,o): return subprocess.run(["curl","-sSL","--retry","3","-m","600","-A",UA["User-Agent"],"-o",o,u]).returncode
-for q,k in [("Zippo lighter","bitmap"),("Zippo museum Bradford","bitmap"),("Zippo Vietnam lighter","bitmap"),("Zippo 1930s OR 1940s lighter","bitmap"),("Zippo car","bitmap"),("Zippo factory Bradford Pennsylvania","bitmap"),("Zippo","audio"),("lighter click sound","audio"),("cigarette lighter","audio"),("lighter flame dark","video"),("Feuerzeug Zippo","video"),("Zippo lighter opening","video")]:
-    p=dict(action="query",format="json",generator="search",gsrsearch=f"{q} filetype:{k}",gsrnamespace=6,gsrlimit=14,prop="imageinfo",iiprop="url|size|extmetadata|mime",iiurlwidth=2400)
-    for x in (g("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(p)).get("query",{}).get("pages",{}) or {}).values():
-        t=x["title"]; i=x["imageinfo"][0]; L=i["extmetadata"].get("LicenseShortName",{}).get("value","")
-        if t in [c["title"] for c in cred.values()]: continue
-        if k=="bitmap" and (not re.search("zippo",t,re.I) or i.get("width",0)<900): continue
-        n+=1; o=f"t/z{n:02d}_{k}."+("jpg" if k=="bitmap" else i["url"].split("?")[0].rsplit(".",1)[-1])
-        if i.get("size",0)>120e6 and k!="bitmap": continue
-        dl(i.get("thumburl") if k=="bitmap" and i.get("width",0)>2400 else i["url"],o)
-        cred[o]=dict(title=t,license=L,author=re.sub("<[^>]+>","",i["extmetadata"].get("Artist",{}).get("value",""))[:80],page=i.get("descriptionurl")); print("GOT",o,t,L,i.get("width"),i.get("duration",""),flush=True)
-for q in ['title:(depression) AND year:[1930 TO 1938] AND (collection:prelinger OR collection:newsandpublicaffairs OR collection:FedFlix)','title:(zippo) AND mediatype:audio','title:(hollywood) AND year:[1934 TO 1941] AND collection:prelinger','title:(tokyo) AND collection:prelinger','title:("factory" OR "machine shop") AND year:[1934 TO 1942] AND collection:prelinger']:
-    m="" if "mediatype" in q else " AND mediatype:movies"
-    r=g("https://archive.org/advancedsearch.php?"+urllib.parse.urlencode({"q":q+m,"rows":6,"output":"json"})+"&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl"); print("==",q[:60])
-    for d in r.get("response",{}).get("docs",[]): print("  ",d)
+    except Exception as e: print("ERR",repr(e)[:120]); return {}
+os.makedirs("t",exist_ok=True); cred={}; T={}
+C="https://commons.wikimedia.org/w/api.php?"
+cats=["Category:Zippo","Category:Zippo lighters","Category:Zippo/Case Museum"]; seen=set()
+while cats:
+    c=cats.pop(0)
+    if c in seen or len(seen)>25: continue
+    seen.add(c)
+    for m in g(C+urllib.parse.urlencode(dict(action="query",format="json",list="categorymembers",cmtitle=c,cmlimit=200))).get("query",{}).get("categorymembers",[]):
+        if m["ns"]==14: cats.append(m["title"])
+        elif m["ns"]==6: T[m["title"]]=1
+for q in ["Zippo","Zippo lighter flame","Bradford Pennsylvania Main Street"]:
+    for m in g(C+urllib.parse.urlencode(dict(action="query",format="json",list="search",srsearch=q,srnamespace=6,srlimit=40))).get("query",{}).get("search",[]):
+        if re.search("zippo|bradford",m["title"],re.I): T[m["title"]]=1
+print("titles",len(T)); L=list(T)[:110]
+for a in range(0,len(L),40):
+    for x in g(C+urllib.parse.urlencode(dict(action="query",format="json",titles="|".join(L[a:a+40]),prop="imageinfo",iiprop="url|size|extmetadata|mime",iiurlwidth=1920))).get("query",{}).get("pages",{}).values():
+        if "imageinfo" not in x: continue
+        i=x["imageinfo"][0]
+        if i["mime"] not in("image/jpeg","image/png") or i["width"]<800 or len(cred)>=60: continue
+        o=f"t/p{len(cred):02d}.jpg"; subprocess.run(["curl","-sSL","-m","120","-A",UA["User-Agent"],"-o",o,i.get("thumburl") or i["url"]])
+        e=i["extmetadata"]; cred[o]=dict(title=x["title"],license=e.get("LicenseShortName",{}).get("value",""),author=re.sub("<[^>]+>","",e.get("Artist",{}).get("value",""))[:80],page=i.get("descriptionurl")); print("GOT",o,x["title"],cred[o]["license"],i["width"],flush=True)
+for i,o in [("gov.fdr.257","fdr"),("Alchemis1940","hollywood40")]:
+    m=g(f"https://archive.org/metadata/{i}"); f=[x for x in m.get("files",[]) if x["name"].lower().endswith(".mp4") and int(x.get("size",0))<700e6]
+    if f:
+        x=max(f,key=lambda x:int(x["size"])); subprocess.run(["curl","-sSL","-m","900","-A",UA["User-Agent"],"-o",f"t/{o}.mp4",f"https://archive.org/download/{i}/"+urllib.parse.quote(x["name"])]); print("GOT",o,x["size"])
 json.dump(cred,open("t/credits.json","w"),indent=1)
