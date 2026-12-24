@@ -40,7 +40,12 @@ The engine prints a "VIRAL CHECK" warning whenever a story breaks one of these r
 Every episode closes by asking viewers to like, share and subscribe for more, and points to the filmmortal.com link in the description.
 
 ## Brand tags
-Tag every brand with its real, verified @ account on every platform. List and rules: docs/BRAND-TAGS.md
+Tag every brand with its real, verified @ account on every platform. Only brands: no actors, singers or movie accounts. List and rules: docs/BRAND-TAGS.md
 
 ## Never delete posts with views
 Sal, 2026-12-23: do not delete any post, on any platform, that already has views. Fix the caption instead, or leave it up. Check the view count and tell Sal before suggesting any deletion.
+
+Posts that already have a lot of views: do not edit or delete them at all.
+
+## Viral hashtags on every upload
+Sal, 2026-12-23: every upload, on every platform, gets viral hashtags. Instagram and TikTok allow 5 at most, so use #fyp #viral plus 3 about the video (the movie, the star, the topic). Example: #fyp #viral #topgun #tomcruise #movies
