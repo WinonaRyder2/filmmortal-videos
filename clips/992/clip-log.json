@@ -1,0 +1,38 @@
+{
+  "episode": "992-test",
+  "clips": [
+    {
+      "name": "liquid-iv",
+      "src": "/tmp/rt/clips/008/memento.mp4",
+      "official": true,
+      "credit": "LIQUID I.V. · YOUTUBE",
+      "brand": "Liquid I.V.",
+      "scene": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "via": "in repo"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 1,
+      "clip": "liquid-iv",
+      "brand": "Liquid I.V.",
+      "what": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "source": "/tmp/rt/clips/008/memento.mp4",
+      "in": 29.54,
+      "out": 32.61,
+      "seconds_used": 3.07,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 5,
+      "clip": "liquid-iv",
+      "brand": "Liquid I.V.",
+      "what": "YOUR FRIENDLY NEIGHBORHOOD HYDRATION BRAND | Spider-Man: Brand New Day x Liquid I.V.",
+      "source": "/tmp/rt/clips/008/memento.mp4",
+      "in": 27.15,
+      "out": 40.48,
+      "seconds_used": 13.33,
+      "audio_confirmed": true
+    }
+  ]
+}

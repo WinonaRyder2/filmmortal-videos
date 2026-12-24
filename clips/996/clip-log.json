@@ -1,0 +1,67 @@
+{
+  "episode": "996-test",
+  "clips": [
+    {
+      "name": "desert-rose",
+      "src": "/tmp/rt/clips/008/desert-rose.mp4",
+      "official": false,
+      "credit": "STING · YOUTUBE",
+      "brand": "Desert Rose",
+      "scene": "Sting - Desert Rose",
+      "via": "in repo"
+    },
+    {
+      "name": "memento",
+      "src": "/tmp/rt/clips/008/memento.mp4",
+      "official": false,
+      "credit": "MEMENTO (2000) · YOUTUBE",
+      "brand": "Memento",
+      "scene": "Memento - Jaguar Dealership",
+      "via": "in repo"
+    },
+    {
+      "name": "mad-men",
+      "src": "/tmp/rt/clips/008/mad-men.mp4",
+      "official": false,
+      "credit": "MAN TALK · YOUTUBE",
+      "brand": "Mad Men",
+      "scene": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "via": "in repo"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 3,
+      "clip": "desert-rose",
+      "brand": "Desert Rose",
+      "what": "Sting - Desert Rose",
+      "source": "/tmp/rt/clips/008/desert-rose.mp4",
+      "in": 0.0,
+      "out": 29.8,
+      "seconds_used": 29.8,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 4,
+      "clip": "memento",
+      "brand": "Memento",
+      "what": "Memento - Jaguar Dealership",
+      "source": "/tmp/rt/clips/008/memento.mp4",
+      "in": 27.15,
+      "out": 40.48,
+      "seconds_used": 13.33,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 5,
+      "clip": "mad-men",
+      "brand": "Mad Men",
+      "what": "Mad Men Jaguar Sales Pitch \"At Last Something Beautiful You Can Truly Own\"",
+      "source": "/tmp/rt/clips/008/mad-men.mp4",
+      "in": 4.58,
+      "out": 14.61,
+      "seconds_used": 10.03,
+      "audio_confirmed": true
+    }
+  ]
+}

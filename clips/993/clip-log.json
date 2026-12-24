@@ -1,0 +1,27 @@
+{
+  "episode": "993-test",
+  "clips": [
+    {
+      "name": "tom-petty",
+      "src": "/tmp/rt/clips/008/memento.mp4",
+      "official": true,
+      "credit": "ROCKSTAR GAMES · YOUTUBE",
+      "brand": "Tom Petty",
+      "scene": "Grand Theft Auto VI Trailer 1",
+      "via": "in repo"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 5,
+      "clip": "tom-petty",
+      "brand": "Tom Petty",
+      "what": "Grand Theft Auto VI Trailer 1",
+      "source": "/tmp/rt/clips/008/memento.mp4",
+      "in": 1.0,
+      "out": 7.03,
+      "seconds_used": 6.03,
+      "audio_confirmed": true
+    }
+  ]
+}

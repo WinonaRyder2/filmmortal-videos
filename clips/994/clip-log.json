@@ -1,0 +1,47 @@
+{
+  "episode": "994-test",
+  "clips": [
+    {
+      "name": "samsung",
+      "src": "/tmp/rt/clips/008/austin-powers.mp4",
+      "official": true,
+      "credit": "SAMSUNG US · YOUTUBE",
+      "brand": "Samsung",
+      "scene": "A brand new shape for a Brand New Day | Samsung",
+      "via": "in repo"
+    },
+    {
+      "name": "bmw",
+      "src": "/tmp/rt/clips/008/memento.mp4",
+      "official": true,
+      "credit": "BMW · YOUTUBE",
+      "brand": "BMW",
+      "scene": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+      "via": "in repo"
+    }
+  ],
+  "shots": [
+    {
+      "scene": 3,
+      "clip": "samsung",
+      "brand": "Samsung",
+      "what": "A brand new shape for a Brand New Day | Samsung",
+      "source": "/tmp/rt/clips/008/austin-powers.mp4",
+      "in": 1.0,
+      "out": 7.0,
+      "seconds_used": 6.0,
+      "audio_confirmed": true
+    },
+    {
+      "scene": 4,
+      "clip": "bmw",
+      "brand": "BMW",
+      "what": "Swing into action with Spider-Man and the BMW iX3 in the new Spider-Man: Brand New Day.",
+      "source": "/tmp/rt/clips/008/memento.mp4",
+      "in": 1.0,
+      "out": 7.03,
+      "seconds_used": 6.03,
+      "audio_confirmed": true
+    }
+  ]
+}
