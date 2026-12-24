@@ -1,0 +1,17 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "But a brand that never pays for its scenes doesn't get to pick them, either.",
+  "In August 1965, CBS News showed America a Marine in Vietnam, holding a cigarette lighter to the roof of a village home. Soldiers started using the brand name as a word for it. A Zippo raid.",
+  "No marketing department on earth would sign off on that. But when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof."
+ ],
+ "text": "But a brand that never pays for its scenes doesn't get to pick them, either.\n\nIn August 1965, CBS News showed America a Marine in Vietnam, holding a cigarette lighter to the roof of a village home. Soldiers started using the brand name as a word for it. A Zippo raid.\n\nNo marketing department on earth would sign off on that. But when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof."
+}

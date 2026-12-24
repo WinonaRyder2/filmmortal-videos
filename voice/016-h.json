@@ -1,0 +1,25 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "First, the quick version of where it came from.",
+  "1932. Bradford, Pennsylvania. The middle of the Great Depression. A man named George Blaisdell is standing outside a country club, watching a well-dressed friend light a cigarette with an ugly, clunky lighter from Austria.",
+  "So he asks him. Why don't you get one that looks decent?",
+  "And the man says, because it works.",
+  "That's the whole company, right there. Blaisdell builds a better one. It opens with one thumb, and it stays lit in the wind. He sells it for a dollar ninety-five, with a promise that sounds like a good way to go broke. It works, or we fix it free. Forever.",
+  "In the first full year, he sells about eleven hundred of them. Three a day.",
+  "Then comes the war. Zippo stops selling to the public, and everything it makes goes to the American military. In August 1944, Ernie Pyle, the most famous war reporter in the country, calls it the most coveted thing in the army.",
+  "And the soldiers brought the habit home.",
+  "By 1952, the company is making nine and a half million dollars a year. By 1996, an estimated hundred and fifty million. Today, the company says it's closing in on seven hundred million lighters made.",
+  "But a lot of companies make a good product. Almost none of them end up in two thousand movies.",
+  "So how did that happen? What was the deal?"
+ ],
+ "text": "First, the quick version of where it came from.\n\n1932. Bradford, Pennsylvania. The middle of the Great Depression. A man named George Blaisdell is standing outside a country club, watching a well-dressed friend light a cigarette with an ugly, clunky lighter from Austria.\n\nSo he asks him. Why don't you get one that looks decent?\n\nAnd the man says, because it works.\n\nThat's the whole company, right there. Blaisdell builds a better one. It opens with one thumb, and it stays lit in the wind. He sells it for a dollar ninety-five, with a promise that sounds like a good way to go broke. It works, or we fix it free. Forever.\n\nIn the first full year, he sells about eleven hundred of them. Three a day.\n\nThen comes the war. Zippo stops selling to the public, and everything it makes goes to the American military. In August 1944, Ernie Pyle, the most famous war reporter in the country, calls it the most coveted thing in the army.\n\nAnd the soldiers brought the habit home.\n\nBy 1952, the company is making nine and a half million dollars a year. By 1996, an estimated hundred and fifty million. Today, the company says it's closing in on seven hundred million lighters made.\n\nBut a lot of companies make a good product. Almost none of them end up in two thousand movies.\n\nSo how did that happen? What was the deal?"
+}

@@ -1,182 +1,251 @@
-# 00 COLD OPEN
-@CLICK | Black screen. One real Zippo click, open and close. Nothing else.
+# EP016 Zippo: THE HOLLYWOOD DEAL (v2, replaces the documentary cut)
+Scenes play in full with their own sound. No voice over them.
+
+## HOOK
+[SCENE click, 6s] The click, black screen
+[SCENE superman, 15s] The Marlboro truck fight, right after the first click lines
 You know that sound.
-@CLICK | Second click, close-up of the lid.
+
 It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies. And the company that makes it says it has never paid a single dollar to be there.
+
 It's a Zippo. And that shouldn't be possible. Because brands pay a fortune to be in movies.
-@superman | 6s | The Marlboro truck
+
 In 1979, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. For a James Bond movie, the price of putting cigarettes on screen was three hundred fifty thousand dollars. And in 1983, Sylvester Stallone signed a letter promising to use one tobacco company's products in five of his movies. His price? Half a million dollars.
+
 And Zippo? By its own account, nothing. Zero dollars.
+
 Do the math on that. If Zippo had paid the Superman price for every one of those movies, the bill would be eighty-five million dollars.
+
 So how does a metal lighter from a small town in Pennsylvania become one of the most famous props in Hollywood, for free?
+
 The answer goes through a country club, two wars, a mob hospital, an air vent, and a sound so famous that the company went to the government and asked to own it.
+
 And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not.
-# 01 THE UGLY LIGHTER
-Bradford, Pennsylvania. 1932. The middle of the Great Depression.
-George Blaisdell is not a winner. He hated school and quit in the fifth grade. He ended up at a military academy. It kicked him out after two years. He put his money into the oil business, and then the Depression crushed the oil business.
-One night he's standing outside the Bradford Country Club, and he sees a friend, a well-dressed man, lighting a cigarette with an ugly, clunky lighter from Austria. It takes two hands. It looks terrible.
-So Blaisdell asks him the obvious question. You're all dressed up. Why don't you get a lighter that looks decent?
+
+## WHERE IT CAME FROM
+First, the quick version of where it came from.
+
+1932. Bradford, Pennsylvania. The middle of the Great Depression. A man named George Blaisdell is standing outside a country club, watching a well-dressed friend light a cigarette with an ugly, clunky lighter from Austria.
+
+So he asks him. Why don't you get one that looks decent?
+
 And the man says, because it works.
-That's it. That's the whole company. Everything that comes after this, the soldiers, the movies, the hundreds of millions of lighters, comes out of that one answer. It works.
-Blaisdell tries the easy way first. He imports the Austrian lighters for twelve cents each and tries to sell them for a dollar. They flop.
-So he decides to build a better one. He rents a room over a garage for ten dollars a month. He has two hundred sixty dollars' worth of equipment, and two employees.
-He makes the case smaller, so it fits in one hand. He attaches the lid with a hinge, so you can open it with a thumb. And he keeps the best part of the Austrian design, the little metal chimney with holes in it. That chimney is why the flame stays lit in the wind.
-He needs a name. There's another new invention he likes the sound of. The zipper. He plays with the word, and lands on Zippo.
-The price is a dollar ninety-five. Remember, this is 1933. That's real money.
-In the whole first year, he sells about eleven hundred of them. That's three a day.
-# 02 THE CRAZY PROMISE
-With numbers like that, most companies would cut the price. Blaisdell did something else. He made a promise that sounds like a good way to go broke.
-It works, or we fix it free.
-Not for ninety days. Not for a year. Forever. No receipt. It doesn't matter how old it is, or who owned it first.
-Think about what that means. He's selling a thing you buy once. And then he's promising to keep it alive, for nothing, for the rest of your life. And your kid's life.
-It's still true today. By the company's count, it has done around eight million repairs. And Zippo says nobody has ever been charged for one.
-But a promise doesn't help if nobody knows about it. So in the late 1930s, Blaisdell bets three thousand dollars on one full-page ad in Esquire magazine. It barely moves the needle.
-What finally works is almost embarrassing. Punchboards. They were little gambling games on store counters. You paid a few cents, you punched a hole, and maybe you won a prize. The prize was a Zippo. More than three hundred thousand lighters went out the door that way, until punchboards were outlawed in 1940.
-So picture where they are. A decent little company. A great product. A strange guarantee. And their best sales trick just became illegal.
-Then came Pearl Harbor.
-# 03 THE MOST WANTED THING IN THE ARMY
-When America enters the war, Zippo stops selling to the public. Everything it makes goes to the military.
-There's one problem. Brass is needed for the war. So Zippo makes the case out of cheap steel. And cheap steel rusts. So they spray it with thick black paint and bake it, and the paint comes out cracked and rough, like old leather. They called it black crackle.
-It turned out to be perfect. It didn't shine. In a foxhole, at night, shiny gets you killed.
-Now think about what a lighter means to a soldier in 1944. It's not about looking cool. It heats your food. It lights a stove. It gives you a few seconds of light to read a letter from home. And it works in the wind, and in the rain, with one hand.
-The most famous war reporter in America was a man named Ernie Pyle. He lived with the troops, and wrote about ordinary soldiers. Blaisdell sent him lighters, and Pyle gave them away to the men he met.
-In August 1944, Pyle told the whole country what he was seeing. He wrote that the Zippo was, quote, the most coveted thing in the army.
-Not the food. Not the whiskey. The lighter.
-You can't buy an ad like that. And here's the thing nobody planned. A whole generation of men came home from that war with the same habit in their thumb.
-@CLICK | Click, over black and white footage of soldiers coming home
-And a lot of those men went to work in Hollywood. Or bought a ticket.
-# 04 HOLLYWOOD FALLS IN LOVE
-The company traces its movie career back to 1942, and to a pretty good place to start. Casablanca.
-@casablanca | 10s | Rick at his table in the cafe, smoke in the light
-And once the war was over, it was everywhere. If you wanted to show that a man had been a soldier, you didn't need a speech. You put a Zippo in his hand.
-Look at From Here to Eternity. 1953. Eight Academy Awards. Donna Reed and Montgomery Clift are two lonely people in Hawaii, just before Pearl Harbor. And a Zippo starts the romance.
-@eternity | 20s | Donna Reed and Montgomery Clift, the lighter
-And here's where we should talk about what a prop actually does.
-Watch an actor with nothing in his hands. He doesn't know what to do with them. Now give him a lighter. Suddenly he can stall. He can think. He can flirt. He can threaten somebody without raising his voice. He can decide something, right in front of you, without a single word.
-Russell Bobbitt knows this better than almost anyone. He's the prop master behind Marvel movies. He says a Zippo fits a character who's cool, who can take care of himself, and who's a little bit of a rebel. And he says nothing you see on a movie set is there by accident.
-A good prop has to do three things. It has to look good in a close-up. It has to tell you who's holding it. And it has to work. Every take. First try. With two hundred people standing around, waiting.
-And what did that man say, outside the country club?
-Because it works.
-# 05 THE DEAL
+
+That's the whole company, right there. Blaisdell builds a better one. It opens with one thumb, and it stays lit in the wind. He sells it for a dollar ninety-five, with a promise that sounds like a good way to go broke. It works, or we fix it free. Forever.
+
+In the first full year, he sells about eleven hundred of them. Three a day.
+
+Then comes the war. Zippo stops selling to the public, and everything it makes goes to the American military. In August 1944, Ernie Pyle, the most famous war reporter in the country, calls it the most coveted thing in the army.
+
+And the soldiers brought the habit home.
+
+By 1952, the company is making nine and a half million dollars a year. By 1996, an estimated hundred and fifty million. Today, the company says it's closing in on seven hundred million lighters made.
+
+But a lot of companies make a good product. Almost none of them end up in two thousand movies.
+
+So how did that happen? What was the deal?
+
+## THE DEAL
+[SCENE superman, 45s] Superman II truck fight
+[SCENE licence, 30s] Bond and the Lark pack
 So let's talk about the deal. Because people love to say that Zippo had some big deal with the Hollywood studios.
+
 Here's what was going on around them.
+
 In the late seventies and eighties, tobacco companies were buying their way into movies. We know, because their own files came out later, and because Congress went digging.
-@superman | 12s | The truck fight, Marlboro logo in full view
+
 Superman Two. Philip Morris, forty-two thousand, five hundred dollars. That's a Marlboro truck, in a movie kids lined up to see.
+
 Supergirl. Thirty thousand dollars, for Eve cigarettes.
-@licence | 10s | Bond, the Lark pack
+
 Licence to Kill. Three hundred fifty thousand dollars, for Lark.
+
 And then there's the letter. April 28th, 1983. Sylvester Stallone, to a company that worked for Brown and Williamson. He guaranteed he would use their tobacco in no less than five feature films. The fee was five hundred thousand dollars.
+
 That's what a deal looked like. A price. A contract. A signature.
+
 Now here's Zippo's side. A company marketing manager named Patrick Grandy put it as plainly as you can. He said Zippo has never paid for product placement. The company still says it on its own website. It says it auditioned, and earned every role.
+
 Now, that's the company talking about itself. So be fair about it. Zippo did work the angles. When a movie made its lighter a star, Zippo sponsored the party. It handed out free lighters. It sold special editions. It teamed up with a Hollywood prop master to tell the story on camera. That's marketing, and it's smart marketing. But a fee? A contract? A check to a studio? None has ever been made public.
+
 So there was a deal. It just wasn't written down. Hollywood got one of the most dependable props in the business. And Zippo got two thousand commercials that nobody could skip.
+
 In 1998, the big tobacco settlement shut the door on cigarette companies paying to be in movies. The cigarettes had to stop buying their way in.
+
 The lighter didn't have to change a thing.
-# 06 FIFTEEN SECONDS IN THE GODFATHER
-Now let's watch it work. This might be the greatest fifteen seconds a lighter ever had. And Zippo proudly counts it as one of its own.
-New York. 1945. Somebody has tried to kill the Godfather, and he's lying in a hospital bed with nobody guarding him. His son Michael is not a gangster. He's the good one. The college kid. The war hero. The one who was supposed to stay clean.
-He knows killers are on the way. And the only help he has is Enzo, a baker, who came to bring flowers.
-So the two of them stand out front with their hands in their coats, and pretend to have guns.
-@godfather | 45s | The car pulls up, looks, drives off. Enzo tries to light his cigarette. Michael does it for him, and looks at his own hands
-Did you catch it?
-Enzo's hands are shaking so hard he can't get the thing lit. So Michael takes the lighter. One flick. And then he stops, and he looks at his own hand.
-It isn't shaking.
-Nobody says a word about it. But that's the moment. That's when Michael Corleone finds out who he is. The good son just learned that he's calm when people come to kill him. And he learned it from a lighter.
-Francis Ford Coppola could have written him a speech. He didn't need one. He had a Zippo.
-Now ask yourself what a brand would pay for that. The turning point of maybe the greatest American movie ever made, and your product is in the middle of the frame, and it works on the first try.
-It wasn't an ad. If it had been an ad, it would have ruined the scene.
-# 07 THE ZIPPO WAR
-There's another side to this story, and we're not going to skip it.
-In Vietnam, the Zippo came along again. One historian's estimate is that American troops bought as many as half a million of them there.
-And they did something new with them. They had them engraved. In little shops outside the bases. Names. Maps. Dates. Jokes. Prayers. Some of them are funny. Some of them are so angry they're hard to read. In a war where a lot of men felt that nobody was listening, they wrote it on the lighter.
-One of those lighters may have saved a man's life. Sergeant Andres Martinez said an enemy bullet hit him in the left chest pocket, right where he kept his Zippo. The lighter took the bullet. In March 1966, the company told that story in a full-page ad in Life magazine.
-But by then, America had already seen a different picture.
-August 5th, 1965. The CBS Evening News. A reporter named Morley Safer is with the Marines in a village called Cam Ne.
-@camne | 20s | The original CBS footage, with its own sound. A Marine holds a lighter to a thatched roof
-A Marine holds a cigarette lighter to the roof of a home, and it goes up. Safer reported that as many as a hundred and fifty houses were burned. The Marines' own report counted fifty-one structures, and said they had taken fire from the village. People still argue about that day. But nobody who saw it forgot it.
-Soldiers started using the brand name as a word for it. A Zippo raid. A Zippo mission. The flame-throwing tanks were called Zippos too.
-No company wants that. No marketing department on earth would sign off on it. But it's what happens when a product becomes part of real life. You don't get to pick the scenes.
-And when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof.
-@platoon | 15s | The village burns
-Platoon. Apocalypse Now. The same little click. A completely different feeling.
-# 08 BRUCE WILLIS AND THE AIR VENT
-By the eighties, the lighter had a new job. It wasn't just showing you who a man was. It was saving his life.
-Christmas Eve. Los Angeles. A New York cop is crawling through the guts of a skyscraper with no shoes on. He has a gun, a radio, and one tiny light.
-@diehard | 30s | The air vent, "Come out to the coast"
-That little flame is doing the work of an entire lighting crew. It shows you his face. It shows you how tight the space is. And it tells you he's alone.
-And in the sequel, he goes from using it as a flashlight to using it as a weapon. The bad guys are getting away. They're on a plane, on a runway, in the snow. And they're leaking fuel.
-@diehard2 | 30s | The lighter hits the fuel, the fire chases the plane
-One lighter. One airplane. One profile of the company even says Bruce Willis won't use any other brand on screen.
-Then there's Indiana Jones and The Last Crusade. Indy and his father are tied up, back to back, in a castle full of Nazis. Indy has a lucky lighter with a four-leaf clover on it. All they have to do is burn through the rope.
-So his dad takes a turn.
-@crusade | 40s | Connery burns the rope, drops the lighter, sets the room on fire
-It's one of the funniest scenes in the whole series. And it only works because the lighter does. That's the joke. The Zippo is the one thing in that room that does its job.
-# 09 THE LIGHTER GETS A PERSONALITY
-In the nineties, directors figured something out. You can hear a Zippo before you see it. And that makes it scary.
-@reservoir | 20s | Mr. Blonde, gasoline can in one hand. Cut before anything graphic
-Reservoir Dogs. A man, a gas can, and a lighter. You already know what he's going to do. The click tells you.
-For Lethal Weapon Three, it went into the music. The story goes that Eric Clapton was chain-smoking in the recording session, and they liked the rhythm of his lighter so much that they put the click in the song.
-Kids got it too. In Hocus Pocus, a teenager scares off three witches with one. Bobbitt, the prop master, taught the actor to flick it open, and says he practiced all day and all night.
-And in X-Men Two, a kid called Pyro can control fire, but he can't make it. So he carries a lighter with a shark on it, everywhere he goes.
-@pyro | 20s | The museum scene, the flick, the flame jumps
-Click. Click. Click. That's not a prop any more. That's a nervous habit. That's a threat. That sound is his whole character.
-In Ocean's Eleven, a lighter helps take down a casino. In Four Rooms, a man bets his own finger on whether it will light ten times in a row. Even WALL-E, a robot alone on an empty planet, finds one in the trash, and keeps it.
-And then in 2010, a movie came along where the lighter was pretty much the only other actor.
-@buried | 30s | Total darkness. The click. The flame. Ryan Reynolds in the coffin
-It's called Buried. One man. One box. Ninety-five minutes. By Zippo's count, the lighter is on screen for about three quarters of the movie. Ryan Reynolds burned his fingers on it making the film. And when the people from Zippo met him at the premiere, they say he looked at them and said, oh. My co-star.
-# 10 THE ONE THAT ISN'T
-Which brings us to the promise we made you.
-One of the most famous lighters in movie history. 1995. The Usual Suspects.
-If you've never seen it, this is your warning. We're about to spoil one of the best endings ever filmed. Skip ahead three minutes.
-A small, limping, nervous man named Verbal Kint has spent the whole movie telling a story to the police. He's weak. His hand doesn't work right. He can't even light his own cigarette.
-And then they let him go. They give him back his things. One watch. Gold. One cigarette lighter. Gold.
-@suspects | 60s | He walks out. The limp disappears. The hand opens. He lights the cigarette
-The limp goes away. The bad hand opens up. And he flicks that lighter like a man who's done it ten thousand times.
-Put that scene on any list of great Zippo moments, and people will nod.
-But look at it. It's slim. It's elegant. It's gold. Collectors have argued over it for years, and the name that keeps coming up is Dunhill. An English luxury brand. A rich man's lighter.
-And that's the clue. It was there from the first scene. The harmless little guy was carrying a rich man's lighter the whole time. If it had been a Zippo, it would have been the wrong lighter. A Zippo belongs to a soldier. A cop. A drifter. Keyser Söze was never any of those things.
-But there is a Zippo in the movie. Earlier on, when the crew goes after the crooked police, one gets dropped on a car soaked in fuel.
-Same movie. Two lighters. The Zippo does the dirty work. The Dunhill keeps the secret.
-That's how much one little prop can say.
-# 11 THE NUMBERS
-So did all of this sell lighters? Let's look at the money.
-1933. The first year. About eleven hundred lighters.
-1952. The company is bringing in nine and a half million dollars a year.
-Then it gets stuck. All through the seventies and into the early eighties, sales sit at about thirty million dollars a year. Disposable lighters are everywhere. You could buy one for pocket change, and throw it away. In 1989, USA Today wrote Zippo off as a dead brand.
-Now look at what happened next. Die Hard, 1988. The Last Crusade, 1989. Die Hard Two, 1990. Reservoir Dogs, 1992. The brand was all over the biggest screens in the world.
-And by 1996, estimated sales hit a record. A hundred and fifty million dollars. That's five times where it had been stuck. The factory was turning out eighty thousand lighters a day. In the middle of the nineties, Zippo was selling about eighteen million lighters a year.
-Did the movies do that? Not on their own, and we won't tell you they did. The company got a new boss in 1986. It went hard after collectors, and it sold like crazy overseas. By 1995, about sixty-five percent of its sales were outside the United States.
+
+## WHAT ZIPPO GOT
+So what did Zippo get out of it?
+
+Start with the money. All through the seventies and into the early eighties, Zippo was stuck at about thirty million dollars a year. In 1989, USA Today wrote it off as a dead brand.
+
+Now look at what was in theaters. Die Hard, 1988. The Last Crusade, 1989. Die Hard Two, 1990. Reservoir Dogs, 1992.
+
+By 1996, estimated sales had hit a hundred and fifty million dollars. Five times where it had been stuck.
+
+Was that all the movies? No. The company got a new boss in 1986, it went hard after collectors, and it sold like crazy overseas. By 1995, about sixty-five percent of its sales were outside the United States.
+
 But think about why somebody in Tokyo wanted a lighter from Bradford, Pennsylvania. Where do you think they saw one?
-Then the world changed. People stopped smoking. In 1965, forty-two percent of American adults smoked. By 2001, it was about twenty-three percent. In 2005, lighters were banned from airplanes, and the boss at Zippo figured that could cost up to thirty percent of sales. And in China, counterfeiters were reportedly making forty-five thousand fake Zippos a day.
-By 2011, sales had dropped from eighteen million lighters a year, to about twelve million.
-That should have been the end. A lighter company, in a world that quit smoking.
-# 12 THE SOUND THEY OWN
-So what do you do when people don't need your product any more?
-You figure out what they were really buying.
-@CLICK | One click. Hold the silence after it.
-They were buying that.
-Zippo had tried to register that sound as a trademark back in 1999. After about two years, it gave up. It's hard to own a noise. You have to prove that when people hear it, with nothing on the screen, they think of you, and only you.
-So in 2016, they tried again. And this time they brought evidence. A studio recording of the click. And statements from filmmakers, about more than two thousand movies.
-Think about that. All those scenes the company says it never paid for. Michael at the hospital. McClane in the vent. They turned into proof, in front of the United States government, that this sound belongs to one company.
-In 2018, they won. The sound of a Zippo opening, lighting, and closing is now a registered trademark, like the lion that roars before an MGM movie. Zippo's own research said more than three quarters of adults could name it just from the sound.
-People do love these things in a way that's hard to explain. A nearly perfect Zippo from 1933 sold at auction for thirty-seven thousand dollars. It cost a dollar ninety-five.
-And when Frank Sinatra was buried in 1998, his family is reported to have sent him off with the things he'd want with him. A bottle of Jack Daniel's. A pack of Camels. Ten dimes, in case he had to make a phone call. And a Zippo.
-# 13 WHY IT WORKED
-So where is Zippo now?
-It's still in Bradford, Pennsylvania. Every one of those lighters is still made there. The company says it makes between ten and fifteen million a year, and that it's closing in on seven hundred million, total. And estimates put its yearly sales at close to four hundred million dollars. That includes knives and outdoor gear, and that's part of the point. It found new things to light. Campfires. Candles. Grills.
-It outlived the disposable lighter that was supposed to kill it. And it outlived every one of those cigarette deals.
-And if you own a brand, any brand, here's what to take from this.
-First. Be useful to the story. Nobody writes a scene to sell a lighter. They write a scene, and then they need a light. If your product helps an actor do something, it gets to stay in the movie.
-Second. Say one thing about the person holding it. A Zippo says, this one can take care of himself. What does your product say?
-Third. Have a detail that people can't forget. For Zippo, it's a click. For somebody else, it's a color, or a shape, or the way a bottle opens.
-And last. It has to work. Because on a movie set, just like in a foxhole, nobody cares what your slogan is.
-In 1932, a man stood outside a country club, looked at an ugly lighter, and asked a simple question. Why do you use that thing?
+
+And then there's the part nobody saw coming. The sound.
+
+Zippo tried to register that click as a trademark back in 1999. After about two years, it gave up. It's hard to own a noise. You have to prove that people hear it, and think of you, and only you.
+
+So in 2016, they tried again. And this time they brought Hollywood with them. They handed over a studio recording of the click, and statements from filmmakers.
+
+In 2018, they won. The sound of a Zippo opening, lighting, and closing is a registered trademark, like the lion that roars before an MGM movie.
+
+So that's the real deal. The movies got a prop that works every time. And Zippo got sales, fame, and in the end, proof that it owns a sound.
+
+Now let's watch the scenes that did it.
+
+## THE ROMANCE: CASABLANCA, FROM HERE TO ETERNITY
+[SCENE casablanca, 45s] Rick alone at the table
+[SCENE eternity, 75s] Donna Reed, Montgomery Clift, the lighter
+The company traces its movie career back to 1942, and to a pretty good place to start. Casablanca.
+
+And once the war was over, it was everywhere. If you wanted to show that a man had been a soldier, you didn't need a speech. You put a Zippo in his hand.
+
+Look at From Here to Eternity. 1953. Eight Academy Awards. Donna Reed and Montgomery Clift are two lonely people in Hawaii, just before Pearl Harbor. And a Zippo starts the romance.
+
+And here's where we should talk about what a prop actually does.
+
+Watch an actor with nothing in his hands. He doesn't know what to do with them. Now give him a lighter. Suddenly he can stall. He can think. He can flirt. He can threaten somebody without raising his voice. He can decide something, right in front of you, without a single word.
+
+Russell Bobbitt knows this better than almost anyone. He's the prop master behind Marvel movies. He says a Zippo fits a character who's cool, who can take care of himself, and who's a little bit of a rebel. And he says nothing you see on a movie set is there by accident.
+
+A good prop has to do three things. It has to look good in a close-up. It has to tell you who's holding it. And it has to work. Every take. First try. With two hundred people standing around, waiting.
+
+And what did that man say, outside the country club?
+
 Because it works.
-More than ninety years later, that might be the best product placement deal in the history of Hollywood. And by the company's own account, it never cost a dime.
-@CLICK | Last click. The lid closes. The flame goes out. Black.
-# 14 ENDING
+
+## THE GODFATHER
+[SCENE godfather, 120s] Whole hospital steps scene: hands in coats, the car, the shaking hands, the light, Michael looks at his hand
+Now let's watch it work. This might be the greatest fifteen seconds a lighter ever had. And Zippo proudly counts it as one of its own.
+
+New York. 1945. Somebody has tried to kill the Godfather, and he's lying in a hospital bed with nobody guarding him. His son Michael is not a gangster. He's the good one. The college kid. The war hero. The one who was supposed to stay clean.
+
+He knows killers are on the way. And the only help he has is Enzo, a baker, who came to bring flowers.
+
+So the two of them stand out front with their hands in their coats, and pretend to have guns.
+
+Did you catch it?
+
+Enzo's hands are shaking so hard he can't get the thing lit. So Michael takes the lighter. One flick. And then he stops, and he looks at his own hand.
+
+It isn't shaking.
+
+Nobody says a word about it. But that's the moment. That's when Michael Corleone finds out who he is. The good son just learned that he's calm when people come to kill him. And he learned it from a lighter.
+
+Francis Ford Coppola could have written him a speech. He didn't need one. He had a Zippo.
+
+Now ask yourself what a brand would pay for that. The turning point of maybe the greatest American movie ever made, and your product is in the middle of the frame, and it works on the first try.
+
+It wasn't an ad. If it had been an ad, it would have ruined the scene.
+
+## VIETNAM
+[SCENE camne, 30s] The CBS report
+[SCENE platoon, 30s] The huts burn, nothing else
+But a brand that never pays for its scenes doesn't get to pick them, either.
+
+In August 1965, CBS News showed America a Marine in Vietnam, holding a cigarette lighter to the roof of a village home. Soldiers started using the brand name as a word for it. A Zippo raid.
+
+No marketing department on earth would sign off on that. But when Hollywood went back to that war, that image went with it. A soldier, a lighter, and a straw roof.
+
+## DIE HARD, DIE HARD 2, LAST CRUSADE
+[SCENE diehard, 75s] The air vent
+[SCENE diehard2, 75s] Fuel, fire, plane
+[SCENE crusade, 110s] Rope, dropped lighter, fire
+By the eighties, the lighter had a new job. It wasn't just showing you who a man was. It was saving his life.
+
+Christmas Eve. Los Angeles. A New York cop is crawling through the guts of a skyscraper with no shoes on. He has a gun, a radio, and one tiny light.
+
+That little flame is doing the work of an entire lighting crew. It shows you his face. It shows you how tight the space is. And it tells you he's alone.
+
+And in the sequel, he goes from using it as a flashlight to using it as a weapon. The bad guys are getting away. They're on a plane, on a runway, in the snow. And they're leaking fuel.
+
+One lighter. One airplane. One profile of the company even says Bruce Willis won't use any other brand on screen.
+
+Then there's Indiana Jones and The Last Crusade. Indy and his father are tied up, back to back, in a castle full of Nazis. Indy has a lucky lighter with a four-leaf clover on it. All they have to do is burn through the rope.
+
+So his dad takes a turn.
+
+It's one of the funniest scenes in the whole series. And it only works because the lighter does. That's the joke. The Zippo is the one thing in that room that does its job.
+
+## RESERVOIR DOGS, X2, BURIED
+[SCENE reservoir, 45s] Gas can and lighter, nothing bloody
+[SCENE hocus, 20s] Max and the witches
+[SCENE pyro, 60s] Museum scene
+[SCENE buried, 75s] Dark, click, flame
+In the nineties, directors figured something out. You can hear a Zippo before you see it. And that makes it scary.
+
+Reservoir Dogs. A man, a gas can, and a lighter. You already know what he's going to do. The click tells you.
+
+For Lethal Weapon Three, it went into the music. The story goes that Eric Clapton was chain-smoking in the recording session, and they liked the rhythm of his lighter so much that they put the click in the song.
+
+Kids got it too. In Hocus Pocus, a teenager scares off three witches with one. Bobbitt, the prop master, taught the actor to flick it open, and says he practiced all day and all night.
+
+And in X-Men Two, a kid called Pyro can control fire, but he can't make it. So he carries a lighter with a shark on it, everywhere he goes.
+
+Click. Click. Click. That's not a prop any more. That's a nervous habit. That's a threat. That sound is his whole character.
+
+In Ocean's Eleven, a lighter helps take down a casino. In Four Rooms, a man bets his own finger on whether it will light ten times in a row. Even WALL-E, a robot alone on an empty planet, finds one in the trash, and keeps it.
+
+And then in 2010, a movie came along where the lighter was pretty much the only other actor.
+
+It's called Buried. One man. One box. Ninety-five minutes. By Zippo's count, the lighter is on screen for about three quarters of the movie. Ryan Reynolds burned his fingers on it making the film. And when the people from Zippo met him at the premiere, they say he looked at them and said, oh. My co-star.
+
+## THE USUAL SUSPECTS
+[SCENE suspects, 120s] The walk, the limp goes, the lighter
+[SCENE suspects-fire, 30s] The police car burns
+Which brings us to the promise we made you.
+
+One of the most famous lighters in movie history. 1995. The Usual Suspects.
+
+If you've never seen it, this is your warning. We're about to spoil one of the best endings ever filmed. Skip ahead three minutes.
+
+A small, limping, nervous man named Verbal Kint has spent the whole movie telling a story to the police. He's weak. His hand doesn't work right. He can't even light his own cigarette.
+
+And then they let him go. They give him back his things. One watch. Gold. One cigarette lighter. Gold.
+
+The limp goes away. The bad hand opens up. And he flicks that lighter like a man who's done it ten thousand times.
+
+Put that scene on any list of great Zippo moments, and people will nod.
+
+But look at it. It's slim. It's elegant. It's gold. Collectors have argued over it for years, and the name that keeps coming up is Dunhill. An English luxury brand. A rich man's lighter.
+
+And that's the clue. It was there from the first scene. The harmless little guy was carrying a rich man's lighter the whole time. If it had been a Zippo, it would have been the wrong lighter. A Zippo belongs to a soldier. A cop. A drifter. Keyser Söze was never any of those things.
+
+But there is a Zippo in the movie. Earlier on, when the crew goes after the crooked police, one gets dropped on a car soaked in fuel.
+
+Same movie. Two lighters. The Zippo does the dirty work. The Dunhill keeps the secret.
+
+That's how much one little prop can say.
+
+## THE BILL
+[SCENE click, 5s] Last click, black
+So let's add it up.
+
+Superman Two, forty-two thousand, five hundred dollars. Licence to Kill, three hundred fifty thousand. Stallone, a promise of half a million.
+
+And Zippo. More than two thousand movies. By its own account, zero.
+
+Those cigarette deals are gone. The big tobacco settlement in 1998 shut the door on them. The lighter is still there.
+
+Because nobody writes a scene to sell a lighter. They write a scene, and then somebody needs a light. If your product helps an actor do something, it gets to stay in the movie.
+
+In 1932, a man asked a simple question outside a country club. Why do you use that thing?
+
+Because it works.
+
+That might be the best product placement deal in the history of Hollywood. And if you ask the company, it never cost a dime.
+
+## ENDING
 If you've got a brand, and you want it in a real movie, go to filmmortal dot com. The link is right below this video.
+
 If you learned something, hit like. Send this to the one friend who still carries a Zippo. And subscribe, because we've got a lot more of these coming.
+
 And tell us in the comments. What's the best lighter scene in any movie?
+
 See you on the next one.
