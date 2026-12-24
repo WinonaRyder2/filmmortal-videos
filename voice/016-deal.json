@@ -1,0 +1,24 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "So let's talk about the deal. And to understand it, you have to see what everybody else was doing.",
+  "It's the late 1930s. The golden age of Hollywood. And the biggest brand in the room is Lucky Strike.",
+  "We know exactly what it paid, because the contracts survived. In 1937 and 1938, the company behind Lucky Strike signed up forty-two actors. Clark Gable, ten thousand dollars. Gary Cooper, ten thousand. Joan Crawford, ten thousand. Barbara Stanwyck, Spencer Tracy, Carole Lombard. Ten thousand each. And some stars got a year's supply of cigarettes on top.",
+  "The studios were in on it too. They approved the ads, and every ad had to plug the new movie. Lucky Strike's ad agency even paid Warner Brothers nine hundred thirty-five thousand dollars to make a weekly radio show, promoting Warner Brothers movies.",
+  "That was the deal in old Hollywood. The brand got the star. The studio got free advertising. And everybody signed a contract.",
+  "Now look at Zippo. In its first full year, it sold eleven hundred lighters. It couldn't afford Clark Gable for an afternoon.",
+  "So George Blaisdell did what he could afford. During the war, he sent hundreds of free lighters to celebrities. He put them in famous hands, and let the lighter do the talking.",
+  "Think about what that cost. A Zippo was a dollar ninety-five. If he had given away a thousand of them, at full store price, that's less than two thousand dollars. Clark Gable got five times that, by himself.",
+  "And it stuck. Stars started giving them to each other. There's a Zippo from the 1950s signed, thanks, Dean and Jerry. That's Dean Martin and Jerry Lewis. There's one made for I Love Lucy. There's one from 1956 engraved, stolen from John Wayne.",
+  "You can't buy that. Nobody was hired to carry it. It was just the lighter that movie people had in their pockets."
+ ],
+ "text": "So let's talk about the deal. And to understand it, you have to see what everybody else was doing.\n\nIt's the late 1930s. The golden age of Hollywood. And the biggest brand in the room is Lucky Strike.\n\nWe know exactly what it paid, because the contracts survived. In 1937 and 1938, the company behind Lucky Strike signed up forty-two actors. Clark Gable, ten thousand dollars. Gary Cooper, ten thousand. Joan Crawford, ten thousand. Barbara Stanwyck, Spencer Tracy, Carole Lombard. Ten thousand each. And some stars got a year's supply of cigarettes on top.\n\nThe studios were in on it too. They approved the ads, and every ad had to plug the new movie. Lucky Strike's ad agency even paid Warner Brothers nine hundred thirty-five thousand dollars to make a weekly radio show, promoting Warner Brothers movies.\n\nThat was the deal in old Hollywood. The brand got the star. The studio got free advertising. And everybody signed a contract.\n\nNow look at Zippo. In its first full year, it sold eleven hundred lighters. It couldn't afford Clark Gable for an afternoon.\n\nSo George Blaisdell did what he could afford. During the war, he sent hundreds of free lighters to celebrities. He put them in famous hands, and let the lighter do the talking.\n\nThink about what that cost. A Zippo was a dollar ninety-five. If he had given away a thousand of them, at full store price, that's less than two thousand dollars. Clark Gable got five times that, by himself.\n\nAnd it stuck. Stars started giving them to each other. There's a Zippo from the 1950s signed, thanks, Dean and Jerry. That's Dean Martin and Jerry Lewis. There's one made for I Love Lucy. There's one from 1956 engraved, stolen from John Wayne.\n\nYou can't buy that. Nobody was hired to carry it. It was just the lighter that movie people had in their pockets."
+}

@@ -1,0 +1,22 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "You know that sound.",
+  "It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies.",
+  "It's a Zippo. And the way it got there is one of the smartest deals in the history of Hollywood.",
+  "Because back in the golden age, brands paid movie stars a fortune. In 1937 and 1938, one cigarette company paid Clark Gable, Gary Cooper and Joan Crawford ten thousand dollars each. Its total bill for the stars was two hundred eighteen thousand, seven hundred fifty dollars. That's more than three million in 2008 money.",
+  "Decades later, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. A James Bond movie cost another brand three hundred fifty thousand.",
+  "A little lighter company in Pennsylvania couldn't play that game. So its founder tried something else. He didn't send money. He sent lighters.",
+  "Today we're going to follow that lighter through the most famous scenes it was ever in. A mob hospital. An air vent. A burning runway. A coffin.",
+  "And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+ ],
+ "text": "You know that sound.\n\nIt's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies.\n\nIt's a Zippo. And the way it got there is one of the smartest deals in the history of Hollywood.\n\nBecause back in the golden age, brands paid movie stars a fortune. In 1937 and 1938, one cigarette company paid Clark Gable, Gary Cooper and Joan Crawford ten thousand dollars each. Its total bill for the stars was two hundred eighteen thousand, seven hundred fifty dollars. That's more than three million in 2008 money.\n\nDecades later, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. A James Bond movie cost another brand three hundred fifty thousand.\n\nA little lighter company in Pennsylvania couldn't play that game. So its founder tried something else. He didn't send money. He sent lighters.\n\nToday we're going to follow that lighter through the most famous scenes it was ever in. A mob hospital. An air vent. A burning runway. A coffin.\n\nAnd before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+}

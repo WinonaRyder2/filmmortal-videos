@@ -1,0 +1,21 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "And that's just the start of the list.",
+  "In Black Rain, Michael Douglas sits across from a man who's trying to buy him, takes a hundred-dollar bill, and lights it on fire. With a Zippo.",
+  "In Pork Chop Hill, it's Gregory Peck, in Korea. In The Green Berets, it's John Wayne, in Vietnam.",
+  "Collectors who track every lighter on screen have found one in Scarface. In The Big Lebowski. In Out of Sight. In Fight Club.",
+  "On television, there was one sitting in the living room on I Love Lucy.",
+  "And here's the one that's hard to believe. A Zippo spokesman told NPR that in one single year, 1996, there was a Zippo in every movie nominated for Best Picture. Fargo. Jerry Maguire. The English Patient. Shine. Secrets and Lies. All five.",
+  "No company on earth could buy that. There isn't enough money."
+ ],
+ "text": "And that's just the start of the list.\n\nIn Black Rain, Michael Douglas sits across from a man who's trying to buy him, takes a hundred-dollar bill, and lights it on fire. With a Zippo.\n\nIn Pork Chop Hill, it's Gregory Peck, in Korea. In The Green Berets, it's John Wayne, in Vietnam.\n\nCollectors who track every lighter on screen have found one in Scarface. In The Big Lebowski. In Out of Sight. In Fight Club.\n\nOn television, there was one sitting in the living room on I Love Lucy.\n\nAnd here's the one that's hard to believe. A Zippo spokesman told NPR that in one single year, 1996, there was a Zippo in every movie nominated for Best Picture. Fargo. Jerry Maguire. The English Patient. Shine. Secrets and Lies. All five.\n\nNo company on earth could buy that. There isn't enough money."
+}
