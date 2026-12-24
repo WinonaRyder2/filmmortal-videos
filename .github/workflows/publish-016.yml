@@ -1,0 +1,17 @@
+name: Publish EP016
+on: {push: {branches: [upload-016], paths: [go.txt]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat p/m.* > 016-zippo.mp4; cat p/v.* > 016-zippo-vertical.mp4; rm -r p
+          echo "80452714421f2c6e3ce20d7e8ac7513b460dd2974e6e271d5cc4a194f8991bf1  016-zippo.mp4" | sha256sum -c; echo "8c1583eb85609375530d36ded9cf80d5ed0f0ab70ea6fd98c1c148375d8ae9fd  016-zippo-vertical.mp4" | sha256sum -c
+          cp thumb.jpg 016-thumbnail.jpg; cp subs.srt 016-subtitles.srt
+          gh release create ep-016-zippo -R $GITHUB_REPOSITORY --target main -t "EP016 Zippo" -F desc.txt 016-zippo.mp4 016-zippo-vertical.mp4 016-thumbnail.jpg 016-subtitles.srt
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          ffmpeg -v error -y -i 016-zippo.mp4 -c:v libx264 -preset faster -b:v 4600k -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a copy -movflags +faststart 016-zippo-facebook.mp4
+          ls -la 016-zippo-facebook.mp4; gh release upload ep-016-zippo -R $GITHUB_REPOSITORY 016-zippo-facebook.mp4
