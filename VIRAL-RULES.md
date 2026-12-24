@@ -41,3 +41,6 @@ Every episode closes by asking viewers to like, share and subscribe for more, an
 
 ## Brand tags
 Tag every brand with its real, verified @ account on every platform. List and rules: docs/BRAND-TAGS.md
+
+## Never delete posts with views
+Sal, 2026-12-23: do not delete any post, on any platform, that already has views. Fix the caption instead, or leave it up. Check the view count and tell Sal before suggesting any deletion.
