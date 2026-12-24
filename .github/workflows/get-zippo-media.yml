@@ -1,0 +1,15 @@
+name: Get Zippo media
+on:
+  push:
+    paths: [tools/get_zippo_media.py]
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/get_zippo_media.py
+      - run: |
+          tar cf - t | split -b 900M -d - part
+          mkdir enc; for p in part*; do openssl cms -encrypt -binary -aes256 -outform DER -in $p -out enc/$p.enc tools/ep_pub.pem; done; ls -la enc
+      - uses: actions/upload-artifact@v4
+        with: {name: enc, path: enc, compression-level: 0, retention-days: 1}
