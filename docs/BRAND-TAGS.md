@@ -38,7 +38,6 @@ Checked 2026-12-23 ("-" means no official account found):
 | Secret | @secretdeodorant | @secretdeodorant |
 | Pandora | @theofficialpandora | @theofficialpandora |
 | Smirnoff | @smirnoff | - |
-| Friends | @friends | - |
 | Diet Coke | @dietcoke | @dietcoke |
 | Pottery Barn | @potterybarn | @potterybarn |
 | Ralph Lauren | @ralphlauren | @ralphlauren |
@@ -53,7 +52,6 @@ Checked 2026-12-23 ("-" means no official account found):
 | Pepsi | @pepsi | @pepsi |
 | Nike | @nike | @nike |
 | Adidas | @adidas | @adidas |
-| Run-DMC | @rundmc | not checked |
 | Rockstar Games | @rockstargames | @rockstargames |
 | PlayStation | @playstation | @playstation |
 | Miami Heat | @miamiheat | @miamiheat |
