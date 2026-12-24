@@ -30,3 +30,13 @@
 | Adults who smoked: 42% (1965), 23% (2001) | CDC: 42.4% and 22.8% | OK |
 
 Left out: "Zippo in every John Wayne movie" (can't be true for Westerns), WWII unit counts (sources clash).
+
+## Added for the final cut (Hollywood deal)
+| Claim | Source | Result |
+|---|---|---|
+| Lucky Strike's maker paid 42 stars $218,750 in 1937-38 (about $3.2M in 2008 money); Gable, Cooper, Crawford, Stanwyck, Tracy, Lombard $10,000 each | Lum et al., Tobacco Control 2008 (PMC2602591) | OK |
+| $935,000 to Warner Bros for a weekly radio show | Same | OK |
+| Blaisdell sent hundreds of lighters to celebrities during WWII | Reference for Business company history | OK |
+| Two Zippo marketing bosses say no paid placement | Family Business Magazine (Grandy); Marketing Week (Warfel) | OK, said as the company's claim |
+| Zippo in all five Best Picture nominees of 1996 | Grandy to NPR | OK, said as Zippo's claim |
+| Scarface, Lebowski, Out of Sight, Fight Club | Movie Smoke Database | OK, said as collectors' finding |
