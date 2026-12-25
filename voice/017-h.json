@@ -8,8 +8,5 @@
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts"
  ],
- "lines": [
-  "The McCallisters forgot Kevin. Nobody forgot the brands.",
-  "There are thirty-one of them in Home Alone. And one says this movie sold two hundred million dollars of its product."
- ]
+ "text": "The McCallisters forgot Kevin. Nobody forgot the brands.\n\nThere are thirty-one of them in Home Alone. And one says this movie sold two hundred million dollars of its product."
 }

@@ -8,10 +8,5 @@
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts"
  ],
- "lines": [
-  "Then there's Budget.",
-  "Everybody knew U-Haul. Everybody knew Ryder. Budget was the truck nobody thought of first.",
-  "So it got the ride everybody remembers. A desperate mom, a polka band, and one Budget truck, driving through the night to get her home for Christmas.",
-  "After the movie, Budget's sales reportedly went up sixteen percent."
- ]
+ "text": "Then there's Budget.\n\nEverybody knew U-Haul. Everybody knew Ryder. Budget was the truck nobody thought of first.\n\nSo it got the ride everybody remembers. A desperate mom, a polka band, and one Budget truck, driving through the night to get her home for Christmas.\n\nAfter the movie, Budget's sales reportedly went up sixteen percent."
 }

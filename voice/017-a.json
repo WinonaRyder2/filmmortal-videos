@@ -8,9 +8,5 @@
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts"
  ],
- "lines": [
-  "American Airlines got the best sprint in Christmas movies. The signs. The gate. The plane.",
-  "And when Mom finally realizes who's missing, she's sitting on American.",
-  "The next year, American's parent company grew ten percent, to twelve point nine billion dollars."
- ]
+ "text": "American Airlines got the best sprint in Christmas movies. The signs. The gate. The plane.\n\nAnd when Mom finally realizes who's missing, she's sitting on American.\n\nThe next year, American's parent company grew ten percent, to twelve point nine billion dollars."
 }

@@ -8,9 +8,5 @@
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts"
  ],
- "lines": [
-  "That spill starts the whole movie. The Pepsi goes over, Kevin gets sent upstairs, and in the mess, his plane ticket ends up in the trash.",
-  "And it worked on the audience too. Years later, researchers showed this exact scene to a room full of kids, then offered them a drink.",
-  "Of the kids who didn't see the Pepsi, forty-two percent picked Pepsi over Coke. Of the kids who did, sixty-two percent."
- ]
+ "text": "That spill starts the whole movie. The Pepsi goes over, Kevin gets sent upstairs, and in the mess, his plane ticket ends up in the trash.\n\nAnd it worked on the audience too. Years later, researchers showed this exact scene to a room full of kids, then offered them a drink.\n\nOf the kids who didn't see the Pepsi, forty-two percent picked Pepsi over Coke. Of the kids who did, sixty-two percent."
 }
