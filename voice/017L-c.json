@@ -1,0 +1,12 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "text": "So of course, Coke wanted in.\n\nTwo years later, Kevin got lost in New York. And this time, there wasn't a Pepsi in sight.\n\nKevin rides in a limo with a pizza and a Coke. And Fuller, the kid who couldn't stop drinking Pepsi? Now he's drinking Coke.\n\nCoke, Kellogg's and the other partners spent twenty-four million dollars on ads for the sequel. That's more than Fox was spending itself.\n\nThe movie opened in November. In December, Coke's sales volume jumped nine percent around the world. Home Alone 2 went on to make three hundred fifty-nine million dollars."
+}

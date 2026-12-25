@@ -1,0 +1,12 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "text": "Start with the spill.\n\nIt's the most important drink in the movie. The Pepsi goes over. Kevin gets sent upstairs. And in the mess, his plane ticket ends up in the trash. No Pepsi, no movie.\n\nBack then, one agency's price list was simple. Twenty-five hundred dollars to sit in the background. Eighteen thousand if an actor picked it up. Pepsi got something better than both. It got the plot.\n\nAnd it worked on the audience. Years later, researchers showed this exact scene to a room full of kids, then offered them a drink.\n\nOf the kids who didn't see the Pepsi, forty-two percent picked Pepsi over Coke. Of the kids who did, sixty-two percent. One scene. Twenty points."
+}

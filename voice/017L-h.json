@@ -1,0 +1,12 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "text": "Thirty-one brands. One movie. One kid left behind.\n\nHome Alone cost eighteen million dollars and made four hundred seventy-six million. But the movie wasn't the only thing that made money.\n\nOne brand said it sold two hundred million dollars of its product. One toy started out as a prop, and stores couldn't keep it on the shelf. And one brand spilled all over the kitchen table, and got replaced in the sequel by its biggest rival.\n\nThis is how Home Alone became the best Christmas present a brand ever got."
+}
