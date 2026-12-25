@@ -55,5 +55,10 @@ Checked 2026-12-23 ("-" means no official account found):
 | Rockstar Games | @rockstargames | @rockstargames |
 | PlayStation | @playstation | @playstation |
 | Miami Heat | @miamiheat | @miamiheat |
+| American Airlines | @americanair | @americanair |
+| Budget | @budget | - |
+
+YouTube (checked 2026-12-25): @Pepsi, @AmericanAirlines, @Budget, Tide is @tidelaundry (NOT @tide, that is a Hamburg TV station), Hasbro is @hasbrobrandsofficial. No Coca-Cola account confirmed.
+Facebook pages: Pepsi, American Airlines, Budget Car Rental.
 
 YouTube: Zippo is @zippo. Facebook: "Zippo" and "Alfred Dunhill" pages.
