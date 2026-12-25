@@ -1,0 +1,18 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "voices": [
+  "Algieba"
+ ],
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "Now, the money.",
+  "Home Alone cost eighteen million dollars to make. It made four hundred and seventy-six million.",
+  "Then came the tape. Pepsi, American Airlines and Fox put twenty-five million dollars behind it.",
+  "Pepsi put its own commercial on the tape, and gave you five dollars back when you bought the movie and a Pepsi. American put a flight discount in the box.",
+  "In three months, more than ten million tapes shipped. And Pepsi's count? Two hundred million dollars in sales."
+ ]
+}
