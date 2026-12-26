@@ -1,25 +1,25 @@
-# EP018 Bollywood scripts (v6, hits only, Dec 26 2026)
+# EP018 Bollywood scripts (v7, matched to the clips Muse delivered, Dec 26 2026)
+v7: no brand is named unless it is readable in a delivered clip or spoken in it. Lines marked IF CLIP only go in when that clip arrives and the brand is confirmed on it; otherwise they are cut. See "v7: clip checks" in 018-number-check.md.
 SCENE = the movie with its own Hindi sound, English subtitles, nobody talks over it. VO = narrator, muted footage behind.
 All money is in 2026 dollars. Small tag on every money card: "2026 dollars". Channel @iamslash5137. Teal text. No song longer than 8 seconds.
 
 # SHORT (about 2:50)
-Title: 3 Idiots Sold 54,000 Scooters?   |   Big text from frame one: 15 BRANDS
+Title: 3 Idiots Product Placement: The Ads You Missed   |   Big text from frame one: 15 BRANDS
+(v6 title "3 Idiots Sold 54,000 Scooters?" dropped: it says the movie sold them, and the 54,000 counts the whole Mahindra range. Sal can bring it back.)
 
 SCENE | Air India cabin: phone rings, Farhan collapses, plane turns back
-VO | You've seen this scene ten times. You probably missed the ad. He fakes a heart attack, the plane turns around, and the airline is in on it. | shots: Farhan in the aisle; Air India name | card 15 BRANDS
+VO | You've seen this scene ten times. You probably missed the ad. He fakes a heart attack, the plane turns around, and the airline is in on it. | shots: Farhan in the aisle; Air India plane at airindia.mp4 0:25 | card 15 BRANDS
 VO | Air India is one of about 15 brands behind 3 Idiots. A spot reportedly cost up to 243 thousand dollars. | card $243,000
-VO | But the clever part isn't where the brands are. It's when. Watch what's on screen every time your heart stops. | shots: hospital run, coma, baby
-SCENE | Rancho rides the scooter into the hospital
-VO | See the scooter? Mahindra Flyte. The spring and summer before the movie, Mahindra sold 13 thousand scooters. The spring and summer after? 54 thousand. | card 13,000 to 54,000
-SCENE | Raju in a coma, his friends begging him to wake up
-VO | Raju's in a coma. You're trying not to cry. And that's when the Airtel internet card comes out, and the Airtel tune starts to play. | shot: Airtel card close-up
-SCENE | Baby delivery: storm, power cut, Pia on the webcam, first cry
-VO | A storm. No power. A baby on the way. And the only person who knows what to do is on a webcam. So one thing has to work: the internet. In this movie, the internet is Airtel. | shots: dark room, Pia on screen, modem if readable
-VO | You didn't see an ad. You saw a baby saved. And that's the trick. Researchers tested it with a Bollywood movie: the deeper people were in the story, the fewer brands they remembered seeing. | shots: faces crying, cheering
-VO | Airtel had 119 million customers in India when this came out. A year later, 152 million. | card 119 to 152 MILLION
-SCENE | The lake, the reunion
-VO | And at the very end, the big reveal at the lake. A phone rings. Listen to the ringtone. Airtel again. | shot: the phone
-VO | But the biggest winner wasn't a product. It was this lake. The year the movie came out, 79 thousand tourists visited Ladakh. Two years later, 179 thousand. | card 79,000 to 179,000
+VO | But the clever part isn't where the brands are. It's when. Watch what's on screen when your heart stops. | shot: hospital run
+SCENE | Rancho rides the scooter into the hospital (scooter.mp4 0:00 to 0:06, then 0:07.4 on; skip the Sanjay Dutt shot at 0:07.0 to 0:07.3, it's from another movie)
+VO | Raju's father could die. And what is he riding to the hospital on? A Mahindra Flyte. | small label MAHINDRA FLYTE on the scooter (the badge itself isn't readable)
+VO | Look up. The hospital is Fortis. | Fortis HOSPITAL sign, scooter.mp4 0:07.4 to 0:08.9
+VO | The spring and summer before the movie, Mahindra sold 13 thousand scooters. The spring and summer after? 54 thousand. | card 13,000 to 54,000
+VO | You didn't see an ad. You saw a life saved. And that's the trick. Researchers tested it with a Bollywood movie: the deeper people were in the story, the fewer brands they remembered seeing. | shots: the friends at the bedside, faces
+IF CLIP airtel.mp4 | SCENE Raju in a coma; VO: Raju's in a coma. You're trying not to cry. And that's when the Airtel internet card comes out, and the Airtel tune starts to play. Airtel had 119 million customers in India when this came out. A year later, 152 million. | card 119 to 152 MILLION
+IF CLIP volvo.mp4 | SCENE the red Volvo; VO: Chatur wants everyone to know he made it, so he gets a red Volvo. In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800. | card 130 to 800+
+IF CLIP lake.mp4 | SCENE the lake; VO: But the biggest winner wasn't a product. It was this lake. The year the movie came out, 79 thousand tourists visited Ladakh. Two years later, 179 thousand. | card 79,000 to 179,000
+(Lake ringtone line cut: not confirmed on any clip. Add back only if lake.mp4 has the Airtel tune.)
 VO | 3 Idiots cost about 18 million dollars. It made about 130 million. So yeah. All is well. | cards $18 MILLION, $130 MILLION
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
 
@@ -30,7 +30,7 @@ Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
 SCENE | Air India cabin, the full gag
 VO | You've seen this scene ten times. And you probably missed the ad. He fakes a heart attack, the plane turns around, and the airline is in on it.
 VO | Air India is one of about 15 brands behind 3 Idiots. One of them went on to sell four times as many scooters. | shot: scooter
-VO | But the clever part isn't where the brands are. It's when. They show up right when you're too emotional to notice. | shots: coma, baby
+VO | But the clever part isn't where the brands are. It's when. They show up right when you're too emotional to notice. | shot: hospital run
 VO | And then Bollywood gets stranger. One brand sends its lawyers after a hit song. | shot: Munni
 VO | One gets 11 million dollars of publicity, with no cash deal. | shot: Fevicol Se
 VO | And one of the brands is an entire country. | shot: La Tomatina
@@ -39,31 +39,32 @@ VO | Every dollar you'll hear is in 2026 money. Let's go back to the plane. | sh
 ## 1. 3 Idiots
 VO | Start with the price. A spot in 3 Idiots reportedly cost between 81 thousand and 243 thousand dollars. Now watch what the brands got. | card $81,000 to $243,000
 SCENE | Rancho, Pia's scooter, through the hospital doors
-VO | Raju's father could die. So Rancho grabs Pia's scooter and rides it right through the hospital doors. You're holding your breath. And what are you looking at? A Mahindra Flyte. It isn't parked in the background. It's saving a life.
+VO | Raju's father could die. So Rancho grabs Pia's scooter and rides it right through the hospital doors. You're holding your breath. And what are you looking at? A Mahindra Flyte. It isn't parked in the background. It's saving a life. | label MAHINDRA FLYTE; skip scooter.mp4 0:07.0 to 0:07.3 (other movie)
+VO | And the building it rides into? Fortis Hospital. | Fortis sign, scooter.mp4 0:07.4 to 0:08.9
 VO | From April to August before the movie, Mahindra sold about 13 thousand scooters. Same five months after it, 54 thousand. Four times as many. | card 13,000 to 54,000
 VO | And Kareena, who rides it in the movie? By October, she was the face of Mahindra scooters.
-SCENE | Raju in a coma, his friends begging, then the webcam and Airtel tune
-VO | This is the scene that breaks people. Raju's in a coma. His friends try everything to bring him back. Now watch it again, and count.
-VO | The hospital is Fortis. The internet card is Airtel. That little tune, right when your throat gets tight? That's the Airtel tune. And the phones all through the movie are Samsung. | each brand on screen as named
-SCENE | Baby delivery: storm, power cut, Pia on the webcam
+IF CLIP airtel.mp4 | SCENE Raju in a coma, his friends begging, then the webcam and Airtel tune
+IF CLIP airtel.mp4 | VO This is the scene that breaks people. Raju's in a coma. His friends try everything to bring him back. Now watch it again, and count. The internet card is Airtel. That little tune, right when your throat gets tight? That's the Airtel tune.
+IF CLIP 3idiots-brands.mp4 | VO And the phones all through the movie are Samsung. | Samsung readable
+SCENE | Baby delivery: storm, power cut, Pia on the webcam (baby.mp4)
 VO | Then the big one. A storm. The city floods. The power's gone. Mona is having her baby on a ping-pong table, and the only person who knows what to do is Pia, stuck at the hospital, on a webcam.
-VO | Rancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. But none of it works without Pia. And Pia only exists through the internet. In this movie, the internet is Airtel. | modem close-up if readable
+VO | Rancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. And notice what you don't see here: a logo. Not every big scene is for sale. Which makes the ones that are easy to miss.
 SCENE | The silence, "Aal izz well", the baby's first cry
-VO | You didn't see an ad. You saw a baby saved. That's the trick. An ad asks for your attention. A scene like this already has it.
+VO | And when a brand is in a scene like the hospital run, you don't see an ad. You see a life saved. That's the trick. An ad asks for your attention. A scene like this already has it.
 VO | And it works on you quietly. In 2006, researchers showed a Bollywood movie to 86 Indian students. The deeper they were in the story, the fewer brands they remembered seeing. | card 86 STUDENTS
 VO | So a fan can watch this scene ten times, cry every time, and never notice who's in the room.
 VO | The next year, Fortis grew 58 percent, helped by buying more hospitals, to about 500 million dollars. | card +58%
-VO | Airtel went from 119 million customers in India to 152 million. | card 152 MILLION
-VO | And Samsung says its share of India's phone market went from 11 percent to just over 20. | card 11% to 20%
+IF CLIP airtel.mp4 | VO Airtel went from 119 million customers in India to 152 million. | card 152 MILLION
+IF CLIP 3idiots-brands.mp4 | VO And Samsung says its share of India's phone market went from 11 percent to just over 20. | card 11% to 20%
 SCENE | The red Volvo in the mountains, Chatur showing off
 VO | Chatur wants everyone to know he made it. So the movie gives him company in a red Volvo. Two of them were flown in from Sweden, just for this.
 VO | In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800. | card 130 to 800+
 SCENE | Aal Izz Well (max 8 seconds)
 VO | And that's not only a song. Reliance Life Insurance turned "All is well" into its ad campaign, and reportedly put 1.9 million dollars behind it. | card $1.9 MILLION
 VO | Pantaloons sold the T-shirts, with doodles Aamir Khan drew himself. About 13 dollars each. | card $13
-SCENE | The lake, the reunion
-VO | Ten years later, the big reveal. Chatur finally learns who Rancho is, because a phone rings at the lake. Listen to that ringtone. It's the Airtel tune. | shot: the phone
-VO | So that's Airtel in the coma. Airtel at the birth. And Airtel in the last laugh. The three biggest feelings in the movie, one brand. | three quick shots as named
+SCENE | The lake, the reunion (lake.mp4, IF CLIP)
+IF CLIP lake.mp4 with the Airtel tune confirmed | VO Ten years later, the big reveal. A phone rings at the lake. Listen to that ringtone. It's the Airtel tune.
+(v6 line "Airtel in the coma, Airtel at the birth, Airtel in the last laugh" cut: there is no Airtel in the birth scene.)
 VO | But the biggest winner wasn't a product. It was this lake. Pangong, in Ladakh.
 VO | The year the movie came out, Ladakh had 79 thousand tourists. Two years later, 179 thousand. | card 79,000 to 179,000
 VO | 3 Idiots cost about 18 million dollars and made about 130 million. And the rest of Bollywood was watching. | cards $18 MILLION, $130 MILLION
@@ -108,7 +109,7 @@ VO | The movie cost under 20 million dollars. It made about 50 million. | cards 
 
 ## 5. The price tag in the script
 SCENE | Chennai Express: the phone goes off the train, he shouts the brand and the price
-VO | Most movies hide the ad, because the second you notice it, the spell breaks. Chennai Express doesn't care. It has Shah Rukh Khan shout it. The brand, and what he paid for it. A Nokia Lumia. | price card only after the clip confirms the number
+VO | Most movies hide the ad, because the second you notice it, the spell breaks. Chennai Express doesn't care. Shah Rukh Khan reads it out like a sales pitch. Nokia Lumia 920, wireless charging, and the price: 34,249 rupees. About 840 dollars today. | let the scene play: nokia.mp4 0:43 to 0:55 (he says "Nokia Lumia 920" at about 0:43 and "Rs 34,249" at about 0:50); card $840
 VO | About 18 brands came along for the ride. Together they reportedly brought in 7.4 million dollars. | card $7.4 MILLION
 VO | That same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million. | card 2.9M to 8.8M
 VO | Chennai Express cost about 28 million dollars. It made about 100 million. | cards $28 MILLION, $100 MILLION
@@ -122,5 +123,7 @@ END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe
 - That a movie alone caused the Mahindra, Volvo, Airtel, Fortis, Samsung or Nokia growth. Before and after only.
 - That the yellow scooter at the lake is a Mahindra.
 - Any Coca-Cola amount for Taal or Yaadein. That Spain paid, or did not pay.
-- That the internet card in the baby scene is Jio (it launched in 2016). Two 2009 viewers named Airtel for the film's modem and for the birth scene, so show the modem close-up there if the clip has it.
+- That the internet card in the baby scene is Jio (it launched in 2016), or that it is Airtel: Muse frame-checked baby.mp4 and no modem or Airtel name is on screen.
+- That the Airtel tune plays at the lake, unless lake.mp4 confirms it.
+- That the Mahindra badge can be read. Name it with a label, not as if the viewer can see it.
 - That feeling more makes people buy more. The study is about remembering brands.

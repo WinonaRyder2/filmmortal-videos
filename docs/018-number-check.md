@@ -86,3 +86,21 @@ Verdicts: Box Office India / Bollywood Hungama. Where sources disagree on a cost
 | Chennai Express (2013) | Blockbuster | Rs 115 crore | $28M | Rs 396 to 424 crore | $100M |
 
 Cut: Viruddh (flop). Ra.One (sources say anything from flop to hit). King (opened Dec 24 2026, no verdict yet). Krrish 3 (rated a blockbuster, but its earnings are disputed by up to Rs 60 crore).
+
+## v7: clip checks (Dec 26 2026, clips in Muse's Drive folder)
+| Clip | What is on screen or said | Time | Checked by |
+|---|---|---|---|
+| airindia.mp4 | Air India plane on the runway | ~0:25 (Muse also saw the name at ~0:02 and ~0:56) | Dev, Muse |
+| airindia.mp4 | Pirate encoder text, bottom centre, whole clip; "KaMaL DDR" text 0:42 to 0:50 | all | Dev. The subtitle bar must cover it |
+| scooter.mp4 | "Fortis HOSPITAL" sign, big and readable | 0:07.4 to 0:08.9 | Dev, Muse |
+| scooter.mp4 | Mahindra / Flyte badge | never readable (plate DL 2S Q 9988 only) | Muse. Use a label |
+| scooter.mp4 | Shot of Sanjay Dutt (not in 3 Idiots; from another movie) | 0:07.0 to 0:07.3 | Dev. Cut it |
+| scooter.mp4 | "Bollywood Comedy" watermark, bottom left | all | Muse |
+| baby.mp4 | No modem, no data card, nothing says Airtel | whole scene | Muse. Airtel line cut |
+| nokia.mp4 | Spoken: "Nokia Lumia 920, advanced floating lens technology ... wireless charging docking station ... Rs 34,249" | ~0:43 to 0:55 | Dev (speech-to-text) |
+| nokia.mp4 | Phone is a black Lumia; the word Nokia isn't readable at 544p | 0:45 to 0:55 | Dev |
+| zandu-ad.mp4 | Zandu Balm pack readable ("Rs 2 only", then the pack with Dabangg) | 0:25 to 0:31 | Dev. Only 600x480: use small or brief |
+| fevicol.mp4 | "chipka le saiyaan Fevicol se" line | ~0:39 to 0:43, again ~0:47 | Dev (speech-to-text, rough) |
+| munni.mp4 | Zandu Balm line | not pinned (speech-to-text too rough) | Muse to mark |
+
+Lumia price fixed: Rs 34,249 (said in the film, matches trade press). 2026 dollars: 34,249 / 58.51 x 336.040 / 232.957 = $844, say "about 840 dollars". Replaces the Rs 35,000 / $860 estimate.
