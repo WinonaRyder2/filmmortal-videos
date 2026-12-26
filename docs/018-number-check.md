@@ -48,3 +48,11 @@ Method: rupees to dollars at that year's average rate (Federal Reserve: 2009 48.
 | Samsung phone share, India | 11% (2009), a little over 20% (2010) | | Samsung Mobile India head, Business Standard Jan 2011 | Company's own claim |
 | King | 15 brands; Oppo phones in the film; opened Dec 24 2026 | | Indiantelevision Dec 23 2026 | Strong |
 | Airtel card and tune, Fortis, Samsung in the film | | | Brand study (Semantic Scholar); PTI | Strong |
+
+## v4: emotional scenes
+| Said on screen | Source | Grade |
+|---|---|---|
+| Airtel card and tune while Raju is in hospital | GoFish case study; Semantic Scholar brand paper | Strong |
+| Airtel modem shown twice in the film | 2009 viewer review (crystalunicorn). Second scene not named, so check the baby clip | Reported |
+| Pia guides the birth by webcam, power cut, car batteries, vacuum cleaner | Published screenplay excerpt; several plot accounts | Strong |
+| 86 Indian graduate students; more involved viewers recalled fewer brands (film: Aankhen, 2002) | Nelson and Devanathan, Journal of Consumer Behaviour, 2006 | Strong |
