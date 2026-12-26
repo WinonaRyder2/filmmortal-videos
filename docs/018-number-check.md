@@ -27,3 +27,24 @@ Strong = company, government or several independent sources agree. Reported = on
 - Volvo "100 to 130 cars": replaced with 130 to 800+.
 - 3 Idiots "460 crore, $90 million": now "more than 400 crore".
 - Ladakh now starts from 2009, the last year before the movie, not 2008.
+
+## v3: new numbers and 2026 dollars
+Method: rupees to dollars at that year's average rate (Federal Reserve: 2009 48.33, 2010 45.65, 2011 46.58, 2013 58.51), then US inflation to November 2026 (BLS CPI-U 336.040; 2009 214.537, 2010 218.056, 2011 224.939, 2012 229.594, 2013 232.957).
+
+| Said on screen | Then | 2026 dollars | Source | Grade |
+|---|---|---|---|---|
+| 3 Idiots spot | Rs 25 to 75 lakh | $81,000 to $243,000 | PTI | Reported |
+| 3 Idiots cost | Rs 55 crore | $17.8M | Wikipedia | Reported |
+| 3 Idiots gross | Rs 400.61 crore | $130M (up to $135M at 2010 rates) | Bollywood Hungama | Strong |
+| Reliance "All is well" campaign | about Rs 6 crore | $1.9M | Film branding case study | Reported |
+| Pantaloons T-shirts | Rs 399 | $13 | Wikipedia; Aamir's doodles: Business Standard | Strong |
+| Zandu deal | about Rs 1 crore | $338,000 | Business Standard | Reported |
+| Fevicol free media | $7.55M (2012) | $11M | Spikes Asia 2013 award entry. No financial deal: Pidilite marketing chief, MxMIndia | Company side's own count |
+| Lumia price in the scene | Rs 35,000 | $860 | Business of Cinema (check against the clip) | Strong |
+| Chennai Express | Rs 30 crore | $7.4M | Business Standard | Reported |
+| Ra.One | Rs 52 crore, 25+ brands | $16.7M | Eros, Business Today, Moneylife | Strong |
+| Krrish 3 | Rs 40 to 50 crore expected | $9.9M to $12.3M | Business Standard | Reported |
+| Fortis revenue, years to March | Rs 937.9 crore to 1,483 crore, +58% (28% without bought hospitals) | about $500M | Fortis results | Strong |
+| Samsung phone share, India | 11% (2009), a little over 20% (2010) | | Samsung Mobile India head, Business Standard Jan 2011 | Company's own claim |
+| King | 15 brands; Oppo phones in the film; opened Dec 24 2026 | | Indiantelevision Dec 23 2026 | Strong |
+| Airtel card and tune, Fortis, Samsung in the film | | | Brand study (Semantic Scholar); PTI | Strong |
