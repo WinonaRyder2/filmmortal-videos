@@ -58,7 +58,7 @@ Checked 2026-12-23 ("-" means no official account found):
 | American Airlines | @americanair | @americanair |
 | Budget | @budget | - |
 
-YouTube (checked 2026-12-25): @Pepsi, @AmericanAirlines, @Budget, Tide is @tidelaundry (NOT @tide, that is a Hamburg TV station), Hasbro is @hasbrobrandsofficial. No Coca-Cola account confirmed.
+YouTube (checked 2026-12-25): @Pepsi, @AmericanAirlines, @Budget, Tide is @tidelaundry (NOT @tide, that is a Hamburg TV station), Hasbro is @hasbroOfficial (main verified Hasbro channel; @hasbrobrandsofficial is real and verified too but does not show in YouTube Studio's @ dropdown, so it can't be linked, found on the EP017 upload 2026-12-26). No Coca-Cola account confirmed.
 Facebook pages: Pepsi, American Airlines, Budget Car Rental.
 
 YouTube: Zippo is @zippo. Facebook: "Zippo" and "Alfred Dunhill" pages.
