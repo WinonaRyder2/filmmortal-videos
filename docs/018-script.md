@@ -1,8 +1,8 @@
-# EP018 Bollywood scripts (v3, Dec 26 2026)
+# EP018 Bollywood scripts (v4, Dec 26 2026)
 SCENE = the movie with its own Hindi sound, English subtitles, nobody talks over it. VO = narrator, muted footage behind.
 All money is in 2026 dollars. Small tag on every money card: "2026 dollars". Channel @iamslash5137. Teal text. No song longer than 8 seconds.
 
-# SHORT (about 2:15)
+# SHORT (about 2:45)
 Title: 3 Idiots Sold 54,000 Scooters?   |   Big text from frame one: 15 BRANDS
 
 SCENE | Air India cabin: phone rings, Farhan collapses, plane turns back
@@ -22,7 +22,7 @@ VO | But the biggest winner wasn't a product. It was this lake. The year the mov
 VO | 3 Idiots cost about 18 million dollars. It made about 130 million. So yeah. All is well. | cards $18 MILLION, $130 MILLION
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
 
-# LONG (about 9 minutes)
+# LONG (about 11 minutes)
 Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
 
 ## Cold open
