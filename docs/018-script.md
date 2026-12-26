@@ -1,4 +1,4 @@
-# EP018 Bollywood scripts (v5, Dec 26 2026)
+# EP018 Bollywood scripts (v6, hits only, Dec 26 2026)
 SCENE = the movie with its own Hindi sound, English subtitles, nobody talks over it. VO = narrator, muted footage behind.
 All money is in 2026 dollars. Small tag on every money card: "2026 dollars". Channel @iamslash5137. Teal text. No song longer than 8 seconds.
 
@@ -23,7 +23,7 @@ VO | But the biggest winner wasn't a product. It was this lake. The year the mov
 VO | 3 Idiots cost about 18 million dollars. It made about 130 million. So yeah. All is well. | cards $18 MILLION, $130 MILLION
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
 
-# LONG (about 14 minutes)
+# LONG (about 13 minutes)
 Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
 
 ## Cold open
@@ -73,18 +73,21 @@ SCENE | Baghban: the car showroom
 VO | 3 Idiots didn't invent this. In Baghban, Amitabh and Hema play an old couple whose own kids don't want them. A salesman talks them into a test drive. Then he finds out they can't pay, and he humiliates them. Your blood is boiling. And the showroom is Ford. | Ford sign on "Ford"
 SCENE | Baghban: Salman gives them the car
 VO | Then Salman, the son who actually loves them, gives them a car. Now you're crying. And you just watched Ford for five to six minutes. Even Amitabh's job is a brand. He works at ICICI Bank, on screen for eight to ten minutes. | card 5 to 6 MINUTES; ICICI sign as named
+VO | The movie cost under 5 million dollars. It made about 16 million. | cards UNDER $5 MILLION, $16 MILLION
 SCENE | Lage Raho Munna Bhai: a caller breaks down on the radio
 VO | The director of 3 Idiots had done it before, too. In Lage Raho Munna Bhai, strangers call a radio show and pour their hearts out. The station is a real one, WorldSpace. That spring, it had 112 thousand subscribers in India. The movie came out in September. By December, 162 thousand. | card 112,000 to 162,000
+VO | The movie cost about 7 million dollars. It made about 47 million. A blockbuster. | cards $7 MILLION, $47 MILLION
 SCENE | My Name Is Khan: Rizwan walking alone
 VO | In My Name Is Khan, a grieving stepfather crosses America to keep a promise. Look at his feet. Reebok. And here, the ad agency said the quiet part out loud. It picked him because he would "emotionally influence millions." In 20 days, Reebok sold about 1.7 million dollars of the movie's merchandise. | shoe close-up on "Reebok"; card $1.7 MILLION
+VO | The movie made about 75 million around the world. | card $75 MILLION
 SCENE | Chak De! India: the winning moment
 VO | Chak De! India. The team nobody believed in wins the World Cup. Everyone's in tears. Now read the jersey. It's cement. UltraTech Cement. Its marketing chief was proud that you could see it in almost every frame of those matches. | jersey close-up
-SCENE | Viruddh: the parents and their son
-VO | But it can go wrong. Viruddh is about parents whose son is killed. And in the middle of it, one character stops to praise a money transfer company, and another shows off a can of engine oil. Critics tore into it. Why? Because you noticed. The second you see the ad, the spell breaks. | shots: Western Union, Elf oil
+VO | About 8 million dollars to make. More than 40 million at the box office. | cards $8 MILLION, $40 MILLION+
 
 ## 3. The song that got a legal notice
 SCENE | Munni Badnaam Hui, the Zandu Balm line (max 8 seconds)
 VO | 2010. Salman Khan's Dabangg. The biggest song in it name-drops a pain balm. Zandu Balm. And the company says nobody asked.
+VO | The movie cost about 14 million dollars and made about 75 million. That's a lot of people humming about a balm. | cards $14 MILLION, $75 MILLION
 VO | So its owner, Emami, sends a legal notice.
 VO | Then the two sides settle. Emami puts the song in its own ads, hires Malaika to star in them, and reportedly pays about 338 thousand dollars. | card $338,000
 SCENE | Zandu Balm TV ad
@@ -93,6 +96,7 @@ VO | So when Dabangg 2 came along, nobody called a lawyer.
 SCENE | Fevicol Se (max 8 seconds)
 VO | This time the brand is the title. Fevicol. It's glue. The company said there was no cash deal. It promoted the song, and the song promoted the glue.
 VO | Its award entry counted the free publicity: 11 million dollars. | card $11 MILLION
+VO | Dabangg 2 cost about 14 million dollars too. It made about 70 million. Another blockbuster. | cards $14 MILLION, $70 MILLION
 
 ## 4. The brand that is a country
 SCENE | La Tomatina
@@ -100,23 +104,16 @@ VO | Three friends. One road trip. And the biggest brand in Zindagi Na Milegi Do
 VO | Spain's tourism agency helped with the locations, the permits, even the hotel deals. And the movie gave India this. | shots: tomatoes, bulls, coast
 SCENE | The bull run
 VO | The year after it came out, 60 thousand Indian tourists went to Spain. That's 27 thousand more than the year before. Up 81 percent. | cards 60,000, +81%
+VO | The movie cost under 20 million dollars. It made about 50 million. | cards UNDER $20 MILLION, $50 MILLION
 
 ## 5. The price tag in the script
 SCENE | Chennai Express: the phone goes off the train, he shouts the brand and the price
-VO | Most movies hide the ad. Chennai Express has Shah Rukh Khan shout it. The brand, and what he paid for it. A Nokia Lumia. | price card only after the clip confirms the number
+VO | Most movies hide the ad, because the second you notice it, the spell breaks. Chennai Express doesn't care. It has Shah Rukh Khan shout it. The brand, and what he paid for it. A Nokia Lumia. | price card only after the clip confirms the number
 VO | About 18 brands came along for the ride. Together they reportedly brought in 7.4 million dollars. | card $7.4 MILLION
 VO | That same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million. | card 2.9M to 8.8M
+VO | Chennai Express cost about 28 million dollars. It made about 100 million. | cards $28 MILLION, $100 MILLION
 
-## 6. The superheroes
-SCENE | Ra.One
-VO | Then come the superheroes. Ra.One signed more than 25 brands, a record back then. The deals were worth 16.7 million dollars. | card $16.7 MILLION
-SCENE | Krrish 3
-VO | Krrish 3 signed at least 25 too. They were expected to bring in 10 to 12 million dollars. About half of what the movie cost to make. | card $10 to $12 MILLION
-
-## 7. Right now
-SCENE | King, official trailer
-VO | And today? Shah Rukh Khan's King just opened. One trade site counted the brands around it. Oppo phones inside the movie. McDonald's. Thums Up. The total so far? 15. | card 15 BRANDS
-VO | The same number as 3 Idiots. | shot: the three friends
+## 6. The last scene
 SCENE | Back at the lake, the last laugh
 VO | So the next time you watch 3 Idiots, laugh at the plane. Hold your breath at the hospital. Cry when the baby cries. Then look around the room, and see who else is in it.
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.

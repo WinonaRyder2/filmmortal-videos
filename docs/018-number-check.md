@@ -69,3 +69,20 @@ Method: rupees to dollars at that year's average rate (Federal Reserve: 2009 48.
 | Viruddh: Western Union, Elf oil criticised | Bollywood Hungama review 2005; IMDb reviews | Strong |
 
 Rejected: Krrish and Bournvita +15% (only a student paper). Reebok in Viruddh (same paper, contradicts itself). Lumia price: trade press says Rs 35,000 then 34,249, one blog says 95,000, so confirm on the clip before using $860.
+
+## v6: hit movies only, cost and gross in 2026 dollars
+Verdicts: Box Office India / Bollywood Hungama. Where sources disagree on a cost, the narrator uses a limit that covers all of them.
+
+| Movie | Verdict | Cost then | 2026 | Gross then | 2026 |
+|---|---|---|---|---|---|
+| 3 Idiots (2009) | Super Blockbuster | Rs 55 crore | $18M | Rs 400.6 crore+ | $130M |
+| Baghban (2003) | Hit | Rs 7 to 12 crore | under $5M | Rs 41 to 43 crore | $16M |
+| Lage Raho Munna Bhai (2006) | Blockbuster | Rs 19 crore (one site 22) | $7M | Rs 125 to 127.6 crore | $47M |
+| My Name Is Khan (2010) | Hit (Bollywood Hungama: Semi-Hit) | Rs 60 to 85 crore | not said | Rs 223.4 crore | $75M |
+| Chak De! India (2007) | Blockbuster | Rs 20 crore | $8M | Rs 102 to 109 crore | over $40M |
+| Dabangg (2010) | Blockbuster | Rs 41 to 42 crore | $14M | Rs 215 to 221 crore | $75M |
+| Dabangg 2 (2012) | Blockbuster | Rs 50 crore | $14M | Rs 253.5 crore | $70M |
+| Zindagi Na Milegi Dobara (2011) | Hit | Rs 45 to 60 crore | under $20M | Rs 153 crore (Hungama 174.5) | $50M |
+| Chennai Express (2013) | Blockbuster | Rs 115 crore | $28M | Rs 396 to 424 crore | $100M |
+
+Cut: Viruddh (flop). Ra.One (sources say anything from flop to hit). King (opened Dec 24 2026, no verdict yet). Krrish 3 (rated a blockbuster, but its earnings are disputed by up to Rs 60 crore).
