@@ -1,4 +1,5 @@
-# EP018 Bollywood scripts (v7, matched to the clips Muse delivered, Dec 26 2026)
+# EP018 Bollywood scripts (v8, Dec 26 2026: every scene without a clean source is now IF CLIP, with a fallback)
+v8 sourcing rule (Dev, answering Muse in team-desk #59): no full-movie copies, no ripping from Netflix/Prime/YouTube Movies (their terms forbid it, and renting costs money, which is Sal's call). Clips come only from the studio's or label's own uploads: scene clips, song videos, trailers. Each IF CLIP line stays in the script until its clip arrives with the brand readable; if it never does, the line is cut and its fallback (if any) plays instead. Nothing is dropped outright like Taal/Yaadein, because these numbers check out; only the footage is missing.
 v7: no brand is named unless it is readable in a delivered clip or spoken in it. Lines marked IF CLIP only go in when that clip arrives and the brand is confirmed on it; otherwise they are cut. See "v7: clip checks" in 018-number-check.md.
 SCENE = the movie with its own Hindi sound, English subtitles, nobody talks over it. VO = narrator, muted footage behind.
 All money is in 2026 dollars. Small tag on every money card: "2026 dollars". Channel @iamslash5137. Teal text. No song longer than 8 seconds.
@@ -56,20 +57,21 @@ VO | So a fan can watch this scene ten times, cry every time, and never notice w
 VO | The next year, Fortis grew 58 percent, helped by buying more hospitals, to about 500 million dollars. | card +58%
 IF CLIP airtel.mp4 | VO Airtel went from 119 million customers in India to 152 million. | card 152 MILLION
 IF CLIP 3idiots-brands.mp4 | VO And Samsung says its share of India's phone market went from 11 percent to just over 20. | card 11% to 20%
-SCENE | The red Volvo in the mountains, Chatur showing off
-VO | Chatur wants everyone to know he made it. So the movie gives him company in a red Volvo. Two of them were flown in from Sweden, just for this.
-VO | In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800. | card 130 to 800+
+IF CLIP volvo.mp4 | SCENE The red Volvo in the mountains, Chatur showing off (try the official "Behti Hawa Sa Tha Woh" video: it covers the road trip; Volvo shots must be readable)
+IF CLIP volvo.mp4 | VO Chatur wants everyone to know he made it. So the movie gives him company in a red Volvo. Two of them were flown in from Sweden, just for this.
+IF CLIP volvo.mp4 | VO In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800. | card 130 to 800+
 SCENE | Aal Izz Well (max 8 seconds)
 VO | And that's not only a song. Reliance Life Insurance turned "All is well" into its ad campaign, and reportedly put 1.9 million dollars behind it. | card $1.9 MILLION
-VO | Pantaloons sold the T-shirts, with doodles Aamir Khan drew himself. About 13 dollars each. | card $13
+VO | Pantaloons sold the T-shirts, with doodles Aamir Khan drew himself. About 13 dollars each. | card $13; shot: any doodle T-shirt from 3idiots-extra.mp4 (a wardrobe shot is fine, no label needed)
 SCENE | The lake, the reunion (lake.mp4, IF CLIP)
 IF CLIP lake.mp4 with the Airtel tune confirmed | VO Ten years later, the big reveal. A phone rings at the lake. Listen to that ringtone. It's the Airtel tune.
 (v6 line "Airtel in the coma, Airtel at the birth, Airtel in the last laugh" cut: there is no Airtel in the birth scene.)
-VO | But the biggest winner wasn't a product. It was this lake. Pangong, in Ladakh.
-VO | The year the movie came out, Ladakh had 79 thousand tourists. Two years later, 179 thousand. | card 79,000 to 179,000
+VO | But the biggest winner wasn't a product. It was this lake. Pangong, in Ladakh. | IF CLIP lake.mp4; fallback: say "It was Ladakh." over Ladakh mountain shots from the official "Behti Hawa Sa Tha Woh" video (muted)
+VO | The year the movie came out, Ladakh had 79 thousand tourists. Two years later, 179 thousand. | card 79,000 to 179,000 (plays over lake.mp4 or the Ladakh fallback)
 VO | 3 Idiots cost about 18 million dollars and made about 130 million. And the rest of Bollywood was watching. | cards $18 MILLION, $130 MILLION
 
-## 2. The tear-jerkers
+## 2. The tear-jerkers (every scene here is IF CLIP: each movie's lines go in only when its clip arrives with the brand readable. If none arrive, cut the whole section and go straight from 3 Idiots to the song section; the cold open still works.)
+Leads to check (studio or label uploads only): Baghban official trailer (Ford showroom, ICICI); My Name Is Khan "Noor-e-Khuda" song video (Rizwan walking; Reebok must be readable); Chak De! India title song video and YRF scene clips (match footage; UltraTech must be readable on the jersey); Lage Raho Munna Bhai official trailer and scene clips (radio studio; WorldSpace must be readable).
 SCENE | Baghban: the car showroom
 VO | 3 Idiots didn't invent this. In Baghban, Amitabh and Hema play an old couple whose own kids don't want them. A salesman talks them into a test drive. Then he finds out they can't pay, and he humiliates them. Your blood is boiling. And the showroom is Ford. | Ford sign on "Ford"
 SCENE | Baghban: Salman gives them the car
@@ -103,7 +105,7 @@ VO | Dabangg 2 cost about 14 million dollars too. It made about 70 million. Anot
 SCENE | La Tomatina
 VO | Three friends. One road trip. And the biggest brand in Zindagi Na Milegi Dobara is Spain.
 VO | Spain's tourism agency helped with the locations, the permits, even the hotel deals. And the movie gave India this. | shots: tomatoes, bulls, coast
-SCENE | The bull run
+SCENE | The bull run (IF CLIP; fallback: the diving or the "Senorita" song video, muted, from the studio's own upload)
 VO | The year after it came out, 60 thousand Indian tourists went to Spain. That's 27 thousand more than the year before. Up 81 percent. | cards 60,000, +81%
 VO | The movie cost under 20 million dollars. It made about 50 million. | cards UNDER $20 MILLION, $50 MILLION
 
@@ -115,7 +117,7 @@ VO | That same quarter, Nokia sold 8.8 million Lumias around the world. A year e
 VO | Chennai Express cost about 28 million dollars. It made about 100 million. | cards $28 MILLION, $100 MILLION
 
 ## 6. The last scene
-SCENE | Back at the lake, the last laugh
+SCENE | Back at the lake, the last laugh (IF CLIP lake.mp4; fallback: quick callback of the plane, the scooter and the baby's first cry, matching the words)
 VO | So the next time you watch 3 Idiots, laugh at the plane. Hold your breath at the hospital. Cry when the baby cries. Then look around the room, and see who else is in it.
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
 
