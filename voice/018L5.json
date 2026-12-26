@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "You know that sound.",
+  "It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies. And the company that makes it says it has never paid a single dollar to be there.",
+  "It's a Zippo. And that shouldn't be possible. Because brands pay a fortune to be in movies.",
+  "In 1979, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. For a James Bond movie, the price of putting cigarettes on screen was three hundred fifty thousand dollars. And in 1983, Sylvester Stallone signed a letter promising to use one tobacco company's products in five of his movies. His price? Half a million dollars.",
+  "And Zippo? By its own account, nothing. Zero dollars.",
+  "Do the math on that. If Zippo had paid the Superman price for every one of those movies, the bill would be eighty-five million dollars.",
+  "So how does a metal lighter from a small town in Pennsylvania become one of the most famous props in Hollywood, for free?",
+  "The answer goes through a country club, two wars, a mob hospital, an air vent, and a sound so famous that the company went to the government and asked to own it.",
+  "And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "text": "Most movies hide the ad. Chennai Express has Shah Rukh Khan shout it. The brand, and what he paid for it. A Nokia Lumia.\n\nAbout 18 brands came along for the ride. Together they reportedly brought in 7.4 million dollars.\n\nThat same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million."
+}

@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "You know that sound.",
+  "It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies. And the company that makes it says it has never paid a single dollar to be there.",
+  "It's a Zippo. And that shouldn't be possible. Because brands pay a fortune to be in movies.",
+  "In 1979, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. For a James Bond movie, the price of putting cigarettes on screen was three hundred fifty thousand dollars. And in 1983, Sylvester Stallone signed a letter promising to use one tobacco company's products in five of his movies. His price? Half a million dollars.",
+  "And Zippo? By its own account, nothing. Zero dollars.",
+  "Do the math on that. If Zippo had paid the Superman price for every one of those movies, the bill would be eighty-five million dollars.",
+  "So how does a metal lighter from a small town in Pennsylvania become one of the most famous props in Hollywood, for free?",
+  "The answer goes through a country club, two wars, a mob hospital, an air vent, and a sound so famous that the company went to the government and asked to own it.",
+  "And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "text": "3 Idiots didn't invent this. In Baghban, Amitabh and Hema play an old couple whose own kids don't want them. A salesman talks them into a test drive. Then he finds out they can't pay, and he humiliates them. Your blood is boiling. And the showroom is Ford.\n\nThen Salman, the son who actually loves them, gives them a car. Now you're crying. And you just watched Ford for five to six minutes. Even Amitabh's job is a brand. He works at ICICI Bank, on screen for eight to ten minutes.\n\nThe director of 3 Idiots had done it before, too. In Lage Raho Munna Bhai, strangers call a radio show and pour their hearts out. The station is a real one, WorldSpace. That spring, it had 112 thousand subscribers in India. The movie came out in September. By December, 162 thousand.\n\nIn My Name Is Khan, a grieving stepfather crosses America to keep a promise. Look at his feet. Reebok. And here, the ad agency said the quiet part out loud. It picked him because he would \"emotionally influence millions.\" In 20 days, Reebok sold about 1.7 million dollars of the movie's merchandise.\n\nChak De! India. The team nobody believed in wins the World Cup. Everyone's in tears. Now read the jersey. It's cement. UltraTech Cement. Its marketing chief was proud that you could see it in almost every frame of those matches.\n\nBut it can go wrong. Viruddh is about parents whose son is killed. And in the middle of it, one character stops to praise a money transfer company, and another shows off a can of engine oil. Critics tore into it. Why? Because you noticed. The second you see the ad, the spell breaks."
+}

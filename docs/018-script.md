@@ -103,7 +103,7 @@ VO | The year after it came out, 60 thousand Indian tourists went to Spain. That
 
 ## 5. The price tag in the script
 SCENE | Chennai Express: the phone goes off the train, he shouts the brand and the price
-VO | Most movies hide the ad. Chennai Express has Shah Rukh Khan shout it. The brand, and the price. A Nokia Lumia, about 860 dollars in today's money. | card $860
+VO | Most movies hide the ad. Chennai Express has Shah Rukh Khan shout it. The brand, and what he paid for it. A Nokia Lumia. | price card only after the clip confirms the number
 VO | About 18 brands came along for the ride. Together they reportedly brought in 7.4 million dollars. | card $7.4 MILLION
 VO | That same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million. | card 2.9M to 8.8M
 

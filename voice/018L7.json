@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "You know that sound.",
+  "It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies. And the company that makes it says it has never paid a single dollar to be there.",
+  "It's a Zippo. And that shouldn't be possible. Because brands pay a fortune to be in movies.",
+  "In 1979, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. For a James Bond movie, the price of putting cigarettes on screen was three hundred fifty thousand dollars. And in 1983, Sylvester Stallone signed a letter promising to use one tobacco company's products in five of his movies. His price? Half a million dollars.",
+  "And Zippo? By its own account, nothing. Zero dollars.",
+  "Do the math on that. If Zippo had paid the Superman price for every one of those movies, the bill would be eighty-five million dollars.",
+  "So how does a metal lighter from a small town in Pennsylvania become one of the most famous props in Hollywood, for free?",
+  "The answer goes through a country club, two wars, a mob hospital, an air vent, and a sound so famous that the company went to the government and asked to own it.",
+  "And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "text": "And today? Shah Rukh Khan's King just opened. One trade site counted the brands around it. Oppo phones inside the movie. McDonald's. Thums Up. The total so far? 15.\n\nThe same number as 3 Idiots.\n\nSo the next time you watch 3 Idiots, laugh at the plane. Hold your breath at the hospital. Cry when the baby cries. Then look around the room, and see who else is in it.\n\nWant your brand in a real movie? film mortal dot com. Like, share and subscribe for more."
+}
