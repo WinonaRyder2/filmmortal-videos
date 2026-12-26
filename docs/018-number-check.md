@@ -56,3 +56,16 @@ Method: rupees to dollars at that year's average rate (Federal Reserve: 2009 48.
 | Airtel modem shown twice in the film | 2009 viewer review (crystalunicorn). Second scene not named, so check the baby clip | Reported |
 | Pia guides the birth by webcam, power cut, car batteries, vacuum cleaner | Published screenplay excerpt; several plot accounts | Strong |
 | 86 Indian graduate students; more involved viewers recalled fewer brands (film: Aankhen, 2002) | Nelson and Devanathan, Journal of Consumer Behaviour, 2006 | Strong |
+
+## v5: more emotional scenes
+| Said on screen | Source | Grade |
+|---|---|---|
+| Airtel connection in the baby scene | Viewer comment Jan 2 2010 (greatbong.net) names "web cam and Airtel web connection"; another 2009 viewer saw the Airtel modem twice | Strong, confirm on the clip |
+| Airtel tune on the phone at the lake | Careerizma; naanushande.com | Strong, confirm on the clip |
+| Baghban showroom is Ford, 5 to 6 minutes; ICICI 8 to 10 minutes | Bollywood Hungama 2003; scene described by critic Jai Arjun Singh (he calls it emotionally manipulative) | Strong |
+| Lage Raho Munna Bhai (Sep 1 2006): WorldSpace India nearly 112,000 (Mar 2006), 162,010 (Dec 2006), +45% | Via Satellite May 2006; Satnews Feb 2008, company results | Strong. Growth had started before the film; it stalled in 2007 and the service closed in India on Dec 31 2009. Before and after only |
+| Reebok, My Name Is Khan: Rs 5 crore of merchandise in 20 days = $1.7M in 2026 | Madison (the ad agency) own case page, source of the quote | Agency's own claim |
+| UltraTech on the jersey, "almost every frame" | Marketing chief O P Puranmalka, Business of Cinema | Strong |
+| Viruddh: Western Union, Elf oil criticised | Bollywood Hungama review 2005; IMDb reviews | Strong |
+
+Rejected: Krrish and Bournvita +15% (only a student paper). Reebok in Viruddh (same paper, contradicts itself). Lumia price: trade press says Rs 35,000 then 34,249, one blog says 95,000, so confirm on the clip before using $860.
