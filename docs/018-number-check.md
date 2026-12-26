@@ -104,3 +104,6 @@ Cut: Viruddh (flop). Ra.One (sources say anything from flop to hit). King (opene
 | munni.mp4 | Zandu Balm line | not pinned (speech-to-text too rough) | Muse to mark |
 
 Lumia price fixed: Rs 34,249 (said in the film, matches trade press). 2026 dollars: 34,249 / 58.51 x 336.040 / 232.957 = $844, say "about 840 dollars". Replaces the Rs 35,000 / $860 estimate.
+
+## v9: new fact in the Short
+- Airtel signed Sharman Joshi (Raju) for his first ad deal: Bollywood Hungama, March 3 2010, https://www.bollywoodhungama.com/?p=148529 ; repeated the next day at filmibeat.com. The movie opened Dec 25 2009, so about two months. No amount is given, so none is said.

@@ -4,25 +4,39 @@ v7: no brand is named unless it is readable in a delivered clip or spoken in it.
 SCENE = the movie with its own Hindi sound, English subtitles, nobody talks over it. VO = narrator, muted footage behind.
 All money is in 2026 dollars. Small tag on every money card: "2026 dollars". Channel @iamslash5137. Teal text. No song longer than 8 seconds.
 
-# SHORT (about 2:50)
-Title: 3 Idiots Product Placement: The Ads You Missed   |   Big text from frame one: 15 BRANDS
-(v6 title "3 Idiots Sold 54,000 Scooters?" dropped: it says the movie sold them, and the 54,000 counts the whole Mahindra range. Sal can bring it back.)
+# SHORT (BUILT, 2:45, v9, waiting for Sal's OK)
+Title: 3 Idiots Product Placement: The Ads You Missed
+All IF CLIP lines are settled: the Airtel stick is readable in airtel.mp4 at 2:51.6 to 2:53, the Volvo badge in lake.mp4 at 4:32 and 8:11, Fortis in scooter.mp4 at 0:07.5. The Airtel tune at the lake is still not confirmed, so nobody says it.
 
-SCENE | Air India cabin: phone rings, Farhan collapses, plane turns back
-VO | You've seen this scene ten times. You probably missed the ad. He fakes a heart attack, the plane turns around, and the airline is in on it. | shots: Farhan in the aisle; Air India plane at airindia.mp4 0:25 | card 15 BRANDS
-VO | Air India is one of about 15 brands behind 3 Idiots. A spot reportedly cost up to 243 thousand dollars. | card $243,000
-VO | But the clever part isn't where the brands are. It's when. Watch what's on screen when your heart stops. | shot: hospital run
-SCENE | Rancho rides the scooter into the hospital (scooter.mp4 0:00 to 0:06, then 0:07.4 on; skip the Sanjay Dutt shot at 0:07.0 to 0:07.3, it's from another movie)
-VO | Raju's father could die. And what is he riding to the hospital on? A Mahindra Flyte. | small label MAHINDRA FLYTE on the scooter (the badge itself isn't readable)
-VO | Look up. The hospital is Fortis. | Fortis HOSPITAL sign, scooter.mp4 0:07.4 to 0:08.9
-VO | The spring and summer before the movie, Mahindra sold 13 thousand scooters. The spring and summer after? 54 thousand. | card 13,000 to 54,000
-VO | You didn't see an ad. You saw a life saved. And that's the trick. Researchers tested it with a Bollywood movie: the deeper people were in the story, the fewer brands they remembered seeing. | shots: the friends at the bedside, faces
-IF CLIP airtel.mp4 | SCENE Raju in a coma; VO: Raju's in a coma. You're trying not to cry. And that's when the Airtel internet card comes out, and the Airtel tune starts to play. Airtel had 119 million customers in India when this came out. A year later, 152 million. | card 119 to 152 MILLION
-IF CLIP volvo.mp4 | SCENE the red Volvo; VO: Chatur wants everyone to know he made it, so he gets a red Volvo. In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800. | card 130 to 800+
-IF CLIP lake.mp4 | SCENE the lake; VO: But the biggest winner wasn't a product. It was this lake. The year the movie came out, 79 thousand tourists visited Ladakh. Two years later, 179 thousand. | card 79,000 to 179,000
-(Lake ringtone line cut: not confirmed on any clip. Add back only if lake.mp4 has the Airtel tune.)
-VO | 3 Idiots cost about 18 million dollars. It made about 130 million. So yeah. All is well. | cards $18 MILLION, $130 MILLION
-END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
+Narration as recorded (voice/018S9.json):
+
+He fakes a heart attack, and the whole plane turns around. You've seen this scene ten times. You probably missed the ad. Air India is one of about 15 brands behind 3 Idiots. A spot reportedly cost up to 243 thousand dollars.
+
+But the clever part isn't where the brands are. It's when. Watch what's on screen every time your heart stops.
+
+Raju's father can't breathe. There's no time for an ambulance. So what saves his life? A Mahindra Flyte. And the hospital? Fortis.
+
+The spring and summer before the movie, Mahindra sold 13 thousand scooters. The spring and summer after, 54 thousand.
+
+Now Raju's in a coma. His friends try everything. And right when you're about to cry, look at the laptop. Airtel.
+
+About two months after the movie came out, Airtel signed the guy in the coma. Sharman Joshi. It was his first ad deal.
+
+Airtel had 119 million customers in India when this came out. A year later, 152 million.
+
+Then there's the baby. Not every big scene has an ad in it. That's what makes the others so easy to miss.
+
+Researchers tested this with a Bollywood movie. The deeper people were in the story, the fewer brands they remembered seeing.
+
+At the very end, Chatur shows up to prove he made it. So what does he pull up in? A Volvo.
+
+In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800.
+
+But the biggest winner wasn't a product. It was this lake. The year the movie came out, 79 thousand tourists visited Ladakh. Two years later, 179 thousand.
+
+3 Idiots cost about 18 million dollars. It made about 130 million. So yeah. All is well.
+
+Want your brand in a real movie? film mortal dot com. Like, share and subscribe for more.
 
 # LONG (about 13 minutes)
 Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
