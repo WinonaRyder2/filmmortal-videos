@@ -1,0 +1,19 @@
+name: Record narration batch
+on:
+  workflow_dispatch:
+    inputs:
+      files: {description: "json files, space separated", required: true}
+      takes: {description: "takes each", default: "3"}
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          F: ${{ inputs.files }}
+          K: ${{ inputs.takes }}
+        run: python3 voice_batch.py "$K" $F
+      - uses: actions/upload-artifact@v4
+        with: {name: takes, path: takes}

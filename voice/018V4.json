@@ -1,5 +1,5 @@
 {
- "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Keep one clear, steady, mid-range speaking voice from the first word to the last: never let it drop low, breathy or gravelly at the end of a line. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
  "models": [
   "gemini-3.8-flash-tts",
   "gemini-3.1-flash-tts-preview",
