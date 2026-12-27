@@ -27,7 +27,7 @@ Airtel had 119 million customers in India when this came out. A year later, 152 
 
 Then there's the baby. Not every big scene has an ad in it. That's what makes the others so easy to miss.
 
-Researchers tested this with a Bollywood movie. The deeper people were in the story, the fewer brands they remembered seeing.
+Nielsen measured it on TV shows. When a show hooked people emotionally, 43 percent more viewers recognized the brands in it.
 
 At the very end, Chatur shows up to prove he made it. So what does he pull up in? A Volvo.
 
@@ -69,7 +69,6 @@ VO | Then the big one. A storm. The city floods. The power's gone. Mona is havin
 VO | Rancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. And look closer at the screen. That's YouTube, showing them what to do. And the webcam call? Orkut. Back then, Google owned them both.
 SCENE | The silence, "Aal izz well", the baby's first cry
 VO | You were holding your breath in that room. And the brands were in there with you. That's what great placement does. The brand becomes part of the memory. Nielsen measured it on TV shows. When a show hooked people emotionally, 43 percent more viewers recognized the brands in it.
-VO | And it works on you quietly. In 2006, researchers showed a Bollywood movie to 86 Indian students. The deeper they were in the story, the fewer brands they remembered seeing. | card 86 STUDENTS
 VO | So a fan can watch this scene ten times, cry every time, and remember exactly who was in the room.
 VO | The next year, Fortis grew 58 percent, helped by buying more hospitals, to about 500 million dollars. | card +58%
 IF CLIP airtel.mp4 | VO Airtel went from 119 million customers in India to 152 million. | card 152 MILLION
