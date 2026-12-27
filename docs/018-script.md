@@ -11,7 +11,7 @@ All IF CLIP lines are settled: the Airtel stick is readable in airtel.mp4 at 2:5
 
 Narration as recorded (voice/018S9.json):
 
-He fakes a heart attack, and the whole plane turns around. You've seen this scene ten times. You probably missed the ad. Air India is one of about 15 brands behind 3 Idiots. A spot reportedly cost up to 243 thousand dollars.
+He fakes a heart attack, and the whole plane turns around. You've seen this scene ten times. you never forgot the airline. Air India is one of about 15 brands behind 3 Idiots. A spot reportedly cost up to 243 thousand dollars.
 
 But the clever part isn't where the brands are. It's when. Watch what's on screen every time your heart stops.
 
@@ -46,9 +46,9 @@ Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
 
 ## Cold open
 SCENE | Air India cabin, the full gag
-VO | You've seen this scene ten times. And you probably missed the ad. He fakes a heart attack, the plane turns around, and the airline is in on it.
+VO | You've seen this scene ten times. And you never forgot the airline. He fakes a heart attack, the plane turns around, and the airline is in on it.
 VO | Air India is one of about 15 brands behind 3 Idiots. One of them went on to sell four times as many scooters. | shot: scooter
-VO | But the clever part isn't where the brands are. It's when. They show up right when you're too emotional to notice. | shot: hospital run
+VO | But the clever part isn't where the brands are. It's when. They show up right when you feel the most. And that's why you remember them. | shot: hospital run
 VO | And then Bollywood gets stranger. One brand sends its lawyers after a hit song. | shot: Munni
 VO | One gets 11 million dollars of publicity, with no cash deal. | shot: Fevicol Se
 VO | And one of the brands is an entire country. | shot: La Tomatina
@@ -66,11 +66,11 @@ IF CLIP airtel.mp4 | VO This is the scene that breaks people. Raju's in a coma. 
 IF CLIP 3idiots-brands.mp4 | VO And the phones all through the movie are Samsung. | Samsung readable
 SCENE | Baby delivery: storm, power cut, Pia on the webcam (baby.mp4)
 VO | Then the big one. A storm. The city floods. The power's gone. Mona is having her baby on a ping-pong table, and the only person who knows what to do is Pia, stuck at the hospital, on a webcam.
-VO | Rancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. And notice what you don't see here: a logo. Not every big scene is for sale. Which makes the ones that are easy to miss.
+VO | Rancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. And look closer at the screen. That's YouTube, showing them what to do. And the webcam call? Orkut. Back then, Google owned them both.
 SCENE | The silence, "Aal izz well", the baby's first cry
-VO | And when a brand is in a scene like the hospital run, you don't see an ad. You see a life saved. That's the trick. An ad asks for your attention. A scene like this already has it.
+VO | You were holding your breath in that room. And the brands were in there with you. That's what great placement does. The brand becomes part of the memory. Nielsen measured it on TV shows. When a show hooked people emotionally, 43 percent more viewers recognized the brands in it.
 VO | And it works on you quietly. In 2006, researchers showed a Bollywood movie to 86 Indian students. The deeper they were in the story, the fewer brands they remembered seeing. | card 86 STUDENTS
-VO | So a fan can watch this scene ten times, cry every time, and never notice who's in the room.
+VO | So a fan can watch this scene ten times, cry every time, and remember exactly who was in the room.
 VO | The next year, Fortis grew 58 percent, helped by buying more hospitals, to about 500 million dollars. | card +58%
 IF CLIP airtel.mp4 | VO Airtel went from 119 million customers in India to 152 million. | card 152 MILLION
 IF CLIP 3idiots-brands.mp4 | VO And Samsung says its share of India's phone market went from 11 percent to just over 20. | card 11% to 20%
@@ -98,7 +98,7 @@ SCENE | Lage Raho Munna Bhai: a caller breaks down on the radio
 VO | The director of 3 Idiots had done it before, too. In Lage Raho Munna Bhai, strangers call a radio show and pour their hearts out. The station is a real one, WorldSpace. That spring, it had 112 thousand subscribers in India. The movie came out in September. By December, 162 thousand. | card 112,000 to 162,000
 VO | The movie cost about 7 million dollars. It made about 47 million. A blockbuster. | cards $7 MILLION, $47 MILLION
 SCENE | My Name Is Khan: Rizwan walking alone
-VO | In My Name Is Khan, a grieving stepfather crosses America to keep a promise. Look at his feet. Reebok. And here, the ad agency said the quiet part out loud. It picked him because he would "emotionally influence millions." In 20 days, Reebok sold about 1.7 million dollars of the movie's merchandise. | shoe close-up on "Reebok"; card $1.7 MILLION
+VO | In My Name Is Khan, a grieving stepfather crosses America to keep a promise. Look at his feet. Reebok. And here, the ad agency said exactly why it works. It picked him because he would "emotionally influence millions." In 20 days, Reebok sold about 1.7 million dollars of the movie's merchandise. | shoe close-up on "Reebok"; card $1.7 MILLION
 VO | The movie made about 75 million around the world. | card $75 MILLION
 SCENE | Chak De! India: the winning moment
 VO | Chak De! India. The team nobody believed in wins the World Cup. Everyone's in tears. Now read the jersey. It's cement. UltraTech Cement. Its marketing chief was proud that you could see it in almost every frame of those matches. | jersey close-up
@@ -128,14 +128,14 @@ VO | The movie cost under 20 million dollars. It made about 50 million. | cards 
 
 ## 5. The price tag in the script
 SCENE | Chennai Express: the phone goes off the train, he shouts the brand and the price
-VO | Most movies hide the ad, because the second you notice it, the spell breaks. Chennai Express doesn't care. Shah Rukh Khan reads it out like a sales pitch. Nokia Lumia 920, wireless charging, and the price: 34,249 rupees. About 840 dollars today. | let the scene play: nokia.mp4 0:43 to 0:55 (he says "Nokia Lumia 920" at about 0:43 and "Rs 34,249" at about 0:50); card $840
+VO | Most movies weave the brand into the story. Chennai Express makes it the punchline. Shah Rukh Khan reads it out like a sales pitch. Nokia Lumia 920, wireless charging, and the price: 34,249 rupees. About 840 dollars today. | let the scene play: nokia.mp4 0:43 to 0:55 (he says "Nokia Lumia 920" at about 0:43 and "Rs 34,249" at about 0:50); card $840
 VO | About 18 brands came along for the ride. Together they reportedly brought in 7.4 million dollars. | card $7.4 MILLION
 VO | That same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million. | card 2.9M to 8.8M
 VO | Chennai Express cost about 28 million dollars. It made about 100 million. | cards $28 MILLION, $100 MILLION
 
 ## 6. The last scene
 SCENE | Back at the lake, the last laugh (IF CLIP lake.mp4; fallback: quick callback of the plane, the scooter and the baby's first cry, matching the words)
-VO | So the next time you watch 3 Idiots, laugh at the plane. Hold your breath at the hospital. Cry when the baby cries. Then look around the room, and see who else is in it.
+VO | So the next time you watch 3 Idiots, laugh at the plane. Hold your breath at the hospital. Cry when the baby cries. And look who you'll remember. Every brand that was there with you.
 END | Want your brand in a real movie? filmmortal.com. Like, share and subscribe for more.
 
 # Do not say

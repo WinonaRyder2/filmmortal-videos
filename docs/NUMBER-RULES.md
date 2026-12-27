@@ -6,3 +6,7 @@
 5. Save a table like docs/014-number-check.md with the episode. No table, no render.
 
 Why: EP013 said FedEx made $20.1B in the Cast Away year (from companiesmarketcap.com). FedEx's 10-K says $19.6B (FY2001: $19,629,040,000).
+
+## Message rule (Sal, Dec 26, 2026): brands in emotional scenes get REMEMBERED
+Never say or hint that viewers miss, forget or don't notice a brand because a scene is emotional. No "you missed the ad", "hidden", "the trick" or "works on you quietly". It is the opposite of what Filmmortal sells.
+Use: Nielsen (Adweek, Dec 2007): products placed in emotionally engaging TV programs were recognized by 43% more viewers. Say it is about TV shows.

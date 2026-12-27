@@ -122,3 +122,5 @@ Lumia price fixed: Rs 34,249 (said in the film, matches trade press). 2026 dolla
 | Chup Chup Ke 2006 | Tide | OUT | Verdict Average |
 | Mere Dad Ki Maruti 2013 | Maruti Ertiga | OUT | Not a hit; gross about Rs 15 cr on Rs 11 cr |
 Still to find: growth for each new brand; a readable Zippo in any Sanjay Dutt scene.
+
++43% recognition: Nielsen, reported by Adweek and NextTV, Dec 2007. TV programs, not movies; the narrator says TV shows. The 2006 86-student study is cut.
