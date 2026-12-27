@@ -12,7 +12,13 @@ Never say or hint that viewers miss, forget or don't notice a brand because a sc
 Use: Nielsen (Adweek, Dec 2007): products placed in emotionally engaging TV programs were recognized by 43% more viewers. Say it is about TV shows.
 
 ## Shorts cut from a long episode (Sal, Dec 26, 2026)
-- Every dollar figure is in 2026 dollars, and the on-screen card says "in 2026 dollars".
+- Money: follow the MONEY RULE FOR ALL VIDEOS below.
 - Growth percentages stay as reported (not inflation adjusted).
 - The ending sends viewers to the full long version first ("The full Bollywood episode is on our YouTube channel"), then filmmortal.com, then like, share, subscribe. Narration: voice/018END.json.
 - The long goes live BEFORE its Shorts, so the ending is true. Link the long in each Short's description.
+
+## MONEY RULE FOR ALL VIDEOS (Sal, Dec 26, 2026, 9:38 PM). Replaces "every dollar in 2026 money"
+1. The narrator SAYS the original amount, in dollars at the time.
+2. The big number on screen is that same original amount.
+3. Right under it, a line shows the 2026 value: "= $18 million in 2026 dollars".
+Never narrate the 2026 number. Percentages and unit counts stay as they are.
