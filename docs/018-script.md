@@ -39,6 +39,8 @@ But the biggest winner wasn't a product. It was this lake. The year the movie ca
 
 Want your brand in a real movie? film mortal dot com. Like, share and subscribe for more.
 
+**Dec 26, 5 PM: the long version is BUILT (12:22), waiting for Sal's OK. Changes from the text below: Airtel is named in the coma scene (stick readable), not in the baby scene or at the lake. Reebok, WorldSpace, Samsung and Mahindra are shown as labels because the clips don't show the name. UltraTech IS readable on the jerseys (chakde.mp4 8:43, 11:09). Lines re-recorded in voice/018X.json.**
+
 # LONG (about 13 minutes)
 Title: How Brands Made Millions From 3 Idiots   |   Thumbnail words: 15 BRANDS
 
