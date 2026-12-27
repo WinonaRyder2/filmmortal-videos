@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nSame year. Koi Mil Gaya. A boy who keeps failing seventh grade, and a mother who won't give up on him. And on her kitchen counter, the chocolate drink that Indian kids grow up on. Bournvita.\n\nIt cost under 8 million dollars, and made about 18 million. So three years later, there's a sequel. Krrish. The hero is that boy's son, and he has superpowers. So what does a superhero tell a kid who wants to be just like him?\n\nDrink your Bournvita. Eight brands were written into Krrish, and together they reportedly paid about 220 thousand dollars.\n\nAnd that same summer, three broke guys teach Bollywood that a brand can be funny. Phir Hera Pheri. One of them shows up with a Domino's pizza. And Domino's has a promise. 30 minutes, or it's free.\n\nThe movie cost about 4 million dollars, and made about 15 million. The next spring, Domino's had 130 stores in India. Two years after that, 241."
+}
