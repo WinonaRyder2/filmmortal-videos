@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nNow, remember that bottle? Coke came back to India in 1993. And in 1999, it got something better than a sign. It got a love story.\n\nThe movie is Taal. He can't stop looking at her. She can't stop holding that bottle. She sits down under a tree, all alone, and shares it with the roses.\n\nReportedly, that cost Coke between 174 and 232 thousand dollars. In 1955, the brand was over the hero's head. Now it's in the heroine's hand.\n\nThree years later, Coke's volume in India grew 39 percent in one year. The whole industry grew 23."
+}

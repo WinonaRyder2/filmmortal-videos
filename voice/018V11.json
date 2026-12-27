@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nThen Raju's in a coma. His friends try everything to bring him back. They open a laptop. And there it is, a little red logo. Airtel.\n\nThat little stick is how his friend's face gets to his hospital bed. It isn't in the background. It's the hope. In one year, Airtel went from 119 million customers in India, to 152 million.\n\nChatur wants everyone to know he made it. So the movie puts him in a red Volvo. In 2010, Volvo sold 130 cars in all of India. Two years later, more than 800.\n\nBut the biggest winner wasn't a product. It was this lake. The year the movie came out, Ladakh had 79 thousand tourists. Two years later, 179 thousand.\n\n3 Idiots cost about 11 million dollars, and made about 83 million. And the rest of Bollywood was watching."
+}

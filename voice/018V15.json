@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nSo, from one sign in 1955, to 18 brands in one movie. How does it work? For that, we have to go back to 3 Idiots, one last time. To the scene we saved.\n\nA storm. The city floods. The power's gone. Mona is having her baby on a ping-pong table, and the only person who knows what to do is Pia, miles away, on a webcam.\n\nRancho gets the lights back with car batteries. He turns a vacuum cleaner into a medical tool. And look at the screen they're all staring at. YouTube. Orkut. On the scariest night of their lives, that's what's holding them together."
+}

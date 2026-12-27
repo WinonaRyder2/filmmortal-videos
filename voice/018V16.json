@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nYou were holding your breath in that room. And those names were in there with you.\n\nNielsen measured this on TV shows. When a show hooked people emotionally, 43 percent more viewers recognized the brands in it.\n\nThat's what changed since that sign in Bombay. You walk past a sign. You carry a story with you. The scooter is the father who lived. The bottle is the girl he couldn't stop looking at. And the little red logo is a friend who never let go.\n\nSomebody is watching one of these movies for the first time tonight. And every brand in it is still there.\n\nFilm is immortal. So is your brand. If you have a brand, or a movie, come find us at film mortal dot com. Scan the code, or tap the link below. And if you want to go watch 3 Idiots again right now, like this, share it, and subscribe."
+}

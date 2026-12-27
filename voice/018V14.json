@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\n2013. Yeh Jawaani Hai Deewani. A girl who always plays it safe is sitting alone in the dark, looking at a website. MakeMyTrip. One trip, and her whole life changes.\n\nThat quarter, MakeMyTrip's revenue grew 20 percent. And the movie made more than 50 million dollars.\n\nAnd that same summer, in Chennai Express, Shah Rukh Khan turns the ad into the joke.\n\nThe Nokia Lumia 920. About 585 dollars. And about 18 brands came along for the ride. Together, they reportedly brought in 5 million dollars. That same quarter, Nokia sold 8.8 million Lumias around the world. A year earlier, 2.9 million.\n\nChennai Express cost about 20 million dollars. It made about 70 million."
+}

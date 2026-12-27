@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nOne more from 2006, and remember this director. Lage Raho Munna Bhai. Strangers call a radio show, and pour their hearts out.\n\nThe station is a real one. WorldSpace. That spring, it had 112 thousand subscribers in India. The movie came out in September. By December, 162 thousand.\n\nThe movie cost about 4 million dollars. It made about 28 million.\n\n2007. Chak De! India. The team nobody believed in wins the World Cup. Everyone's in tears. Now read the jersey. It's cement.\n\nUltraTech Cement. Its marketing chief was proud that you could see it in almost every frame of those matches. That year, its sales grew 12 percent. The movie cost about 5 million dollars, and made about 25 million."
+}
