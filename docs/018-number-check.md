@@ -124,3 +124,18 @@ Lumia price fixed: Rs 34,249 (said in the film, matches trade press). 2026 dolla
 Still to find: growth for each new brand; a readable Zippo in any Sanjay Dutt scene.
 
 +43% recognition: Nielsen, reported by Adweek and NextTV, Dec 2007. TV programs, not movies; the narrator says TV shows. The 2006 86-student study is cut.
+
+## Shorts per movie (Sal, Dec 26 8:08 PM): one Short for each movie in the long
+### Baghban
+| Said | Source | Grade |
+|---|---|---|
+| Brands worth Rs 3 to 4 crore to the producers = $1.2M to $1.6M in 2026 | Ravi Chopra, quoted in a brand-placement paper (fdocuments.net) | Reported |
+| Who: ICICI Bank, Tata Tea, Ford, Archies, Zip Telecom | indiantelevision.com Oct 2002 (Leo Entertainment) | Strong |
+| ICICI Bank profit Rs 12.06bn to 16.37bn, year to Mar 2004 = +36% | ICICI Bank annual report FY2004 | Strong |
+| Tata Tea branded volumes +15%, Apr to Jun 2004 | Business Standard Jul 28 2004 | Strong |
+| Ford Ikon 6,770 to 10,273, Jan to May 2003 v 2004 = +52% | Business Standard Jun 15 2004 | Strong. The car in the scene is a Mondeo, so say "Ford's Ikon" |
+| Unaided recall: ICICI 74.7%, Tata Tea 68%, Ford 52.4%, Archies 22.4%; 589 exit interviews, five cities | MICA thesis 2004 | Student thesis, full text read |
+### Found for the others
+- UltraTech: sales Rs 4,911 to 5,509 crore, year to Mar 2008 = +12% (company).
+- Fevicol's owner Pidilite: consumer sales +17%, Jan to Mar 2013 (Motilal Oswal). Movie opened Dec 21 2012.
+- Reebok: 65% linked Shah Rukh Khan with Reebok (Madison). Do NOT claim company growth: 2010 was a loss year and the accounts were later disputed.

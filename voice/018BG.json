@@ -1,0 +1,23 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "lines": [
+  "You know that sound.",
+  "It's been in The Godfather. It's been in Die Hard. It's been in more than two thousand movies. And the company that makes it says it has never paid a single dollar to be there.",
+  "It's a Zippo. And that shouldn't be possible. Because brands pay a fortune to be in movies.",
+  "In 1979, Philip Morris paid forty-two thousand, five hundred dollars to get Marlboro into Superman Two. For a James Bond movie, the price of putting cigarettes on screen was three hundred fifty thousand dollars. And in 1983, Sylvester Stallone signed a letter promising to use one tobacco company's products in five of his movies. His price? Half a million dollars.",
+  "And Zippo? By its own account, nothing. Zero dollars.",
+  "Do the math on that. If Zippo had paid the Superman price for every one of those movies, the bill would be eighty-five million dollars.",
+  "So how does a metal lighter from a small town in Pennsylvania become one of the most famous props in Hollywood, for free?",
+  "The answer goes through a country club, two wars, a mob hospital, an air vent, and a sound so famous that the company went to the government and asked to own it.",
+  "And before we're done, we'll show you one of the most famous lighters in movie history. A lot of people are sure it's a Zippo. It's not."
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "text": "Salman Khan stands up for his father. And look at the name right behind him. Ford.\n\nThe movie is Baghban. And this family lives with real brands. ICICI Bank. Tata Tea. Ford. Reportedly, the brands were worth between 1.2 and 1.6 million dollars to the producers.\n\nAmitabh Bachchan plays a man everybody trusts. So where does he work? ICICI Bank. It's on screen for eight to ten minutes.\n\nThat year, ICICI Bank's profit went up 36 percent.\n\nThen he comes home to the woman he loves. She's making him tea. Tata Tea. The jar is on screen for about two seconds.\n\nThe next spring, Tata Tea sold 15 percent more branded tea than the spring before.\n\nThen he retires, and their own kids split them up. So they steal one day together. A salesman begs them to try a car. They tell him they can't afford it.\n\nHe won't take no for an answer. And when they still don't buy, he humiliates them. That's when Salman shows up.\n\nAnd he doesn't just defend them. He gives them the car.\n\nThe first five months of the next year, Ford's Ikon sold 52 percent more cars in India than the year before.\n\nSo, did people remember the brands? A marketing school asked them, right outside the theaters, in five cities. With no hints, 75 percent named ICICI Bank. And 68 percent named Tata Tea. For a few seconds on screen.\n\nBaghban cost under 5 million dollars. It made about 16 million.\n\nThat's what happens when a brand is part of a story people love."
+}
