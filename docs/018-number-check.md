@@ -107,3 +107,18 @@ Lumia price fixed: Rs 34,249 (said in the film, matches trade press). 2026 dolla
 
 ## v9: new fact in the Short
 - Airtel signed Sharman Joshi (Raju) for his first ad deal: Bollywood Hungama, March 3 2010, https://www.bollywoodhungama.com/?p=148529 ; repeated the next day at filmibeat.com. The movie opened Dec 25 2009, so about two months. No amount is given, so none is said.
+
+## Longer episode: brands added Dec 26 (clips requested on desk #59)
+| Movie | Brand | Status | Money found so far |
+|---|---|---|---|
+| DDLJ 1995 | Stroh's | in | Rs 15 lakh for 15 seconds (dailyindian.com 2006, yourarticlelibrary) = about $100K in 2026 |
+| Taal 1999 | Coca-Cola | in, Semi Hit (Box Office India) | Reports disagree: Rs 75 lakh to 1 crore (Herald/Dawn), also "20%" and "40%" of budget. Say "reportedly" and use the Herald range only |
+| Phir Hera Pheri 2006 | Domino's | in, Super Hit | Cost Rs 18 cr, gross Rs 69 cr = about $6.6M to $25M |
+| Krrish 2006 / Koi Mil Gaya 2003 | Bournvita | in | Krrish cost Rs 40 cr, gross Rs 126.55 cr = about $15M to $47M. "+15% sales" is student-essay sourcing: do not use |
+| YJHD 2013 | MakeMyTrip | in | Official travel partner (indiantelevision.com) |
+| ZNMD 2011 | Mountain Dew | in | Official tie-up and TV ad (bestmediainfo Jun 2011) |
+| Bobby 1973 | Rajdoot | in | Director's daughter married into the family that owned the maker (Moneylife). Unit totals conflict: do not use |
+| Shree 420 1955 | Coca-Cola | in | No payment claim |
+| Chup Chup Ke 2006 | Tide | OUT | Verdict Average |
+| Mere Dad Ki Maruti 2013 | Maruti Ertiga | OUT | Not a hit; gross about Rs 15 cr on Rs 11 cr |
+Still to find: growth for each new brand; a readable Zippo in any Sanjay Dutt scene.
