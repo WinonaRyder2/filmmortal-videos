@@ -139,3 +139,29 @@ Still to find: growth for each new brand; a readable Zippo in any Sanjay Dutt sc
 - UltraTech: sales Rs 4,911 to 5,509 crore, year to Mar 2008 = +12% (company).
 - Fevicol's owner Pidilite: consumer sales +17%, Jan to Mar 2013 (Motilal Oswal). Movie opened Dec 21 2012.
 - Reebok: 65% linked Shah Rukh Khan with Reebok (Madison). Do NOT claim company growth: 2010 was a loss year and the accounts were later disputed.
+
+## Added for the story version of the long (Dec 27)
+
+Rupees turned into dollars at that year's rate. 2026 value uses US CPI (336.04). "Reportedly" is said out loud wherever one press report is the only source.
+
+| Movie | Line in the video | Then | 2026 | Source |
+|---|---|---|---|---|
+| Shree 420 (1955) | Coca-Cola sign, no payment found | - | - | on screen; indiaforums; top Indian film of 1955 (Wikipedia) |
+| Coke | left 1977, back 1993 | - | - | Tuck School case, Coca-Cola India |
+| Bobby (1973) | Rajdoot GTS built from parts of unsold bikes; director's daughter married into Escorts | - | - | Autocar India |
+| Bobby | 62 million+ viewers in the Soviet Union | - | - | Moneylife |
+| DDLJ (1995) | Stroh's reportedly paid Rs 15 lakh for about 15 seconds | $46,000 | $102,000 | press reports |
+| DDLJ | cost Rs 4 crore / made Rs 102.5 crore | $1.2M / $32M | $2.7M / $70M | DNA |
+| DDLJ | 25+ years in one Mumbai theater | - | - | Google Arts & Culture |
+| Taal (1999) | Coke reportedly Rs 75 lakh to 1 crore | $174,000-$232,000 | $351,000-$468,000 | press reports |
+| Coke India | volume +39% in 2002, industry +23% | - | - | Coca-Cola India case |
+| Zippo | 2,000+ movies, never paid | - | - | Zippo; lighter shown is "looks like", never named as Zippo |
+| Koi Mil Gaya (2003) | cost Rs 25-35 crore / made Rs 82.3 crore | under $8M / $18M | under $14M / $32M | Box Office India, Wikipedia |
+| Krrish (2006) | eight brands, Rs 1 crore together | $220,000 | $368,000 | afaqs, FICCI Frames |
+| Phir Hera Pheri (2006) | cost / made | $4M / $15M | $6.6M / $25M | Box Office India |
+| Domino's India | 130 stores (Mar 2007) to 241 (Mar 2009) | - | - | company IPO papers |
+| Mountain Dew | fastest growing drink brand in the industry | - | - | PepsiCo India, Business Today, June 2013 |
+| MakeMyTrip | revenue +20.3%, quarter ended June 30 2013 | - | - | SEC filing |
+| Yeh Jawaani (2013) | made more than $50M (sources vary) | $50M+ | $72M+ | Wikipedia, Box Office India |
+
+Left out on purpose: Krrish's cost and total (sources conflict), any Bournvita sales figure (none found), Rajdoot unit totals (conflict).
