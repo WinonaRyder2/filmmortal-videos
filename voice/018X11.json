@@ -1,0 +1,13 @@
+{
+ "style": "Read this like a confident, warm documentary storyteller: natural, conversational, unhurried but never slow, with real weight on the numbers and the short lines. Never announcer-like, never jokey. Same tone from start to end. Pause for a full second between paragraphs. Read only the words written:",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts"
+ ],
+ "voices": [
+  "Algieba"
+ ],
+ "lines": [],
+ "text": "This is a story about movies, and the brands inside them. It starts with one scene, and it ends with one scene.\n\nAnd WorldSpace wasn't alone. Eight brands reportedly got into this one movie. WorldSpace. IndianOil. Go Air. Reliance. MSN. Kurkure. Good Day biscuits. And a billboard company, Bright Outdoor."
+}
